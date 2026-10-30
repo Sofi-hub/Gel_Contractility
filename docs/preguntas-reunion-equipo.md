@@ -186,3 +186,24 @@ Para contarle al equipo, en palabras simples, tres cosas que salen de los videos
     contamos como contracción. **¿Es posible una contracción tan rápida en estos tejidos, o les parece
     un artefacto?** Si fuera un artefacto, habría que exigir al menos 2 fotogramas por evento (eso
     solo cambiaría ese video: 29 → 28).
+
+## Respuestas de la reunión (2026-10-30, contadas por Franco)
+
+- **Próximos videos (2026-10-17, pregunta 1):** pueden ser como los de Andrés, pero **no van a ser el
+  foco**. La "doble textura" (tonalidades distintas dentro del gel) se cree que viene del **método de
+  cultivo** de Andrés, no del zoom.
+- **Sacudidas (2026-10-17, pregunta 3):** si se dan cuenta, descartan el video; puede pasar sin que lo
+  noten. Van a tener en cuenta dejar **algo fijo en la imagen** como referencia.
+- **Videos de frecuencia (2026-10-17, pregunta 4):** en general **dos trenes**. "1_2HZ" = primero a 1 Hz,
+  después a 2 Hz; "5_10HZ" = 5 Hz y después 10 Hz; "36HZ" = trenes a 36 Hz (frecuencia única). **No saben
+  cuándo empieza el primer tren**; se supone que después de los 10 s basales.
+- **Respuesta forzada (pregunta 7):** **les sirve como resultado.**
+- **20V_1 bifásico (pregunta 9):** no saben por qué; cuando notan algo raro intentan descartar el video.
+- **Sin preguntar todavía:** respuestas < 1 px / bajar el ruido (8), contracción de 1 fotograma (10), fps
+  de la cámara de Andrés (2026-10-17, pregunta 2), video con movimiento conocido (6), y la nueva 11.
+
+## Preguntas nuevas (2026-10-30)
+
+11. **¿Se puede grabar un video sin contracciones** (un gel sin células, o con células pero sin
+    estimular)? Sirve para probar que el programa no inventa eventos cuando no hay ninguno (D5:
+    `signal_check` nunca se probó con un video real sin contracciones).

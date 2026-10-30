@@ -65,6 +65,8 @@ Videos de Andrés (textura, `data/_mediciones_fases/textura/LEEME.md`): 4 de 9 r
 
 ## Historia (una línea por paso; detalle en `docs/historia/` y en los LEEME de mediciones)
 
+- **2026-10-30:** respuestas de la reunión anotadas (`preguntas-reunion-equipo.md`): la respuesta forzada
+  les sirve; los videos tipo Andrés no serán el foco; protocolo de los videos de frecuencia; pendientes al día.
 - **2026-10-27:** fotogramas de Video_prueba 6.8–7.5 s exportados (`huecos_grabacion/fotogramas_7_28/`):
   en 7.28 s los dos bordes saltan juntos un fotograma y vuelven. El worktree viejo se borró; Claude Code
   trabaja en la carpeta principal.

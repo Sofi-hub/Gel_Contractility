@@ -65,6 +65,10 @@ Videos de Andrés (textura, `data/_mediciones_fases/textura/LEEME.md`): 4 de 9 r
 
 ## Historia (una línea por paso; detalle en `docs/historia/` y en los LEEME de mediciones)
 
+- **2026-11-11:** ventana: respuesta forzada en Gráfico (pulsos del estimulador sobre la curva y vista
+  propia con la media, p y amplitud) y en Comparar (media superpuesta y cada pulso); código común de las
+  dos pestañas en `visor.PestanaBase`. No cambia ningún número.
+- **2026-10-30:** medido dónde caen los trenes de 304/341/491 (`trenes_frecuencia/`).
 - **2026-10-30:** respuestas de la reunión anotadas (`preguntas-reunion-equipo.md`): la respuesta forzada
   les sirve; los videos tipo Andrés no serán el foco; protocolo de los videos de frecuencia; pendientes al día.
 - **2026-10-27:** fotogramas de Video_prueba 6.8–7.5 s exportados (`huecos_grabacion/fotogramas_7_28/`):

@@ -25,27 +25,18 @@ import visor
 
 # colores distinguibles (mismo orden en la curva, la amplitud y el encabezado)
 VISTAS = ["Forma y amplitud", "Forma normalizada (cinética)",
-          "TTP y RT50 de cada pulso", "Amplitud pulso a pulso"]
+          "TTP y RT50 de cada pulso", "Amplitud pulso a pulso",
+          "Respuesta forzada (no es un conteo)"]
 
 PALETA = ["#1f77b4", "#d62728", "#2ca02c", "#9467bd", "#ff7f0e",
           "#17becf", "#8c564b", "#e377c2", "#7f7f7f", "#bcbd22"]
 
 
-class PestanaComparar:
+class PestanaComparar(visor.PestanaBase):
     def __init__(self, padre, base: Path):
-        import tkinter as tk
-        from tkinter import ttk
-        import matplotlib
-        matplotlib.use("TkAgg")
-        from matplotlib.figure import Figure
-        from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg, NavigationToolbar2Tk
-
-        self.tk, self.ttk = tk, ttk
-        self.base = Path(base)
-        self.raiz = padre.winfo_toplevel()
+        px, k, Figure, FigureCanvasTkAgg, NavigationToolbar2Tk = self._arranque(padre, base)
+        tk, ttk = self.tk, self.ttk
         self.rs: list[visor.Resultado] = []
-        k = float(getattr(self.raiz, "_factor_ui", 1.0))
-        px = lambda n: int(round(n * k))
 
         frm = ttk.Frame(padre)
         frm.pack(fill="both", expand=True)
@@ -162,15 +153,7 @@ class PestanaComparar:
         self.canvas.get_tk_widget().configure(width=300, height=200)
         self.canvas.get_tk_widget().pack(fill="both", expand=True)
 
-        # ancho inicial de la lista: se fija cuando el panel ya tiene su ancho real
-        # (fijarlo antes, con la pestaña sin dibujar, lo dejaba en cualquier lado)
-        self._sash_ok = False
-
-        def _sash(e, pan=pan):
-            if not self._sash_ok and e.width > 400:
-                self._sash_ok = True
-                self.raiz.after_idle(lambda w=e.width: pan.sashpos(0, min(px(330), int(0.4 * w))))
-        pan.bind("<Configure>", _sash, add="+")
+        self._ancho_inicial_lista(pan, px(330))
         self._carpetas: list[Path] = []
         self.refrescar()
 
@@ -190,13 +173,6 @@ class PestanaComparar:
         for s in sel:
             if self.lista.exists(s):
                 self.lista.selection_add(s)
-
-    def _elegir_base(self):
-        from tkinter import filedialog
-        r = filedialog.askdirectory(title="Carpeta con resultados", initialdir=str(self.base))
-        if r:
-            self.base = Path(r)
-            self.refrescar()
 
     # ---------------- comparar ----------------
     def comparar(self):
@@ -305,6 +281,8 @@ class PestanaComparar:
             self._dibujar_ttp_rt50()
         elif vista == VISTAS[3]:
             self._dibujar_pulso_a_pulso()
+        elif vista == VISTAS[4]:
+            self._dibujar_forzada()
         else:
             self._dibujar_forma()
         self.fig.tight_layout()
@@ -378,6 +356,46 @@ class PestanaComparar:
         ax.set_title("Amplitud de cada pulso elegido, en orden: ¿se mantiene o cae?", fontsize=9)
         ax.legend(fontsize=7)
         ax.grid(alpha=0.25)
+
+    def _dibujar_forzada(self):
+        """Respuesta forzada media de cada resultado (dibujo, % del grosor) y la
+        amplitud de cada pulso con la mediana informada (Excel). La hoja forzada
+        no trae IC 95 %: se muestran los pulsos para ver la dispersión."""
+        gs = self.fig.add_gridspec(1, 3)
+        ax = self.fig.add_subplot(gs[0, :2])
+        ax2 = self.fig.add_subplot(gs[0, 2])
+        for i, r in enumerate(self.rs):
+            col = PALETA[i % len(PALETA)]
+            lag, segs, media = visor.forzada_para_dibujar(r)
+            f = visor.px_a_pct_forzada(r)
+            if lag is None or f is None:
+                ax2.text(i, 0, "sin\nforz.", ha="center", va="bottom", fontsize=7, color="gray")
+                continue
+            ax.plot(lag, f * media, color=col, lw=1.8,
+                    label=f"{i + 1} · {r.carpeta.name} (media de {len(segs)} pulsos)")
+            a = f * r.forzada["amplitud_px"].to_numpy(float)
+            resp = r.forzada["responde"].astype(bool).to_numpy()
+            x = i + (np.linspace(-0.15, 0.15, len(a)) if len(a) > 1 else np.zeros(1))
+            ax2.plot(x[resp], a[resp], "o", color=col, ms=4, alpha=0.7)
+            ax2.plot(x[~resp], a[~resp], "o", mfc="white", color=col, ms=4, alpha=0.7)
+            ax2.hlines(float(r.res["forzada_amplitud_pct"]), i - 0.25, i + 0.25, color=col, lw=2.2)
+        ax.axhline(0, color="#999", lw=0.5)
+        ax.axvline(0, color="#bbb", lw=0.5)
+        ax.set_xlabel("s desde el pulso del estimulador")
+        ax.set_ylabel("% del grosor en reposo")
+        ax.set_title(f"Respuesta forzada media (dibujo) · {visor.AVISO_FORZADA}", fontsize=9,
+                     color="#b03a2e")
+        if ax.get_legend_handles_labels()[0]:
+            ax.legend(fontsize=7, loc="upper left")
+        ax.grid(alpha=0.25)
+        ax2.set_xticks(range(len(self.rs)))
+        ax2.set_xticklabels([str(i + 1) for i in range(len(self.rs))])
+        ax2.set_xlim(-0.6, len(self.rs) - 0.4)
+        ax2.set_ylim(bottom=0)
+        ax2.set_xlabel("resultado (orden de la tabla)")
+        ax2.set_ylabel("amplitud (% del grosor)")
+        ax2.set_title("Cada pulso (hueco: no responde)\nraya = amplitud informada (mediana)", fontsize=9)
+        ax2.grid(alpha=0.25, axis="y")
 
     def _dibujar_forma(self):
         rs = self.rs

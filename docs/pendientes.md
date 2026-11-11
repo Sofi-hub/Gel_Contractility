@@ -1,6 +1,6 @@
 # Pendientes (solo lo abierto)
 
-Actualizado 2026-10-30. **Lista única de lo que falta.** Lo hecho y cómo se decidió está en
+Actualizado 2026-11-11. **Lista única de lo que falta.** Lo hecho y cómo se decidió está en
 `docs/historia/pendientes-hasta-2026-10-26.md` (copia completa de la lista anterior) y en los
 LEEME de `data/_mediciones_fases/` (índice: `data/_mediciones_fases/LEEME.md`).
 Regla: cuando algo se termina, se borra de acá y se anota en una línea en `ESTADO` (historia).
@@ -16,12 +16,11 @@ Regla: cuando algo se termina, se borra de acá y se anota en una línea en `EST
   conteo de 466 sube de 6 a 8/12/13 en vez de bajar a 5. **Falta decidir** si se deja así (466 se
   mide con bordes y da 5, que es lo vigente) o si se cambia el método de textura para que el
   corrimiento no se parta (medir contra el fotograma de reposo). Hoy no afecta ningún resultado.
-- **Videos de frecuencia (304, 341, 491): medir dónde caen los trenes (solo medir).** Respuesta del
-  equipo (2026-10-30): dos trenes, 304 = 1 Hz y después 2 Hz, 341 = 5 Hz y después 10 Hz, 491 = trenes a
-  36 Hz; no saben cuándo empieza el primero (se supone después de los 10 s basales). Después: respuesta
-  a cada tren de 1 s y curva amplitud contra frecuencia.
-- **Ventana: mostrar la respuesta forzada en Gráfico y Comparar** (al equipo le sirve como resultado,
-  2026-10-30) **+ unificar el código repetido de 3b** en el mismo cambio.
+- **Videos de frecuencia (304, 341, 491):** dónde caen los trenes, medido (2026-10-30,
+  `data/_mediciones_fases/trenes_frecuencia/`): 491 claro (12.5 y 33.5 s); 341 solo 5 Hz débil; 304 nada.
+  Falta decidir si sigue la respuesta a cada tren de 1 s y la curva amplitud contra frecuencia.
+- **Ventana, respuesta forzada sin IC:** Comparar muestra cada pulso y la mediana, pero la hoja `forzada`
+  no trae IC 95 % de la amplitud. Agregarlo en `src/forzada.py` es un número nuevo: medir y aprobar antes.
 
 ## 2. Esperando al equipo (preguntas en `preguntas-reunion-equipo.md`)
 - **Sin preguntar todavía (2026-10-30):** fps real de la cámara de Andrés (el período sale 10.10 s en
@@ -39,16 +38,11 @@ Regla: cuando algo se termina, se borra de acá y se anota en una línea en `EST
 - **Mejoras del método por textura** (zona fija, dos franjas, referencia fija, subpíxel): baja prioridad,
   porque los videos tipo Andrés no van a ser el foco (equipo, 2026-10-30).
 
-## 3b. Código repetido: arreglarlo junto con la respuesta forzada en la ventana (ver Próximo)
-Medido el 2026-10-26. No molesta hoy; unificarlo en `visor.py` y que `comparar.py` lo use.
-- **Ancho inicial de la lista** (el bloque `_sash`): `visor.py` ~línea 856 y `comparar.py` ~línea 165. Ojo: no son
-  idénticos, uno usa 340 px y el otro 330 px. Si se cambia uno, cambiar el otro (o pasar el ancho como argumento).
-- **`_elegir_base`** (botón "Otra carpeta..."): idéntico en `visor.py` ~línea 910 y `comparar.py` ~línea 194.
-- **Arranque de cada pestaña** (imports de tkinter/matplotlib y variables base): `visor.py` ~708 y `comparar.py` ~36.
+## 3b. Código repetido
+Lo de la ventana se unificó el 2026-11-11 (`visor.PestanaBase`). Queda:
 - **`_num`** (pasar a número o None): tres versiones apenas distintas en `scripts/informe.py`,
   `scripts/procesar_carpeta.py` y `tests/referencia.py`. No unificar sin revisar las diferencias (la de
   `referencia.py` devuelve texto en vez de None).
-- `visor.py` ~línea 855: un comentario repetido.
 
 ## 4. Dudas abiertas
 - **D4, reglas que salieron de pocos videos:** meseta de k más bajo; piso de 40 columnas; zona plana

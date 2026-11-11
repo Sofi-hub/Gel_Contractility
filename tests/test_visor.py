@@ -254,5 +254,27 @@ check("forzada: tabla de carpeta",
       and _pc._txt_forzada({"forzada_p": 0.78, "forzada_amplitud_px": None}) == "no"
       and _pc._txt_forzada({}) == "")
 
+# ---- respuesta forzada en Gráfico y Comparar (2026-11-11): lee la hoja forzada, solo dibuja ----
+if (P / "10V_2").is_dir():
+    rf = visor.leer_resultado_sin_cache(P / "10V_2")
+    check("forzada 10V_2: hoja leída, un renglón por pulso del resumen",
+          visor.tiene_forzada(rf) and len(rf.forzada) == int(rf.res["forzada_n_pulsos"]))
+    lag, segs, media = visor.forzada_para_dibujar(rf)
+    check("forzada 10V_2: pulsos recortados y media para dibujar",
+          lag is not None and len(segs) >= 1 and len(media) == len(lag) and np.isfinite(media).all())
+    f = visor.px_a_pct_forzada(rf)
+    check("forzada 10V_2: px -> % con el factor del resumen (no recalcula la amplitud)",
+          f is not None and abs(f * float(rf.res["forzada_amplitud_px"])
+                                - float(rf.res["forzada_amplitud_pct"])) < 1e-12)
+    tc = visor.texto_forzada_corto(rf)
+    check("forzada 10V_2: título con p, amplitud del Excel y el aviso",
+          "p = 0.024" in tc and f"{float(rf.res['forzada_amplitud_px']):.2f} px" in tc
+          and visor.AVISO_FORZADA in tc)
+if (P / "Video_prueba").is_dir():
+    rp = visor.leer_resultado_sin_cache(P / "Video_prueba")
+    check("Video_prueba: sin respuesta forzada, nada que dibujar",
+          not visor.tiene_forzada(rp) and visor.forzada_para_dibujar(rp)[0] is None
+          and visor.px_a_pct_forzada(rp) is None)
+
 print("\nTODO OK" if ok else "\nHAY FALLAS")
 sys.exit(0 if ok else 1)

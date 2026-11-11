@@ -55,6 +55,8 @@ class Resultado:
     grosor: np.ndarray | None = None
     cin: pd.DataFrame | None = None                 # una fila por contraccion (hoja cinetica)
     grilla: pd.DataFrame | None = None
+    forzada: pd.DataFrame | None = None             # hoja forzada: un renglon por pulso del estimulador
+    senal_forzada: np.ndarray | None = None         # center_px sin deriva (2 s), en el sentido de la respuesta forzada
     frase: tuple[str, str] = ("gris", "")
     avisos: list[str] = field(default_factory=list)
     veredicto: dict | None = None
@@ -106,6 +108,11 @@ def leer_resultado(carpeta: Path, cache: bool = True) -> Resultado:
         h = leer_excel(contr[0], sheet_name=None)
         r.cin = _hoja(h, "cinetica")
         r.grilla = _hoja(h, "grilla")
+        r.forzada = _hoja(h, "forzada")
+        if r.forzada is not None and len(r.forzada):
+            # la misma senal que usa src/forzada.py (mediana movil de 2 s, sentido del pliegue)
+            sg = 1.0 if str(r.res.get("forzada_sentido")) == "abajo" else -1.0
+            r.senal_forzada = sg * detrend_median(c, fps, 2.0)
         ev = _hoja(h, "eventos")
         if r.cin is not None and ev is not None and len(ev) == len(r.cin):
             for col in ("junto_al_borde", "junto_a_hueco", "en_promedio"):
@@ -345,6 +352,62 @@ def ic_amplitud(r: Resultado) -> tuple[float, float] | None:
         return a, b
     except (TypeError, ValueError):
         return None
+
+
+# ---- respuesta forzada (2026-11-11): solo lectura y dibujo ----
+# Los números (p, amplitud, pulsos que responden) son los del Excel (src/forzada.py).
+# La curva media es un DIBUJO: la señal recortada alrededor de cada pulso del
+# estimulador, con la línea de base de cada pulso restada como en src/forzada.py.
+AVISO_FORZADA = "respuesta forzada, no es un conteo"
+
+
+def tiene_forzada(r: Resultado) -> bool:
+    return r.forzada is not None and len(r.forzada) > 0 and r.senal_forzada is not None
+
+
+def forzada_para_dibujar(r: Resultado, antes_s: float = 1.5, despues_s: float = 2.5):
+    """Pulsos del estimulador recortados y su media, en px (sentido de la
+    respuesta: hacia arriba = contracción). Devuelve (lag_s, [(instante, responde,
+    y)], media) o (None, [], None). Dibujo: no es ningún número del Excel."""
+    if not tiene_forzada(r):
+        return None, [], None
+    dt = float(np.median(np.diff(r.t)))
+    lag = np.arange(-antes_s, despues_s + 1e-9, dt)
+    segs = []
+    for _, e in r.forzada.iterrows():
+        t0 = float(e["instante_s"])
+        if t0 - antes_s < r.t[0] or t0 + despues_s > r.t[-1]:
+            continue
+        y = np.interp(t0 + lag, r.t, r.senal_forzada)
+        b = (lag >= -1.2) & (lag <= -0.4)          # línea de base de src/forzada.py
+        segs.append((t0, bool(e.get("responde", True)), y - np.nanmedian(y[b])))
+    if not segs:
+        return None, [], None
+    return lag, segs, np.nanmean([s[2] for s in segs], axis=0)
+
+
+def px_a_pct_forzada(r: Resultado) -> float | None:
+    """Factor px -> % del grosor que usó el reporte (amplitud_pct / amplitud_px)."""
+    try:
+        f = float(r.res["forzada_amplitud_pct"]) / float(r.res["forzada_amplitud_px"])
+    except (KeyError, TypeError, ValueError, ZeroDivisionError):
+        return None
+    return f if np.isfinite(f) else None
+
+
+def texto_forzada_corto(r: Resultado) -> str:
+    """p y amplitud tal como están en el resumen, para títulos y leyendas."""
+    res = r.res or {}
+    try:
+        p = float(res.get("forzada_p"))
+    except (TypeError, ValueError):
+        return AVISO_FORZADA
+    hay = str(res.get("forzada_hay_respuesta")).strip().lower() in ("true", "1", "1.0")
+    if not hay:
+        return f"sin respuesta (p = {p:.3f}) · {AVISO_FORZADA}"
+    return (f"p = {p:.3f} · amplitud {float(res['forzada_amplitud_pct']):.3f} % = "
+            f"{float(res['forzada_amplitud_px']):.2f} px (mediana de "
+            f"{res.get('forzada_n_responden')} de {res.get('forzada_n_pulsos')} pulsos) · {AVISO_FORZADA}")
 
 
 # ---- pulsos individuales y selección (pedido del equipo, 2026-10-15) ----
@@ -807,6 +870,7 @@ def abrir_en_sistema(p: Path):
 VISTAS = [("Contracciones (interactivo)", None),
           ("Amplitud de cada contracción vs tiempo", "amp_t"),
           ("Grosor (diagnóstico)", "grosor"),
+          ("Respuesta forzada (no es un conteo)", "forzada"),
           ("Ritmo (figura guardada)", "10_ritmo"),
           ("Forma de la contracción, mediana (figura guardada)", "11_cinetica"),
           ("Zona del gel (figura guardada)", "00_roi_profile"),
@@ -814,8 +878,12 @@ VISTAS = [("Contracciones (interactivo)", None),
           ("Confirmación, 2.º método (figura guardada)", "07_movimiento")]
 
 
-class PestanaResultados:
-    def __init__(self, padre, base: Path, oscuro: bool = False):
+class PestanaBase:
+    """Lo común a las pestañas Resultados y Comparar (comparar.py la usa)."""
+
+    def _arranque(self, padre, base: Path):
+        """Imports de tkinter/matplotlib y variables base. Devuelve (px, k, Figure,
+        FigureCanvasTkAgg, NavigationToolbar2Tk); px escala un tamaño de pantalla."""
         import tkinter as tk
         from tkinter import ttk
         import matplotlib
@@ -826,12 +894,36 @@ class PestanaResultados:
         self.tk, self.ttk = tk, ttk
         self.base = Path(base)
         self.raiz = padre.winfo_toplevel()
+        k = float(getattr(self.raiz, "_factor_ui", 1.0))   # escala de pantalla x tamano_letra
+        px = lambda n: int(round(n * k))
+        return px, k, Figure, FigureCanvasTkAgg, NavigationToolbar2Tk
+
+    def _ancho_inicial_lista(self, pan, ancho_px: int):
+        """Ancho inicial de la lista: se fija cuando el panel ya tiene su ancho real
+        (fijarlo antes, con la pestaña sin dibujar, lo dejaba en cualquier lado)."""
+        listo = [False]
+
+        def _sash(e):
+            if not listo[0] and e.width > 400:
+                listo[0] = True
+                self.raiz.after_idle(lambda w=e.width: pan.sashpos(0, min(ancho_px, int(0.4 * w))))
+        pan.bind("<Configure>", _sash, add="+")
+
+    def _elegir_base(self):
+        from tkinter import filedialog
+        r = filedialog.askdirectory(title="Carpeta con resultados", initialdir=str(self.base))
+        if r:
+            self.base = Path(r)
+            self.refrescar()
+
+
+class PestanaResultados(PestanaBase):
+    def __init__(self, padre, base: Path, oscuro: bool = False):
+        px, k, Figure, FigureCanvasTkAgg, NavigationToolbar2Tk = self._arranque(padre, base)
+        tk, ttk = self.tk, self.ttk
         self.r: Resultado | None = None
         self.sel: int | None = None
         self.oscuro = oscuro
-
-        k = float(getattr(self.raiz, "_factor_ui", 1.0))   # escala de pantalla x tamano_letra
-        px = lambda n: int(round(n * k))
         # filas de las tablas a la altura de la letra (si no, con letra grande se cortan)
         import tkinter.font as tkfont
         lh = 0
@@ -933,6 +1025,7 @@ class PestanaResultados:
         self.v_vista = tk.StringVar(value=VISTAS[0][0])
         cb = ttk.Combobox(barra, textvariable=self.v_vista, values=[v[0] for v in VISTAS],
                           state="readonly", width=22)
+        self.cb_vista = cb
         cb.pack(side="left", padx=4)
         cb.bind("<<ComboboxSelected>>", lambda _e: self._dibujar())
         ttk.Button(barra, text="Abrir informe", command=self._abrir_informe).pack(side="right")
@@ -963,16 +1056,7 @@ class PestanaResultados:
         self.canvas.get_tk_widget().pack(fill="both", expand=True)
         self.canvas.mpl_connect("pick_event", self._al_clic)
 
-        # ancho inicial de la lista (si no, el panel puede arrancar cerrado)
-        # ancho inicial de la lista: se fija cuando el panel ya tiene su ancho real
-        # (fijarlo antes, con la pestaña sin dibujar, lo dejaba en cualquier lado)
-        self._sash_ok = False
-
-        def _sash(e, pan=pan):
-            if not self._sash_ok and e.width > 400:
-                self._sash_ok = True
-                self.raiz.after_idle(lambda w=e.width: pan.sashpos(0, min(px(340), int(0.4 * w))))
-        pan.bind("<Configure>", _sash, add="+")
+        self._ancho_inicial_lista(pan, px(340))
         self._armar_pulsos(t_pul, px)
         self._carpetas: list[Path] = []
         self._info: dict[str, tuple] = {}
@@ -1021,13 +1105,6 @@ class PestanaResultados:
         if self.lista.exists(nombre):
             self.lista.selection_set(nombre)
             self.lista.see(nombre)
-
-    def _elegir_base(self):
-        from tkinter import filedialog
-        r = filedialog.askdirectory(title="Carpeta con resultados", initialdir=str(self.base))
-        if r:
-            self.base = Path(r)
-            self.refrescar()
 
     def _al_elegir(self, forzar: bool = False):
         s = self.lista.selection()
@@ -1115,6 +1192,11 @@ class PestanaResultados:
         for b in (self.b_dudosa, self.b_copiar, self.b_gficha, self.b_foto):
             b.config(state="disabled")
         self.estado.config(text=str(r.carpeta))
+        # la vista de la respuesta forzada, solo si el resultado la tiene
+        vistas = [v[0] for v in VISTAS if v[1] != "forzada" or tiene_forzada(r)]
+        self.cb_vista.configure(values=vistas)
+        if self.v_vista.get() not in vistas:
+            self.v_vista.set(VISTAS[0][0])
         self._llenar_pulsos()
         self._dibujar()
 
@@ -1137,6 +1219,8 @@ class PestanaResultados:
             self._dibujar_contracciones()
         elif clave == "amp_t":
             self._dibujar_amplitud_tiempo()
+        elif clave == "forzada":
+            self._dibujar_forzada()
         elif clave == "grosor":
             ax = self.fig.add_subplot(111)
             ax.plot(r.t, r.grosor, lw=0.7, color="#555")
@@ -1163,6 +1247,13 @@ class PestanaResultados:
         self.ax_zoom = self.fig.add_subplot(gs[0, 3])
         ax.plot(r.t, r.senal, lw=0.6, color="#4a6fa5", zorder=1)
         ax.axhline(0, color="#999", lw=0.5)
+        if tiene_forzada(r):
+            # instantes del estimulador (hoja forzada); punteado = el pulso no responde
+            for j, (_, e) in enumerate(r.forzada.iterrows()):
+                ax.axvline(float(e["instante_s"]), color="#e67e22", lw=1.0, alpha=0.7, zorder=2,
+                           ls="-" if bool(e.get("responde", True)) else ":",
+                           label=f"pulsos del estimulador ({AVISO_FORZADA})" if j == 0 else None)
+            ax.legend(fontsize=8, loc="upper right")
         self._puntos = None
         if r.cin is not None and len(r.cin):
             rep = bool(r.fila.get("reportable"))
@@ -1197,6 +1288,51 @@ class PestanaResultados:
         self.fig.tight_layout()
         if self.sel is not None:
             self._seleccionar(self.sel)
+
+    def _dibujar_forzada(self):
+        """Pulsos del estimulador recortados (finos) y su media (gruesa). Los
+        números del título son los del Excel; la curva es solo un dibujo."""
+        r = self.r
+        self._puntos = None
+        lag, segs, media = forzada_para_dibujar(r)
+        if lag is None:
+            ax = self.fig.add_subplot(111)
+            ax.axis("off")
+            ax.text(0.5, 0.5, "Este resultado no tiene respuesta forzada", ha="center", color="gray")
+            return
+        gs = self.fig.add_gridspec(1, 3)
+        ax = self.fig.add_subplot(gs[0, :2])
+        ax2 = self.fig.add_subplot(gs[0, 2])
+        for _, responde, y in segs:
+            ax.plot(lag, y, color="#888", lw=0.7, ls="-" if responde else ":", alpha=0.7)
+        ax.plot(lag, media, color="#e67e22", lw=2.2, label=f"media de {len(segs)} pulsos")
+        ax.axvline(0, color="#bbb", lw=0.6)
+        ax.axhline(0, color="#999", lw=0.5)
+        ax.set_xlabel("s desde el pulso del estimulador")
+        ax.set_ylabel("desplazamiento de la franja (px)")
+        ax.legend(fontsize=8, loc="upper right")
+        ax.grid(alpha=0.25)
+        f = r.forzada
+        t = f["instante_s"].to_numpy(float)
+        a = f["amplitud_px"].to_numpy(float)
+        resp = f["responde"].astype(bool).to_numpy() if "responde" in f else np.ones(len(f), bool)
+        ax2.plot(t[resp], a[resp], "o", color="#e67e22", ms=6, label="responde")
+        if (~resp).any():
+            ax2.plot(t[~resp], a[~resp], "o", mfc="white", color="#e67e22", ms=6, label="no responde")
+        try:
+            ax2.axhline(float(r.res["forzada_amplitud_px"]), color="gray", ls="--", lw=0.8,
+                        label="amplitud informada (mediana)")
+            ax2.axhline(float(r.res["forzada_control_p95_px"]), color="#bbb", ls=":", lw=0.8,
+                        label="controles sin pulso (p95)")
+        except (KeyError, TypeError, ValueError):
+            pass
+        ax2.set_xlabel("instante del pulso (s)")
+        ax2.set_ylabel("amplitud del pulso (px)")
+        ax2.set_title("cada pulso (hoja forzada)", fontsize=9)
+        ax2.legend(fontsize=7)
+        ax2.grid(alpha=0.25)
+        self.fig.suptitle("Respuesta forzada: " + texto_forzada_corto(r), fontsize=9, color="#b03a2e")
+        self.fig.tight_layout()
 
     def _dibujar_amplitud_tiempo(self):
         """Amplitud de cada contraccion (hoja cinetica) contra su instante: ¿se

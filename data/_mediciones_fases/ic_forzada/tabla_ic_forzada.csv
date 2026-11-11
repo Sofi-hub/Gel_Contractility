@@ -1,0 +1,6 @@
+video,hay_respuesta,n_pulsos,n_responden,mediana_hoja_igual_informada,amplitud_px,ic95_px,amplitud_pct,ic95_pct,ancho_ic_pct_de_la_mediana
+10V_2,True,6,6,True,0.44,0.373-0.541,0.0216,0.0183-0.0265,38.0
+10V_3,True,6,6,True,6.018,5.338-6.447,0.2623,0.2327-0.2810,18.0
+20V_1,True,6,6,True,1.93,1.618-2.082,0.0841,0.0705-0.0907,24.0
+20V_2,True,6,6,True,2.943,2.501-3.060,0.1248,0.1061-0.1298,19.0
+40V_2,True,6,6,True,0.579,0.518-0.718,0.0284,0.0254-0.0352,35.0

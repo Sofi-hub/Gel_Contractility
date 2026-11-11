@@ -180,7 +180,8 @@ Para contarle al equipo, en palabras simples, tres cosas que salen de los videos
    electrodo esté más cerca de un lado) **o es algo del tejido?** Saberlo cambia si ese video se
    puede comparar con los otros dos de 20 V o si conviene repetirlo.
 
-10. **Contracciones de 1 fotograma.** En Video_prueba hay una (7.28 s) que dura un solo
+10. **¿Una contracción puede durar menos de 30 milésimas de segundo?** (reescrita en lenguaje simple el
+    2026-11-11; detalle:) **Contracciones de 1 fotograma.** En Video_prueba hay una (7.28 s) que dura un solo
     fotograma (33 ms), cuando las demás duran 4–6. Tiene la altura de una contracción (24.9 veces el
     ruido), la franja se acorta como en las vecinas y el resto de la imagen no se mueve, así que la
     contamos como contracción. **¿Es posible una contracción tan rápida en estos tejidos, o les parece
@@ -207,3 +208,30 @@ Para contarle al equipo, en palabras simples, tres cosas que salen de los videos
 11. **¿Se puede grabar un video sin contracciones** (un gel sin células, o con células pero sin
     estimular)? Sirve para probar que el programa no inventa eventos cuando no hay ninguno (D5:
     `signal_check` nunca se probó con un video real sin contracciones).
+
+## Estado de las preguntas (2026-11-11)
+
+**Regla (decisión de Franco, 2026-11-11):** al equipo solo se le hacen preguntas de biología o de
+laboratorio; las de ingeniería las decidimos nosotros.
+
+### Pregunta nueva
+12. **En 341, después del tren de 5 Hz el tejido quedó quieto ~18 s (de ~14 a ~32 s) y el tren de 10 Hz
+    no se ve. ¿Es esperable que deje de latir un rato después de estimularlo?**
+    (`data/_mediciones_fases/trenes_frecuencia/LEEME.md`)
+
+### Abiertas
+- **10:** ¿una contracción puede durar menos de 30 milésimas de segundo?
+- **12:** 341 quieto después del tren de 5 Hz.
+
+### Respondidas o cerradas
+- **11 (video sin contracciones):** respondida, **lo pueden grabar**. Sirve para probar D5.
+- **9 (20V_1 bifásico):** cerrada, **sin explicación del equipo**.
+
+### Decidido por nosotros, no se pregunta (2026-11-11)
+- **fps de la cámara de Andrés (2026-10-17, pregunta 2):** el eje de tiempo sale de los tiempos guardados
+  en el video, así que el resultado no depende del fps. El período da 10.10 s en vez de 10.00 (~1 %): se
+  anota como límite.
+- **Video con movimiento conocido (6):** ya cubierto por las pruebas con desplazamiento simulado
+  (`data/_mediciones_fases/fase3_magnitud/`, tests).
+- **Bajar el ruido para respuestas < 1 px (8):** pasa a los requisitos de uso (umbral "no medible",
+  `docs/pendientes.md`).

@@ -6,6 +6,19 @@ LEEME de `data/_mediciones_fases/` (índice: `data/_mediciones_fases/LEEME.md`).
 Regla: cuando algo se termina, se borra de acá y se anota en una línea en `ESTADO` (historia).
 
 ## 1. Próximo (no depende del equipo)
+- **17 videos nuevos (otra cámara, peor calidad):** correrlos como carpeta, anotar cuáles se miden y
+  cuáles fallan y por qué.
+- **Visor en vivo mientras se graba** (no es el análisis completo): que el equipo vea si la franja se
+  mueve, si hubo un golpe/sacudida o si se olvidaron de conectar el estimulador. Hay una versión de una
+  compañera (interfaz avanzada) que mide GROSOR, que es ciego a la traslación (hallazgo 1 de CLAUDE.md):
+  tiene que seguir `center_px`. Primer paso: revisar su código (conexión microscopio-computadora +
+  interfaz) y proponer cómo conectarle nuestra medida de `center_px` por fotograma (bordes + RANSAC, sin
+  umbral automático, sin cinética: en vivo solo la curva y avisos de movimiento/sacudida). Medir si llega
+  a 30 fps en la notebook. No urgente.
+- **Requisitos mínimos y recomendaciones de uso, después de los 17 videos** (el equipo dijo que el
+  programa no tiene que ser imbatible): base: 200-300 fps para TTP/RT50, sin sacudidas, referencia fija en
+  la imagen; con respuesta por debajo de X veces el ruido se informa "no medible" (X a fijar con los 17
+  videos). También cámara, aumento, iluminación y protocolo.
 - **Videos de Andrés:** pasos 2 y 4 rehechos el 2026-10-27, ya con la cinética de la respuesta forzada.
   Falta solo mirar en Windows cómo se ve en la ventana (Números y Comparar).
 - **Textura en 583/466/063/268: medido, falta decidir** —
@@ -16,15 +29,14 @@ Regla: cuando algo se termina, se borra de acá y se anota en una línea en `EST
   conteo de 466 sube de 6 a 8/12/13 en vez de bajar a 5. **Falta decidir** si se deja así (466 se
   mide con bordes y da 5, que es lo vigente) o si se cambia el método de textura para que el
   corrimiento no se parta (medir contra el fotograma de reposo). Hoy no afecta ningún resultado.
-- **Videos de frecuencia (304, 341, 491):** dónde caen los trenes, medido (2026-10-30,
-  `data/_mediciones_fases/trenes_frecuencia/`): 491 claro (12.5 y 33.5 s); 341 solo 5 Hz débil; 304 nada.
-  Falta decidir si sigue la respuesta a cada tren de 1 s y la curva amplitud contra frecuencia.
+- **Trenes:** ubicados en 491 y 341 (ver `data/_mediciones_fases/trenes_frecuencia/LEEME.md`); falta
+  respuesta por tren y curva amplitud-frecuencia.
 
 ## 2. Esperando al equipo (preguntas en `preguntas-reunion-equipo.md`)
-- **Sin preguntar todavía (2026-10-30):** fps real de la cámara de Andrés (el período sale 10.10 s en
-  vez de 10.00); video con movimiento conocido (6); bajar el ruido para respuestas < 1 px (8);
-  contracción de 1 fotograma (10); video sin contracciones para probar D5 (11).
-- **Videos nuevos de otra estudiante:** correrlos como carpeta; ver si alguno sirve de control de luz.
+- **Video sin contracciones** (gel sin células o que no laten): el equipo confirmó que lo graba; sirve
+  para probar D5.
+- **Preguntas sin respuesta:** 341 quieto ~18 s después del tren de 5 Hz (12) y contracción de 1
+  fotograma (10). Al equipo solo se le hacen preguntas de biología o de laboratorio (2026-11-11).
 
 ## 3. En espera (medido, sin implementar hasta que aparezca un caso)
 - **B2, ruido solo en tramos quietos:** no cambia ningún resultado hoy (`b2_ruido_quieto/`,
@@ -32,7 +44,6 @@ Regla: cuando algo se termina, se borra de acá y se anota en una línea en `EST
 - **C1, medida de actividad** (068, 304, 341): baja prioridad (el equipo pidió solo la basal).
 - **C2, detector de vibración** con una referencia fija (anclaje).
 - **H23, ventana de la ROI escalada con el gel:** revisar si llega un video de otra resolución o aumento.
-- **Visualizador en vivo** (mientras se graba): idea a futuro.
 - **Mejoras del método por textura** (zona fija, dos franjas, referencia fija, subpíxel): baja prioridad,
   porque los videos tipo Andrés no van a ser el foco (equipo, 2026-10-30).
 

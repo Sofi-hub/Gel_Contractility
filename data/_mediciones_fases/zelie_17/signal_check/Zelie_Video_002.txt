@@ -1,0 +1,13 @@
+
+serie                      columna       recorrido      ruido     skew   <-4sig%   >+4sig%
+--------------------------------------------------------------------------------------------
+Zelie_Video_002            center_px       17.1510     0.6504    -1.51    20.534     1.208
+
+  Zelie_Video_002            center_px     -> HAY una poblacion de contracciones (asimetria clara hacia un lado) [eventos hacia valores mayores (serie invertida)]
+
+  Referencia: una contraccion real es una excursion hacia UN lado y el gel pasa
+  mas tiempo relajado que contraido, asi que la distribucion queda con cola
+  hacia ese lado. La serie se orienta para que esa cola quede abajo (skew
+  negativo). El ruido es simetrico (skew ~ 0).
+
+Grafico: data\_mediciones_fases\zelie_17\signal_check\Zelie_Video_002\08_asimetria.png

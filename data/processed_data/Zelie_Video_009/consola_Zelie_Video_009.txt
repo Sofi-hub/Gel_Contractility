@@ -1,0 +1,36 @@
+
+##### Paso 2: buscar contracciones #####
+==========================================================================
+Zelie_Video_009   (1449 fotogramas, 49.6 s, 32.26 fps)
+  los eventos mueven la franja hacia ABAJO en la imagen
+  ruido de fondo de la senal: 10.390 px
+  AVISO: 657 fotograma(s) sin medida (45.3 %). No se rellenan: si caen dentro de una contraccion, su TTP/RT50 queda sin medir.
+  AVISO: 35 contraccion(es) con un fotograma sin medida en el pico o al lado: su instante y su amplitud son inciertos (columna 'junto_a_hueco' de la hoja eventos_*).
+  nota: 4 evento(s) muy cerca del principio o del final del video: su linea de base es menos precisa (columna 'junto_al_borde' de la hoja eventos_*).
+  nota: 792 fotograma(s) dudosos (LOW_QUALITY) entran al analisis como los demas.
+
+  RESULTADO: NO REPORTABLE -> no hay meseta en el escaneo de k.
+    Hay 88 candidatos, pero el control con la senal invertida no permite separarlos del ruido o la vibracion.
+    Los tiempos de abajo son para revisar el video, NO para informar.
+    momentos (s): 0.16, 0.31, 0.65, 3.60, 3.75, 4.55, 6.48, 8.24, 8.33, 9.22, 10.23, 10.31, 10.41, 10.53, 11.33, 11.41, 11.51, 11.99, 12.69, 12.88, 12.97, 13.26, 13.37, 13.43, 13.54, 13.78, 14.45, 14.55, 15.05, 15.28, 15.42, 15.50, 16.24, 16.67, 16.85, 17.24, 17.29, 17.34, 17.67, 18.01, 18.49, 18.55, 19.30, 19.48, 19.55, 20.25, 20.35, 21.29, 21.38, 21.72, 22.97, 23.30, 24.28, 24.35, 25.60, 27.35, 28.61, 29.31, 30.61, 32.28, 32.35, 33.56, 34.91, 35.01, 35.52, 35.89, 35.97, 36.23, 37.26, 38.76, 39.26, 39.39, 39.64, 40.95, 41.34, 42.30, 43.23, 43.41, 43.47, 43.61, 44.25, 44.44, 46.57, 46.94, 47.01, 47.07, 47.52, 49.31
+    tiempo tipico entre eventos: 0.346 s  (2.8902 Hz)
+    amplitud mediana (todos los eventos): 383.044 px
+
+  RITMO (estimuladas vs espontaneas, por el reloj del estimulador)
+    busqueda libre: no se encontro un tren periodico que se distinga del azar  [16 de 21 pulsos, p = 0.022]
+    estimuladas: 0 | espontaneas: 88   (candidatos: no se informa)
+
+  CONTRACTILIDAD (todos, 88 eventos)
+    no se informa: el conteo no es reportable.
+
+  BASAL (0 a 10.0 s, antes del estimulo)
+    no contable (conteo NO reportable); actividad basal 86.14 % del grosor
+
+Archivos en data\processed_data\Zelie_Video_009:
+  contracciones_Zelie_Video_009.xlsx
+  05_estabilidad_umbral_Zelie_Video_009.png
+  09_contracciones_Zelie_Video_009.png
+  10_ritmo_Zelie_Video_009.png
+  11_cinetica_Zelie_Video_009.png
+
+##### LISTO #####

@@ -1,0 +1,19 @@
+
+##### Paso 2: buscar contracciones #####
+==========================================================================
+Zelie_Video_017   (943 fotogramas, 33.8 s, 30.77 fps)
+  los eventos mueven la franja hacia ABAJO en la imagen
+  ruido de fondo de la senal: 0.285 px
+
+  RESULTADO: NO REPORTABLE -> no hay meseta en el escaneo de k.
+    Con el umbral de auditoria no queda ningun candidato.
+
+  BASAL (0 a 10.0 s, antes del estimulo)
+    no contable (conteo NO reportable); actividad basal 0.18 % del grosor
+
+Archivos en data\processed_data\Zelie_Video_017:
+  contracciones_Zelie_Video_017.xlsx
+  05_estabilidad_umbral_Zelie_Video_017.png
+  09_contracciones_Zelie_Video_017.png
+
+##### LISTO #####

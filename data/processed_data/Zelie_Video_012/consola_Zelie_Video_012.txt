@@ -1,0 +1,32 @@
+
+##### Paso 2: buscar contracciones #####
+==========================================================================
+Zelie_Video_012   (477 fotogramas, 17.0 s, 31.25 fps)
+  los eventos mueven la franja hacia ABAJO en la imagen
+  ruido de fondo de la senal: 1.706 px
+
+  RESULTADO: NO REPORTABLE -> no hay meseta en el escaneo de k.
+    Hay 18 candidatos, pero el control con la senal invertida no permite separarlos del ruido o la vibracion.
+    Los tiempos de abajo son para revisar el video, NO para informar.
+    momentos (s): 2.79, 3.21, 3.93, 4.14, 5.16, 8.36, 8.79, 9.11, 9.66, 10.34, 10.45, 11.11, 11.16, 11.37, 11.88, 14.48, 14.55, 15.74
+    tiempo tipico entre eventos: 0.515 s  (1.9417 Hz)
+    amplitud mediana (todos los eventos): 15.837 px
+
+  RITMO (estimuladas vs espontaneas, por el reloj del estimulador)
+    busqueda libre: no se encontro un tren periodico que se distinga del azar  [5 de 6 pulsos, p = 0.583]
+    estimuladas: 0 | espontaneas: 18   (candidatos: no se informa)
+
+  CONTRACTILIDAD (todos, 18 eventos)
+    no se informa: el conteo no es reportable.
+
+  BASAL (0 a 10.0 s, antes del estimulo)
+    no contable (conteo NO reportable); actividad basal 4.10 % del grosor
+
+Archivos en data\processed_data\Zelie_Video_012:
+  contracciones_Zelie_Video_012.xlsx
+  05_estabilidad_umbral_Zelie_Video_012.png
+  09_contracciones_Zelie_Video_012.png
+  10_ritmo_Zelie_Video_012.png
+  11_cinetica_Zelie_Video_012.png
+
+##### LISTO #####

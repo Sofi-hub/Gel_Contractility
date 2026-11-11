@@ -1,0 +1,58 @@
+
+##### Paso 1: medir el gel en cada fotograma #####
+Procesando C:\Users\FRANCO~1\AppData\Local\Temp\claude\f245305d495164f0\d47237ac-563b-4248-a0cc-8d192190ed64\scratchpad\zelie\Zelie_Video_016.mp4 ...
+  El gel está VERTICAL en el video: cada fotograma se gira 90° (cociente de orientación 0.56; < 1 = vertical).
+  AVISO: no está claro si el gel está horizontal o vertical (cociente 0.56). Revisar 00_roi_profile; se puede fijar con --rotar 0 o 90.
+Zona analizada del gel: columnas 553 a 711 (158 px de ancho)
+  variacion del grosor dentro de la zona: 130.21% (aceptable hasta 6%) -> NO CUMPLE
+  AVISO: el grosor varia 130.21% dentro de la zona (mas del 6% aceptable). Puede que incluya el ensanchamiento cerca de un anclaje. Mira 00_roi_profile y, si hace falta, elegi la zona a mano con --x-start/--x-end.
+  AVISO: no se encontro una zona plana del gel con el criterio normal; se uso uno mas flojo. Mira 00_roi_profile antes de confiar en los numeros.
+C:\Users\Franco Rita\Facultad\Espana\Análisis_de_Datos\gel_contractility_git\Gel_Contractility\src\pipeline.py:422: RuntimeWarning: All-NaN slice encountered
+  perfil = np.nanmedian(m, axis=0)
+  nota: el borde se sale de la ventana de +-15 px (54% de los fotogramas con bordes en el limite, 100% sin borde): el gel se mueve mucho. Se vuelve a procesar con +-30 px.
+C:\Users\Franco Rita\Facultad\Espana\Análisis_de_Datos\gel_contractility_git\Gel_Contractility\src\pipeline.py:422: RuntimeWarning: All-NaN slice encountered
+  perfil = np.nanmedian(m, axis=0)
+  AVISO: la parte mas angosta del gel abarca solo 0 px seguidos (menos que el ancho minimo de la zona, 120 px): la zona no puede ser a la vez plana y ancha. Mira 00_roi_profile_<video>.png.
+  AVISO: los bordes del gel tienen poco contraste en la zona analizada (nitidez 1; en los videos validados 18-51). La posicion del borde va a ser mas ruidosa: revisar enfoque e iluminacion.
+  nota: la camara perdio ~47 fotogramas (9.9%). El eje de tiempo usa las marcas de tiempo del video, asi que los tiempos siguen siendo correctos.
+Fotogramas: 427 | sin borde (descartados): 321 | dudosos: 106
+  AVISO: 100% de los fotogramas sin borde o dudosos. Lo mas comun: el gel se mueve mas que la ventana de busqueda (+-30 px). Mira la hoja diagnostics de la serie.
+  AVISO: en el 28% de los fotogramas hay bordes pegados al limite de la ventana de busqueda (+-30 px): el borde verdadero puede estar afuera. Mira la columna n_bordes_en_limite de la hoja diagnostics.
+Medidas en pixeles (sin calibrar a mm, a proposito: los videos no tienen todos el mismo aumento).
+Archivos en data\processed_data\Zelie_Video_016:
+  serie_temporal_Zelie_Video_016.xlsx
+  00_roi_profile_Zelie_Video_016.png
+
+##### Paso 2: buscar contracciones #####
+C:\Users\Franco Rita\Facultad\Espana\Análisis_de_Datos\gel_contractility_git\Gel_Contractility\scripts\contraction_report.py:239: RuntimeWarning: Mean of empty slice
+  return lag, np.nanmean(segs, axis=0), len(segs)
+==========================================================================
+Zelie_Video_016   (427 fotogramas, 15.8 s, 30.30 fps)
+  los eventos mueven la franja hacia ARRIBA en la imagen
+  ruido de fondo de la senal: 3.422 px
+  AVISO: 321 fotograma(s) sin medida (75.2 %). No se rellenan: si caen dentro de una contraccion, su TTP/RT50 queda sin medir.
+  AVISO: 1 contraccion(es) con un fotograma sin medida en el pico o al lado: su instante y su amplitud son inciertos (columna 'junto_a_hueco' de la hoja eventos_*).
+  nota: 1 evento(s) muy cerca del principio o del final del video: su linea de base es menos precisa (columna 'junto_al_borde' de la hoja eventos_*).
+  nota: 106 fotograma(s) dudosos (LOW_QUALITY) entran al analisis como los demas.
+  AVISO: el conteo cambia segun la ventana usada para quitar la deriva (1.5 s: 1 | 2 s: 2 | 3 s: 1).
+
+  RESULTADO: NO REPORTABLE -> el conteo depende de la ventana del detrend (1.5 s: 1 | 2 s: 2 | 3 s: 1).
+    Hay 2 candidatos, pero el control con la senal invertida no permite separarlos del ruido o la vibracion.
+    Los tiempos de abajo son para revisar el video, NO para informar.
+    momentos (s): 3.54, 15.77
+    tiempo tipico entre eventos: 12.229 s  (0.0818 Hz)
+    amplitud mediana (todos los eventos): 28.607 px
+
+  CONTRACTILIDAD (todos, 2 eventos)
+    no se informa: el conteo no es reportable.
+
+  BASAL (0 a 10.0 s, antes del estimulo)
+    no contable (conteo NO reportable); actividad basal 3.39 % del grosor
+
+Archivos en data\processed_data\Zelie_Video_016:
+  contracciones_Zelie_Video_016.xlsx
+  05_estabilidad_umbral_Zelie_Video_016.png
+  09_contracciones_Zelie_Video_016.png
+  11_cinetica_Zelie_Video_016.png
+
+##### LISTO #####

@@ -1,0 +1,17 @@
+C:\Users\Franco Rita\Facultad\Espana\Análisis_de_Datos\gel_contractility_git\Gel_Contractility\.venv\Lib\site-packages\numpy\_core\fromnumeric.py:3862: RuntimeWarning: Mean of empty slice
+  return _methods._mean(a, axis=axis, dtype=dtype,
+C:\Users\Franco Rita\Facultad\Espana\Análisis_de_Datos\gel_contractility_git\Gel_Contractility\.venv\Lib\site-packages\numpy\_core\_methods.py:142: RuntimeWarning: invalid value encountered in scalar divide
+  ret = ret.dtype.type(ret / rcount)
+Traceback (most recent call last):
+  File "C:\Users\Franco Rita\Facultad\Espana\Análisis_de_Datos\gel_contractility_git\Gel_Contractility\scripts\signal_check.py", line 195, in <module>
+    main()
+  File "C:\Users\Franco Rita\Facultad\Espana\Análisis_de_Datos\gel_contractility_git\Gel_Contractility\scripts\signal_check.py", line 146, in main
+    r = analizar(df, c, a.win_s)
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Franco Rita\Facultad\Espana\Análisis_de_Datos\gel_contractility_git\Gel_Contractility\scripts\signal_check.py", line 74, in analizar
+    r = _detrend_median(v, fps, win_s)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Franco Rita\Facultad\Espana\Análisis_de_Datos\gel_contractility_git\Gel_Contractility\src\estadistica.py", line 65, in detrend_median
+    w = int(win_s * fps) | 1
+        ^^^^^^^^^^^^^^^^
+ValueError: cannot convert float NaN to integer

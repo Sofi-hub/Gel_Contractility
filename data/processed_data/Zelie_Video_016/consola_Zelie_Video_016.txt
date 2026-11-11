@@ -1,0 +1,34 @@
+
+##### Paso 2: buscar contracciones #####
+==========================================================================
+Zelie_Video_016   (427 fotogramas, 15.8 s, 30.30 fps)
+  los eventos mueven la franja hacia ARRIBA en la imagen
+  ruido de fondo de la senal: 0.611 px
+  nota: 1 evento(s) muy cerca del principio o del final del video: su linea de base es menos precisa (columna 'junto_al_borde' de la hoja eventos_*).
+  nota: 427 fotograma(s) dudosos (LOW_QUALITY) entran al analisis como los demas.
+
+  RESULTADO: NO REPORTABLE -> no hay meseta en el escaneo de k.
+    Hay 27 candidatos, pero el control con la senal invertida no permite separarlos del ruido o la vibracion.
+    Los tiempos de abajo son para revisar el video, NO para informar.
+    momentos (s): 0.17, 1.08, 1.32, 2.31, 2.58, 2.72, 3.54, 4.64, 4.84, 5.01, 6.38, 6.54, 6.88, 7.67, 8.31, 8.52, 8.84, 9.17, 10.54, 10.61, 10.85, 11.18, 12.56, 12.87, 13.27, 13.34, 13.54
+    tiempo tipico entre eventos: 0.325 s  (3.0769 Hz)
+    amplitud mediana (todos los eventos): 29.528 px
+
+  RITMO (estimuladas vs espontaneas, por el reloj del estimulador)
+    busqueda libre: no se encontro un tren periodico que se distinga del azar  [5 de 6 pulsos, p = 0.071]
+    estimuladas: 0 | espontaneas: 27   (candidatos: no se informa)
+
+  CONTRACTILIDAD (todos, 27 eventos)
+    no se informa: el conteo no es reportable.
+
+  BASAL (0 a 10.0 s, antes del estimulo)
+    no contable (conteo NO reportable); actividad basal 7.17 % del grosor
+
+Archivos en data\processed_data\Zelie_Video_016:
+  contracciones_Zelie_Video_016.xlsx
+  05_estabilidad_umbral_Zelie_Video_016.png
+  09_contracciones_Zelie_Video_016.png
+  10_ritmo_Zelie_Video_016.png
+  11_cinetica_Zelie_Video_016.png
+
+##### LISTO #####

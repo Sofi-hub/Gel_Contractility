@@ -1,0 +1,142 @@
+# Zelie: 17 videos nuevos, corridos y diagnóstico de calidad (2026-11-11)
+
+Videos: `data/raw_videos/Zelie-20261111T184700Z-1-001/Zelie/Video_001..017.mp4` (fuera de git, como todo
+`data/raw_videos/`). Corridos **sin `--frecuencia-estimulo`** (no se sabe si hubo estimulación). No se tocó
+código ni resultados existentes. Resultados en `data/processed_data/Zelie_Video_0xx/` (prefijo `Zelie_`) y la
+tabla `data/processed_data/resumen_carpeta_20261111_1732.xlsx`.
+
+## Conclusión (en simple)
+
+1. **Ninguno de los 17 se puede medir hoy con el programa**: 0 conteos reportables, la ROI no cumple en ninguno.
+2. **No es que no haya contracciones**: con una medida aparte, la franja se mueve claramente en ~10 de los 17
+   (en 009, 013 y 015 hay latidos regulares de ~1 Hz y 2–3 px; en 011, 014 y 017, contracciones largas cada ~11 s).
+3. La causa es una sola y es de la imagen: **el gel es más oscuro que el fondo** (en los videos de Tecnun es al
+   revés) y el borde es ~13 veces más suave. El programa busca un gel claro con borde nítido y no lo encuentra.
+4. Además la regla automática de orientación **los gira por error** (el gel está horizontal); hay que correrlos
+   con `--rotar 0`. Aun así fallan, por el punto 3.
+5. Para usarlos hace falta o grabar como Tecnun (gel claro sobre fondo oscuro, borde nítido) o un cambio en el
+   programa (sección Ideas, sin implementar).
+
+## 1. Antes de correr (`previo.py` → `previo.csv`, `previo.txt`)
+
+Todos 1920×1080, gel **horizontal** (mirado a ojo, `ejemplos/`). fps real: captura a ~30 fps pero con
+timestamps **irregulares** (dt de 26 a 36 ms, desvío 9–43 ms; los de OK 11–23 ms). "Perdidos" = huecos > 50 ms
+convertidos a fotogramas de 33.3 ms (con dt tan irregular es una cota gruesa). Contraste = (p95 − p5)/p50 del
+perfil vertical; nitidez = salto máximo en 1 px / salto total.
+
+| video | fotogramas | fps decl. | dur. (s) | perdidos % | hueco máx (s) | cociente orient. (regla) | contraste | nitidez | ruido imagen (gris) |
+|---|---|---|---|---|---|---|---|---|---|
+| 001 | 1166 | 29.17 | 40.0 | 8.7 | 0.51 | 0.96 → gira (dudosa) | 0.20 | 0.029 | 0.09 |
+| 002 | 1573 | 29.61 | 53.1 | 7.3 | 0.54 | 0.92 → gira (dudosa) | 0.20 | 0.026 | 0.05 |
+| 003 | 986 | 29.55 | 33.3 | 7.9 | 0.48 | 0.91 → gira (dudosa) | 0.19 | 0.027 | 0.06 |
+| 004 | 1923 | 29.56 | 65.0 | 7.5 | 0.52 | 0.62 → gira (dudosa) | 0.28 | 0.016 | 0.08 |
+| 005 | 1161 | 29.87 | 38.8 | 6.9 | 0.09 | 0.63 → gira (dudosa) | 0.28 | 0.015 | 0.09 |
+| 006 | 1177 | 28.17 | 41.8 | 9.5 | 0.56 | 0.93 → gira (dudosa) | 0.22 | 0.008 | 0.14 |
+| 007 | 932 | 28.30 | 32.9 | 7.0 | 0.08 | 0.91 → gira (dudosa) | 0.22 | 0.009 | 0.09 |
+| 008 | 361 | 28.59 | 12.6 | 10.4 | 0.43 | 0.51 → gira (dudosa) | 0.32 | 0.017 | 0.04 |
+| 009 | 1449 | 29.19 | 49.6 | 9.1 | 0.54 | 0.50 → gira | 0.32 | 0.017 | 0.10 |
+| 010 | 260 | 27.10 | 9.6 | 11.0 | 0.55 | 0.49 → gira | 0.32 | 0.018 | 0.07 |
+| 011 | 842 | 29.99 | 28.1 | 6.1 | 0.09 | 0.47 → gira | 0.32 | 0.018 | 0.05 |
+| 012 | 477 | 27.94 | 17.0 | 11.5 | 0.45 | 0.73 → gira (dudosa) | 0.23 | 0.010 | 0.13 |
+| 013 | 835 | 27.92 | 29.9 | 11.6 | 0.47 | 0.72 → gira (dudosa) | 0.23 | 0.009 | 0.49 |
+| 014 | 907 | 27.47 | 33.0 | 12.7 | 0.55 | 0.69 → gira (dudosa) | 0.23 | 0.010 | 0.13 |
+| 015 | 1389 | 28.88 | 48.1 | 8.9 | 0.52 | 0.56 → gira (dudosa) | 0.23 | 0.010 | 0.06 |
+| 016 | 427 | 26.89 | 15.9 | 11.2 | 0.90 | 0.56 → gira (dudosa) | 0.23 | 0.011 | 0.09 |
+| 017 | 943 | 27.90 | 33.8 | 9.6 | 0.53 | 0.54 → gira (dudosa) | 0.23 | 0.010 | 0.14 |
+| **OK (6)** | 1846–2283 | 28.97–29.87 | 62–77 | 1.4–4.6 | 0.38–0.46 | 3.0–5.5, horizontal | **1.1–3.8** | **0.03–0.12** | 0.09–1.37 |
+
+Lo que sale de acá: (a) el ruido de imagen **no** es peor que en OK; (b) el contraste es **5–20 veces menor** y
+el borde más suave; (c) la orientación cae en la zona "dudosa" o por debajo de 0.5 y la regla gira mal los 17;
+(d) pierden 6–13 % de fotogramas (OK: 1.4–4.6 %) y son más cortos (10–65 s).
+
+Perfil vertical (columnas 800–1100, fotograma 300): **Zelie: fondo ≈ 160, gel ≈ 140, halo claro ≈ 172 en el
+borde; gradiente máximo 3.4–3.8 grises/px. OK 063: fondo ≈ 40, gel ≈ 150, gradiente 51.** El gel de Zelie es
+oscuro sobre fondo claro (contraste invertido) y ~13× menos nítido. Ejemplos en `ejemplos/` (fotograma entero y
+zoom del borde, 009, 001 y 063 de referencia).
+
+## 2. Corrida con los defaults (`procesar_carpeta.py`, `--base-tiempo pts`)
+
+Guardada en `corrida_defaults/` (solo consola, perfil de ROI y la tabla). **17/17: gira el video 90° por error,
+ROI NO CUMPLE (variación 111–1795 %), 16 con 0 eventos y "sin meseta"; 016: 2 eventos, depende de la ventana.**
+Ningún error de ejecución.
+
+## 3. Corrida con `--rotar 0` (la vigente, en `processed_data/Zelie_*`)
+
+`correr_rotar0.py` (paso 1, el mismo comando que la ventana + `--rotar 0`) y después
+`procesar_carpeta.py --pasos "2 4"`. Tabla: `resumen_carpeta_20261111_1732.xlsx`.
+
+En los 17: **ROI NO CUMPLE**, la zona elegida es casi todo el ancho (0–1920; variación del grosor 24–26875 %),
+**nitidez del borde 0** (validados: 18–51), ventana pasa sola a ±30. Lo que el programa sigue no es el borde del
+gel sino otros gradientes (el fondo oscuro del pocillo abajo, el halo), así que el "ruido" y los "eventos" de esta
+corrida **no miden el gel** y no se deben citar.
+
+## 4. Tabla de los 17
+
+"Señal" sale de `centroide.py` (aparte del programa: centroide de la franja oscura por fotograma, columnas
+700–1200; gráficos en `centroide/`, montaje en `centroide/montaje_0.png` y `_1.png`). Es una medida gruesa por
+intensidad: dice **si** hay movimiento, no lo mide con la calidad del programa. `signal_check` sobre las series del
+programa (`signal_check/`) no sirve acá porque la serie no sigue al gel.
+
+| video | calidad de imagen | ROI | ruido programa (px) | conteo | eventos (programa) | señal por centroide | amplitud aprox. (centroide) | causa si falla |
+|---|---|---|---|---|---|---|---|---|
+| 001 | gel oscuro, contraste 0.20 | no cumple | 0.61 | NO REP. (sin meseta) | 90 | sin patrón claro, ±0.5 px | — | borde poco nítido + sin contracción visible |
+| 002 | igual | no cumple | 0.65 | NO REP. (sin meseta) | 126 | sin patrón claro, ±0.5 px | — | ídem |
+| 003 | igual | no cumple | 0.56 | NO REP. (depende de la ventana) | 59 | irregular, ±0.7 px, dudoso | — | ídem |
+| 004 | contraste 0.28 | no cumple | 0.17 | NO REP. (sin meseta) | 0 | 1 evento a 12.6 s + oscilación chica ~1 Hz | 0.9 px; ~0.2 px | borde poco nítido |
+| 005 | contraste 0.28 | no cumple | 0.15 | NO REP. (sin meseta) | 0 | 2 eventos largos hacia arriba (21, 32 s) | ~1.5 px | borde poco nítido |
+| 006 | contraste 0.22 | no cumple | — (sin borde en todos) | NO REP. (sin meseta) | 0 | latidos ~1 Hz desde 12 s (salto en 12 s) | ~0.6 px | borde poco nítido |
+| 007 | contraste 0.22 | no cumple | — (sin borde en todos) | NO REP. (sin meseta) | 0 | 2 eventos largos hacia arriba (13, 24 s) | ~0.9 px | borde poco nítido |
+| 008 | contraste 0.32, 12.6 s | no cumple | 2.14 | NO REP. (sin meseta) | 2 | 1–2 eventos al final (12 s) | ~2 px | borde poco nítido + muy corto |
+| 009 | contraste 0.32 | no cumple | 10.4 | NO REP. (sin meseta) | 88 | **latidos regulares ~1 Hz todo el video** | **~3–4 px** | borde poco nítido |
+| 010 | contraste 0.32, 9.6 s | no cumple | 6.02 | NO REP. (sin meseta) | 13 | nada claro | — | muy corto + sin contracción visible |
+| 011 | contraste 0.32 | no cumple | 38.5 | NO REP. (sin meseta) | 14 | 2 eventos largos (~1 s) a 10.5 y 21.5 s | ~6 px | borde poco nítido |
+| 012 | contraste 0.23, 17 s | no cumple | 1.71 | NO REP. (sin meseta) | 18 | nada hasta 15 s, deriva al final | — | borde poco nítido + sin contracción visible |
+| 013 | contraste 0.23 | no cumple | 2.61 | NO REP. (sin meseta) | 0 | **latidos ~1 Hz desde ~12 s** | ~2 px | borde poco nítido |
+| 014 | contraste 0.23 | no cumple | 2.44 | NO REP. (sin meseta) | 0 | 2 eventos largos a 12 y 23 s | ~4 px | borde poco nítido |
+| 015 | contraste 0.23 | no cumple | — (sin borde en todos) | NO REP. (sin meseta) | 0 | **latidos ~1 Hz desde ~13 s** | ~3 px | borde poco nítido |
+| 016 | contraste 0.23, 15.9 s | no cumple | 0.61 | NO REP. (sin meseta) | 27 | 1 evento largo a 12.5 s | ~4 px | borde poco nítido + corto |
+| 017 | contraste 0.23 | no cumple | 0.29 | NO REP. (sin meseta) | 0 | 3 eventos largos a 2.5, 13.5, 24.5 s (cada ~11 s) | ~4 px | borde poco nítido |
+
+No hay sacudidas, franja fuera de cuadro ni problemas de iluminación pareja: **la causa es la misma en los 17**
+(contraste invertido y bajo). Grosor del gel ~225–270 px, así que 3 px ≈ 1.2 % del grosor.
+
+**¿Tren?** El programa no encuentra ninguno (la serie no sigue al gel). A ojo en el centroide: 009, 013, 015 (y
+006) laten a ~1 Hz, en 013/015/006 desde ~12 s (¿se encendió el estimulador?); 011, 014, 017 (y 005, 007 hacia el
+otro lado) tienen eventos separados ~11 s (~0.09 Hz). **Sin confirmar**: preguntar a Zelie qué estimulación usó.
+
+**Posibles controles (sin contracción visible): 001, 002, 010, 012** (003 dudoso). Con la salvedad de que la
+medida es gruesa (resolución ~0.2–0.5 px): podrían tener contracciones chicas que no se ven así. 010 y 012 además
+son muy cortos.
+
+## 5. Requisitos mínimos de uso (de estos datos)
+
+1. **Gel claro sobre fondo oscuro**, como en los videos de Tecnun (contraste invertido = el programa no encuentra la franja).
+2. **Contraste de la franja (p95−p5)/p50 del perfil vertical ≥ ~1** (OK: 1.1–3.8; Zelie: 0.19–0.32, todos fallan).
+   Equivalente: **salto del borde ≥ ~30 grises por px** (OK 063: 51; Zelie: 3–4).
+3. **Gel horizontal en la imagen, con cociente de orientación > 2** (OK: 3.0–5.5); si no, correr con `--rotar 0` o `90`.
+4. **Al menos ~30 s de video** y con reposo entre contracciones (008, 010, 012, 016 duran 10–17 s).
+5. **Fotogramas perdidos < ~5 %** (OK: 1.4–4.6 %; Zelie 6–13 %). No es lo que los hace fallar hoy, pero
+   con la base de tiempo por PTS se tolera; conviene revisarlo con la cámara.
+6. El ruido de imagen de Zelie (0.04–0.49 grises) es tan bajo como el de OK: **no hace falta mejor cámara, hace
+   falta otra iluminación** (o el cambio de la Idea A).
+
+## 6. Ideas (NO implementadas, sin proponer cambios todavía)
+
+- **A. Aceptar gel oscuro sobre fondo claro** (ROI y borde que busquen la franja por contraste en cualquier
+  sentido, y que ignoren el fondo oscuro del pocillo abajo). Rescataría potencialmente los ~10–13 con señal
+  (004–009, 011, 013–017), **sin medir**. Prueba rápida: invertir la imagen (`255 − gris`) y correr igual **no
+  alcanza** (0 de 3: 001, 004, 009; ROI sigue sin cumplir, nitidez 0–2): el halo claro y el fondo oscuro de abajo
+  confunden al seguidor. Hace falta un cambio de verdad, no solo invertir.
+- **B. `--metodo textura`**: probado en 001, 004, 009 con `--rotar 0`: **0 de 3**; ubica la franja en las filas
+  583–1080 (el fondo oscuro del pocillo), no en el gel (~350–650).
+- **C. Regla de orientación**: los 17 caen < 1 por el viñeteo del fondo claro; con `--rotar 0` se arregla a mano.
+  Rescataría 0 por sí sola (todos fallan igual por A), pero evita el error en todos.
+- La medida por centroide (`centroide.py`) muestra que la señal existe; es candidata a "segundo método" para este
+  tipo de video, a discutir.
+
+## Archivos
+
+`previo.py/.csv/.txt` (paso 1), `corrida_defaults/` (paso 2, con defaults), `correr_rotar0.py` (paso 3),
+`signal_check/` (paso 4; no aplica, ver arriba), `centroide.py/.csv/.txt` + `centroide/` (señal aparte),
+`ejemplos/` (fotogramas). motion_check no se corrió: usa la misma ROI automática, que no encuentra el gel.
+Las pruebas de las Ideas A y B se hicieron en el scratchpad y no se guardaron (los números están arriba).

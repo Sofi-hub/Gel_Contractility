@@ -1,0 +1,45 @@
+
+##### Paso 1: medir el gel en cada fotograma #####
+Procesando C:\Users\FRANCO~1\AppData\Local\Temp\claude\f245305d495164f0\d47237ac-563b-4248-a0cc-8d192190ed64\scratchpad\zelie\Zelie_Video_004.mp4 ...
+  El gel está VERTICAL en el video: cada fotograma se gira 90° (cociente de orientación 0.62; < 1 = vertical).
+  AVISO: no está claro si el gel está horizontal o vertical (cociente 0.62). Revisar 00_roi_profile; se puede fijar con --rotar 0 o 90.
+Zona analizada del gel: columnas 54 a 1026 (972 px de ancho)
+  AVISO: no se encontro una zona plana del gel con el criterio normal; se uso uno mas flojo. Mira 00_roi_profile antes de confiar en los numeros.
+C:\Users\Franco Rita\Facultad\Espana\Análisis_de_Datos\gel_contractility_git\Gel_Contractility\.venv\Lib\site-packages\numpy\lib\_nanfunctions_impl.py:1215: RuntimeWarning: All-NaN slice encountered
+  return fnb._ureduce(a, func=_nanmedian, keepdims=keepdims,
+C:\Users\Franco Rita\Facultad\Espana\Análisis_de_Datos\gel_contractility_git\Gel_Contractility\src\pipeline.py:423: RuntimeWarning: Mean of empty slice
+  df.attrs[f"error_modelo_{nom}_px"] = float(np.sqrt(np.nanmean(perfil ** 2)))
+  nota: el borde se sale de la ventana de +-15 px (0% de los fotogramas con bordes en el limite, 100% sin borde): el gel se mueve mucho. Se vuelve a procesar con +-30 px.
+C:\Users\Franco Rita\Facultad\Espana\Análisis_de_Datos\gel_contractility_git\Gel_Contractility\.venv\Lib\site-packages\numpy\lib\_nanfunctions_impl.py:1215: RuntimeWarning: All-NaN slice encountered
+  return fnb._ureduce(a, func=_nanmedian, keepdims=keepdims,
+C:\Users\Franco Rita\Facultad\Espana\Análisis_de_Datos\gel_contractility_git\Gel_Contractility\src\pipeline.py:423: RuntimeWarning: Mean of empty slice
+  df.attrs[f"error_modelo_{nom}_px"] = float(np.sqrt(np.nanmean(perfil ** 2)))
+  nota: la camara perdio ~140 fotogramas (6.8%). El eje de tiempo usa las marcas de tiempo del video, asi que los tiempos siguen siendo correctos.
+C:\Users\Franco Rita\Facultad\Espana\Análisis_de_Datos\gel_contractility_git\Gel_Contractility\src\qc_visualization.py:186: RuntimeWarning: All-NaN slice encountered
+  ax1.plot(x[~valid], np.full((~valid).sum(), np.nanmin(T)), "|", color="darkred",
+Fotogramas: 1923 | sin borde (descartados): 1923 | dudosos: 0
+  AVISO: 100% de los fotogramas sin borde o dudosos. Lo mas comun: el gel se mueve mas que la ventana de busqueda (+-30 px). Mira la hoja diagnostics de la serie.
+Medidas en pixeles (sin calibrar a mm, a proposito: los videos no tienen todos el mismo aumento).
+Archivos en data\processed_data\Zelie_Video_004:
+  serie_temporal_Zelie_Video_004.xlsx
+  00_roi_profile_Zelie_Video_004.png
+
+##### Paso 2: buscar contracciones #####
+==========================================================================
+Zelie_Video_004   (1923 fotogramas, 65.0 s, 31.25 fps)
+  los eventos mueven la franja hacia ABAJO en la imagen
+  ruido de fondo de la senal: nan px
+  AVISO: 1923 fotograma(s) sin medida (100.0 %). No se rellenan: si caen dentro de una contraccion, su TTP/RT50 queda sin medir.
+
+  RESULTADO: NO REPORTABLE -> no hay meseta en el escaneo de k.
+    Con el umbral de auditoria no queda ningun candidato.
+
+  BASAL (0 a 10.0 s, antes del estimulo)
+    sin basal (el video empieza con el estimulo)
+
+Archivos en data\processed_data\Zelie_Video_004:
+  contracciones_Zelie_Video_004.xlsx
+  05_estabilidad_umbral_Zelie_Video_004.png
+  09_contracciones_Zelie_Video_004.png
+
+##### LISTO #####

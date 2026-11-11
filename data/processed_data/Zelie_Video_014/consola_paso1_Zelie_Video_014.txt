@@ -1,0 +1,20 @@
+Procesando C:\Users\FRANCO~1\AppData\Local\Temp\claude\f245305d495164f0\d47237ac-563b-4248-a0cc-8d192190ed64\scratchpad\zelie\Zelie_Video_014.mp4 ...
+Zona analizada del gel: columnas 0 a 1920 (1920 px de ancho)
+  variacion del grosor dentro de la zona: 5169.23% (aceptable hasta 6%) -> NO CUMPLE
+  AVISO: el grosor varia 5169.23% dentro de la zona (mas del 6% aceptable). Puede que incluya el ensanchamiento cerca de un anclaje. Mira 00_roi_profile y, si hace falta, elegi la zona a mano con --x-start/--x-end.
+  AVISO: no se encontro una zona plana del gel con el criterio normal; se uso uno mas flojo. Mira 00_roi_profile antes de confiar en los numeros.
+  nota: el borde se sale de la ventana de +-15 px (18% de los fotogramas con bordes en el limite, 100% sin borde): el gel se mueve mucho. Se vuelve a procesar con +-30 px.
+  AVISO: la parte mas angosta del gel abarca solo 0 px seguidos (menos que el ancho minimo de la zona, 120 px): la zona no puede ser a la vez plana y ancha. Mira 00_roi_profile_<video>.png.
+  AVISO: los bordes del gel tienen poco contraste en la zona analizada (nitidez 0; en los videos validados 18-51). La posicion del borde va a ser mas ruidosa: revisar enfoque e iluminacion.
+  nota: la camara perdio ~123 fotogramas (11.9%). El eje de tiempo usa las marcas de tiempo del video, asi que los tiempos siguen siendo correctos.
+Fotogramas: 907 | sin borde (descartados): 0 | dudosos: 0
+Medidas en pixeles (sin calibrar a mm, a proposito: los videos no tienen todos el mismo aumento).
+Archivos en C:\Users\Franco Rita\Facultad\Espana\Análisis_de_Datos\gel_contractility_git\Gel_Contractility\data\processed_data\Zelie_Video_014:
+  serie_temporal_Zelie_Video_014.xlsx
+  00_roi_profile_Zelie_Video_014.png
+C:\Users\Franco Rita\Facultad\Espana\Análisis_de_Datos\gel_contractility_git\Gel_Contractility\.venv\Lib\site-packages\numpy\lib\_nanfunctions_impl.py:1215: RuntimeWarning: All-NaN slice encountered
+  return fnb._ureduce(a, func=_nanmedian, keepdims=keepdims,
+C:\Users\Franco Rita\Facultad\Espana\Análisis_de_Datos\gel_contractility_git\Gel_Contractility\src\pipeline.py:423: RuntimeWarning: Mean of empty slice
+  df.attrs[f"error_modelo_{nom}_px"] = float(np.sqrt(np.nanmean(perfil ** 2)))
+C:\Users\Franco Rita\Facultad\Espana\Análisis_de_Datos\gel_contractility_git\Gel_Contractility\.venv\Lib\site-packages\numpy\lib\_nanfunctions_impl.py:1215: RuntimeWarning: All-NaN slice encountered
+  return fnb._ureduce(a, func=_nanmedian, keepdims=keepdims,

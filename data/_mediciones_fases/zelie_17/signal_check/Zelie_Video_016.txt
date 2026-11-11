@@ -1,0 +1,13 @@
+
+serie                      columna       recorrido      ruido     skew   <-4sig%   >+4sig%
+--------------------------------------------------------------------------------------------
+Zelie_Video_016            center_px       36.8813     0.6115    -0.60    22.248     3.981
+
+  Zelie_Video_016            center_px     -> posible senal debil: asimetria hacia un lado, pero poco marcada [eventos hacia valores menores]
+
+  Referencia: una contraccion real es una excursion hacia UN lado y el gel pasa
+  mas tiempo relajado que contraido, asi que la distribucion queda con cola
+  hacia ese lado. La serie se orienta para que esa cola quede abajo (skew
+  negativo). El ruido es simetrico (skew ~ 0).
+
+Grafico: data\_mediciones_fases\zelie_17\signal_check\Zelie_Video_016\08_asimetria.png

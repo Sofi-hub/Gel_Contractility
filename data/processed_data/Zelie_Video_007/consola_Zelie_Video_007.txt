@@ -1,0 +1,20 @@
+
+##### Paso 2: buscar contracciones #####
+==========================================================================
+Zelie_Video_007   (932 fotogramas, 32.9 s, 30.30 fps)
+  los eventos mueven la franja hacia ABAJO en la imagen
+  ruido de fondo de la senal: nan px
+  AVISO: 932 fotograma(s) sin medida (100.0 %). No se rellenan: si caen dentro de una contraccion, su TTP/RT50 queda sin medir.
+
+  RESULTADO: NO REPORTABLE -> no hay meseta en el escaneo de k.
+    Con el umbral de auditoria no queda ningun candidato.
+
+  BASAL (0 a 10.0 s, antes del estimulo)
+    sin basal (el video empieza con el estimulo)
+
+Archivos en data\processed_data\Zelie_Video_007:
+  contracciones_Zelie_Video_007.xlsx
+  05_estabilidad_umbral_Zelie_Video_007.png
+  09_contracciones_Zelie_Video_007.png
+
+##### LISTO #####

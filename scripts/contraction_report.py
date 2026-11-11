@@ -1170,7 +1170,9 @@ def imprimir_forzada(r: dict) -> None:
         print(f"    HAY respuesta al estimulo: {r['forzada_n_responden']} de {r['forzada_n_pulsos']} "
               f"pulsos por encima de los controles ({r['forzada_control_p95_px']:.2f} px)")
         print(f"    amplitud (mediana de los pulsos): {r['forzada_amplitud_pct']:.3f} % del grosor "
-              f"= {r['forzada_amplitud_px']:.2f} px  (franja hacia {r['forzada_sentido'].upper()})")
+              f"= {r['forzada_amplitud_px']:.2f} px  (franja hacia {r['forzada_sentido'].upper()})"
+              + (f"  (IC 95 % de la mediana {r['forzada_amplitud_ic95_pct']} %)"
+                 if r.get("forzada_amplitud_ic95_pct") else ""))
         if r.get("forzada_cinetica_n_pulsos"):
             print(f"    cinetica de la respuesta al estimulo (pulso a pulso; NO es un conteo, "
                   f"el RESULTADO sigue NO REPORTABLE):")

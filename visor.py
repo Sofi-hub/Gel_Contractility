@@ -395,6 +395,17 @@ def px_a_pct_forzada(r: Resultado) -> float | None:
     return f if np.isfinite(f) else None
 
 
+def ic_forzada(r: Resultado) -> tuple[float, float] | None:
+    """IC 95 % de la amplitud forzada (% del grosor) tal como está en el resumen;
+    None si el resultado es anterior al IC (2026-11-11) o no hay."""
+    ic = r.res.get("forzada_amplitud_ic95_pct") if r.res else None
+    try:
+        a, b = (float(v) for v in str(ic).split("-"))
+        return a, b
+    except (TypeError, ValueError):
+        return None
+
+
 def texto_forzada_corto(r: Resultado) -> str:
     """p y amplitud tal como están en el resumen, para títulos y leyendas."""
     res = r.res or {}
@@ -406,7 +417,9 @@ def texto_forzada_corto(r: Resultado) -> str:
     if not hay:
         return f"sin respuesta (p = {p:.3f}) · {AVISO_FORZADA}"
     return (f"p = {p:.3f} · amplitud {float(res['forzada_amplitud_pct']):.3f} % = "
-            f"{float(res['forzada_amplitud_px']):.2f} px (mediana de "
+            f"{float(res['forzada_amplitud_px']):.2f} px"
+            + (f", IC 95 % {ic[0]:.3f}–{ic[1]:.3f} %" if (ic := ic_forzada(r)) else "")
+            + " (mediana de "
             f"{res.get('forzada_n_responden')} de {res.get('forzada_n_pulsos')} pulsos) · {AVISO_FORZADA}")
 
 

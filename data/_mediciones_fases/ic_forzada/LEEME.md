@@ -1,6 +1,6 @@
-# IC 95 % de la amplitud de la respuesta forzada (2026-11-11) — medido, SIN implementar
+# IC 95 % de la amplitud de la respuesta forzada (2026-11-11) — IMPLEMENTADO el 2026-11-11 (aprobado por Franco)
 
-Solo medición: no cambia `src/forzada.py` ni ningún Excel. Script: `medir_ic_forzada.py` (lee los Excel
+La medición no tocó `src/forzada.py` ni ningún Excel; después se implementó así, y al rehacer Andrés el IC dio estos mismos valores. Script: `medir_ic_forzada.py` (lee los Excel
 vigentes). Salidas: `tabla_ic_forzada.csv` y `referencia_ic_estimulados.csv`.
 
 **Por qué:** la ventana (Comparar) muestra la amplitud forzada sin IC, porque la hoja `forzada` no lo

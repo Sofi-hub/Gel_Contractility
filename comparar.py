@@ -359,8 +359,8 @@ class PestanaComparar(visor.PestanaBase):
 
     def _dibujar_forzada(self):
         """Respuesta forzada media de cada resultado (dibujo, % del grosor) y la
-        amplitud de cada pulso con la mediana informada (Excel). La hoja forzada
-        no trae IC 95 %: se muestran los pulsos para ver la dispersión."""
+        amplitud de cada pulso con la mediana informada y su IC 95 % (Excel; los
+        resultados anteriores al IC, 2026-11-11, solo la mediana)."""
         gs = self.fig.add_gridspec(1, 3)
         ax = self.fig.add_subplot(gs[0, :2])
         ax2 = self.fig.add_subplot(gs[0, 2])
@@ -378,7 +378,12 @@ class PestanaComparar(visor.PestanaBase):
             x = i + (np.linspace(-0.15, 0.15, len(a)) if len(a) > 1 else np.zeros(1))
             ax2.plot(x[resp], a[resp], "o", color=col, ms=4, alpha=0.7)
             ax2.plot(x[~resp], a[~resp], "o", mfc="white", color=col, ms=4, alpha=0.7)
-            ax2.hlines(float(r.res["forzada_amplitud_pct"]), i - 0.25, i + 0.25, color=col, lw=2.2)
+            amp = float(r.res["forzada_amplitud_pct"])
+            ax2.hlines(amp, i - 0.25, i + 0.25, color=col, lw=2.2)
+            ic = visor.ic_forzada(r)
+            if ic:
+                ax2.errorbar([i + 0.3], [amp], yerr=[[amp - ic[0]], [ic[1] - amp]], fmt="none",
+                             ecolor=col, capsize=4, lw=1.5)
         ax.axhline(0, color="#999", lw=0.5)
         ax.axvline(0, color="#bbb", lw=0.5)
         ax.set_xlabel("s desde el pulso del estimulador")
@@ -394,7 +399,7 @@ class PestanaComparar(visor.PestanaBase):
         ax2.set_ylim(bottom=0)
         ax2.set_xlabel("resultado (orden de la tabla)")
         ax2.set_ylabel("amplitud (% del grosor)")
-        ax2.set_title("Cada pulso (hueco: no responde)\nraya = amplitud informada (mediana)", fontsize=9)
+        ax2.set_title("Cada pulso (hueco: no responde)\nraya = amplitud informada (mediana) ± IC 95 %", fontsize=9)
         ax2.grid(alpha=0.25, axis="y")
 
     def _dibujar_forma(self):

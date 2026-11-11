@@ -157,9 +157,11 @@ def texto_forzada(res: dict):
         return (f"sin respuesta al estímulo distinguible de los controles "
                 f"(período {per:.2f} s, p = {p:.3f})")
     n, tot = _num(res.get("forzada_n_responden")), _num(res.get("forzada_n_pulsos"))
+    ic = res.get("forzada_amplitud_ic95_pct")
+    ic = f"; IC 95 %: {_rango(ic, '.3f')} %" if isinstance(ic, str) and ic else ""
     return (f"HAY respuesta al estímulo (p = {p:.3f}; {n:.0f} de {tot:.0f} pulsos sobre los controles; "
             f"período {per:.2f} s): {_num(res.get('forzada_amplitud_pct')):.3f} % del grosor = "
-            f"{_num(res.get('forzada_amplitud_px')):.2f} px (mediana de los pulsos). "
+            f"{_num(res.get('forzada_amplitud_px')):.2f} px (mediana de los pulsos{ic}). "
             f"No es un conteo: no ve espontáneas y el resultado sigue NO REPORTABLE. "
             + texto_forzada_cinetica(res))
 

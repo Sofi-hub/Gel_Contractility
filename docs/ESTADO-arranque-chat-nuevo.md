@@ -65,6 +65,9 @@ Videos de Andrés (textura, `data/_mediciones_fases/textura/LEEME.md`): 4 de 9 r
 
 ## Historia (una línea por paso; detalle en `docs/historia/` y en los LEEME de mediciones)
 
+- **2026-11-11:** IC 95 % de la amplitud de la respuesta forzada (`forzada_amplitud_ic95_px/_pct`, mismo
+  bootstrap que los estimulados; aprobado): consola, informe, Números y Comparar. Andrés rehecho (pasos 2
+  y 4): ningún valor anterior cambió (`ic_forzada/LEEME.md`).
 - **2026-11-11:** ventana: respuesta forzada en Gráfico (pulsos del estimulador sobre la curva y vista
   propia con la media, p y amplitud) y en Comparar (media superpuesta y cada pulso); código común de las
   dos pestañas en `visor.PestanaBase`. No cambia ningún número.

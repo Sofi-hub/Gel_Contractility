@@ -19,7 +19,10 @@ del conteo ni ningún otro número.
   4. ¿Cuánto? En cada pulso: pico en +-0.2 s menos la mediana de 1.2-0.4 s antes,
      en el sentido del pico plegado. Controles: lo mismo 2-8 s después de cada
      pulso (cada 0.5 s); un pulso "responde" si supera su percentil 95.
-     Amplitud = mediana de los pulsos (px y % del grosor).
+     Amplitud = mediana de los pulsos (px y % del grosor). IC 95 % de esa mediana
+     (2026-11-11, aprobado por Franco): el mismo bootstrap que la amplitud de los
+     estimulados (cinetica.ic95_mediana), sobre los mismos pulsos. Con 6 pulsos da
+     18-38 % de ancho (data/_mediciones_fases/ic_forzada/LEEME.md).
   5. CINETICA DE LA RESPUESTA AL ESTIMULO (2026-10-27, aprobado por Franco).
      TTP y RT50 de cada pulso que responde, con las reglas de src/cinetica.py
      (pico = primer fotograma >= 95 % del maximo; valor solo si la subida -o la
@@ -177,6 +180,11 @@ def respuesta_forzada(t, center, grosor_px, periodo_s, buscar=True) -> dict:
     u95 = float(np.percentile(ac, 95)) if len(ac) else float("nan")
     hay = bool(p <= P_MAX)
     amp = float(np.nanmedian(a)) if hay and len(a) else float("nan")
+    ic_px = ic95_mediana(a) if hay and len(a) else None
+    ic_pct = None
+    if ic_px and grosor_px:
+        lo, hi = (float(v) for v in ic_px.split("-"))
+        ic_pct = f"{100 * lo / grosor_px:.4g}-{100 * hi / grosor_px:.4g}"
     out = {
         "forzada_periodo_s": float(T), "forzada_snr": snr,
         "forzada_snr_control_max": float(np.max(ctrl)) if len(ctrl) else float("nan"),
@@ -186,6 +194,8 @@ def respuesta_forzada(t, center, grosor_px, periodo_s, buscar=True) -> dict:
         "forzada_control_p95_px": u95,
         "forzada_amplitud_px": amp,
         "forzada_amplitud_pct": 100 * amp / grosor_px if grosor_px else float("nan"),
+        "forzada_amplitud_ic95_px": ic_px,
+        "forzada_amplitud_ic95_pct": ic_pct,
         "_forzada_pulsos": [(float(x), float(v), bool(v > u95)) for x, v in zip(tn, a)],
     }
     if hay:

@@ -44,7 +44,7 @@ análisis: son scripts y tablas para decidir.
 | `h13_ruido_asimetrico/` | 2026-10-26 | H13: control con la señal invertida → se puede equivocar GRAVE solo con ruido asimétrico a favor (hasta 18 eventos de 6); el rebote lo deja conservador. **Asimetría implementada como diagnóstico el 2026-10-27; §D: el filtro por duración solo tocaría el 29 de Video_prueba** |
 | `huecos_grabacion/` | 2026-10-27 | huecos en los timestamps y eventos cercanos → los 11 de Tecnun pierden 1.4–4.9 % de los fotogramas, los 9 de Andrés ninguno; de 32 huecos de ≥ 0.3 s solo uno tiene eventos al lado (el de 7.28 s de Video_prueba): **los eventos de 1 fotograma NO se concentran junto a los huecos** |
 | `trenes_frecuencia/` | 2026-10-30 | dónde caen los trenes de 1 s en 304/341/491 → 491: los dos trenes de 36 Hz en 12.5 y 33.5 s (= sus 2 eventos); 341: 5 Hz débil en 11.5 s, quieto ~14–32 s, sin 10 Hz; 304: sin candidato claro |
-| `ic_forzada/` | 2026-11-11 | IC 95 % de la amplitud forzada (sin implementar) → bootstrap de la mediana de los 6 pulsos, como en los estimulados: ancho 18–38 % (estimulados 5–18 %, 34 % en 40V_3) |
+| `ic_forzada/` | 2026-11-11 | IC 95 % de la amplitud forzada (implementado 2026-11-11) → bootstrap de la mediana de los 6 pulsos, como en los estimulados: ancho 18–38 % (estimulados 5–18 %, 34 % en 40V_3) |
 
 Nota: `b2_sensibilidad/`, `h30_ransac/` y `verificacion_limpieza_11/` tienen el mismo LEEME (uno solo que
 describe las tres mediciones de esa tarde).

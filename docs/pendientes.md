@@ -19,8 +19,6 @@ Regla: cuando algo se termina, se borra de acá y se anota en una línea en `EST
 - **Videos de frecuencia (304, 341, 491):** dónde caen los trenes, medido (2026-10-30,
   `data/_mediciones_fases/trenes_frecuencia/`): 491 claro (12.5 y 33.5 s); 341 solo 5 Hz débil; 304 nada.
   Falta decidir si sigue la respuesta a cada tren de 1 s y la curva amplitud contra frecuencia.
-- **IC 95 % de la amplitud forzada: medido, espera visto bueno** (`data/_mediciones_fases/ic_forzada/`).
-  Mismo bootstrap que los estimulados; ancho 18–38 % con 6 pulsos. No cambia ningún número existente.
 
 ## 2. Esperando al equipo (preguntas en `preguntas-reunion-equipo.md`)
 - **Sin preguntar todavía (2026-10-30):** fps real de la cámara de Andrés (el período sale 10.10 s en

@@ -270,6 +270,10 @@ if (P / "10V_2").is_dir():
     check("forzada 10V_2: título con p, amplitud del Excel y el aviso",
           "p = 0.024" in tc and f"{float(rf.res['forzada_amplitud_px']):.2f} px" in tc
           and visor.AVISO_FORZADA in tc)
+    ic = visor.ic_forzada(rf)
+    check("forzada 10V_2: IC 95 % de la amplitud (2026-11-11) del resumen, alrededor de la mediana",
+          ic is not None and ic[0] < float(rf.res["forzada_amplitud_pct"]) < ic[1]
+          and "IC 95 %" in tc and "IC 95 %" in informe.texto_forzada(rf.res))
 if (P / "Video_prueba").is_dir():
     rp = visor.leer_resultado_sin_cache(P / "Video_prueba")
     check("Video_prueba: sin respuesta forzada, nada que dibujar",

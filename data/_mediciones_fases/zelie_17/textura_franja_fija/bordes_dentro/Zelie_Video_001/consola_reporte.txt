@@ -1,0 +1,16 @@
+==========================================================================
+Zelie_Video_001   (1166 fotogramas, 40.0 s, 31.25 fps)
+  los eventos mueven la franja hacia ARRIBA en la imagen
+  ruido de fondo de la senal: 0.035 px
+
+  RESULTADO: NO REPORTABLE -> no hay meseta en el escaneo de k.
+    Con el umbral de auditoria no queda ningun candidato.
+
+  BASAL (0 a 10.0 s, antes del estimulo)
+    no contable (conteo NO reportable); actividad basal 0.02 % del grosor
+
+Archivos en C:\Users\Franco Rita\Facultad\Espana\Análisis_de_Datos\gel_contractility_git\Gel_Contractility\data\_mediciones_fases\zelie_17\textura_franja_fija\bordes_dentro\Zelie_Video_001:
+  contracciones_Zelie_Video_001.xlsx
+  05_estabilidad_umbral_Zelie_Video_001.png
+  09_contracciones_Zelie_Video_001.png
+

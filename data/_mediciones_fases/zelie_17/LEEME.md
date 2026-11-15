@@ -140,3 +140,37 @@ son muy cortos.
 `signal_check/` (paso 4; no aplica, ver arriba), `centroide.py/.csv/.txt` + `centroide/` (señal aparte),
 `ejemplos/` (fotogramas). motion_check no se corrió: usa la misma ROI automática, que no encuentra el gel.
 Las pruebas de las Ideas A y B se hicieron en el scratchpad y no se guardaron (los números están arriba).
+
+## 7. Medición: `--metodo textura` con la franja fijada a mano (2026-11-15, sin implementar)
+
+Pregunta: ¿la textura falla en Zelie solo porque ubica mal la franja (Idea B)? `textura_franja_fija.py`
+reemplaza, **solo dentro del script**, la función que ubica la franja por las filas del gel de `centroide.csv`, y
+corre el `main.py` y el reporte de siempre (`--rotar 0`, sin `--frecuencia-estimulo`). No se tocó el programa.
+Salidas (consola y figuras; los Excel no se guardaron, se regeneran con el script) en `textura_franja_fija/`.
+
+| video | ruido (px) | resultado del reporte | eventos (s) | amplitud (px) | centroide (sección 4) | lectura |
+|---|---|---|---|---|---|---|
+| 001 | 0.049 | NO REP. (sin meseta), 0 candidatos | — | — | sin patrón | coherente: sin contracción visible |
+| 004 | 0.069 | NO REP. (sin meseta) | — | — | 1 evento + ~1 Hz de 0.2 px | latido continuo chico |
+| 005 | 0.039 | **2, conteo confiable** | 20.9, 32.0 | 1.66 | 2 eventos (21, 32 s), ~1.5 | **coincide** |
+| 006 | 0.068 | 1, "confiable" | 12.2 | 1.08 | salto en 12 s + ~1 Hz de 0.6 px | **engañoso**: cuenta el salto, no los latidos |
+| 007 | 0.027 | **3, conteo confiable** | 13.3, 24.3, 27.9 | 0.81 | 2 eventos (13, 24 s) + pico en 28 s | coincide; el 3.º a revisar |
+| 009 | 0.573 | NO REP. (sin meseta) | — | (~3 en la figura) | ~1 Hz, 3–4 px | la serie es limpia; el latido continuo cuenta como ruido |
+| 011 | 0.053 | NO REP. (depende de la ventana: 3/2/2) | 10.9, 21.8 | 6.50 | 2 eventos (10.5, 21.5 s), ~6 | mide igual; el video **empieza en medio de una contracción** |
+| 013 | 0.176 | NO REP. (sin meseta) | — | — | ~1 Hz desde 12 s, ~2 | latido continuo |
+| 014 | 0.041 | **2, conteo confiable** | 12.6, 23.5 | 3.69 | 2 eventos (12, 23 s), ~4 | **coincide** |
+| 015 | 0.225 | 1, "confiable" | 33.8 | 3.46 | ~1 Hz desde 13 s, ~3 | **falso**: un pico de 1 fotograma; latidos de ~1 px (centroide: ~3) |
+| 017 | 0.070 | NO REP. (depende de la ventana: –/3/3) | 2.7, 13.5, 24.6 | 4.19 | 3 eventos (2.5, 13.5, 24.5 s), ~4 | mide igual; primer evento a 2.7 s del inicio |
+
+Variante `bordes_dentro` (margen 70 px, los bordes dentro de la zona comparada; solo 001, 009, 011): **peor**. 009
+da un recorrido de 116 px (la correlación salta); 011 queda igual. No conviene agrandar el margen.
+
+Qué sale:
+1. **La medición funciona** con la franja bien ubicada: en los 5 videos de eventos largos (005, 007, 011, 014,
+   017) tiempos y amplitudes coinciden con el centroide, con ruido 0.03–0.07 px. 001 sale sin nada, como debe.
+2. **Conteo reportable: 3 de 11** (005, 014, 007). 011 y 017 no, porque tienen un evento pegado al inicio y el
+   conteo cambia con la ventana del detrend: es de la grabación (dejar reposo al principio), no de la medición.
+3. **Los de latido continuo ~1 Hz (004, 006, 009, 013, 015) no se rescatan así**: es el límite ya conocido
+   ("contracciones separadas por reposo"; 068, 304). Peor: 006 y 015 salen "conteo confiable" con 1 evento que
+   no es un latido. En 015 además la textura da ~1 px donde el centroide da ~3 (sin explicar).
+4. Sin medir: 008 y 016 (cortos), 002, 003, 010, 012 (sin contracción visible).

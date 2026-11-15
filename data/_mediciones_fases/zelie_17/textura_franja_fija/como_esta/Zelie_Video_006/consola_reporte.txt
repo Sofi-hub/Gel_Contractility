@@ -1,0 +1,27 @@
+==========================================================================
+Zelie_Video_006   (1177 fotogramas, 41.8 s, 30.30 fps)
+  las contracciones mueven la franja hacia ARRIBA en la imagen
+  ruido de fondo de la senal: 0.068 px
+
+  RESULTADO: 1 contracciones  (conteo confiable)
+    umbral: 10.4 x ruido, dentro de la zona estable k = 7.1-15.2, con 0 falsos de control
+    momentos (s): 12.22
+    amplitud mediana (todos los eventos): 1.079 px
+
+  CONTRACTILIDAD (todos, 1 eventos)
+    amplitud (mediana): 0.47 % del grosor en reposo = 1.08 px
+    TTP (inicio -> pico): menos de 66 ms  (1 fotogramas)
+    RT50 (pico -> 50 % de relajacion): menos de 66 ms  (1 fotogramas)
+    (con menos de 5 fotogramas no se puede dar un valor, solo un maximo: la contraccion es mas rapida que la camara)
+
+  BASAL (0 a 10.0 s, antes del estimulo)
+    0 contraccion(es) en 10.0 s; actividad basal 0.03 % del grosor
+
+  AVISO: respuesta chica para el metodo de textura (1.08 px, 16 x el ruido; firme desde 1.5 px y 10 x ruido): la amplitud puede variar ~15-20 % y el veredicto puede cambiar con la resolucion (--resolucion-completa). Informarla con cautela.
+
+Archivos en C:\Users\Franco Rita\Facultad\Espana\Análisis_de_Datos\gel_contractility_git\Gel_Contractility\data\_mediciones_fases\zelie_17\textura_franja_fija\como_esta\Zelie_Video_006:
+  contracciones_Zelie_Video_006.xlsx
+  05_estabilidad_umbral_Zelie_Video_006.png
+  09_contracciones_Zelie_Video_006.png
+  11_cinetica_Zelie_Video_006.png
+

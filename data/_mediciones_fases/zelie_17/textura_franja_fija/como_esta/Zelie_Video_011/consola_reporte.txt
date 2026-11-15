@@ -1,0 +1,25 @@
+==========================================================================
+Zelie_Video_011   (842 fotogramas, 28.0 s, 31.25 fps)
+  los eventos mueven la franja hacia ABAJO en la imagen
+  ruido de fondo de la senal: 0.053 px
+  AVISO: el conteo cambia segun la ventana usada para quitar la deriva (3.97 s: 3 | 5.3 s: 2 | 7.95 s: 2).
+
+  RESULTADO: NO REPORTABLE -> el conteo depende de la ventana del detrend (3.97 s: 3 | 5.3 s: 2 | 7.95 s: 2).
+    Hay 2 candidatos, pero el control con la senal invertida no permite separarlos del ruido o la vibracion.
+    Los tiempos de abajo son para revisar el video, NO para informar.
+    momentos (s): 10.87, 21.83
+    tiempo tipico entre eventos: 10.964 s  (0.0912 Hz)
+    amplitud mediana (todos los eventos): 6.500 px
+
+  CONTRACTILIDAD (todos, 2 eventos)
+    no se informa: el conteo no es reportable.
+
+  BASAL (0 a 10.0 s, antes del estimulo)
+    no contable (conteo NO reportable); actividad basal 0.44 % del grosor
+
+Archivos en C:\Users\Franco Rita\Facultad\Espana\Análisis_de_Datos\gel_contractility_git\Gel_Contractility\data\_mediciones_fases\zelie_17\textura_franja_fija\como_esta\Zelie_Video_011:
+  contracciones_Zelie_Video_011.xlsx
+  05_estabilidad_umbral_Zelie_Video_011.png
+  09_contracciones_Zelie_Video_011.png
+  11_cinetica_Zelie_Video_011.png
+

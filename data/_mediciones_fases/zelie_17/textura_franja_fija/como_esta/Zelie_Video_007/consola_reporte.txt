@@ -1,0 +1,28 @@
+==========================================================================
+Zelie_Video_007   (932 fotogramas, 32.9 s, 30.30 fps)
+  las contracciones mueven la franja hacia ARRIBA en la imagen
+  ruido de fondo de la senal: 0.027 px
+
+  RESULTADO: 3 contracciones  (conteo confiable)
+    umbral: 6.4 x ruido, dentro de la zona estable k = 3.6-12.5, con 0 falsos de control
+    (hay otra zona estable con 2 eventos en k = 13.8-24.4: se usa la de umbral mas bajo)
+    momentos (s): 13.31, 24.33, 27.93
+    tiempo tipico entre eventos: 7.310 s  (0.1368 Hz)
+    amplitud mediana (todos los eventos): 0.807 px
+
+  CONTRACTILIDAD (todos, 3 eventos)
+    amplitud (mediana): 0.34 % del grosor en reposo = 0.81 px  (IC 95 % de la mediana 0.1557-0.3848 %)
+    TTP (inicio -> pico): 698 ms  (mediana de 2 medibles; intervalo [570, 1073] ms)
+    RT50 (pico -> 50 % de relajacion): 686 ms  (mediana de 2 medibles; intervalo [252, 748] ms)
+
+  BASAL (0 a 10.0 s, antes del estimulo)
+    0 contraccion(es) en 10.0 s; actividad basal 0.02 % del grosor
+
+  AVISO: respuesta chica para el metodo de textura (0.81 px, 29 x el ruido; firme desde 1.5 px y 10 x ruido): la amplitud puede variar ~15-20 % y el veredicto puede cambiar con la resolucion (--resolucion-completa). Informarla con cautela.
+
+Archivos en C:\Users\Franco Rita\Facultad\Espana\Análisis_de_Datos\gel_contractility_git\Gel_Contractility\data\_mediciones_fases\zelie_17\textura_franja_fija\como_esta\Zelie_Video_007:
+  contracciones_Zelie_Video_007.xlsx
+  05_estabilidad_umbral_Zelie_Video_007.png
+  09_contracciones_Zelie_Video_007.png
+  11_cinetica_Zelie_Video_007.png
+

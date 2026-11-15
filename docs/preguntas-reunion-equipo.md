@@ -235,3 +235,29 @@ laboratorio; las de ingeniería las decidimos nosotros.
   (`data/_mediciones_fases/fase3_magnitud/`, tests).
 - **Bajar el ruido para respuestas < 1 px (8):** pasa a los requisitos de uso (umbral "no medible",
   `docs/pendientes.md`).
+
+## Preguntas para Zelie (2026-11-15, 17 videos nuevos)
+
+Contexto: en los 17 videos el gel se ve **oscuro sobre fondo claro** (en los de Cami es claro sobre fondo
+oscuro) y el programa, como está, no lo encuentra. Con una medición aparte se ve que el gel sí se mueve en ~10
+de los 17. Detalle: `data/_mediciones_fases/zelie_17/LEEME.md` (secciones 4 y 7). Solo preguntas de laboratorio.
+
+1. **¿Qué estimulación tuvo cada video?** ¿Es el mismo protocolo de Cami (10 s basales y después pulsos a
+   0.1 Hz)? Lo que vemos:
+   - 005, 007, 011, 014, 017: contracciones largas (~1 s) cada ~11 s.
+   - 006, 013, 015: quietos hasta ~12 s y después laten ~1 vez por segundo. ¿Ahí se encendió un tren a 1 Hz?
+   - 009: late ~1 vez por segundo **desde el primer instante**. ¿Estimulado a 1 Hz o espontáneo?
+2. **¿001, 002, 010 y 012 (y 003) son controles?** (sin células, sin estimular o con algo que frena la
+   contracción). No vemos contracciones; puede ser que no haya o que sean demasiado chicas para verlas.
+3. **¿Cuántos geles son y qué cambia entre videos del mismo gel?** Por la posición en la imagen parecen 6
+   grupos: 001–003, 004–005, 006–007, 008–011, 012–014, 015–017. ¿Qué cambia dentro de cada grupo (voltaje,
+   frecuencia, tratamiento)?
+4. **¿Por qué el gel se ve oscuro sobre fondo claro?** ¿Es otro microscopio u otra iluminación que la de Cami?
+   ¿Se puede grabar con la misma iluminación que Cami (gel claro, fondo oscuro, borde nítido)?
+5. **¿Los próximos videos van a ser así?** Define si conviene adaptar el programa a este tipo de imagen.
+6. **Duración e inicio de la grabación.** 008, 010, 012 y 016 duran 10–17 s: ¿se cortaron o se grabaron así?
+   011 empieza en medio de una contracción. ¿Se puede grabar ~60 s, con los primeros 10 s en reposo?
+7. **En los que laten ~1 vez por segundo (006, 009, 013, 015), ¿qué número necesitan?** ¿Cuántos latidos,
+   la amplitud de cada latido, la frecuencia? (Hoy el programa cuenta contracciones separadas por reposo; con
+   latido continuo no da un conteo.)
+8. **¿Con qué cámara y programa se grabó?** Se pierden 6–13 % de los fotogramas (en los de Cami, 1–5 %).

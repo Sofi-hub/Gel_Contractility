@@ -174,3 +174,38 @@ Qué sale:
    ("contracciones separadas por reposo"; 068, 304). Peor: 006 y 015 salen "conteo confiable" con 1 evento que
    no es un latido. En 015 además la textura da ~1 px donde el centroide da ~3 (sin explicar).
 4. Sin medir: 008 y 016 (cortos), 002, 003, 010, 012 (sin contracción visible).
+
+## 8. Medición: respuesta forzada a 1 Hz en los que laten sin parar (2026-11-15, sin implementar)
+
+Pregunta: ¿la respuesta forzada que ya existe (`src/forzada.py`) rescata 004, 006, 009, 013 y 015? Script:
+`forzada_1hz.py` (serie por textura con la franja fijada, §7; tabla `forzada_1hz.csv`; series en
+`forzada_1hz_series.npz`). Controles: 001 (sin contracción visible) y 005, 014 (contracciones cada ~11 s).
+**No se sabe si Zelie estimuló a 1 Hz**: la frecuencia se midió (pico del espectro), no se supuso.
+
+| video | tramo (s) | frecuencia medida (Hz) | forzada tal cual: p | pulsos que "responden" | amplitud por ciclo (px), mediana e IQR | % del grosor |
+|---|---|---|---|---|---|---|
+| 009 | 0–50 | 1.000 | 0.34 | 3/41 | 2.79 (2.66–2.87) | 1.19 |
+| 015 | 14–48 | 1.005 | 1.0 | 1/26 | 1.00 (0.75–1.16) | 0.44 |
+| 013 | 12–30 | 1.003 | 1.0 | 1/9 | 0.80 (0.75–0.83) | 0.30 |
+| 006 | 13–42 | 1.003 | 1.0 | 2/20 | 0.33 (0.30–0.39) | 0.14 |
+| 004 | 14–65 | 1.001 | 1.0 | 3/42 | 0.17 (0.09–0.32) | 0.07 |
+| 001 (control) | 0–40 | 1.002 | 1.0 | 2/31 | 0.12 (0.05–0.18) | 0.05 |
+| 005 (control) | 0–39 | sin componente de 1 Hz (0.02 px) | 0.76 | 2/30 | — | — |
+| 014 (control) | 0–33 | sin componente de 1 Hz (0.02 px) | 0.66 | 1/24 | — | — |
+
+"Amplitud por ciclo" = máximo − mediana de cada segundo de la serie sin deriva (medida simple, aparte del programa).
+
+Qué sale:
+1. **La respuesta forzada, como está, NO sirve a 1 Hz**: dice "no hay respuesta" hasta en 009, donde los latidos
+   miden 73 veces el ruido. Está hecha para 0.1 Hz: sus controles son instantes 2–8 s después de cada pulso (a
+   1 Hz caen sobre otros pulsos), quita la deriva con 2 s y empieza a los 8 s. Haría falta una versión para
+   frecuencias altas, con otros controles: es un desarrollo nuevo, no un ajuste.
+2. **Los cinco laten a 1.000–1.005 Hz.** Tanta exactitud, en cinco videos, apunta a un estimulador a 1 Hz y no a
+   latidos espontáneos. Sin confirmar (pregunta 1 a Zelie). El período sigue al reloj, no al número de fotograma
+   (004, 006, 013), y 005 y 014 no tienen nada a 1 Hz: no es un artefacto de la cámara ni de la compresión.
+3. **Con la frecuencia conocida, una medida simple por ciclo da la amplitud**: 009 2.79 px con IQR 2.66–2.87 (muy
+   pareja). Es candidata si Zelie confirma 1 Hz; sin validar (no hay sintético ni control de falsos).
+4. **001 no es un control limpio**: tiene un componente de 1.002 Hz de ~0.12 px que 005 y 014 no tienen. Puede
+   ser una respuesta muy chica a un estímulo de 1 Hz. Lo mismo puede valer para 002 y 003 (sin medir).
+5. **Amplitud dudosa en 013 y 015**: la textura da ~1.2–1.3 px pico a pico y el centroide ~2–3 px. En 009 coinciden
+   (3.1 px). Sin explicar; hasta entenderlo, la amplitud de esos dos no se puede citar.

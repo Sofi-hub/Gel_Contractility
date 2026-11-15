@@ -247,8 +247,11 @@ de los 17. Detalle: `data/_mediciones_fases/zelie_17/LEEME.md` (secciones 4 y 7)
    - 005, 007, 011, 014, 017: contracciones largas (~1 s) cada ~11 s.
    - 006, 013, 015: quietos hasta ~12 s y después laten ~1 vez por segundo. ¿Ahí se encendió un tren a 1 Hz?
    - 009: late ~1 vez por segundo **desde el primer instante**. ¿Estimulado a 1 Hz o espontáneo?
+   - Medido después: 004, 006, 009, 013 y 015 laten a 1.000–1.005 Hz. Tan exacto parece un estimulador a
+     1 Hz. ¿Es así?
 2. **¿001, 002, 010 y 012 (y 003) son controles?** (sin células, sin estimular o con algo que frena la
    contracción). No vemos contracciones; puede ser que no haya o que sean demasiado chicas para verlas.
+   En 001 hay un movimiento muy chico (~0.1 px) a 1 Hz exacto. ¿001–003 se estimularon a 1 Hz?
 3. **¿Cuántos geles son y qué cambia entre videos del mismo gel?** Por la posición en la imagen parecen 6
    grupos: 001–003, 004–005, 006–007, 008–011, 012–014, 015–017. ¿Qué cambia dentro de cada grupo (voltaje,
    frecuencia, tratamiento)?

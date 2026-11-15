@@ -46,6 +46,7 @@ análisis: son scripts y tablas para decidir.
 | `trenes_frecuencia/` | 2026-10-30 | dónde caen los trenes de 1 s en 304/341/491 → 491: los dos trenes de 36 Hz en 12.5 y 33.5 s (= sus 2 eventos); 341: 5 Hz débil en 11.5 s, quieto ~14–32 s, sin 10 Hz; 304: sin candidato claro |
 | `ic_forzada/` | 2026-11-11 | IC 95 % de la amplitud forzada (implementado 2026-11-11) → bootstrap de la mediana de los 6 pulsos, como en los estimulados: ancho 18–38 % (estimulados 5–18 %, 34 % en 40V_3) |
 | `zelie_17/` | 2026-11-11 | 17 videos de Zelie → **0 medibles**: gel OSCURO sobre fondo claro y borde ~13× más suave; la orientación automática los gira por error (`--rotar 0`). Hay contracciones (centroide aparte) en ~10; requisitos mínimos de uso |
+| `requisitos_uso/` | 2026-11-15 | respuesta / ruido en los 20 videos procesados → por debajo de ~10 no se cuenta; desde 15, sí (si no hay sacudidas). Para `docs/requisitos-de-uso.md` |
 
 Nota: `b2_sensibilidad/`, `h30_ransac/` y `verificacion_limpieza_11/` tienen el mismo LEEME (uno solo que
 describe las tres mediciones de esa tarde).

@@ -1,0 +1,21 @@
+carpeta,eventos,reportable,ruido_px,amplitud_px,motivo,amp_sobre_ruido
+40V_2,1,False,0.09,0.8055072740642117,no hay meseta en el escaneo de k,9.0
+40V_3,6,True,0.081,0.7631565084154772,,9.4
+Video_341,22,False,0.103,0.9956000000000245,no hay meseta en el escaneo de k,9.7
+Video_613,24,False,0.029,0.3198999999999614,no hay meseta en el escaneo de k,11.0
+Video_476,6,True,0.115,1.690849999999955,,14.7
+Video_491_EXP5_CTRL1_36HZ,2,True,0.068,1.015199999999993,,14.9
+10V_3,8,False,0.376,5.704268030265439,no hay meseta en el escaneo de k,15.2
+10V_1,6,True,0.058,1.164118254331015,,20.1
+Video_466_EXP5_FAPS4_40V,5,True,0.182,4.358199999999954,,23.9
+Video_prueba,29,True,0.085,2.093700000000013,,24.6
+20V_3,6,True,0.059,1.641635518376006,,27.8
+40V_1,5,True,0.053,1.670193617174164,,31.5
+Video_268_EXP3_FAPS2_40V,6,True,0.049,1.546850000000006,,31.6
+Video_583_EXP6_CTRL4_40V,6,True,0.072,3.095449999999971,,43.0
+Video_063_CTRL1_5V,6,True,0.024,1.589799999999997,,66.2
+10V_2,0,False,0.084,,no hay meseta en el escaneo de k,
+20V_1,0,False,0.33,,no hay meseta en el escaneo de k,
+20V_2,0,False,0.488,,no hay meseta en el escaneo de k,
+Video_068_hw30,0,False,3.669,,no hay meseta en el escaneo de k,
+Video_304,0,False,0.415,,no hay meseta en el escaneo de k,

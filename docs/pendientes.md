@@ -6,8 +6,6 @@ LEEME de `data/_mediciones_fases/` (índice: `data/_mediciones_fases/LEEME.md`).
 Regla: cuando algo se termina, se borra de acá y se anota en una línea en `ESTADO` (historia).
 
 ## 1. Próximo (no depende del equipo)
-- **17 videos nuevos (otra cámara, peor calidad):** correrlos como carpeta, anotar cuáles se miden y
-  cuáles fallan y por qué.
 - **Visor en vivo mientras se graba** (no es el análisis completo): que el equipo vea si la franja se
   mueve, si hubo un golpe/sacudida o si se olvidaron de conectar el estimulador. Hay una versión de una
   compañera (interfaz avanzada) que mide GROSOR, que es ciego a la traslación (hallazgo 1 de CLAUDE.md):
@@ -15,10 +13,12 @@ Regla: cuando algo se termina, se borra de acá y se anota en una línea en `EST
   interfaz) y proponer cómo conectarle nuestra medida de `center_px` por fotograma (bordes + RANSAC, sin
   umbral automático, sin cinética: en vivo solo la curva y avisos de movimiento/sacudida). Medir si llega
   a 30 fps en la notebook. No urgente.
-- **Requisitos mínimos y recomendaciones de uso, después de los 17 videos** (el equipo dijo que el
-  programa no tiene que ser imbatible): base: 200-300 fps para TTP/RT50, sin sacudidas, referencia fija en
-  la imagen; con respuesta por debajo de X veces el ruido se informa "no medible" (X a fijar con los 17
-  videos). También cámara, aumento, iluminación y protocolo.
+- **Requisitos mínimos de uso: borrador en `docs/requisitos-de-uso.md`** (2026-11-15), cada uno con su
+  evidencia. Falta que Franco decida los 5 puntos del final (umbral "no medible" ~10 × ruido, duración
+  mínima, tope de fotogramas perdidos, basal, gel oscuro) y las respuestas de Zelie.
+- **Zelie:** con la franja ubicada a mano la textura mide (3 de 11 con conteo confiable;
+  `data/_mediciones_fases/zelie_17/LEEME.md` §7). Falta decidir si se arregla la ubicación de la franja en
+  `--metodo textura`; el latido continuo (5 videos) no se resuelve con eso.
 - **Videos de Andrés:** pasos 2 y 4 rehechos el 2026-10-27, ya con la cinética de la respuesta forzada.
   Falta solo mirar en Windows cómo se ve en la ventana (Números y Comparar).
 - **Textura en 583/466/063/268: medido, falta decidir** —

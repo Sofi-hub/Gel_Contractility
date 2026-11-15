@@ -1,8 +1,10 @@
 """
 scripts/contraction_report.py
 ------------------------------
-Detecta las contracciones usando el observable CORRECTO y mide el
-adelgazamiento aunque este por debajo del ruido frame a frame.
+Detecta las contracciones sobre `center_px` (la traslacion de la franja) e
+informa UNA metrica de contractilidad: la amplitud de esa traslacion, en % del
+grosor en reposo y en px. El adelgazamiento se calcula solo como DIAGNOSTICO
+(--verbose); no se informa (CLAUDE.md, hallazgo 1, Fase 3).
 
 POR QUE ESTE SCRIPT EXISTE
 ---------------------------
@@ -17,12 +19,12 @@ sentido, y solo una parte chica de ese movimiento es un cambio de grosor.
     adelgazamiento (grosor)      1.26 px        0.28 px
     cociente adelg./trasl.       18.5 %         19.0 %
 
-El cociente es practicamente el MISMO en los dos videos: la mecanica de la
-contraccion es igual, lo que cambia es la amplitud (Video_063 contrae ~4.6
-veces mas debil). Como el grosor es un observable atenuado ~5x respecto de
-la traslacion, en el video debil el adelgazamiento cae por debajo del ruido
-por frame y el detector no lo ve. La traslacion, en cambio, sigue estando
-44 sigma por encima del ruido.
+(Tabla historica, de cuando habia dos videos. Con mas videos se vio que el
+cociente DEPENDE DEL VIDEO -18 % en Video_prueba, 1-2 % y no significativo en
+268 y 583- y que cambia con y sin CLAHE: no es una constante del montaje.)
+Como el grosor es un observable mucho mas chico que la traslacion, en el video
+debil el adelgazamiento cae por debajo del ruido por frame y el detector no lo
+ve. La traslacion, en cambio, sigue estando 44 sigma por encima del ruido.
 
 Consecuencia practica:
 
@@ -33,11 +35,11 @@ Consecuencia practica:
         thickness_px   k=3..4   -> 7 eventos, 5-11 falsos (=ruido)
                        k>=6     -> 0 eventos
 
-  * MEDIR el adelgazamiento promediando los eventos alineados en el tiempo
-    (event-locked average). Con 5 eventos el ruido del promedio baja
-    sqrt(5) veces y el adelgazamiento de Video_063 pasa de invisible
-    (~1 sigma por frame) a 9.7 sigma. El grosor sigue siendo la variable
-    biomecanicamente interesante; lo que no sirve es usarlo para DETECTAR.
+  * El adelgazamiento se mira promediando los eventos alineados en el tiempo
+    (event-locked average): con 5 eventos el ruido del promedio baja sqrt(5)
+    veces. Es SOLO DIAGNOSTICO (--verbose): su valor cambia con y sin CLAHE
+    (Video_prueba 18 % contra 9 %; 268 y 466 hasta cambian de signo), asi que
+    no se informa. Lo que se informa es la amplitud de la traslacion.
 
 Uso:
     python scripts/contraction_report.py --input data/processed_data/mi_video/serie_temporal_mi_video.xlsx
@@ -101,13 +103,15 @@ def detectar(r: np.ndarray, umbral: float, fps: float, sep_s: float | None = Non
 
     La prominencia reemplaza a la separacion minima `sep_s`, que era un tiempo
     absoluto y fallaba de las dos maneras (medido, ver
-    claude/propuesta-fase-2-2.md):
+    docs/historia/propuesta-fase-2-2.md):
       - fundia eventos reales cercanos: en Video_prueba borraba la contraccion
         de 15.278 s (19.5 MAD) por estar a 0.27 s de otra, aunque la senal
         vuelve al reposo entre las dos (H8);
       - contaba como evento un repunte de ruido en la cola de un evento lento
         (H55): tiene altura, pero prominencia de ruido.
-    `sep_s` queda solo como opcion manual (None = no se usa).
+    La opcion de consola --sep-s se borro el 2026-10-08. El parametro `sep_s`
+    queda solo dentro del codigo y siempre vale None (no se usa); esta para
+    poder reproducir la deteccion vieja en una medicion.
     """
     kw = {"height": umbral, "prominence": umbral}
     if sep_s:
@@ -368,7 +372,13 @@ def imprimir_basal(a: dict) -> None:
     if not a.get("basal_resumen"):
         return
     print()
-    print(f"  BASAL (0 a {a.get('basal_fin_s', 0):.1f} s, antes del estimulo)")
+    # Revision 2026-11-15: no se afirma "antes del estimulo". El programa solo sabe
+    # cuando empezo el estimulo si encontro el tren; si no, son los primeros 10 s.
+    if a.get("basal_definicion") == "hasta la primera estimulada":
+        print(f"  BASAL (0 a {a.get('basal_fin_s', 0):.1f} s: hasta la primera contraccion estimulada)")
+    else:
+        print(f"  BASAL (primeros {a.get('basal_fin_s', 0):.1f} s; el programa no sabe cuando "
+              f"empezo el estimulo)")
     print(f"    {a['basal_resumen']}")
     if a.get("basal_junto_al_borde"):
         print(f"    ({a['basal_junto_al_borde']} pegada(s) al inicio del video: amplitud menos segura)")
@@ -445,8 +455,15 @@ def analizar(df: pd.DataFrame, canal: str, k: float | None, win_s: float,
         else:
             k = sel["k"]
         k_auto = True
+        rango_usado = sel.get("k_rango")
     else:
         k_auto = False
+        # E1 (revision 2026-11-15): con k fijado a mano los eventos salen de ESE k.
+        # El conteo solo esta verificado si ese k cae dentro de alguna zona estable
+        # (mismo conteo y 0 falsos de control); si no, no se puede decir "confiable".
+        rango_usado = next(((k0, k1) for (k0, k1, _n) in sel.get("mesetas", [])
+                            if k0 - 1e-9 <= float(k) <= k1 + 1e-9), None)
+    k_en_meseta = k_auto or rango_usado is not None
 
     picos = detectar(r, k * m, fps, sep_s)
     # Falsos de control en el k usado: el mismo detector sobre la senal
@@ -479,8 +496,9 @@ def analizar(df: pd.DataFrame, canal: str, k: float | None, win_s: float,
         "meseta_motivo": sel["motivo"],
         "meseta_k_rango": (f"{sel['k_rango'][0]:g}-{sel['k_rango'][1]:g}"
                            if sel.get("k_rango") else None),
-        "conteo_reportable": bool(sel["hay_meseta"]) and estable_win,
+        "conteo_reportable": bool(sel["hay_meseta"]) and estable_win and k_en_meseta,
         "_k_rango": sel.get("k_rango"),
+        "_k_rango_usado": rango_usado,
         "_mesetas": sel.get("mesetas", []),
         "_t": t, "_r": r, "_picos": picos, "_falsos": falsos, "_lag": lag,
         "_prom_g": prom_g, "_prom_c": prom_c, "_n_prom": n_ev,
@@ -624,6 +642,10 @@ def analizar(df: pd.DataFrame, canal: str, k: float | None, win_s: float,
     if not res["conteo_reportable"]:
         if not sel["hay_meseta"]:
             res["motivo_no_reportable"] = "no hay meseta en el escaneo de k"
+        elif not k_en_meseta:
+            res["motivo_no_reportable"] = (
+                f"el umbral k = {float(k):g} se fijo a mano y queda fuera de la zona estable "
+                f"({res['mesetas']}): el conteo a ese umbral no esta verificado")
         else:
             res["motivo_no_reportable"] = ("el conteo depende de la ventana del detrend ("
                                            + res["conteo_por_ventana"] + ")")
@@ -692,7 +714,7 @@ def imprimir(nombre: str, a: dict, detallado: bool = False) -> None:
     # --- resultado ---
     print()
     reportable = bool(a.get("conteo_reportable"))
-    kr = a.get("_k_rango")
+    kr = a.get("_k_rango_usado") or a.get("_k_rango")
     if not a["n_eventos"]:
         if reportable:
             print("  RESULTADO: no se detectaron contracciones.")
@@ -702,17 +724,22 @@ def imprimir(nombre: str, a: dict, detallado: bool = False) -> None:
         return
     if reportable:
         print(f"  RESULTADO: {a['n_eventos']} contracciones  (conteo confiable)")
-        print(f"    umbral: {a['k_usado']:.1f} x ruido, dentro de la zona estable "
-              f"k = {kr[0]:.1f}-{kr[1]:.1f}, con 0 falsos de control")
+        print(f"    umbral: {a['k_usado']:.1f} x ruido"
+              + ("" if a.get("k_automatico", True) else " (fijado a mano)")
+              + f", dentro de la zona estable k = {kr[0]:.1f}-{kr[1]:.1f}, con 0 falsos de control")
         otras = a.get("_mesetas", [])[1:]
-        if otras:
+        if otras and a.get("k_automatico", True):
             print("    (hay otra zona estable con " + ", ".join(
                 f"{n} eventos en k = {k0:.1f}-{k1:.1f}" for (k0, k1, n, *_) in otras)
                 + ": se usa la de umbral mas bajo)")
     else:
         print(f"  RESULTADO: NO REPORTABLE -> {a.get('motivo_no_reportable', '')}.")
-        print(f"    Hay {a['n_eventos']} candidatos, pero el control con la senal invertida no "
-              f"permite separarlos del ruido o la vibracion.")
+        if a.get("hay_meseta") and not a.get("k_automatico", True) and a.get("_k_rango_usado") is None:
+            print(f"    Hay {a['n_eventos']} candidatos a ese umbral. Para un conteo verificado, "
+                  f"correr sin --k (lo elige solo dentro de la zona estable).")
+        else:
+            print(f"    Hay {a['n_eventos']} candidatos, pero el control con la senal invertida no "
+                  f"permite separarlos del ruido o la vibracion.")
         print("    Los tiempos de abajo son para revisar el video, NO para informar.")
     print("    momentos (s): " + ", ".join(f"{x:.2f}" for x in a["tiempos_s"]))
     if a["n_eventos"] > 1:
@@ -833,8 +860,8 @@ def imprimir_cinetica(a: dict, detallado: bool = False) -> None:
             lo = 1000 * a[f"{m}_cota_inf_s"]
             ic = a.get(f"{m}_ic95_s")
             ic_txt = ""
-            if ic:
-                i0, i1 = (float(v) for v in ic.split("-"))
+            if ic and cin.partir_ic(ic):
+                i0, i1 = cin.partir_ic(ic)
                 ic_txt = f"; IC 95 % {1000 * i0:.0f}-{1000 * i1:.0f} ms"
             print(f"    {nom}: {1000 * a[f'{m}_s']:.0f} ms  (mediana de "
                   f"{a[f'{m}_n_medibles']} medibles; intervalo [{lo:.0f}, {hi:.0f}] ms{ic_txt})")
@@ -1127,6 +1154,50 @@ def aviso_textura_chica(a: dict) -> str:
             f"(--resolucion-completa). Informarla con cautela.")
 
 
+# Revision 2026-11-15: AVISOS que faltaban (solo texto; ningun numero cambia).
+# Cada umbral se midio antes en 11 (Tecnun) + 9 (Andres) + 17 (Zelie):
+# data/_mediciones_fases/avisos_revision/LEEME.md.
+VIDEO_MUY_CORTO_S = 20.0       # Zelie 008, 010, 012, 016 (10-17 s); el resto >= 28 s
+PULSOS_PARA_TREN = 4           # los que exige rhythm_split para confirmar un tren
+POCOS_EVENTOS = 2              # un conteo "confiable" de 1-2 puede ser un salto o un pico suelto
+FORZADA_VALIDADA_HZ = 0.1      # la respuesta forzada solo se valido a 0.1 Hz
+FORZADA_VALIDADA_TOL = 0.10    # +-10 %, la misma tolerancia que la busqueda del tren
+
+
+def avisos_reporte(a: dict, frecuencia=None, separar: bool = True) -> list[str]:
+    """Textos de los avisos del reporte (lista vacia si no corresponde ninguno).
+    No cambian el resultado: dicen cuando hay que leerlo con cuidado."""
+    out = []
+    dur = float(a.get("duracion_s", np.nan))
+    n = int(a.get("n_eventos") or 0)
+    if np.isfinite(dur) and dur < VIDEO_MUY_CORTO_S:
+        out.append(f"video muy corto ({dur:.1f} s; menos de {VIDEO_MUY_CORTO_S:g} s): entra una "
+                   f"contraccion como mucho y casi no hay reposo para medir el ruido. Un "
+                   f"\"NO REPORTABLE\" aca no quiere decir que no haya contracciones.")
+    elif frecuencia and np.isfinite(dur):
+        f_min = min(float(x) for x in frecuencia)
+        hace_falta = BASAL_MAX_S + PULSOS_PARA_TREN / f_min
+        if dur < hace_falta:
+            out.append(f"video corto para confirmar el tren del estimulador: dura {dur:.1f} s y "
+                       f"hacen falta ~{hace_falta:.0f} s ({BASAL_MAX_S:g} s basales + "
+                       f"{PULSOS_PARA_TREN} pulsos a {f_min:g} Hz).")
+    if a.get("conteo_reportable") and 1 <= n <= POCOS_EVENTOS:
+        out.append(f"muy pocos eventos ({n}): un conteo de 1-2 puede ser un salto, una sacudida o "
+                   f"un pico suelto y no una contraccion (sobre todo si el gel late sin parar: "
+                   f"esos latidos cuentan como ruido). Mirar la figura 09 antes de informarlo.")
+    # solo con conteo reportable: si no lo es, la amplitud no se informa y la pregunta
+    # "respondio al estimulo?" la contesta la respuesta forzada (Andres 40V_2).
+    if a.get("conteo_reportable") and frecuencia and separar and 1 <= n < PULSOS_PARA_TREN:
+        out.append(f"se dio la frecuencia de estimulo pero hay {n} evento(s), menos de "
+                   f"{PULSOS_PARA_TREN}: no se pudo buscar el tren del estimulador. La amplitud "
+                   f"es la de TODOS los eventos, sin separar estimuladas de espontaneas.")
+    if "forzada_p" in a and not forzada_validada(a):
+        out.append(f"respuesta forzada NO VALIDADA a esta frecuencia (periodo "
+                   f"{a['forzada_periodo_s']:.2f} s): solo se valido a {FORZADA_VALIDADA_HZ:g} Hz. "
+                   f"A 1 Hz da \"no hay respuesta\" con latidos claros; no usar su veredicto.")
+    return out
+
+
 def _forzada(df: pd.DataFrame, r: dict, frecuencia: float) -> dict:
     """RESPUESTA FORZADA (src/forzada.py, 2026-10-19): solo con --frecuencia-estimulo
     y conteo NO REPORTABLE. No cambia ningun otro numero."""
@@ -1158,7 +1229,18 @@ def _txt_forzada_cinetica(r: dict, m: str) -> str:
             f"a 30 fps hacen falta >= 5 fotogramas)")
 
 
+def forzada_validada(r: dict) -> bool:
+    """La respuesta forzada solo esta validada a 0.1 Hz (10 videos, todos a 0.1 Hz).
+    A 1 Hz dice "no hay respuesta" con latidos de 73 x ruido (Zelie 009)."""
+    T = float(r.get("forzada_periodo_s", np.nan))
+    return bool(np.isfinite(T) and abs((1.0 / T) / FORZADA_VALIDADA_HZ - 1.0) <= FORZADA_VALIDADA_TOL)
+
+
 def imprimir_forzada(r: dict) -> None:
+    if r.get("forzada_evaluada") is False:
+        print()
+        print("  RESPUESTA FORZADA: no se pudo evaluar -> " + r.get("forzada_motivo", "") + ".")
+        return
     if "forzada_p" not in r:
         return
     print()
@@ -1179,14 +1261,18 @@ def imprimir_forzada(r: dict) -> None:
             print(f"      {_txt_forzada_cinetica(r, 'ttp')} | {_txt_forzada_cinetica(r, 'rt50')}"
                   f"   (sobre {r['forzada_cinetica_n_pulsos']} pulsos que responden)")
         print("    (no cuenta contracciones ni ve espontaneas; el conteo sigue NO REPORTABLE)")
-    else:
+    elif forzada_validada(r):
         print("    no hay respuesta al estimulo distinguible de los controles.")
+    else:
+        print("    no se distingue una respuesta de los controles, pero la prueba NO esta "
+              "validada a esta frecuencia: no vale como \"no hay respuesta\".")
 
 
 def parse_args():
     p = argparse.ArgumentParser(
-        description="Detecta contracciones sobre center_px y mide el adelgazamiento "
-                    "por promedio de eventos alineados.",
+        description="Detecta contracciones sobre center_px (traslacion de la franja) e "
+                    "informa su amplitud en %% del grosor en reposo y en px, con ritmo, "
+                    "cinetica y basal. El adelgazamiento es solo diagnostico (--verbose).",
         formatter_class=argparse.ArgumentDefaultsHelpFormatter)
     p.add_argument("--input", required=True)
     p.add_argument("--compare", default=None,
@@ -1194,7 +1280,8 @@ def parse_args():
     p.add_argument("--k", default="auto",
                    help="Umbral en multiplos del ruido. 'auto' (default) lo elige "
                         "dentro de la meseta del escaneo de estabilidad, que es la "
-                        "regla del protocolo. Un numero lo fija a mano.")
+                        "regla del protocolo. Un numero lo fija a mano: si queda fuera "
+                        "de la zona estable, el conteo sale NO REPORTABLE.")
     p.add_argument("--win-s", default="auto",
                    help="Ventana (s) de la mediana movil que quita la deriva. 'auto' (default): "
                         "al menos 3 veces la duracion del evento mas largo, minimo 2 s. Un numero "
@@ -1257,6 +1344,12 @@ def main():
         if a.frecuencia_estimulo and not r.get("conteo_reportable"):
             r.update(_forzada(df, r, a.frecuencia_estimulo[0]))
             imprimir_forzada(r)
+        avisos = avisos_reporte(r, a.frecuencia_estimulo, separar=not a.sin_separar)
+        r["avisos"] = " | ".join(avisos) or None      # tambien a la hoja resumen
+        if avisos:
+            print()
+            for av in avisos:
+                print(f"  AVISO: {av}")
         resultados.append((nombre, r))
 
     if a.frecuencia_estimulo:

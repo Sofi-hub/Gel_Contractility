@@ -8,10 +8,14 @@ instantes, amplitudes, tren y cinética). La usan:
   tests/generar_referencia.py    congela las huellas en referencia_regresion.json
   tests/test_regresion.py        compara lo actual contra lo congelado
 
-Sobre las frecuencias: en los seis videos de la carpeta OK, 0.1 Hz NO está
-confirmado por el equipo (el nombre del archivo no lo dice; lo midió el propio
-pipeline en búsqueda libre). Se mantiene para que la regresión siga siendo la
-misma. En videos nuevos no se pasa frecuencia salvo que el equipo la confirme.
+Sobre las frecuencias (al día 2026-11-15): 0.1 Hz está CONFIRMADO por el equipo
+(reunión 2026-10-15, docs/preguntas-reunion-equipo.md) para todos los videos con
+voltaje en el nombre: los cinco de OK que acá llevan [0.1] (Video_prueba, 063, 268,
+466, 583) y 476. El sexto de OK, 491 (36 Hz), va sin frecuencia.
+613 ("40V") y 068 ("5V") TAMBIÉN se estimularon a 0.1 Hz, pero acá siguen sin
+frecuencia A PROPÓSITO, para que la regresión no se mueva (B7 midió que la búsqueda
+dirigida no encuentra respuesta en ninguno de los dos). En videos nuevos se pasa
+la frecuencia solo si el equipo la informa.
 """
 from __future__ import annotations
 

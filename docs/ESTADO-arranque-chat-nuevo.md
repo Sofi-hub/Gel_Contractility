@@ -1,6 +1,6 @@
 # Estado y arranque de un chat nuevo
 
-Actualizado 2026-10-26. Corto a propósito: lo que falta está en `docs/pendientes.md`; la versión larga
+Actualizado 2026-11-15. Corto a propósito: lo que falta está en `docs/pendientes.md`; la versión larga
 anterior, en `docs/historia/estado-hasta-2026-10-26.md`.
 
 ## Prompt para pegar en el chat nuevo
@@ -65,6 +65,20 @@ Videos de Andrés (textura, `data/_mediciones_fases/textura/LEEME.md`): 4 de 9 r
 
 ## Historia (una línea por paso; detalle en `docs/historia/` y en los LEEME de mediciones)
 
+- **2026-11-15:** revisión general, pasos 1–3 (`docs/revision-general-2026-11.md`): avisos que faltaban
+  (video corto, gel más oscuro que el fondo, orientación dudosa sin afirmar "VERTICAL", muy pocos eventos,
+  frecuencia con < 4 eventos, respuesta forzada no validada fuera de 0.1 Hz, "basal" sin "antes del
+  estímulo"), con umbrales medidos en 11 + 9 + 17 videos (`avisos_revision/LEEME.md`); E1 (`--k` a mano
+  fuera de la meseta = NO REPORTABLE), E2 (video < 8 s ya no hace caer el reporte), E3 (IC con extremo
+  negativo); textos al día (C1–C10, C12, C13). Ningún número cambió; `tests/test_revision.py`.
+- **2026-11-15:** revisión general del proyecto, solo lectura (`docs/revision-general-2026-11.md`): 12
+  errores probables, reglas de pocos videos, contradicciones y 10 pasos a seguir.
+- **2026-11-15:** borrador de requisitos mínimos de uso (`docs/requisitos-de-uso.md`), con la evidencia de
+  cada uno (`requisitos_uso/`).
+- **2026-11-15:** medición: respuesta forzada a 1 Hz en los videos de Zelie que laten sin parar → como
+  está no sirve a 1 Hz (`zelie_17/LEEME.md` §8). Sin implementar.
+- **2026-11-15:** medición: textura con la franja fijada a mano en 11 videos de Zelie → mide; 3 de 11
+  con conteo confiable (`zelie_17/LEEME.md` §7). Sin implementar. Preguntas para Zelie anotadas.
 - **2026-11-11:** 17 videos nuevos y requisitos de uso a pendientes; al equipo solo preguntas de biología.
 - **2026-11-11:** IC 95 % de la amplitud de la respuesta forzada (`forzada_amplitud_ic95_px/_pct`, mismo
   bootstrap que los estimulados; aprobado): consola, informe, Números y Comparar. Andrés rehecho (pasos 2

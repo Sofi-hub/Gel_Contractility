@@ -82,7 +82,7 @@ import pandas as pd
 
 from src.estadistica import mad
 
-# Fase 3 (grupo 1): constantes del ritmo. Ver claude/propuesta-fase-3-ritmo-cinetica.md
+# Fase 3 (grupo 1): constantes del ritmo. Ver docs/historia/propuesta-fase-3-ritmo-cinetica.md
 TOL_BUSQUEDA_FRAMES = 2      # tolerancia de la busqueda: 2 fotogramas (antes 3)
 TOL_MULTIPLO = 0.03          # cuanto puede apartarse T2/(2*T1) de 1 para ser "multiplo"
 AMP_COMPATIBLE = (0.5, 2.0)  # amplitud compatible con el tren: 0.5-2x la mediana

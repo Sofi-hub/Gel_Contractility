@@ -71,6 +71,85 @@ def _falla_ventana(df):
     return lim, mal
 
 
+def brillo_franja_y_fondo(img, y_top: float, y_bot: float, x0: int, x1: int) -> dict:
+    """Revision 2026-11-15 (solo para un AVISO; no cambia ningun numero): brillo
+    mediano (gris) de la franja medida y de las dos bandas pegadas a ella.
+
+    Franja = filas entre y_top e y_bot, columnas x0:x1, sacando 15 % del grosor por
+    lado. Bandas = medio grosor hacia afuera, empezando a 15 % del borde. Una banda
+    que no entra en la imagen (menos de 5 filas) queda en None.
+    Medido en 11 + 9 + 17 videos: data/_mediciones_fases/avisos_revision/LEEME.md."""
+    import numpy as np
+    out = {"dentro": None, "fuera_arriba": None, "fuera_abajo": None, "contraste": None,
+           "p25_imagen": round(float(np.percentile(img, 25)), 1)}
+    if not (np.isfinite(y_top) and np.isfinite(y_bot)) or y_bot - y_top < 10:
+        return out
+    h = img.shape[0]
+    g = y_bot - y_top
+    x0, x1 = max(0, int(x0)), min(img.shape[1], int(x1))
+
+    def med(a, b):
+        a, b = int(round(max(0, a))), int(round(min(h, b)))
+        return round(float(np.median(img[a:b, x0:x1])), 1) if b - a >= 5 and x1 > x0 else None
+
+    out["dentro"] = med(y_top + 0.15 * g, y_bot - 0.15 * g)
+    out["fuera_arriba"] = med(y_top - 0.65 * g, y_top - 0.15 * g)
+    out["fuera_abajo"] = med(y_bot + 0.15 * g, y_bot + 0.65 * g)
+    fuera = [v for v in (out["fuera_arriba"], out["fuera_abajo"]) if v is not None]
+    if out["dentro"] and fuera:
+        out["contraste"] = round((out["dentro"] - max(fuera)) / out["dentro"], 3)
+    return out
+
+
+# Umbrales del aviso de "gel mas oscuro que el fondo", medidos en 11 + 9 + 17 videos
+# (data/_mediciones_fases/avisos_revision/LEEME.md), sobre el primer fotograma:
+#   percentil 25 del brillo de TODA la imagen: validados 1-78; Zelie 139-149.
+#     Con gel claro sobre fondo oscuro, al menos un cuarto de la imagen es oscuro.
+#     No depende de la zona elegida ni de como se giro el video.
+#   contraste de la franja medida, (dentro - fuera) / dentro: validados 0.54-0.99;
+#     Zelie 0.09-0.13 (la zona que elige ahi no es el gel).
+FONDO_CLARO_P25 = 110.0
+CONTRASTE_FRANJA_MIN = 0.30
+
+
+def aviso_gel_oscuro(b: dict) -> str:
+    """Texto del aviso (vacio si no corresponde). Solo avisa: no cambia ningun numero."""
+    p25, c = b.get("p25_imagen"), b.get("contraste")
+    fondo_claro = p25 is not None and p25 >= FONDO_CLARO_P25
+    poco = c is not None and c < CONTRASTE_FRANJA_MIN
+    if not (fondo_claro or poco):
+        return ""
+    por = []
+    if fondo_claro:
+        por.append(f"tres cuartos de la imagen son claros (percentil 25 del brillo: {p25:.0f}; "
+                   f"en los videos validados 1-78)")
+    if poco:
+        por.append(f"la franja medida casi no se distingue de lo que la rodea (brillo "
+                   f"{b['dentro']:.0f} adentro, {max(v for v in (b['fuera_arriba'], b['fuera_abajo']) if v is not None):.0f} "
+                   f"afuera; contraste {c:.2f}, validados 0.54 o mas)")
+    return ("el gel parece MAS OSCURO que el fondo: " + " y ".join(por) + ". El programa busca "
+            "un gel CLARO sobre fondo OSCURO: asi no lo encuentra, y los numeros de esta corrida "
+            "pueden no ser del gel. Mirar la figura 00 antes de usarlos.")
+
+
+def _primer_fotograma(video, rotacion):
+    from src import io_utils
+    try:
+        return next(io_utils.frame_generator(video, end_frame=1, rotacion=rotacion or 0))[1]
+    except (StopIteration, IOError):
+        return None
+
+
+def _resumen_brillo(summary: dict, b: dict) -> None:
+    """Los datos del aviso de gel oscuro, a la hoja resumen de la serie."""
+    summary["brillo de la franja (gris)"] = b.get("dentro")
+    summary["brillo fuera de la franja, arriba (gris)"] = b.get("fuera_arriba")
+    summary["brillo fuera de la franja, abajo (gris)"] = b.get("fuera_abajo")
+    summary["contraste de la franja"] = b.get("contraste")
+    summary["brillo de la imagen, percentil 25 (gris)"] = b.get("p25_imagen")
+    summary["aviso gel oscuro"] = aviso_gel_oscuro(b) or None
+
+
 def parse_args():
     p = argparse.ArgumentParser(
         description="Pipeline de contractilidad de geles 3D (bordes subpíxel + RANSAC)",
@@ -93,9 +172,9 @@ def parse_args():
                    help="Carpeta de salida. Por defecto: data/processed_data/<nombre_video>/")
     p.add_argument("--procesos", type=int, default=min(2, os.cpu_count() or 1),
                    help="Cuantos fotogramas se procesan a la vez (nucleos del procesador). "
-                        "Por defecto 2: medido en una notebook de 4 nucleos (Video_prueba), "
-                        "1 -> 108 s, 2 -> 102 s, 4 -> 102 s, 7 -> 127 s; lo que tarda es "
-                        "leer el video, que va en serie. 1 = en serie. El resultado es "
+                        "Por defecto 2: en una notebook de 4 nucleos mas procesos no ganan "
+                        "nada y 7 es mas lento (lo que tarda es leer el video, que va en serie; "
+                        "~50 s por video). 1 = en serie. El resultado es "
                         "identico con cualquier valor; solo cambia la velocidad.")
     p.add_argument("--rotar", default="auto", choices=["auto", "0", "90", "270"],
                    help="Girar cada fotograma (grados, horario) para que el gel quede "
@@ -120,7 +199,8 @@ def parse_args():
                    help="Semi-ancho (px) de la ventana de busqueda del borde. Por defecto es "
                         "AUTOMATICO: +-15 px y, si el borde se sale de la ventana (mas del "
                         f"{100*UMBRAL_LIMITE:.0f}%% de los fotogramas con bordes en el limite, o mas "
-                        "del 1%% sin borde), se reprocesa solo con +-30. Pasar un numero lo fija.")
+                        "del 1%% sin borde o dudosos), se reprocesa solo con +-30 (y se queda con "
+                        "+-30 sin comparar). Pasar un numero lo fija.")
     g.add_argument("--min-gradient", type=float, default=5.0,
                    help="Gradiente minimo para aceptar un borde. Se mide sobre la imagen ya "
                         "pasada por CLAHE, asi que su valor cambia si usas --no-clahe.")
@@ -194,12 +274,9 @@ def main_textura(args):
         rot_modo = "automatica"
     else:
         rot, dudosa, rot_modo = int(args.rotar), False, "manual"
-    if rot:
-        print(f"  El gel está VERTICAL en el video: cada fotograma se gira {rot}° "
-              f"(cociente de orientación {cociente:.2f}; < 1 = vertical).")
-    if dudosa:
-        print(f"  AVISO: no está claro si el gel está horizontal o vertical (cociente "
-              f"{cociente:.2f}). Revisar 00_franja_textura; se puede fijar con --rotar 0 o 90.")
+    for linea in io_utils.texto_orientacion(rot, cociente, dudosa, rot_modo == "automatica",
+                                            "00_franja_textura"):
+        print(linea)
     m = textura.medir(args.video, rot, resolucion_completa=args.resolucion_completa)
     n = len(m["dy"])
     meta = io_utils.get_video_metadata(args.video)
@@ -235,6 +312,7 @@ def main_textura(args):
         "rotacion (grados)": rot,
         "rotacion eleccion": rot_modo,
         "cociente de orientacion": round(cociente, 3),
+        "orientacion dudosa": bool(dudosa),
         "textura franja y (px)": f"{m['y0']}-{m['y1']}",
         "textura zona comparada y (px)": f"{m['zona_y'][0]}-{m['zona_y'][1]}",
         "textura columnas x (px)": f"{m['x0']}-{m['x1']}",
@@ -254,6 +332,12 @@ def main_textura(args):
               f"({100*dt_ident:.0f}%): es probable que el archivo no traiga los tiempos reales "
               f"de la camara. Si se perdieron fotogramas, no se puede saber y el eje de "
               f"tiempo los ignora. Conviene pedir el video original.")
+    # revision 2026-11-15: aviso de gel mas oscuro que el fondo (sobre la referencia)
+    gs, cs = m["grosor_px"] * m["escala"], (m["y0"] + m["y1"]) / 2.0
+    brillo = brillo_franja_y_fondo(m["ref"], cs - gs / 2, cs + gs / 2, m["x0"], m["x1"])
+    _resumen_brillo(summary, brillo)
+    if summary["aviso gel oscuro"]:
+        print(f"  AVISO: {summary['aviso gel oscuro']}")
     if m["escala"] < 1:
         print(f"  video grande: se mide achicado x{m['escala']:.2f} (mucho mas rapido); "
               f"todo se informa en pixeles del video original.")
@@ -316,13 +400,14 @@ def main():
     if args.half_window is None and (lim > UMBRAL_LIMITE or mal > UMBRAL_SIN_BORDE):
         print(f"  nota: el borde se sale de la ventana de +-{HW_NORMAL} px "
               f"({100*lim:.0f}% de los fotogramas con bordes en el limite, {100*mal:.0f}% sin "
-              f"borde): el gel se mueve mucho. Se vuelve a procesar con +-{HW_AMPLIA} px.")
+              f"borde o dudosos). Lo mas comun es que el gel se mueva mucho; tambien pasa si "
+              f"no hay un borde nitido. Se vuelve a procesar con +-{HW_AMPLIA} px.")
         lim15, mal15 = lim, mal
         config.half_window = HW_AMPLIA
         df = process_video(args.video, config, verbose=False, n_procesos=args.procesos)
         lim, mal = _falla_ventana(df)
         hw_motivo = (f"automatica: +-15 fallo ({100*lim15:.1f}% en el limite, "
-                     f"{100*mal15:.1f}% sin borde)")
+                     f"{100*mal15:.1f}% sin borde o dudosos)")
     roi = df.attrs.get("roi", {})
 
     n_rejected = int((df["frame_quality"] == "REJECTED").sum())
@@ -366,6 +451,7 @@ def main():
         "rotacion (grados)": df.attrs.get("rotacion", 0),
         "rotacion eleccion": df.attrs.get("rotacion_modo"),
         "cociente de orientacion": round(float(df.attrs.get("cociente_orientacion", float("nan"))), 3),
+        "orientacion dudosa": bool(df.attrs.get("orientacion_dudosa", False)),
         "half_window": config.half_window,
         "half_window eleccion": hw_motivo,
         "fotogramas con bordes en el limite (%)": round(100 * lim, 2),
@@ -415,7 +501,16 @@ def main():
     summary["nitidez del borde en la zona (mediana)"] = (
         round(riesgo["nitidez_roi_mediana"], 1) if riesgo["nitidez_roi_mediana"] is not None else None)
 
+    # revision 2026-11-15: gel mas oscuro que el fondo (primer fotograma; solo aviso)
+    f0 = _primer_fotograma(args.video, df.attrs.get("rotacion", 0))
+    if f0 is not None:
+        _resumen_brillo(summary, brillo_franja_y_fondo(
+            f0, float(df["y_top_px"].median()), float(df["y_bottom_px"].median()),
+            roi.get("x_start") or 0, roi.get("x_end") or f0.shape[1]))
+
     # ---------------- avisos (solo cuando hay que hacer algo) ----------------
+    if summary.get("aviso gel oscuro"):
+        print(f"  AVISO: {summary['aviso gel oscuro']}")
     if dt_ident == dt_ident and dt_ident >= UMBRAL_DT_IDENTICOS:
         print(f"  AVISO: los intervalos entre fotogramas son todos iguales "
               f"({100*dt_ident:.0f}%): es probable que el archivo no traiga los tiempos reales "
@@ -490,7 +585,7 @@ def main():
 
     # --- Diagnostico del ajuste (Fase 4, H24): sin umbral, solo en detalle ---
     # outlier_frac ya NO es criterio de aceptacion (el umbral de descarte se
-    # adapta a cada fotograma). Queda en `resumen`. Ver claude/propuesta-fase-4.md.
+    # adapta a cada fotograma). Queda en `resumen`. Ver docs/historia/propuesta-fase-4.md.
     if args.verbose:
         frac = float(df["outlier_frac"].mean())
         resid = float(df[["residual_top_px", "residual_bottom_px"]].mean().mean())

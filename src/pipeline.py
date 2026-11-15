@@ -76,9 +76,10 @@ class PipelineConfig:
     roi_max_variacion_pct: float = 6.0
 
     # --- base de tiempo ---
-    # El fps que declara el archivo de video es poco confiable: medido
-    # contra el estimulador da 300.0 fotogramas por periodo en 4 videos
-    # independientes, o sea fps real = 30.000. Este override lo fuerza.
+    # Solo con base_tiempo = "frames": fuerza el fps en vez de leerlo del archivo.
+    # El fps declarado es un promedio y baja si faltan fotogramas (CLAUDE.md,
+    # hallazgo 3). Con la base "pts" (el default) no hace falta: el eje sale de
+    # los timestamps.
     fps_override: float | None = None
     # "frames": time = frame / fps (supone que no falta ningun frame).
     # "pts": usa el timestamp de cada frame que trae el contenedor. Es lo
@@ -91,7 +92,7 @@ class PipelineConfig:
     rotacion: int | None = None
 
     # --- calibración y preproceso ---
-    px_to_mm: float = 1.0        # mm por píxel. Calibrar con retícula.
+    px_to_mm: float = 1.0        # queda en 1.0 a propósito: NO se calibra a mm (CLAUDE.md)
     use_clahe: bool = True
 
     # --- suavizado temporal final ---
@@ -318,12 +319,10 @@ def process_video(
     config.rotacion = rot          # la usan los fotogramas (y los procesos en paralelo)
     config._rotacion_modo = rot_modo
     max_proj = io_utils.rotar(max_proj, rot)
-    if verbose and rot:
-        print(f"  El gel está VERTICAL en el video: cada fotograma se gira {rot}° "
-              f"(cociente de orientación {cociente_or:.2f}; < 1 = vertical).")
-    if verbose and dudosa:
-        print(f"  AVISO: no está claro si el gel está horizontal o vertical (cociente "
-              f"{cociente_or:.2f}). Revisar 00_roi_profile; se puede fijar con --rotar 0 o 90.")
+    if verbose:   # revisión 2026-11-15: con la orientación dudosa no se afirma "VERTICAL"
+        for linea in io_utils.texto_orientacion(rot, cociente_or, dudosa,
+                                                rot_modo == "automatica", "00_roi_profile"):
+            print(linea)
     n_pts = len(pts)
     dur_pts = float(pts[-1] - pts[0]) if n_pts > 1 else float("nan")
 
@@ -415,7 +414,7 @@ def process_video(
     # de forma ESTABLE. Para cada columna, la mediana en el tiempo de su
     # residuo; despues, el RMS sobre columnas. Es comparable entre ROIs (no
     # depende del umbral adaptativo, a diferencia de outlier_frac). Se
-    # registra como diagnostico, sin umbral. Ver claude/propuesta-fase-4.md.
+    # registra como diagnostico, sin umbral. Ver docs/historia/propuesta-fase-4.md.
     for b, nom in (("top", "sup"), ("bot", "inf")):
         m = np.vstack(rcol[b]) if rcol[b] else np.full((1, len(x_positions)), np.nan)
         with np.errstate(all="ignore"):

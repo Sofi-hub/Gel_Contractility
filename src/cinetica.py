@@ -22,7 +22,7 @@ linea de base es la mediana movil que quita la deriva).
           caer a la MITAD DE LA AMPLITUD, como lo define el paper (eLife). No es
           "la mitad de la duracion de la relajacion", que es lo que calculaba
           `Half_Relax_Time` en Contraction_Analysis.mlx (ver
-          claude/metricas-cinetica-TTP-RT50.md, error a).
+          docs/metricas-cinetica-TTP-RT50.md, error a).
   offset  primer cruce del 10 % de A despues del pico.
   amplitud_relativa_pct  100 * A / grosor en reposo. El grosor en reposo es
           la mediana movil del grosor crudo en el fotograma del pico. NO se
@@ -81,6 +81,8 @@ amplitud relativa en %.
 """
 
 from __future__ import annotations
+
+import re
 
 import numpy as np
 import pandas as pd
@@ -268,6 +270,19 @@ def ic95_mediana(x, n_boot: int = N_BOOTSTRAP, semilla: int = 0) -> str | None:
     med = np.median(rng.choice(x, size=(n_boot, len(x)), replace=True), axis=1)
     lo, hi = np.percentile(med, [2.5, 97.5])
     return f"{lo:.4g}-{hi:.4g}"
+
+
+_NUM_IC = r"[+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?"
+_RE_IC = re.compile(rf"^\s*({_NUM_IC})-({_NUM_IC})\s*$")
+
+
+def partir_ic(txt) -> tuple[float, float] | None:
+    """Los dos extremos de un intervalo guardado como texto "lo-hi" (el formato de
+    `ic95_mediana`, que ya esta en los Excel). E3 (revision 2026-11-15): partirlo
+    con split("-") se caia si un extremo era negativo ("-0.12-0.5") o muy chico
+    ("5e-05-0.3"). None si no es un intervalo."""
+    m = _RE_IC.match(str(txt)) if txt is not None else None
+    return (float(m.group(1)), float(m.group(2))) if m else None
 
 
 def resumir(ev: pd.DataFrame, conteo_reportable: bool,

@@ -501,7 +501,7 @@ def auto_detect_roi(
     # habia medido, y rechazaba la cintura real de Video_466 (150 px), que por
     # eso necesitaba ROI manual.
     #
-    # Lo que se midio (claude/propuesta-fase-3-resto.md):
+    # Lo que se midio (docs/historia/propuesta-fase-3-resto.md):
     #   * Separacion: la correlacion del error de borde entre dos columnas cae
     #     debajo de 0.2 a los 2-3 px en los seis videos. => columnas separadas
     #     al menos `min_column_spacing_px` = 3 px.

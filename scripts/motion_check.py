@@ -85,7 +85,7 @@ def _subpixel_shift(ref: np.ndarray, cur: np.ndarray, max_lag: int = 20,
     0.10 px para 1 px (0.18x en los eventos de Video_prueba). Con Pearson por
     lag da 0.997 px para 1 px, y en los eventos reales coincide con
     center_px (cociente 0.96 en Video_prueba, 0.99 en 063, 0.88 en 466).
-    Ver claude/propuesta-fase-4.md.
+    Ver docs/historia/propuesta-fase-4.md.
     """
     ref = np.asarray(ref, float)
     cur = np.asarray(cur, float)

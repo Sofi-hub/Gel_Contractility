@@ -1,6 +1,6 @@
 # Índice de mediciones
 
-Una línea por carpeta (2026-10-26). Cada carpeta tiene su LEEME o `resumen_*.md` con el script, la tabla y la
+Una línea por carpeta (al día 2026-11-15). Cada carpeta tiene su LEEME o `resumen_*.md` con el script, la tabla y la
 conclusión. **Al agregar una medición nueva, sumar una línea acá.** Ninguna de estas carpetas es parte del
 análisis: son scripts y tablas para decidir.
 
@@ -46,6 +46,7 @@ análisis: son scripts y tablas para decidir.
 | `trenes_frecuencia/` | 2026-10-30 | dónde caen los trenes de 1 s en 304/341/491 → 491: los dos trenes de 36 Hz en 12.5 y 33.5 s (= sus 2 eventos); 341: 5 Hz débil en 11.5 s, quieto ~14–32 s, sin 10 Hz; 304: sin candidato claro |
 | `ic_forzada/` | 2026-11-11 | IC 95 % de la amplitud forzada (implementado 2026-11-11) → bootstrap de la mediana de los 6 pulsos, como en los estimulados: ancho 18–38 % (estimulados 5–18 %, 34 % en 40V_3) |
 | `zelie_17/` | 2026-11-11 | 17 videos de Zelie → **0 medibles**: gel OSCURO sobre fondo claro y borde ~13× más suave; la orientación automática los gira por error (`--rotar 0`). Hay contracciones (centroide aparte) en ~10; requisitos mínimos de uso |
+| `avisos_revision/` | 2026-11-15 | umbrales de los avisos de la revisión general, en 11 + 9 + 17 videos → orientación dudosa 0.4–2 y gel oscuro (percentil 25 ≥ 110 o contraste < 0.30): saltan en los 17 de Zelie y en ninguno de los 20 validados; video muy corto < 20 s: 4 de Zelie; "pocos eventos" (1–2): 491 y 4 de Zelie por textura |
 | `requisitos_uso/` | 2026-11-15 | respuesta / ruido en los 20 videos procesados → por debajo de ~10 no se cuenta; desde 15, sí (si no hay sacudidas). Para `docs/requisitos-de-uso.md` |
 
 Nota: `b2_sensibilidad/`, `h30_ransac/` y `verificacion_limpieza_11/` tienen el mismo LEEME (uno solo que

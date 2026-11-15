@@ -33,6 +33,7 @@ sys.path.insert(0, str(RAIZ / "scripts"))
 import procesar_carpeta as pc                  # noqa: E402
 from src.excel import read_excel as leer_excel  # noqa: E402
 from src.output_paths import buscar_serie      # noqa: E402
+from src.cinetica import partir_ic             # noqa: E402
 
 FIGURAS = [  # (prefijo, título, explicación)
     ("09_contracciones", "Contracciones detectadas",
@@ -65,9 +66,9 @@ def _f(x, fmt=".2f", vacio="—"):
 
 def _rango(txt: str, fmt: str = ".2f") -> str:
     try:
-        a, b = (float(v) for v in str(txt).split("-"))
+        a, b = partir_ic(txt)
         return f"{a:{fmt}}–{b:{fmt}}"
-    except ValueError:
+    except (TypeError, ValueError):
         return html.escape(str(txt))
 
 
@@ -197,8 +198,8 @@ def cinetica_txt(res: dict, m: str) -> str:
     if bool(res.get(f"{m}_reportable")):
         ic = res.get(f"{m}_ic95_s")
         ic_t = ""
-        if isinstance(ic, str) and "-" in ic:
-            a, b = (float(v) for v in ic.split("-"))
+        if isinstance(ic, str) and partir_ic(ic):
+            a, b = partir_ic(ic)
             ic_t = f" (IC 95 %: {1000 * a:.0f}–{1000 * b:.0f} ms)"
         return f"{1000 * float(res[f'{m}_s']):.0f} ms{ic_t}"
     return (f"menos de {1000 * float(res[f'{m}_cota_sup_s']):.0f} ms "

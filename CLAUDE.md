@@ -43,6 +43,15 @@ automatizada, reproducible y **verificable**, a partir de video de microscopía.
    en cualquier otro momento? Señal plegada al período contra 40 períodos de control
    (p ≤ 0.05) y amplitud mediana por pulso contra instantes sin pulso. **No es un
    conteo** y no cambia el veredicto. Validación: `data/_mediciones_fases/respuesta_forzada/`.
+   Dos límites (revisión 2026-11-15): quita la deriva con **2 s fijos** (excepción a "la ventana
+   del detrend no es fija") y **solo está validada a 0.1 Hz**: a 1 Hz dice "no hay respuesta" con
+   latidos claros (Zelie 009), y por eso fuera de 0.1 Hz ± 10 % avisa "no validada".
+10. **Avisos de la revisión 2026-11-15 (solo texto; ningún número cambia).** `main.py`: orientación
+   dudosa (cociente 0.4–2) sin afirmar "VERTICAL"; gel más oscuro que el fondo. Reporte: video muy
+   corto (< 20 s) o corto para el tren; "muy pocos eventos" con conteo de 1–2; frecuencia dada con
+   < 4 eventos; respuesta forzada no validada; "basal" sin afirmar "antes del estímulo". Con `--k` a
+   mano fuera de la meseta el conteo sale NO REPORTABLE. Umbrales medidos en 11 + 9 + 17 videos:
+   `data/_mediciones_fases/avisos_revision/LEEME.md`.
 
 ## Los cinco hallazgos que definen el método — NO revertirlos
 
@@ -280,6 +289,7 @@ explícitamente dónde conviene hacerla.**
     tests/test_basal.py             resumen de la basal (C8): conteo, frecuencia y actividad en 5 videos
     tests/test_textura.py           --metodo textura: corrimiento conocido (sintetico), main.py, reporte y comandos
     tests/test_forzada.py           respuesta forzada: pulsos de 3 y 5 x ruido se ven; ruido y sacudidas no
+    tests/test_revision.py          revisión 2026-11: --k a mano fuera de la meseta, video < 8 s, IC negativo, avisos
     docs/                           documentación vigente; docs/historia/ = propuestas y diagnósticos de fases cerradas
     docs/pendientes.md              la lista ÚNICA de lo que falta
 
@@ -306,17 +316,21 @@ en vez de avisar y seguir emitiendo números. `--verbose` (en los tres scripts)
 imprime el detalle técnico; sin él la consola muestra solo resultados y AVISOS
 cuando hay que actuar, y todo queda igual en los Excel. La ventana de búsqueda del
 borde es automática (B1, 2026-10-10): ±15 px y, si el borde se sale (más del 20 %
-de los fotogramas con bordes en el límite de la ventana, o más del 1 % sin borde),
-`main.py` reprocesa solo con ±30 y lo dice. `--half-window N` la fija a mano. Qué significa cada línea de
+de los fotogramas con bordes en el límite de la ventana, o más del 1 % sin borde **o
+dudosos**), `main.py` reprocesa solo con ±30 y lo dice (y se queda con ±30 sin comparar:
+E4 de `docs/revision-general-2026-11.md`, pendiente). `--half-window N` la fija a mano. Qué significa cada línea de
 la consola: `docs/guia-salida-consola.md`.
 
 Los resultados vigentes están en `data/processed_data/<carpeta>/`,
 regenerados el 2026-10-08 con `scripts/regenerar_todo.py` (nombres nuevos, sin
 cambiar ningún número). Las corridas anteriores, solo en el historial de git.
 Qué argumentos lleva cada carpeta está en `tests/referencia.py` (desde B1 ninguno
-lleva `--half-window`: 068 y 341 pasan solos a ±30; 304 queda en ±15). La frecuencia 0.1 Hz de los seis videos de `OK` y de 476
-**no está confirmada** por el equipo (la midió el propio pipeline); se mantiene
-para la regresión, y en videos nuevos no se pasa salvo que el equipo la confirme.
+lleva `--half-window`: 068 y 341 pasan solos a ±30; 304 queda en ±15). La frecuencia 0.1 Hz de los cinco
+videos con voltaje que la llevan (Video_prueba, 063, 268, 466, 583) y de 476 **está confirmada** por el equipo
+(2026-10-15: todos los videos con voltaje en el nombre se estimularon a 0.1 Hz). 491 (36 Hz) va sin
+frecuencia. 613 y 068 también se estimularon a 0.1 Hz, pero en la regresión siguen **sin** frecuencia a
+propósito, para no moverla (B7: la búsqueda dirigida no encuentra respuesta). En videos nuevos se pasa
+solo si el equipo la informa.
 
 **El cuaderno se guarda SIN salidas** (en Jupyter/VS Code: "Clear All Outputs" antes de commitear): con
 los gráficos adentro pesaba 2.4 MB y cada versión engordaba el historial (sin salidas: 100 KB; 2026-10-26).

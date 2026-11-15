@@ -42,7 +42,7 @@ from __future__ import annotations
 
 import numpy as np
 
-from src.cinetica import cinetica_eventos, ic95_mediana
+from src.cinetica import cinetica_eventos, ic95_mediana, partir_ic
 from src.estadistica import detrend_median
 
 CONTROLES = np.r_[np.linspace(0.55, 0.9, 20), np.linspace(1.15, 1.75, 20)]
@@ -146,7 +146,7 @@ def cinetica_pulsos(t, r, instantes, sg, dt) -> tuple[dict, list]:
         cot = [f[f"{m}_cota_ms"] for f in con if f[f"{m}_cota_ms"] is not None]
         ic = ic95_mediana(np.asarray(med, float)) if rep and len(med) >= 3 else None
         if ic:   # ic95_mediana da 4 cifras; en ms sobran los decimales
-            ic = "-".join(f"{float(v):.0f}" for v in ic.split("-"))
+            ic = "-".join(f"{v:.0f}" for v in partir_ic(ic))   # E3: no split("-")
         out[f"forzada_{m}_n_con_cruce"] = len(con)
         out[f"forzada_{m}_n_medibles"] = len(med)
         out[f"forzada_{m}_reportable"] = rep
@@ -162,6 +162,14 @@ def respuesta_forzada(t, center, grosor_px, periodo_s, buscar=True) -> dict:
     t = np.asarray(t, float)
     fps = 1.0 / float(np.median(np.diff(t)))
     r = detrend_median(np.asarray(center, float), fps, 2.0)
+    # E2 (revision 2026-11-15): solo se usa la senal desde DESDE_S. Si el video es
+    # mas corto no queda nada que plegar: antes np.nanargmax recibia todo NaN y el
+    # reporte se caia sin guardar nada. Ahora se dice y se sigue.
+    if int((np.isfinite(r) & (t >= DESDE_S)).sum()) < 3:
+        return {"forzada_evaluada": False,
+                "forzada_motivo": (f"el video dura {t[-1] - t[0]:.1f} s y la respuesta forzada "
+                                   f"solo usa la senal desde los {DESDE_S:g} s: no queda nada "
+                                   f"que medir")}
     T, snr = _mejor(t, r, periodo_s, buscar)
     ctrl = np.array([_mejor(t, r, periodo_s * f, buscar)[1] for f in CONTROLES])
     ctrl = ctrl[np.isfinite(ctrl)]
@@ -183,7 +191,7 @@ def respuesta_forzada(t, center, grosor_px, periodo_s, buscar=True) -> dict:
     ic_px = ic95_mediana(a) if hay and len(a) else None
     ic_pct = None
     if ic_px and grosor_px:
-        lo, hi = (float(v) for v in ic_px.split("-"))
+        lo, hi = partir_ic(ic_px)   # E3: el extremo inferior puede ser negativo
         ic_pct = f"{100 * lo / grosor_px:.4g}-{100 * hi / grosor_px:.4g}"
     out = {
         "forzada_periodo_s": float(T), "forzada_snr": snr,

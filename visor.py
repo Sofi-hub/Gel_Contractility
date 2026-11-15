@@ -37,6 +37,7 @@ sys.path.insert(0, str(RAIZ / "scripts"))
 from src.excel import read_excel as leer_excel  # noqa: E402
 from src.output_paths import buscar_serie          # noqa: E402
 from src.estadistica import detrend_median         # noqa: E402
+from src.cinetica import partir_ic                 # noqa: E402
 
 COLOR = {"estimulados": "#d62728", "espontaneos": "#1f77b4", "candidatos": "#7f7f7f"}
 
@@ -348,7 +349,7 @@ def ic_amplitud(r: Resultado) -> tuple[float, float] | None:
     el resultado es anterior al IC (2026-10-10) o no hay."""
     ic = r.res.get("amplitud_relativa_ic95_pct") if r.res else None
     try:
-        a, b = (float(v) for v in str(ic).split("-"))
+        a, b = partir_ic(ic)        # E3: tolera extremos negativos
         return a, b
     except (TypeError, ValueError):
         return None
@@ -400,7 +401,7 @@ def ic_forzada(r: Resultado) -> tuple[float, float] | None:
     None si el resultado es anterior al IC (2026-11-11) o no hay."""
     ic = r.res.get("forzada_amplitud_ic95_pct") if r.res else None
     try:
-        a, b = (float(v) for v in str(ic).split("-"))
+        a, b = partir_ic(ic)        # E3: tolera extremos negativos
         return a, b
     except (TypeError, ValueError):
         return None

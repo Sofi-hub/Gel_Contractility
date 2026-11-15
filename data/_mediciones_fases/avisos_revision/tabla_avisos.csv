@@ -1,0 +1,46 @@
+grupo,video,metodo,frecuencia_dada,duracion_s,cociente_orient,rotacion,gira_la_regla,dentro,fuera_arriba,fuera_abajo,n_eventos,reportable,forzada_periodo_s,aviso_orientacion,aviso_gel_oscuro,avisos_reporte
+Tecnun,Video_prueba,bordes,0.1,67.5,2.784,0.0,False,155.0,15.0,10.0,29,True,,False,False,
+Tecnun,Video_063_CTRL1_5V,bordes,0.1,61.8,5.204,0.0,False,148.0,54.0,53.0,6,True,,False,False,
+Tecnun,Video_268_EXP3_FAPS2_40V,bordes,0.1,77.1,5.58,0.0,False,153.0,64.0,71.0,6,True,,False,False,
+Tecnun,Video_466_EXP5_FAPS4_40V,bordes,0.1,71.7,5.172,0.0,False,152.0,63.0,63.0,5,True,,False,False,
+Tecnun,Video_583_EXP6_CTRL4_40V,bordes,0.1,75.3,3.274,0.0,False,150.0,24.0,30.0,6,True,,False,False,
+Tecnun,Video_491_EXP5_CTRL1_36HZ,bordes,,62.2,4.606,0.0,False,96.0,19.0,21.0,2,True,,False,False,muy pocos eventos
+Tecnun,Video_476,bordes,0.1,73.1,12.72,0.0,False,96.0,18.0,15.0,6,True,,False,False,
+Tecnun,Video_613,bordes,,73.8,3.565,0.0,False,117.0,1.0,5.0,24,False,,False,False,
+Tecnun,Video_068_hw30,bordes,,62.5,6.641,0.0,False,152.0,4.0,1.0,0,False,,False,False,
+Tecnun,Video_304,bordes,,75.5,3.682,0.0,False,165.0,23.0,29.0,0,False,,False,False,
+Tecnun,Video_341,bordes,,61.6,2.943,0.0,False,172.0,23.0,33.0,22,False,,False,False,
+Andres,10V_1,textura,0.1,67.7,0.065,90.0,True,124.0,25.0,23.0,6,True,,False,False,
+Andres,10V_2,textura,0.1,65.4,0.086,90.0,True,156.0,37.0,36.0,0,False,10.09,False,False,
+Andres,10V_3,textura,0.1,69.0,0.059,90.0,True,128.0,22.0,22.0,8,False,10.1,False,False,
+Andres,20V_1,textura,0.1,68.0,0.063,90.0,True,128.0,22.0,22.0,0,False,10.12,False,False,
+Andres,20V_2,textura,0.1,69.2,0.042,90.0,True,150.0,44.0,25.0,0,False,10.1,False,False,
+Andres,20V_3,textura,0.1,65.8,0.057,90.0,True,124.0,25.0,23.0,6,True,,False,False,
+Andres,40V_1,textura,0.1,65.2,0.054,90.0,True,124.0,25.0,23.0,5,True,,False,False,
+Andres,40V_2,textura,0.1,68.7,0.09,90.0,True,150.0,36.0,33.0,1,False,10.09,False,False,
+Andres,40V_3,textura,0.1,68.3,0.067,90.0,True,150.0,36.0,36.0,6,True,,False,False,
+Zelie,Zelie_Video_001,bordes,,40.0,0.963,0.0,True,159.0,139.0,,90,False,,True,True,
+Zelie,Zelie_Video_002,bordes,,53.1,0.919,0.0,True,159.0,142.0,,126,False,,True,True,
+Zelie,Zelie_Video_003,bordes,,33.3,0.908,0.0,True,160.0,143.0,,59,False,,True,True,
+Zelie,Zelie_Video_004,bordes,,65.0,0.62,0.0,True,159.0,138.0,,0,False,,True,True,
+Zelie,Zelie_Video_005,bordes,,38.8,0.632,0.0,True,160.0,139.0,,0,False,,True,True,
+Zelie,Zelie_Video_006,bordes,,41.8,0.931,0.0,True,,,,0,False,,True,True,
+Zelie,Zelie_Video_007,bordes,,32.9,0.915,0.0,True,,,,0,False,,True,True,
+Zelie,Zelie_Video_008,bordes,,12.6,0.511,0.0,True,159.0,141.0,,2,False,,True,True,video muy corto
+Zelie,Zelie_Video_009,bordes,,49.6,0.496,0.0,True,160.0,141.0,,88,False,,True,True,
+Zelie,Zelie_Video_010,bordes,,9.6,0.487,0.0,True,160.0,142.0,,13,False,,True,True,video muy corto
+Zelie,Zelie_Video_011,bordes,,28.0,0.469,0.0,True,,,,14,False,,True,True,
+Zelie,Zelie_Video_012,bordes,,17.0,0.731,0.0,True,160.0,143.0,,18,False,,True,True,video muy corto
+Zelie,Zelie_Video_013,bordes,,29.9,0.719,0.0,True,160.0,142.0,,0,False,,True,True,
+Zelie,Zelie_Video_014,bordes,,33.0,0.694,0.0,True,160.0,143.0,,0,False,,True,True,
+Zelie,Zelie_Video_015,bordes,,48.1,0.563,0.0,True,,,,0,False,,True,True,
+Zelie,Zelie_Video_016,bordes,,15.8,0.562,0.0,True,160.0,145.0,,27,False,,True,True,video muy corto
+Zelie,Zelie_Video_017,bordes,,33.8,0.545,0.0,True,160.0,145.0,,0,False,,True,True,
+"Zelie (textura, franja fijada)",Video_001,textura,,40.0,,,,,,,0,False,,,,
+"Zelie (textura, franja fijada)",Video_004,textura,,65.0,,,,,,,0,False,,,,
+"Zelie (textura, franja fijada)",Video_005,textura,,38.8,,,,,,,2,True,,,,muy pocos eventos
+"Zelie (textura, franja fijada)",Video_006,textura,,41.8,,,,,,,1,True,,,,muy pocos eventos
+"Zelie (textura, franja fijada)",Video_009,textura,,49.6,,,,,,,0,False,,,,
+"Zelie (textura, franja fijada)",Video_013,textura,,29.9,,,,,,,0,False,,,,
+"Zelie (textura, franja fijada)",Video_014,textura,,33.0,,,,,,,2,True,,,,muy pocos eventos
+"Zelie (textura, franja fijada)",Video_015,textura,,48.1,,,,,,,1,True,,,,muy pocos eventos

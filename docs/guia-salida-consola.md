@@ -111,6 +111,7 @@ Lo que imprime el paso 1 con textura:
 |---|---|
 | `Procesando ... (metodo: TEXTURA, sin bordes)` | se usa textura, no bordes |
 | `El gel está VERTICAL ... se gira 90°` | igual que con bordes |
+| `AVISO: orientación dudosa ...` / `AVISO: el gel parece MAS OSCURO que el fondo ...` | igual que con bordes (ver "Avisos posibles de `main.py`") |
 | `video grande: se mide achicado x0.50` | video de más de 1920 px (4K): se mide a la mitad, mucho más rápido; todo se informa en píxeles del original. `--resolucion-completa` lo evita (~16–23 min por video en la notebook, medido 2026-10-17) |
 | `AVISO: los intervalos entre fotogramas son todos iguales` | el archivo no trae los tiempos reales de la cámara (pasa en los de Andrés): el período puede salir corrido (~10.10 s en vez de 10.00) |
 | `franja del gel: filas ..., columnas ... (grosor aprox. N px)` | dónde se midió y el grosor aproximado (ancho de la franja a media altura de brillo), con el que se calcula el % |
@@ -167,7 +168,7 @@ Dónde quedó todo:
 - `serie_temporal_<video>.xlsx`: la posición de los dos bordes del gel en cada fotograma.
 - `00_roi_profile_...png`: la figura de la zona elegida.
 
-**Gel vertical (2026-10-15).** Si el gel está vertical en el video, `main.py` lo detecta solo y dice `El gel está VERTICAL en el video: cada fotograma se gira 90°`. Todo lo demás (zona, bordes, figuras) se ve ya girado: "arriba/abajo" pasa a ser "izquierda/derecha" del video. Si avisa que no está claro, se fija a mano con `--rotar 0` o `--rotar 90`.
+**Gel vertical (2026-10-15).** Si el gel está vertical en el video, `main.py` lo detecta solo y dice `El gel está VERTICAL en el video: cada fotograma se gira 90°`. Todo lo demás (zona, bordes, figuras) se ve ya girado: "arriba/abajo" pasa a ser "izquierda/derecha" del video. Si la orientación es **dudosa** (cociente entre 0.4 y 2; desde 2026-11-15) ya no afirma "VERTICAL": dice `AVISO: orientación dudosa ...`, qué hizo (girar o no) y cómo corregirlo (`--rotar 0` o `--rotar 90`). Pasa con fondo claro: en los 17 videos de Zelie el gel está horizontal y la regla lo gira por error.
 
 ### Avisos posibles de `main.py` (solo aparecen si hay que hacer algo)
 
@@ -177,7 +178,9 @@ Dónde quedó todo:
 | `zona elegida a mano (--x-start/--x-end)` | se forzó la zona a mano | usarla solo si la automática falla, y anotarlo al informar. Si además dice que es más angosta que el mínimo o que varía más del 6 %, elegir otra; con `--exigir-roi` el análisis se corta |
 | `la zona no incluye la parte mas angosta del gel (la cintura)` | se eligió un tramo raro | mirar `00_roi_profile` |
 | `no se encontro una zona plana del gel con el criterio normal; se uso uno mas flojo` | el gel no tiene un tramo uniforme claro (desenfoque, forma rara) | no confiar en los números sin mirar la figura |
-| `nota: el borde se sale de la ventana de +-15 px ... Se vuelve a procesar con +-30 px` | el gel se mueve mucho (ver 2.4) | nada: el programa ya lo resolvió |
+| `nota: el borde se sale de la ventana de +-15 px ... Se vuelve a procesar con +-30 px` | más del 20 % de los fotogramas con bordes en el límite, o más del 1 % sin borde **o dudosos**. Lo más común: el gel se mueve mucho (ver 2.4). También pasa si no hay un borde nítido (Zelie) | nada si el gel se mueve mucho; si además hay avisos de poco contraste o de gel oscuro, no confiar en los números |
+| `AVISO: orientación dudosa (cociente X ...)` (2026-11-15) | no está claro si el gel está horizontal o vertical. Dice si giró el video o no. Validados: horizontales 2.8–13.8, verticales 0.04–0.09; Zelie (fondo claro, gira por error) 0.47–0.96 | mirar la figura 00; si el programa giró y el gel estaba horizontal, volver a correr con `--rotar 0` (o `--rotar 90` en el caso contrario) |
+| `AVISO: el gel parece MAS OSCURO que el fondo ...` (2026-11-15) | tres cuartos de la imagen son claros (percentil 25 del brillo ≥ 110; validados 1–78, Zelie 139–149), o la franja medida casi no se distingue de lo que la rodea (contraste < 0.30; validados ≥ 0.54, Zelie 0.09–0.13). El programa busca un gel claro sobre fondo oscuro | los números de esa corrida pueden no ser del gel: no usarlos sin mirar la figura 00. Hoy esos videos no se pueden medir (`docs/requisitos-de-uso.md`, B1) |
 | `N% de los fotogramas sin borde o dudosos` o `en el N% de los fotogramas hay bordes pegados al limite` (después de ±30) | el borde sigue sin encontrarse bien | no confiar en los números; mirar la hoja `diagnostics` (`frame_quality`, `n_bordes_en_limite`) |
 | `la camara perdio ... y el eje de tiempo se armo con fotograma / fps` | se corrió sin `--base-tiempo pts` | volver a correr con `--base-tiempo pts` |
 | `el video no trae marcas de tiempo usables` | el archivo no guarda la hora de cada cuadro | los tiempos pueden estar algo comprimidos si se perdieron cuadros; avisarlo |
@@ -190,7 +193,7 @@ Dónde quedó todo:
 ```
 Zona analizada del gel: columnas 391 a 542 (151 px de ancho)
   variacion del grosor dentro de la zona: 0.28% (aceptable hasta 6%) -> OK
-  nota: el borde se sale de la ventana de +-15 px (68% de los fotogramas con bordes en el limite, 60% sin borde): el gel se mueve mucho. Se vuelve a procesar con +-30 px.
+  nota: el borde se sale de la ventana de +-15 px (68% de los fotogramas con bordes en el limite, 60% sin borde o dudosos). Lo mas comun es que el gel se mueva mucho; tambien pasa si no hay un borde nitido. Se vuelve a procesar con +-30 px.
   nota: la camara perdio ~44 fotogramas (2.3%). ...
 Fotogramas: 1843 | sin borde (descartados): 0 | dudosos: 0
 ```
@@ -263,11 +266,22 @@ Cuánto "tiembla" la medición cuando el gel está quieto: es la vara para decid
 | `AVISO: el conteo cambia segun la ventana usada para quitar la deriva` | el resultado depende de un ajuste interno | el conteo sale NO REPORTABLE |
 | `AVISO: la ventana ... se fijo a mano mas corta` | solo si alguien usó `--win-s` a mano | no usar `--win-s` |
 
+**Avisos del final del reporte (2026-11-15; solo texto, no cambian ningún número).** Salen después de BASAL y de RESPUESTA FORZADA, y quedan en la columna `avisos` de la hoja `resumen_*`:
+
+| texto | cuándo sale | qué hacer |
+|---|---|---|
+| `AVISO: video muy corto (X s; menos de 20 s)` | el video dura menos de 20 s (Zelie 008, 010, 012, 016; los demás duran 28 s o más) | un NO REPORTABLE ahí no quiere decir que no haya contracciones; grabar más largo |
+| `AVISO: video corto para confirmar el tren del estimulador` | se dio la frecuencia y el video dura menos que 10 s basales + 4 pulsos (a 0.1 Hz: 50 s) | no se puede confirmar el tren; grabar 60–70 s |
+| `AVISO: muy pocos eventos (N)` | conteo confiable de 1 o 2 (491; Zelie 005, 006, 014 y 015 por textura) | mirar la figura 09: puede ser un salto o un pico suelto y no una contracción (006 y 015: el gel late sin parar y lo que cuenta es otra cosa) |
+| `AVISO: se dio la frecuencia de estimulo pero hay N evento(s), menos de 4` | conteo confiable de 1–3 con `--frecuencia-estimulo`: no aparece la sección RITMO (en ninguno de los 37 videos medidos) | la amplitud informada es la de todos los eventos, sin separar estimuladas de espontáneas |
+| `AVISO: respuesta forzada NO VALIDADA a esta frecuencia` | la respuesta forzada corrió con un período fuera de 0.1 Hz ± 10 % | no usar su "hay / no hay respuesta": solo se validó a 0.1 Hz (a 1 Hz dice que no con latidos claros, Zelie 009) |
+
 ### `RESULTADO`: el renglón más importante
 
 Hay tres casos posibles:
 
 1. **`RESULTADO: N contracciones (conteo confiable)`**: el número se puede informar.
+   (Con `--k` fijado a mano, desde 2026-11-15: solo dice "confiable" si ese umbral cae dentro de una zona estable, y agrega "(fijado a mano)"; si cae fuera, sale NO REPORTABLE con el motivo "el umbral k = X se fijo a mano y queda fuera de la zona estable". La ventana nunca fija `--k`.)
 2. **`RESULTADO: NO REPORTABLE -> motivo`**: el número **no** se informa (ver el ejemplo de 613).
 3. **`RESULTADO: no se detectaron contracciones`**: el control salió bien y no hay nada.
 
@@ -301,10 +315,10 @@ Si hay tren, son las de las **estimuladas**; si no, las de todos los eventos.
 
 ### `BASAL` (desde 2026-10-15)
 
-    BASAL (0 a 10.0 s, antes del estimulo)
+    BASAL (primeros 10.0 s; el programa no sabe cuando empezo el estimulo)
       17 contraccion(es) en 10.0 s; amplitud mediana 0.71 %; frecuencia mediana 1.76 Hz (IQR 1.67-1.77); actividad basal 0.67 % del grosor
 
-Lo que pasa antes de que arranque el estimulador (protocolo de Tecnun: los primeros ~10 s). La basal va de 0 s hasta **el menor entre 10 s y el inicio de la primera estimulada**.
+Los primeros segundos del video; en el protocolo de Tecnun (los primeros ~10 s sin estímulo) es lo que pasa antes de que arranque el estimulador. Desde 2026-11-15 el título no lo afirma: si el reporte encontró el tren dice `BASAL (0 a X s: hasta la primera contraccion estimulada)`; si no, `BASAL (primeros 10.0 s; el programa no sabe cuando empezo el estimulo)`. La basal va de 0 s hasta **el menor entre 10 s y el inicio de la primera estimulada**.
 - **Contracciones, frecuencia y amplitud:** las espontáneas que caen en la basal (frecuencia = mediana de las frecuencias instantáneas; IQR desde 4 contracciones; amplitud = mediana). Solo si el conteo del video es reportable; si no, dice **"no contable"**.
 - **Actividad basal:** cuánto se mueve la franja en la basal sin detectar nada: el valor que no supera el 95 % de los fotogramas (percentil 95 del movimiento sin deriva), en % del grosor. Video quieto: 0.02–0.2 %. Tejido que se mueve todo el tiempo: 068 da 2.1 %. Sirve aunque no se puedan contar contracciones.
 - Si una contracción está pegada al inicio del video, lo dice (su amplitud es menos segura; 063, la de 0.31 s).
@@ -328,6 +342,8 @@ Cuando no se pueden contar las contracciones (ruido, sacudidas), pero se sabe ca
 - **Cinética de la respuesta al estímulo** (desde 2026-10-27): TTP y RT50 **de cada pulso que responde**, con las mismas reglas que el reporte normal (el pico es el primer fotograma que llega al 95 % del máximo; hace falta que la subida —o la bajada a la mitad— abarque al menos 5 fotogramas). Lo que se informa es la **mediana de los pulsos medibles**, con su intervalo de confianza del 95 %, y solo si es medible al menos la mitad de los pulsos que cruzan el nivel; si no, sale la **cota** (`TTP < 133 ms`), igual que en el reporte normal. Es un **número aparte**: no cambia el veredicto NO REPORTABLE ni ningún otro número, y no es un conteo. Está validado contra los videos reportables: la mediana pulso a pulso da lo mismo que el reporte normal dentro del 5 % (466 +1 %/−3 %, 583 +2 %/−1 %). **No** se usa la forma promedio de los pulsos: da +42 % en 466. Detalle: `data/_mediciones_fases/cinetica_forzada/LEEME.md`.
 - **No es un conteo:** no ve espontáneas y el RESULTADO sigue NO REPORTABLE. Los pulsos quedan en la hoja `forzada_*`, ahora con el TTP y el RT50 de cada uno.
 - Si dice `no hay respuesta al estimulo distinguible de los controles` (613, 068): no hay respuesta medible a esa frecuencia.
+- **Solo está validada a 0.1 Hz** (2026-11-15). Con otra frecuencia (fuera de ± 10 %) no afirma "no hay respuesta": dice `la prueba NO esta validada a esta frecuencia` y agrega un AVISO. A 1 Hz daba "no hay respuesta" con latidos de 73 veces el ruido (Zelie 009).
+- `RESPUESTA FORZADA: no se pudo evaluar -> el video dura X s ...` (2026-11-15): el video es más corto que los 8 s desde donde se empieza a mirar. Antes el reporte se caía sin guardar nada; ahora avisa y sigue.
 - También aparece en el informe HTML (fila "Respuesta forzada" y en la frase del resultado), en la ventana (Números y Comparar) y en la tabla de una carpeta (columnas `forzada_p`, `forzada_pulsos`, `forzada_amplitud_pct`, `forzada_amplitud_px`, `forzada_ttp_ms`, `forzada_rt50_ms`; en la consola, columna "forzada": px y pulsos que responden, o "no").
 
 ### `ESTIMULADOR` (solo si se pasó `--frecuencia-estimulo`)

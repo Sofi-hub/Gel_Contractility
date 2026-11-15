@@ -1,9 +1,35 @@
 # Pendientes (solo lo abierto)
 
-Actualizado 2026-11-11. **Lista única de lo que falta.** Lo hecho y cómo se decidió está en
+Actualizado 2026-11-15. **Lista única de lo que falta.** Lo hecho y cómo se decidió está en
 `docs/historia/pendientes-hasta-2026-10-26.md` (copia completa de la lista anterior) y en los
 LEEME de `data/_mediciones_fases/` (índice: `data/_mediciones_fases/LEEME.md`).
 Regla: cuando algo se termina, se borra de acá y se anota en una línea en `ESTADO` (historia).
+
+## 0. Revisión general 2026-11-15 (`docs/revision-general-2026-11.md`): lo que sigue
+Hechos los pasos 1–3 (avisos, E1–E3, textos). Quedan, en este orden (numeración de la sección 6):
+- **4. Tests que faltan** (no cambia números; va antes de 5–8): borde subpíxel, timestamps y fotogramas
+  perdidos, decisión ±15/±30 con video sintético, sumar `forzada_*` y `basal_*` a la huella, sumar los 9
+  de Andrés a la regresión.
+- **5. Regla de orientación:** medir alternativas en 11 + 9 + 17 (no girar en la duda; decidir por dónde
+  se sigue la franja). En los 20 validados tiene que dar idéntico; en Zelie cambia el giro → tabla.
+  Hoy solo avisa (duda 0.4–2).
+- **6. Disparo de ±30 (E4):** separar "sin borde" de "dudoso" y quedarse con ±15 si ±30 no mejora.
+  Puede cambiar números → solo medir y tabla.
+- **7. Ventana de la deriva con eventos lentos y débiles (E5)** y control de ventana con un evento al
+  inicio: medir con 491, los 5 de eventos largos de Zelie y sintéticos. Puede cambiar → solo medir.
+- **8. Piso de eventos y tope de la grilla de k (E6, "1 evento confiable"):** medir qué cambia; cuidado
+  con 491 (2 eventos). Hoy solo avisa "muy pocos eventos". Puede cambiar veredictos → solo medir.
+- **9. Decidir qué se hace con Zelie** (cuando conteste): gel oscuro como requisito, o ubicar la franja
+  por contraste en `--metodo textura`.
+- **10. Respuesta forzada para frecuencias altas (1 Hz)**, solo si Zelie confirma el estímulo. Hoy avisa
+  "no validada".
+- **Sin número en la sección 6, anotados en la revisión:** E7–E12 (recorte de la textura a ±10 px, eje
+  de tiempo que cae a fotograma/fps sin aviso, nombres de hoja con `--compare`, columnas repetidas en zona
+  manual angosta, bordes pegados al borde de la imagen, segunda frecuencia en la respuesta forzada) y los
+  riesgos de uso 2, 4, 9, 10, 12 y 13 de la sección 4.
+- **Texto que quedó sin tocar:** el informe HTML y la ventana siguen titulando la fila "Basal (antes del
+  estímulo)" (`scripts/informe.py`, `visor.py`); la consola ya no lo afirma. Y cuando no hay datos en la basal el
+  resumen guardado dice "sin basal (el video empieza con el estimulo)", que tampoco se sabe.
 
 ## 1. Próximo (no depende del equipo)
 - **Visor en vivo mientras se graba** (no es el análisis completo): que el equipo vea si la franja se

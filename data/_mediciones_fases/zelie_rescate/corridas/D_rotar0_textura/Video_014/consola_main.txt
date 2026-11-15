@@ -1,0 +1,9 @@
+Procesando C:\Users\Franco Rita\Facultad\Espana\Análisis_de_Datos\gel_contractility_git\Gel_Contractility\data\raw_videos\Zelie-20261111T184700Z-1-001\Zelie\Video_014.mp4 ... (metodo: TEXTURA, sin bordes)
+  AVISO: el gel parece MAS OSCURO que el fondo: tres cuartos de la imagen son claros (percentil 25 del brillo: 145; en los videos validados 1-78) y la franja medida casi no se distingue de lo que la rodea (brillo 162 adentro, 144 afuera; contraste 0.11, validados 0.54 o mas). El programa busca un gel CLARO sobre fondo OSCURO: asi no lo encuentra, y los numeros de esta corrida pueden no ser del gel. Mirar la figura 00 antes de usarlos.
+  franja del gel: filas 574-1080, columnas 480-1440 (grosor aprox. 425 px)
+  corrimiento por textura: rango 25.90 px en 907 fotogramas
+Fotogramas: 907 | metodo textura (sin bordes: no hay fotogramas descartados)
+Archivos en C:\Users\Franco Rita\Facultad\Espana\Análisis_de_Datos\gel_contractility_git\Gel_Contractility\data\_mediciones_fases\zelie_rescate\corridas\D_rotar0_textura\Video_014:
+  serie_temporal_Video_014.xlsx
+  00_franja_textura_Video_014.png
+

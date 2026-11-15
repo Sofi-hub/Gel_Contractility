@@ -1,0 +1,29 @@
+==========================================================================
+Video_015   (1389 fotogramas, 48.1 s, 31.25 fps)
+  los eventos mueven la franja hacia ABAJO en la imagen
+  ruido de fondo de la senal: 0.181 px
+
+  RESULTADO: NO REPORTABLE -> no hay meseta en el escaneo de k.
+    Hay 5 candidatos, pero el control con la senal invertida no permite separarlos del ruido o la vibracion.
+    Los tiempos de abajo son para revisar el video, NO para informar.
+    momentos (s): 13.27, 28.24, 29.26, 40.27, 46.31
+    tiempo tipico entre eventos: 8.523 s  (0.1173 Hz)
+    amplitud mediana (todos los eventos): 2.633 px
+
+  RITMO (estimuladas vs espontaneas, por el reloj del estimulador)
+    busqueda libre: ningun tren de 4 o mas eventos
+    estimuladas: 0 | espontaneas: 5   (candidatos: no se informa)
+
+  CONTRACTILIDAD (todos, 5 eventos)
+    no se informa: el conteo no es reportable.
+
+  BASAL (primeros 10.0 s; el programa no sabe cuando empezo el estimulo)
+    no contable (conteo NO reportable); actividad basal 0.03 % del grosor
+
+Archivos en C:\Users\Franco Rita\Facultad\Espana\Análisis_de_Datos\gel_contractility_git\Gel_Contractility\data\_mediciones_fases\zelie_rescate\corridas\E_rotar0_invertida_textura\Video_015:
+  contracciones_Video_015.xlsx
+  05_estabilidad_umbral_Video_015.png
+  09_contracciones_Video_015.png
+  10_ritmo_Video_015.png
+  11_cinetica_Video_015.png
+

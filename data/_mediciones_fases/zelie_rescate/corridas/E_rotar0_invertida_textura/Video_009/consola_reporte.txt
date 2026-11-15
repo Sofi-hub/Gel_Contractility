@@ -1,0 +1,16 @@
+==========================================================================
+Video_009   (1449 fotogramas, 49.6 s, 32.26 fps)
+  los eventos mueven la franja hacia ABAJO en la imagen
+  ruido de fondo de la senal: 0.514 px
+
+  RESULTADO: NO REPORTABLE -> no hay meseta en el escaneo de k.
+    Con el umbral de auditoria no queda ningun candidato.
+
+  BASAL (primeros 10.0 s; el programa no sabe cuando empezo el estimulo)
+    no contable (conteo NO reportable); actividad basal 1.18 % del grosor
+
+Archivos en C:\Users\Franco Rita\Facultad\Espana\Análisis_de_Datos\gel_contractility_git\Gel_Contractility\data\_mediciones_fases\zelie_rescate\corridas\E_rotar0_invertida_textura\Video_009:
+  contracciones_Video_009.xlsx
+  05_estabilidad_umbral_Video_009.png
+  09_contracciones_Video_009.png
+

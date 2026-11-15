@@ -1,0 +1,30 @@
+==========================================================================
+Video_002   (1573 fotogramas, 53.1 s, 31.25 fps)
+  los eventos mueven la franja hacia ABAJO en la imagen
+  ruido de fondo de la senal: 0.650 px
+  nota: 5 evento(s) muy cerca del principio o del final del video: su linea de base es menos precisa (columna 'junto_al_borde' de la hoja eventos_*).
+
+  RESULTADO: NO REPORTABLE -> no hay meseta en el escaneo de k.
+    Hay 126 candidatos, pero el control con la senal invertida no permite separarlos del ruido o la vibracion.
+    Los tiempos de abajo son para revisar el video, NO para informar.
+    momentos (s): 0.13, 0.38, 0.83, 1.04, 1.66, 1.92, 2.01, 2.36, 2.65, 2.75, 3.30, 3.43, 4.01, 4.36, 5.01, 5.30, 5.63, 5.97, 6.12, 7.31, 7.39, 7.47, 7.70, 8.73, 8.96, 9.00, 9.05, 9.16, 10.07, 10.37, 11.34, 11.50, 12.38, 12.46, 13.13, 13.37, 13.66, 16.39, 16.81, 16.97, 17.24, 17.66, 18.04, 18.66, 19.40, 19.56, 19.68, 19.73, 19.96, 20.70, 20.76, 20.81, 20.96, 21.09, 21.31, 21.40, 22.13, 22.20, 23.66, 23.73, 23.83, 23.99, 24.04, 24.30, 24.43, 24.65, 24.77, 25.09, 26.11, 27.49, 27.70, 27.96, 28.30, 28.67, 28.74, 30.00, 30.73, 31.40, 31.47, 31.53, 31.59, 32.30, 32.66, 32.97, 33.30, 33.96, 34.24, 34.61, 34.82, 34.97, 35.27, 35.45, 36.33, 36.58, 37.27, 37.41, 37.75, 38.36, 39.03, 39.40, 39.97, 40.03, 40.30, 41.05, 41.73, 41.90, 43.49, 43.59, 43.96, 44.05, 44.10, 45.91, 46.11, 46.27, 46.40, 46.96, 48.48, 48.84, 49.65, 49.97, 51.28, 51.36, 51.61, 51.98, 52.66, 53.06
+    tiempo tipico entre eventos: 0.293 s  (3.4130 Hz)
+    amplitud mediana (todos los eventos): 12.310 px
+
+  RITMO (estimuladas vs espontaneas, por el reloj del estimulador)
+    busqueda libre: no se encontro un tren periodico que se distinga del azar  [7 de 7 pulsos, p = 0.920]
+    estimuladas: 0 | espontaneas: 126   (candidatos: no se informa)
+
+  CONTRACTILIDAD (todos, 126 eventos)
+    no se informa: el conteo no es reportable.
+
+  BASAL (primeros 10.0 s; el programa no sabe cuando empezo el estimulo)
+    no contable (conteo NO reportable); actividad basal 3.35 % del grosor
+
+Archivos en C:\Users\Franco Rita\Facultad\Espana\Análisis_de_Datos\gel_contractility_git\Gel_Contractility\data\_mediciones_fases\zelie_rescate\corridas\B_rotar0\Video_002:
+  contracciones_Video_002.xlsx
+  05_estabilidad_umbral_Video_002.png
+  09_contracciones_Video_002.png
+  10_ritmo_Video_002.png
+  11_cinetica_Video_002.png
+

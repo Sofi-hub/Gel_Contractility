@@ -1,0 +1,31 @@
+==========================================================================
+Video_007   (932 fotogramas, 32.9 s, 30.30 fps)
+  los eventos mueven la franja hacia ABAJO en la imagen
+  ruido de fondo de la senal: 0.953 px
+  nota: 2 evento(s) muy cerca del principio o del final del video: su linea de base es menos precisa (columna 'junto_al_borde' de la hoja eventos_*).
+  nota: 928 fotograma(s) dudosos (LOW_QUALITY) entran al analisis como los demas.
+
+  RESULTADO: NO REPORTABLE -> no hay meseta en el escaneo de k.
+    Hay 17 candidatos, pero el control con la senal invertida no permite separarlos del ruido o la vibracion.
+    Los tiempos de abajo son para revisar el video, NO para informar.
+    momentos (s): 0.45, 8.35, 8.99, 9.76, 15.46, 16.73, 18.00, 21.16, 22.20, 22.36, 25.53, 25.60, 26.46, 27.80, 28.40, 29.83, 32.36
+    tiempo tipico entre eventos: 1.271 s  (0.7871 Hz)
+    amplitud mediana (todos los eventos): 8.818 px
+
+  RITMO (estimuladas vs espontaneas, por el reloj del estimulador)
+    busqueda libre: no se encontro un tren periodico que se distinga del azar  [4 de 5 pulsos, p = 0.573]
+    estimuladas: 0 | espontaneas: 17   (candidatos: no se informa)
+
+  CONTRACTILIDAD (todos, 17 eventos)
+    no se informa: el conteo no es reportable.
+
+  BASAL (primeros 10.0 s; el programa no sabe cuando empezo el estimulo)
+    no contable (conteo NO reportable); actividad basal 2.68 % del grosor
+
+Archivos en C:\Users\Franco Rita\Facultad\Espana\Análisis_de_Datos\gel_contractility_git\Gel_Contractility\data\_mediciones_fases\zelie_rescate\corridas\C_rotar0_invertida\Video_007:
+  contracciones_Video_007.xlsx
+  05_estabilidad_umbral_Video_007.png
+  09_contracciones_Video_007.png
+  10_ritmo_Video_007.png
+  11_cinetica_Video_007.png
+

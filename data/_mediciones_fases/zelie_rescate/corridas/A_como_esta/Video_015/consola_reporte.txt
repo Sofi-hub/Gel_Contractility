@@ -1,0 +1,17 @@
+==========================================================================
+Video_015   (1389 fotogramas, 48.1 s, 31.25 fps)
+  los eventos mueven la franja hacia ABAJO en la imagen
+  ruido de fondo de la senal: nan px
+  AVISO: 1389 fotograma(s) sin medida (100.0 %). No se rellenan: si caen dentro de una contraccion, su TTP/RT50 queda sin medir.
+
+  RESULTADO: NO REPORTABLE -> no hay meseta en el escaneo de k.
+    Con el umbral de auditoria no queda ningun candidato.
+
+  BASAL (primeros 10.0 s; el programa no sabe cuando empezo el estimulo)
+    sin basal (el video empieza con el estimulo)
+
+Archivos en C:\Users\Franco Rita\Facultad\Espana\Análisis_de_Datos\gel_contractility_git\Gel_Contractility\data\_mediciones_fases\zelie_rescate\corridas\A_como_esta\Video_015:
+  contracciones_Video_015.xlsx
+  05_estabilidad_umbral_Video_015.png
+  09_contracciones_Video_015.png
+

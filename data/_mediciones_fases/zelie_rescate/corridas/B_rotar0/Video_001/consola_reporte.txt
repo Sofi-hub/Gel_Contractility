@@ -1,0 +1,31 @@
+==========================================================================
+Video_001   (1166 fotogramas, 40.0 s, 31.25 fps)
+  los eventos mueven la franja hacia ABAJO en la imagen
+  ruido de fondo de la senal: 0.611 px
+  nota: 2 evento(s) muy cerca del principio o del final del video: su linea de base es menos precisa (columna 'junto_al_borde' de la hoja eventos_*).
+  nota: 121 fotograma(s) dudosos (LOW_QUALITY) entran al analisis como los demas.
+
+  RESULTADO: NO REPORTABLE -> no hay meseta en el escaneo de k.
+    Hay 90 candidatos, pero el control con la senal invertida no permite separarlos del ruido o la vibracion.
+    Los tiempos de abajo son para revisar el video, NO para informar.
+    momentos (s): 0.10, 1.07, 1.26, 1.90, 2.11, 3.06, 3.75, 4.09, 4.35, 4.70, 4.88, 4.99, 5.38, 5.43, 5.72, 6.00, 7.13, 7.36, 8.05, 8.39, 8.75, 9.03, 9.12, 9.71, 10.37, 10.79, 10.88, 11.02, 11.15, 12.02, 12.38, 13.09, 13.44, 13.56, 13.69, 14.04, 14.10, 14.16, 14.33, 14.73, 16.43, 16.71, 18.02, 18.36, 18.70, 19.03, 19.39, 19.59, 21.03, 22.46, 22.72, 23.66, 23.89, 24.00, 25.05, 25.29, 25.58, 26.36, 26.77, 26.96, 27.03, 27.39, 27.44, 28.02, 28.70, 28.81, 28.88, 30.36, 30.57, 30.65, 30.76, 31.07, 31.36, 31.68, 31.77, 33.73, 33.81, 34.47, 34.73, 34.89, 35.45, 35.76, 35.81, 35.92, 36.07, 36.59, 37.03, 37.82, 38.90, 39.84
+    tiempo tipico entre eventos: 0.318 s  (3.1447 Hz)
+    amplitud mediana (todos los eventos): 12.084 px
+
+  RITMO (estimuladas vs espontaneas, por el reloj del estimulador)
+    busqueda libre: no se encontro un tren periodico que se distinga del azar  [9 de 9 pulsos, p = 0.161]
+    estimuladas: 0 | espontaneas: 90   (candidatos: no se informa)
+
+  CONTRACTILIDAD (todos, 90 eventos)
+    no se informa: el conteo no es reportable.
+
+  BASAL (primeros 10.0 s; el programa no sabe cuando empezo el estimulo)
+    no contable (conteo NO reportable); actividad basal 3.07 % del grosor
+
+Archivos en C:\Users\Franco Rita\Facultad\Espana\Análisis_de_Datos\gel_contractility_git\Gel_Contractility\data\_mediciones_fases\zelie_rescate\corridas\B_rotar0\Video_001:
+  contracciones_Video_001.xlsx
+  05_estabilidad_umbral_Video_001.png
+  09_contracciones_Video_001.png
+  10_ritmo_Video_001.png
+  11_cinetica_Video_001.png
+

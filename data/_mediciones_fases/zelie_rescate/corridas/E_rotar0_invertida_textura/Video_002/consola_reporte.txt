@@ -1,0 +1,34 @@
+==========================================================================
+Video_002   (1573 fotogramas, 53.1 s, 31.25 fps)
+  las contracciones mueven la franja hacia ARRIBA en la imagen
+  ruido de fondo de la senal: 0.023 px
+  nota: 1 evento(s) muy cerca del principio o del final del video: su linea de base es menos precisa (columna 'junto_al_borde' de la hoja eventos_*).
+
+  RESULTADO: 4 contracciones  (conteo confiable)
+    umbral: 5.8 x ruido, dentro de la zona estable k = 4.0-8.6, con 0 falsos de control
+    (hay otra zona estable con 3 eventos en k = 9.4-24.4: se usa la de umbral mas bajo)
+    momentos (s): 25.59, 36.50, 47.70, 52.66
+    tiempo tipico entre eventos: 10.908 s  (0.0917 Hz)
+    amplitud mediana (todos los eventos): 0.695 px
+
+  RITMO (estimuladas vs espontaneas, por el reloj del estimulador)
+    busqueda libre: ningun tren de 4 o mas eventos
+    estimuladas: 0 | espontaneas: 4
+
+  CONTRACTILIDAD (todos, 4 eventos)
+    amplitud (mediana): 0.28 % del grosor en reposo = 0.70 px  (IC 95 % de la mediana 0.0881-0.299 %)
+    TTP (inicio -> pico): 623 ms  (mediana de 3 medibles; intervalo [520, 996] ms; IC 95 % 555-699 ms)
+    RT50 (pico -> 50 % de relajacion): 553 ms  (mediana de 3 medibles; intervalo [149, 612] ms; IC 95 % 539-630 ms)
+
+  BASAL (primeros 10.0 s; el programa no sabe cuando empezo el estimulo)
+    0 contraccion(es) en 10.0 s; actividad basal 0.01 % del grosor
+
+  AVISO: respuesta chica para el metodo de textura (0.70 px, 30 x el ruido; firme desde 1.5 px y 10 x ruido): la amplitud puede variar ~15-20 % y el veredicto puede cambiar con la resolucion (--resolucion-completa). Informarla con cautela.
+
+Archivos en C:\Users\Franco Rita\Facultad\Espana\Análisis_de_Datos\gel_contractility_git\Gel_Contractility\data\_mediciones_fases\zelie_rescate\corridas\E_rotar0_invertida_textura\Video_002:
+  contracciones_Video_002.xlsx
+  05_estabilidad_umbral_Video_002.png
+  09_contracciones_Video_002.png
+  10_ritmo_Video_002.png
+  11_cinetica_Video_002.png
+

@@ -1,0 +1,26 @@
+Procesando C:\Users\Franco Rita\Facultad\Espana\Análisis_de_Datos\gel_contractility_git\Gel_Contractility\data\raw_videos\Zelie-20261111T184700Z-1-001\Zelie\Video_007.mp4 ...
+Zona analizada del gel: columnas 0 a 1920 (1920 px de ancho)
+  variacion del grosor dentro de la zona: 1783.87% (aceptable hasta 6%) -> NO CUMPLE
+  AVISO: el grosor varia 1783.87% dentro de la zona (mas del 6% aceptable). Puede que incluya el ensanchamiento cerca de un anclaje. Mira 00_roi_profile y, si hace falta, elegi la zona a mano con --x-start/--x-end.
+  AVISO: no se encontro una zona plana del gel con el criterio normal; se uso uno mas flojo. Mira 00_roi_profile antes de confiar en los numeros.
+  nota: el borde se sale de la ventana de +-15 px (67% de los fotogramas con bordes en el limite, 100% sin borde o dudosos). Lo mas comun es que el gel se mueva mucho; tambien pasa si no hay un borde nitido. Se vuelve a procesar con +-30 px.
+  AVISO: el gel parece MAS OSCURO que el fondo: tres cuartos de la imagen son claros (percentil 25 del brillo: 143; en los videos validados 1-78). El programa busca un gel CLARO sobre fondo OSCURO: asi no lo encuentra, y los numeros de esta corrida pueden no ser del gel. Mirar la figura 00 antes de usarlos.
+  AVISO: la parte mas angosta del gel abarca solo 0 px seguidos (menos que el ancho minimo de la zona, 120 px): la zona no puede ser a la vez plana y ancha. Mira 00_roi_profile_<video>.png.
+  AVISO: los bordes del gel tienen poco contraste en la zona analizada (nitidez 0; en los videos validados 18-51). La posicion del borde va a ser mas ruidosa: revisar enfoque e iluminacion.
+  nota: la camara perdio ~43 fotogramas (4.4%). El eje de tiempo usa las marcas de tiempo del video, asi que los tiempos siguen siendo correctos.
+Fotogramas: 932 | sin borde (descartados): 932 | dudosos: 0
+  AVISO: 100% de los fotogramas sin borde o dudosos. Lo mas comun: el gel se mueve mas que la ventana de busqueda (+-30 px). Mira la hoja diagnostics de la serie.
+  AVISO: en el 54% de los fotogramas hay bordes pegados al limite de la ventana de busqueda (+-30 px): el borde verdadero puede estar afuera. Mira la columna n_bordes_en_limite de la hoja diagnostics.
+Medidas en pixeles (sin calibrar a mm, a proposito: los videos no tienen todos el mismo aumento).
+Archivos en C:\Users\Franco Rita\Facultad\Espana\Análisis_de_Datos\gel_contractility_git\Gel_Contractility\data\_mediciones_fases\zelie_rescate\corridas\B_rotar0\Video_007:
+  serie_temporal_Video_007.xlsx
+  00_roi_profile_Video_007.png
+
+C:\Users\Franco Rita\Facultad\Espana\Análisis_de_Datos\gel_contractility_git\Gel_Contractility\.venv\Lib\site-packages\numpy\lib\_nanfunctions_impl.py:1215: RuntimeWarning: All-NaN slice encountered
+  return fnb._ureduce(a, func=_nanmedian, keepdims=keepdims,
+C:\Users\Franco Rita\Facultad\Espana\Análisis_de_Datos\gel_contractility_git\Gel_Contractility\src\pipeline.py:422: RuntimeWarning: Mean of empty slice
+  df.attrs[f"error_modelo_{nom}_px"] = float(np.sqrt(np.nanmean(perfil ** 2)))
+C:\Users\Franco Rita\Facultad\Espana\Análisis_de_Datos\gel_contractility_git\Gel_Contractility\.venv\Lib\site-packages\numpy\lib\_nanfunctions_impl.py:1215: RuntimeWarning: All-NaN slice encountered
+  return fnb._ureduce(a, func=_nanmedian, keepdims=keepdims,
+C:\Users\Franco Rita\Facultad\Espana\Análisis_de_Datos\gel_contractility_git\Gel_Contractility\src\pipeline.py:422: RuntimeWarning: Mean of empty slice
+  df.attrs[f"error_modelo_{nom}_px"] = float(np.sqrt(np.nanmean(perfil ** 2)))

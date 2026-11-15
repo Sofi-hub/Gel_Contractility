@@ -1,0 +1,20 @@
+Procesando C:\Users\Franco Rita\Facultad\Espana\Análisis_de_Datos\gel_contractility_git\Gel_Contractility\data\raw_videos\Zelie-20261111T184700Z-1-001\Zelie\Video_003.mp4 ...
+Zona analizada del gel: columnas 608 a 1592 (984 px de ancho)
+  variacion del grosor dentro de la zona: 104.55% (aceptable hasta 6%) -> NO CUMPLE
+  AVISO: el grosor varia 104.55% dentro de la zona (mas del 6% aceptable). Puede que incluya el ensanchamiento cerca de un anclaje. Mira 00_roi_profile y, si hace falta, elegi la zona a mano con --x-start/--x-end.
+  AVISO: no se encontro una zona plana del gel con el criterio normal; se uso uno mas flojo. Mira 00_roi_profile antes de confiar en los numeros.
+  nota: el borde se sale de la ventana de +-15 px (57% de los fotogramas con bordes en el limite, 0% sin borde o dudosos). Lo mas comun es que el gel se mueva mucho; tambien pasa si no hay un borde nitido. Se vuelve a procesar con +-30 px.
+  AVISO: el gel parece MAS OSCURO que el fondo: la franja medida casi no se distingue de lo que la rodea (brillo 112 adentro, 90 afuera; contraste 0.20, validados 0.54 o mas). El programa busca un gel CLARO sobre fondo OSCURO: asi no lo encuentra, y los numeros de esta corrida pueden no ser del gel. Mirar la figura 00 antes de usarlos.
+  AVISO: la parte mas angosta del gel abarca solo 0 px seguidos (menos que el ancho minimo de la zona, 120 px): la zona no puede ser a la vez plana y ancha. Mira 00_roi_profile_<video>.png.
+  AVISO: los bordes del gel tienen poco contraste en la zona analizada (nitidez 2; en los videos validados 18-51). La posicion del borde va a ser mas ruidosa: revisar enfoque e iluminacion.
+  nota: la camara perdio ~75 fotogramas (7.1%). El eje de tiempo usa las marcas de tiempo del video, asi que los tiempos siguen siendo correctos.
+Fotogramas: 986 | sin borde (descartados): 0 | dudosos: 0
+Medidas en pixeles (sin calibrar a mm, a proposito: los videos no tienen todos el mismo aumento).
+Archivos en C:\Users\Franco Rita\Facultad\Espana\Análisis_de_Datos\gel_contractility_git\Gel_Contractility\data\_mediciones_fases\zelie_rescate\corridas\C_rotar0_invertida\Video_003:
+  serie_temporal_Video_003.xlsx
+  00_roi_profile_Video_003.png
+
+C:\Users\Franco Rita\Facultad\Espana\Análisis_de_Datos\gel_contractility_git\Gel_Contractility\.venv\Lib\site-packages\numpy\lib\_nanfunctions_impl.py:1215: RuntimeWarning: All-NaN slice encountered
+  return fnb._ureduce(a, func=_nanmedian, keepdims=keepdims,
+C:\Users\Franco Rita\Facultad\Espana\Análisis_de_Datos\gel_contractility_git\Gel_Contractility\.venv\Lib\site-packages\numpy\lib\_nanfunctions_impl.py:1215: RuntimeWarning: All-NaN slice encountered
+  return fnb._ureduce(a, func=_nanmedian, keepdims=keepdims,

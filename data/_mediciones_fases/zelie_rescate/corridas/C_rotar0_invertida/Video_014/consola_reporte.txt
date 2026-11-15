@@ -1,0 +1,28 @@
+==========================================================================
+Video_014   (907 fotogramas, 33.0 s, 31.25 fps)
+  las contracciones mueven la franja hacia ABAJO en la imagen
+  ruido de fondo de la senal: 0.277 px
+  nota: 610 fotograma(s) dudosos (LOW_QUALITY) entran al analisis como los demas.
+
+  RESULTADO: 2 contracciones  (conteo confiable)
+    umbral: 11.4 x ruido, dentro de la zona estable k = 7.1-16.7, con 0 falsos de control
+    momentos (s): 12.48, 23.11
+    tiempo tipico entre eventos: 10.635 s  (0.0940 Hz)
+    amplitud mediana (todos los eventos): 4.706 px
+
+  CONTRACTILIDAD (todos, 2 eventos)
+    amplitud (mediana): 1.64 % del grosor en reposo = 4.71 px
+    TTP (inicio -> pico): 622 ms  (mediana de 2 medibles; intervalo [551, 983] ms)
+    RT50 (pico -> 50 % de relajacion): 439 ms  (mediana de 2 medibles; intervalo [81, 514] ms)
+
+  BASAL (primeros 10.0 s; el programa no sabe cuando empezo el estimulo)
+    0 contraccion(es) en 10.0 s; actividad basal 0.18 % del grosor
+
+  AVISO: muy pocos eventos (2): un conteo de 1-2 puede ser un salto, una sacudida o un pico suelto y no una contraccion (sobre todo si el gel late sin parar: esos latidos cuentan como ruido). Mirar la figura 09 antes de informarlo.
+
+Archivos en C:\Users\Franco Rita\Facultad\Espana\Análisis_de_Datos\gel_contractility_git\Gel_Contractility\data\_mediciones_fases\zelie_rescate\corridas\C_rotar0_invertida\Video_014:
+  contracciones_Video_014.xlsx
+  05_estabilidad_umbral_Video_014.png
+  09_contracciones_Video_014.png
+  11_cinetica_Video_014.png
+

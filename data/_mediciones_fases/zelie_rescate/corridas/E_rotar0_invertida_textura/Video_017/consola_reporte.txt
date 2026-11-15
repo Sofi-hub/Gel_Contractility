@@ -1,0 +1,25 @@
+==========================================================================
+Video_017   (943 fotogramas, 33.8 s, 30.77 fps)
+  los eventos mueven la franja hacia ABAJO en la imagen
+  ruido de fondo de la senal: 0.057 px
+  nota: 1 evento(s) muy cerca del principio o del final del video: su linea de base es menos precisa (columna 'junto_al_borde' de la hoja eventos_*).
+
+  RESULTADO: NO REPORTABLE -> no hay meseta en el escaneo de k.
+    Hay 3 candidatos, pero el control con la senal invertida no permite separarlos del ruido o la vibracion.
+    Los tiempos de abajo son para revisar el video, NO para informar.
+    momentos (s): 2.66, 13.49, 24.61
+    tiempo tipico entre eventos: 10.976 s  (0.0911 Hz)
+    amplitud mediana (todos los eventos): 4.223 px
+
+  CONTRACTILIDAD (todos, 3 eventos)
+    no se informa: el conteo no es reportable.
+
+  BASAL (primeros 10.0 s; el programa no sabe cuando empezo el estimulo)
+    no contable (conteo NO reportable); actividad basal 1.39 % del grosor
+
+Archivos en C:\Users\Franco Rita\Facultad\Espana\Análisis_de_Datos\gel_contractility_git\Gel_Contractility\data\_mediciones_fases\zelie_rescate\corridas\E_rotar0_invertida_textura\Video_017:
+  contracciones_Video_017.xlsx
+  05_estabilidad_umbral_Video_017.png
+  09_contracciones_Video_017.png
+  11_cinetica_Video_017.png
+

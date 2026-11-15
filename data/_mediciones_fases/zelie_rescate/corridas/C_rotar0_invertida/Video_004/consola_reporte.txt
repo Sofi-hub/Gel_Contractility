@@ -1,0 +1,32 @@
+==========================================================================
+Video_004   (1923 fotogramas, 65.0 s, 31.25 fps)
+  las contracciones mueven la franja hacia ARRIBA en la imagen
+  ruido de fondo de la senal: 0.686 px
+  nota: 1923 fotograma(s) dudosos (LOW_QUALITY) entran al analisis como los demas.
+
+  RESULTADO: 5 contracciones  (conteo confiable)
+    umbral: 5.3 x ruido, dentro de la zona estable k = 3.6-8.6, con 0 falsos de control
+    momentos (s): 29.33, 48.75, 48.91, 48.96, 59.49
+    tiempo tipico entre eventos: 5.347 s  (0.1870 Hz)
+    amplitud mediana (todos los eventos): 6.722 px
+
+  RITMO (estimuladas vs espontaneas, por el reloj del estimulador)
+    busqueda libre: ningun tren de 4 o mas eventos
+    estimuladas: 0 | espontaneas: 5
+
+  CONTRACTILIDAD (todos, 5 eventos)
+    amplitud (mediana): 2.35 % del grosor en reposo = 6.72 px  (IC 95 % de la mediana 2.062-2.42 %)
+    TTP (inicio -> pico): menos de 94 ms  (1 fotogramas)
+    RT50 (pico -> 50 % de relajacion): menos de 76 ms  (1 fotogramas)
+    (con menos de 5 fotogramas no se puede dar un valor, solo un maximo: la contraccion es mas rapida que la camara)
+
+  BASAL (primeros 10.0 s; el programa no sabe cuando empezo el estimulo)
+    0 contraccion(es) en 10.0 s; actividad basal 0.49 % del grosor
+
+Archivos en C:\Users\Franco Rita\Facultad\Espana\Análisis_de_Datos\gel_contractility_git\Gel_Contractility\data\_mediciones_fases\zelie_rescate\corridas\C_rotar0_invertida\Video_004:
+  contracciones_Video_004.xlsx
+  05_estabilidad_umbral_Video_004.png
+  09_contracciones_Video_004.png
+  10_ritmo_Video_004.png
+  11_cinetica_Video_004.png
+

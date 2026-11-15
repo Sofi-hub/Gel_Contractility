@@ -1,0 +1,29 @@
+==========================================================================
+Video_015   (1389 fotogramas, 48.1 s, 31.25 fps)
+  los eventos mueven la franja hacia ABAJO en la imagen
+  ruido de fondo de la senal: 0.908 px
+  AVISO: 735 fotograma(s) sin medida (52.9 %). No se rellenan: si caen dentro de una contraccion, su TTP/RT50 queda sin medir.
+  AVISO: 1 contraccion(es) con un fotograma sin medida en el pico o al lado: su instante y su amplitud son inciertos (columna 'junto_a_hueco' de la hoja eventos_*).
+  nota: 653 fotograma(s) dudosos (LOW_QUALITY) entran al analisis como los demas.
+  AVISO: el conteo cambia segun la ventana usada para quitar la deriva (1.5 s: 1 | 2 s: 1 | 3 s: sin meseta).
+
+  RESULTADO: NO REPORTABLE -> el conteo depende de la ventana del detrend (1.5 s: 1 | 2 s: 1 | 3 s: sin meseta).
+    Hay 1 candidatos, pero el control con la senal invertida no permite separarlos del ruido o la vibracion.
+    Los tiempos de abajo son para revisar el video, NO para informar.
+    momentos (s): 25.23
+    amplitud mediana (todos los eventos): 7.956 px
+
+  CONTRACTILIDAD (todos, 1 eventos)
+    no se informa: el conteo no es reportable.
+
+  BASAL (primeros 10.0 s; el programa no sabe cuando empezo el estimulo)
+    sin basal (el video empieza con el estimulo)
+
+Archivos en C:\Users\Franco Rita\Facultad\Espana\Análisis_de_Datos\gel_contractility_git\Gel_Contractility\data\_mediciones_fases\zelie_rescate\corridas\C_rotar0_invertida\Video_015:
+  contracciones_Video_015.xlsx
+  05_estabilidad_umbral_Video_015.png
+  09_contracciones_Video_015.png
+  11_cinetica_Video_015.png
+
+C:\Users\Franco Rita\Facultad\Espana\Análisis_de_Datos\gel_contractility_git\Gel_Contractility\scripts\contraction_report.py:243: RuntimeWarning: Mean of empty slice
+  return lag, np.nanmean(segs, axis=0), len(segs)

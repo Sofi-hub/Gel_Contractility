@@ -65,6 +65,9 @@ Videos de Andrés (textura, `data/_mediciones_fases/textura/LEEME.md`): 4 de 9 r
 
 ## Historia (una línea por paso; detalle en `docs/historia/` y en los LEEME de mediciones)
 
+- **2026-11-26:** revisión, paso 4: 6 tests nuevos (borde, tiempos, ±30, orientación con fondo claro,
+  deriva E5) y huella ampliada (basal, IC 95 %, cinética por grupo, forzada; + los 9 de Andrés), sin cambio
+  de números. Hallados: sesgo del borde junto al límite, E8 hace retroceder el eje, E5 pierde el conteo.
 - **2026-11-15:** revisión general, pasos 1–3 (`docs/revision-general-2026-11.md`): avisos que faltaban
   (video corto, gel más oscuro que el fondo, orientación dudosa sin afirmar "VERTICAL", muy pocos eventos,
   frecuencia con < 4 eventos, respuesta forzada no validada fuera de 0.1 Hz, "basal" sin "antes del

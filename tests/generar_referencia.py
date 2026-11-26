@@ -30,7 +30,7 @@ def main():
         vieja = {"videos": {}}
 
     nuevas = {}
-    for carpeta, (_, _, frec) in ref.VIDEOS.items():
+    for carpeta, (_, _, frec) in ref.TODOS.items():
         serie = buscar_serie(ref.PROCESADOS / carpeta)
         if not serie.exists():
             print(f"  {carpeta}: sin serie, se omite")

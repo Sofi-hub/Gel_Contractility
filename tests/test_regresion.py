@@ -44,7 +44,7 @@ def main():
 
     print("Reporte sobre las series guardadas:")
     for carpeta, h in congelada.items():
-        frec = ref.VIDEOS[carpeta][2]
+        frec = ref.TODOS[carpeta][2]
         serie = buscar_serie(ref.PROCESADOS / carpeta)
         if not serie.exists():
             print(f"  {carpeta:36s} FALTA la serie"); ok = False; continue

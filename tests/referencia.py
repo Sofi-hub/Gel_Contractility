@@ -56,6 +56,15 @@ VIDEOS = {
     "Video_304":                  (f"{RAR}/Video_304_EXP3_FAPS1_1_2HZ.mp4", [], None),
     "Video_341":                  (f"{RAR}/Video_341_EXP3_FAPS6_5_10HZ.mp4", [], None),
 }
+# Los 9 de Andres (--metodo textura, 0.1 Hz confirmado). Se suman a la regresion RAPIDA
+# (paso 4 de docs/revision-general-2026-11.md, 2026-11-26) para que un cambio en
+# textura.py, forzada.py o el reporte se vea en videos reales, no solo en sinteticos.
+# Van aparte de VIDEOS para que scripts/regenerar_todo.py (metodo bordes) no los toque.
+VIDEOS_TEXTURA = {
+    f"{v}V_{i}": (f"Videos_Andres/{v}V/{i}.mp4", ["--metodo", "textura"], [0.1])
+    for v in (10, 20, 40) for i in (1, 2, 3)
+}
+TODOS = {**VIDEOS, **VIDEOS_TEXTURA}
 # los que el modo --completo vuelve a procesar desde el video
 REGRESION_COMPLETA = ["Video_prueba", "Video_063_CTRL1_5V"]
 
@@ -87,9 +96,19 @@ def _num(x):
     return None if math.isnan(f) else f
 
 
+def _plano(d: dict, pref=None, contiene=None) -> dict:
+    return {k: _num(v) for k, v in sorted(d.items())
+            if not k.startswith("_") and ((pref and k.startswith(pref)) or (contiene and contiene in k))
+            and not isinstance(v, (list, dict, pd.DataFrame, np.ndarray))}
+
+
 def huella(serie_path: Path, frecuencia=None) -> dict:
-    """Corre el reporte (sin escribir nada) sobre una serie y resume el resultado."""
-    from contraction_report import analizar
+    """Corre el reporte (sin escribir nada) sobre una serie y resume el resultado.
+
+    Ampliada el 2026-11-26 (sin cambiar ningun numero): ademas, la basal (basal_*), todos
+    los IC 95 % (*ic95*), la cinetica por grupo y, como el reporte, la respuesta forzada
+    (forzada_*) cuando hay frecuencia y el conteo es NO REPORTABLE."""
+    from contraction_report import analizar, _forzada
     df, meta = leer_serie(serie_path)
     with warnings.catch_warnings():
         warnings.simplefilter("ignore")
@@ -119,10 +138,24 @@ def huella(serie_path: Path, frecuencia=None) -> dict:
         "ttp_s": _num(r.get("ttp_s")),
         "rt50_s": _num(r.get("rt50_s")),
     }
+    h["basal"] = _plano(r, pref="basal_")
+    h["ic95"] = _plano(r, contiene="ic95")
+    cg = r.get("_cinetica_grupos")
+    h["cinetica_grupos"] = ([{k: _num(v) for k, v in fila.items()}
+                             for fila in cg.to_dict("records")] if cg is not None else [])
+    if frecuencia and not r.get("conteo_reportable"):
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore")
+            m = _forzada(df, r, frecuencia[0])
+        h["forzada"] = _plano(m, pref="forzada_")
+    else:
+        h["forzada"] = {}
     return h
 
 
 def _igual(a, b) -> bool:
+    if isinstance(a, dict) and isinstance(b, dict):
+        return set(a) == set(b) and all(_igual(a[k], b[k]) for k in a)
     if isinstance(a, list) and isinstance(b, list):
         return len(a) == len(b) and all(_igual(x, y) for x, y in zip(a, b))
     if isinstance(a, float) or isinstance(b, float):
@@ -138,6 +171,11 @@ def diferencias(vieja: dict, nueva: dict) -> list[str]:
     for k in sorted(set(vieja) | set(nueva)):
         a, b = vieja.get(k), nueva.get(k)
         if not _igual(a, b):
+            if isinstance(a, dict) and isinstance(b, dict):
+                for kk in sorted(set(a) | set(b)):
+                    if not _igual(a.get(kk), b.get(kk)):
+                        out.append(f"{k}.{kk}: {a.get(kk)} -> {b.get(kk)}")
+                continue
             if any(isinstance(x, list) and len(x) > 4 for x in (a, b)):
                 a, b = f"{len(a or [])} valores", f"{len(b or [])} valores (difieren)"
             out.append(f"{k}: {a} -> {b}")

@@ -263,4 +263,8 @@ de los 17. Detalle: `data/_mediciones_fases/zelie_17/LEEME.md` (secciones 4 y 7)
 7. **En los que laten ~1 vez por segundo (006, 009, 013, 015), ¿qué número necesitan?** ¿Cuántos latidos,
    la amplitud de cada latido, la frecuencia? (Hoy el programa cuenta contracciones separadas por reposo; con
    latido continuo no da un conteo.)
+**Pedido a Cami (2026-11-17):** el protocolo de estimulación de los videos de Zelie; si cada video es un gel
+distinto; por qué se ven distinto (gel oscuro sobre fondo claro) y por qué algunos son cortos. Se sugirió
+grabar con unos segundos de reposo al inicio. Sin respuesta todavía.
+
 8. **¿Con qué cámara y programa se grabó?** Se pierden 6–13 % de los fotogramas (en los de Cami, 1–5 %).

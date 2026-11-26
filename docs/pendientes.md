@@ -6,10 +6,9 @@ LEEME de `data/_mediciones_fases/` (índice: `data/_mediciones_fases/LEEME.md`).
 Regla: cuando algo se termina, se borra de acá y se anota en una línea en `ESTADO` (historia).
 
 ## 0. Revisión general 2026-11-15 (`docs/revision-general-2026-11.md`): lo que sigue
-Hechos los pasos 1–3 (avisos, E1–E3, textos). Quedan, en este orden (numeración de la sección 6):
-- **4. Tests que faltan** (no cambia números; va antes de 5–8): borde subpíxel, timestamps y fotogramas
-  perdidos, decisión ±15/±30 con video sintético, sumar `forzada_*` y `basal_*` a la huella, sumar los 9
-  de Andrés a la regresión.
+Hechos los pasos 1–4 (avisos, E1–E3, textos, tests). Quedan, en este orden (numeración de la sección 6).
+Los tests del paso 4 que dicen "ACTUAL" documentan lo de hoy y se reescriben si se aprueba el paso
+correspondiente (`test_orientacion_fondo.py` → 5, `test_ventana_borde.py` → 6, `test_deriva.py` → 7):
 - **5. Regla de orientación:** medir alternativas en 11 + 9 + 17 (no girar en la duda; decidir por dónde
   se sigue la franja). En los 20 validados tiene que dar idéntico; en Zelie cambia el giro → tabla.
   Hoy solo avisa (duda 0.4–2).
@@ -17,12 +16,23 @@ Hechos los pasos 1–3 (avisos, E1–E3, textos). Quedan, en este orden (numerac
   Puede cambiar números → solo medir y tabla.
 - **7. Ventana de la deriva con eventos lentos y débiles (E5)** y control de ventana con un evento al
   inicio: medir con 491, los 5 de eventos largos de Zelie y sintéticos. Puede cambiar → solo medir.
+  **Peor de lo que decía la revisión** (`tests/test_deriva.py`, 2026-11-26): con 5 eventos de 1.2 s a
+  8 × ruido la ventana queda en 2 s sin aviso y el conteo sale **0, NO REPORTABLE**; con `--win-s 4`, 5
+  confiables. No se pierde solo amplitud: se pierde el conteo.
 - **8. Piso de eventos y tope de la grilla de k (E6, "1 evento confiable"):** medir qué cambia; cuidado
   con 491 (2 eventos). Hoy solo avisa "muy pocos eventos". Puede cambiar veredictos → solo medir.
 - **9. Decidir qué se hace con Zelie** (cuando conteste): gel oscuro como requisito, o ubicar la franja
   por contraste en `--metodo textura`.
 - **10. Respuesta forzada para frecuencias altas (1 Hz)**, solo si Zelie confirma el estímulo. Hoy avisa
   "no validada".
+- **Hallados al escribir los tests del paso 4 (2026-11-26; no arreglados):**
+  - **Sesgo del borde junto al límite de la ventana** (`edge_detection.py`, `tests/test_bordes.py` 3b):
+    a menos de ~2.5 px de un extremo, `np.gradient` usa la diferencia de un solo lado y el borde sale
+    corrido hacia afuera hasta ~0.42 px (lejos del extremo, < 0.02 px). Son los bordes que cuentan "en el
+    límite"; si son menos del 20 % de los fotogramas quedan medidos con ese sesgo. Puede cambiar números.
+  - **E8 es peor:** con menos marcas de tiempo que fotogramas, los sobrantes usan fotograma / fps y el eje
+    **retrocede** (no solo se desvía), sin aviso y con "base de tiempo: pts" (`tests/test_tiempos.py`).
+  - E4 y E11 confirmados tal como los describe la revisión (`test_ventana_borde.py`, `test_bordes.py`).
 - **Sin número en la sección 6, anotados en la revisión:** E7–E12 (recorte de la textura a ±10 px, eje
   de tiempo que cae a fotograma/fps sin aviso, nombres de hoja con `--compare`, columnas repetidas en zona
   manual angosta, bordes pegados al borde de la imagen, segunda frecuencia en la respuesta forzada) y los
@@ -70,6 +80,8 @@ Hechos los pasos 1–3 (avisos, E1–E3, textos). Quedan, en este orden (numerac
 - **C1, medida de actividad** (068, 304, 341): baja prioridad (el equipo pidió solo la basal).
 - **C2, detector de vibración** con una referencia fija (anclaje).
 - **H23, ventana de la ROI escalada con el gel:** revisar si llega un video de otra resolución o aumento.
+- **Opción `--gel-oscuro`** (invertir imagen, solo con `--metodo textura`, apagada por defecto): rescata 4
+  de 13 (`zelie_rescate/`). No implementar hasta saber si Zelie sigue grabando así.
 - **Mejoras del método por textura** (zona fija, dos franjas, referencia fija, subpíxel): baja prioridad,
   porque los videos tipo Andrés no van a ser el foco (equipo, 2026-10-30).
 

@@ -113,7 +113,8 @@ def carpeta_por_defecto(video: str) -> Path:
 def armar_comandos(video: str, carpeta: str, paso1: bool, paso2: bool, paso3: bool,
                    frecuencias: str = "",
                    verbose: bool = False, paso4: bool = False,
-                   metodo: str = "bordes") -> list[tuple[str, list[str]]]:
+                   metodo: str = "bordes",
+                   gel_oscuro: bool = False) -> list[tuple[str, list[str]]]:
     """Devuelve [(titulo, comando), ...] o levanta ValueError con un mensaje claro.
     metodo: 'bordes' (default) o 'textura' (main.py --metodo textura, 2026-10-16)."""
     py = sys.executable
@@ -152,6 +153,8 @@ def armar_comandos(video: str, carpeta: str, paso1: bool, paso2: bool, paso3: bo
              "--output-dir", str(carpeta), "--base-tiempo", "pts"]
         if metodo == "textura":
             c += ["--metodo", "textura"]
+        if gel_oscuro:
+            c.append("--gel-oscuro")
         cmds.append(("Paso 1: medir el gel en cada fotograma", c + extra))
     if paso2:
         c = [py, "-u", str(RAIZ / "scripts" / "contraction_report.py"), "--input", str(serie)]
@@ -171,7 +174,8 @@ def armar_comandos(video: str, carpeta: str, paso1: bool, paso2: bool, paso3: bo
 def armar_comando_carpeta(carpeta_videos: str, salida: str, paso1: bool, paso2: bool,
                           paso3: bool, frecuencias: str = "",
                           verbose: bool = False, paso4: bool = False,
-                          metodo: str = "bordes") -> list[tuple[str, list[str]]]:
+                          metodo: str = "bordes",
+                          gel_oscuro: bool = False) -> list[tuple[str, list[str]]]:
     """Una CARPETA entera: corre scripts/procesar_carpeta.py, que para cada video
     usa armar_comandos/correr (lo mismo de arriba) y arma la tabla resumen."""
     if not (paso1 or paso2 or paso3 or paso4):
@@ -196,6 +200,8 @@ def armar_comando_carpeta(carpeta_videos: str, salida: str, paso1: bool, paso2: 
         if paso3:
             raise ValueError("El paso 3 es para el metodo de bordes: desmarcalo con textura.")
         c += ["--metodo", "textura"]
+    if gel_oscuro:
+        c.append("--gel-oscuro")
     return [("Carpeta entera: todos los videos y una tabla resumen", c)]
 
 
@@ -363,6 +369,7 @@ def main():
     v_p1, v_p2, v_p3, v_p4 = (tk.BooleanVar(value=n in CONFIG["pasos"]) for n in (1, 2, 3, 4))
     v_verbose = tk.BooleanVar(value=CONFIG["detalle"])
     v_metodo = tk.StringVar(value="bordes")
+    v_oscuro = tk.BooleanVar(value=False)
     carpeta_tocada = {"si": False}
 
     def poner_video(ruta: str):
@@ -461,6 +468,10 @@ def main():
                  state="readonly").pack(side="left", padx=8)
     ttk.Label(opc, text="bordes = el validado  ·  textura = sin bordes, para bordes poco "
                         "nítidos (videos de Andrés)", style="Ayuda.TLabel").pack(anchor="w")
+    ttk.Checkbutton(opc, variable=v_oscuro,
+                    text="Gel oscuro (invertir imagen)").pack(anchor="w", pady=(6, 2))
+    ttk.Label(opc, text="solo si el gel es OSCURO sobre fondo claro (videos de Zelie); "
+                        "usar con método textura", style="Ayuda.TLabel").pack(anchor="w")
 
     botones = ttk.Frame(tab1)
     botones.pack(fill="x", pady=(2, 10))
@@ -557,11 +568,13 @@ def main():
             if lote:
                 cmds = armar_comando_carpeta(lote, v_carpeta.get().strip(), v_p1.get(),
                                              v_p2.get(), v_p3.get(), v_freq.get(),
-                                             v_verbose.get(), v_p4.get(), v_metodo.get())
+                                             v_verbose.get(), v_p4.get(), v_metodo.get(),
+                                             v_oscuro.get())
             else:
                 cmds = armar_comandos(v_video.get().strip().strip('"'), v_carpeta.get().strip(),
                                       v_p1.get(), v_p2.get(), v_p3.get(), v_freq.get(),
-                                      v_verbose.get(), v_p4.get(), v_metodo.get())
+                                      v_verbose.get(), v_p4.get(), v_metodo.get(),
+                                             v_oscuro.get())
         except ValueError as e:
             messagebox.showwarning("Falta algo", str(e))
             return

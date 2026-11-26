@@ -65,6 +65,11 @@ Videos de Andrés (textura, `data/_mediciones_fases/textura/LEEME.md`): 4 de 9 r
 
 ## Historia (una línea por paso; detalle en `docs/historia/` y en los LEEME de mediciones)
 
+- **2026-11-26:** requisitos de uso decididos (`docs/requisitos-de-uso.md`, en dos partes: guía para quien
+  graba y requisitos técnicos) y opción `--gel-oscuro` (invierte la imagen; con `--metodo textura`; apagada
+  por defecto; casilla en la ventana; `tests/test_gel_oscuro.py`; Zelie 005 igual a `zelie_rescate` E). Sin
+  cambio de números. Siguiente: documentación para Tecnun (manual de uso + documento técnico).
+
 - **2026-11-26:** revisión, paso 4: 6 tests nuevos (borde, tiempos, ±30, orientación con fondo claro,
   deriva E5) y huella ampliada (basal, IC 95 %, cinética por grupo, forzada; + los 9 de Andrés), sin cambio
   de números. Hallados: sesgo del borde junto al límite, E8 hace retroceder el eje, E5 pierde el conteo.

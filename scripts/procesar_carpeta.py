@@ -152,7 +152,7 @@ def avisos_de(texto: str) -> list[str]:
 
 def procesar(videos: list[Path], salida: Path, pasos: set[int], frecuencias: str = "",
              verbose: bool = False, escribir=print, detener=lambda: False,
-             metodo: str = "bordes") -> list[dict]:
+             metodo: str = "bordes", gel_oscuro: bool = False) -> list[dict]:
     filas = []
     for i, video in enumerate(videos, 1):
         if detener():
@@ -168,7 +168,8 @@ def procesar(videos: list[Path], salida: Path, pasos: set[int], frecuencias: str
         try:
             # el informe (paso 4) se arma DESPUES de guardar la consola: asi incluye los avisos
             cmds = (interfaz.armar_comandos(str(video), str(carpeta), 1 in pasos, 2 in pasos,
-                                            3 in pasos, frecuencias, verbose, metodo=metodo)
+                                            3 in pasos, frecuencias, verbose, metodo=metodo,
+                                            gel_oscuro=gel_oscuro)
                     if pasos & {1, 2, 3} else [])
             ok = interfaz.correr(cmds, esc, detener) if cmds else True
             fila["estado"] = "OK" if ok else "ERROR"
@@ -267,6 +268,9 @@ def main():
     p.add_argument("--metodo", default="bordes", choices=["bordes", "textura"],
                    help="Como se mide el paso 1 (main.py --metodo). 'textura' = sin bordes, "
                         "para bordes poco nitidos (videos de Andres)")
+    p.add_argument("--gel-oscuro", action="store_true",
+                   help="main.py --gel-oscuro: invierte la imagen (gel oscuro sobre fondo claro); "
+                        "usar con --metodo textura")
     p.add_argument("--recursivo", action="store_true", help="Buscar videos tambien en subcarpetas")
     p.add_argument("--verbose", action="store_true")
     a = p.parse_args()
@@ -281,7 +285,7 @@ def main():
     print(f"{len(videos)} video(s) en {carpeta}")
     filas = procesar(videos, Path(a.salida), pasos, a.frecuencia_estimulo, a.verbose,
                      escribir=lambda s: print(s, end="" if s.endswith("\n") else "\n", flush=True),
-                     metodo=a.metodo)
+                     metodo=a.metodo, gel_oscuro=a.gel_oscuro)
     xlsx = guardar_tabla(filas, Path(a.salida))
     print("\n=================== RESUMEN DE LA CARPETA ===================")
     print(tabla_texto(filas))

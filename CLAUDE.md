@@ -52,6 +52,11 @@ automatizada, reproducible y **verificable**, a partir de video de microscopía.
    < 4 eventos; respuesta forzada no validada; "basal" sin afirmar "antes del estímulo". Con `--k` a
    mano fuera de la meseta el conteo sale NO REPORTABLE. Umbrales medidos en 11 + 9 + 17 videos:
    `data/_mediciones_fases/avisos_revision/LEEME.md`.
+11. **Opción `--gel-oscuro` (2026-11-26, apagada por defecto).** Gel oscuro sobre fondo claro (Zelie): invierte
+   cada fotograma (255 − valor) al leerlo, antes de girar y de todo lo demás (`io_utils.fijar_gel_oscuro`, por
+   variable de entorno para que la vean los procesos hijos). **Solo sirve con `--metodo textura`**; por bordes
+   avisa y sigue (variante C de `data/_mediciones_fases/zelie_rescate/`). Rescata 4 de 13 de Zelie. Gel claro
+   sigue siendo lo recomendado (`docs/requisitos-de-uso.md`).
 
 ## Los cinco hallazgos que definen el método — NO revertirlos
 
@@ -289,6 +294,7 @@ explícitamente dónde conviene hacerla.**
     tests/test_basal.py             resumen de la basal (C8): conteo, frecuencia y actividad en 5 videos
     tests/test_textura.py           --metodo textura: corrimiento conocido (sintetico), main.py, reporte y comandos
     tests/test_forzada.py           respuesta forzada: pulsos de 3 y 5 x ruido se ven; ruido y sacudidas no
+    tests/test_gel_oscuro.py        --gel-oscuro: gel oscuro sintetico, sin la opcion no se mide, con ella si
     tests/test_revision.py          revisión 2026-11: --k a mano fuera de la meseta, video < 8 s, IC negativo, avisos
     docs/                           documentación vigente; docs/historia/ = propuestas y diagnósticos de fases cerradas
     docs/pendientes.md              la lista ÚNICA de lo que falta

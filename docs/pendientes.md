@@ -1,6 +1,6 @@
 # Pendientes (solo lo abierto)
 
-Actualizado 2026-11-15. **Lista única de lo que falta.** Lo hecho y cómo se decidió está en
+Actualizado 2026-11-26. **Lista única de lo que falta.** Lo hecho y cómo se decidió está en
 `docs/historia/pendientes-hasta-2026-10-26.md` (copia completa de la lista anterior) y en los
 LEEME de `data/_mediciones_fases/` (índice: `data/_mediciones_fases/LEEME.md`).
 Regla: cuando algo se termina, se borra de acá y se anota en una línea en `ESTADO` (historia).
@@ -21,8 +21,9 @@ correspondiente (`test_orientacion_fondo.py` → 5, `test_ventana_borde.py` → 
   confiables. No se pierde solo amplitud: se pierde el conteo.
 - **8. Piso de eventos y tope de la grilla de k (E6, "1 evento confiable"):** medir qué cambia; cuidado
   con 491 (2 eventos). Hoy solo avisa "muy pocos eventos". Puede cambiar veredictos → solo medir.
-- **9. Decidir qué se hace con Zelie** (cuando conteste): gel oscuro como requisito, o ubicar la franja
-  por contraste en `--metodo textura`.
+- **9. Zelie:** decidido (2026-11-26): gel claro = recomendación, y opción `--gel-oscuro` (con
+  `--metodo textura`) para los videos ya grabados. Queda el giro: con fondo claro hay que pasar `--rotar 0`
+  (paso 5).
 - **10. Respuesta forzada para frecuencias altas (1 Hz)**, solo si Zelie confirma el estímulo. Hoy avisa
   "no validada".
 - **Hallados al escribir los tests del paso 4 (2026-11-26; no arreglados):**
@@ -49,9 +50,19 @@ correspondiente (`test_orientacion_fondo.py` → 5, `test_ventana_borde.py` → 
   interfaz) y proponer cómo conectarle nuestra medida de `center_px` por fotograma (bordes + RANSAC, sin
   umbral automático, sin cinética: en vivo solo la curva y avisos de movimiento/sacudida). Medir si llega
   a 30 fps en la notebook. No urgente.
-- **Requisitos mínimos de uso: borrador en `docs/requisitos-de-uso.md`** (2026-11-15), cada uno con su
-  evidencia. Falta que Franco decida los 5 puntos del final (umbral "no medible" ~10 × ruido, duración
-  mínima, tope de fotogramas perdidos, basal, gel oscuro) y las respuestas de Zelie.
+- **Documentación de la aplicación para Tecnun, en dos piezas, extremadamente claras y sin dudas
+  posibles:** (a) **MANUAL DE USO** para un usuario normal: paso a paso con la ventana (un video, una
+  carpeta), cómo leer los resultados, qué significa cada aviso, qué hacer si sale NO REPORTABLE, qué
+  archivos genera; incluye la Parte 1 de `requisitos-de-uso.md`. No explica el método. (b) **DOCUMENTO
+  TÉCNICO** para el PA de Tecnun (con quien Franco va a trabajar), para entender y supervisar: qué mide y
+  cómo, por qué cada decisión (con evidencia), cómo se verifica (regresión, controles, tests), límites
+  conocidos y cómo revisar un resultado dudoso. Base: `Analisis_Contractilidad_v4.ipynb` (estructura y
+  figuras), agregando textura, respuesta forzada, giro, avisos, `--gel-oscuro`, verificación y límites, y
+  corrigiendo la sección 11 (adelgazamiento = solo diagnóstico). Índices acordados en el chat del
+  2026-11-26. Hacerlo después de la opción `--gel-oscuro` (ya hecha), para que describa la versión final.
+  Redactar en el chat; Claude Code solo para figuras y capturas.
+- **Requisitos de uso: que el programa diga "no medible / con reserva / sin reservas"** (< 10, 10–15,
+  ≥ 15 × ruido; decidido en `requisitos-de-uso.md`, D). Cambia la salida: medir y aprobar aparte.
 - **Zelie:** con la franja ubicada a mano la textura mide (3 de 11 con conteo confiable;
   `data/_mediciones_fases/zelie_17/LEEME.md` §7). Falta decidir si se arregla la ubicación de la franja en
   `--metodo textura`; el latido continuo (5 videos) no se resuelve con eso.
@@ -80,8 +91,6 @@ correspondiente (`test_orientacion_fondo.py` → 5, `test_ventana_borde.py` → 
 - **C1, medida de actividad** (068, 304, 341): baja prioridad (el equipo pidió solo la basal).
 - **C2, detector de vibración** con una referencia fija (anclaje).
 - **H23, ventana de la ROI escalada con el gel:** revisar si llega un video de otra resolución o aumento.
-- **Opción `--gel-oscuro`** (invertir imagen, solo con `--metodo textura`, apagada por defecto): rescata 4
-  de 13 (`zelie_rescate/`). No implementar hasta saber si Zelie sigue grabando así.
 - **Mejoras del método por textura** (zona fija, dos franjas, referencia fija, subpíxel): baja prioridad,
   porque los videos tipo Andrés no van a ser el foco (equipo, 2026-10-30).
 

@@ -11,6 +11,8 @@ solo tocás este archivo.
 from __future__ import annotations
 from pathlib import Path
 from typing import Generator, Optional
+import os
+
 import cv2
 import numpy as np
 
@@ -86,6 +88,32 @@ def texto_orientacion(rot: int, cociente: float, dudosa: bool, automatica: bool,
     return []
 
 
+
+# --gel-oscuro (2026-11-26): invertir cada fotograma (255 - valor) AL LEERLO, antes de
+# pasarlo a gris, de girarlo y de todo lo demas. Va por variable de entorno para que la
+# vean tambien los procesos hijos (--procesos N). Apagada por defecto: el camino de
+# siempre no cambia. Medido en data/_mediciones_fases/zelie_rescate/ (variante E).
+_ENV_INVERTIR = "GEL_CONTRACTILITY_INVERTIR"
+
+
+def fijar_gel_oscuro(activar: bool) -> None:
+    if activar:
+        os.environ[_ENV_INVERTIR] = "1"
+    else:
+        os.environ.pop(_ENV_INVERTIR, None)
+
+
+def gel_oscuro_activo() -> bool:
+    return os.environ.get(_ENV_INVERTIR) == "1"
+
+
+def _leer(cap):
+    ok, f = cap.read()
+    if ok and gel_oscuro_activo():
+        f = 255 - f
+    return ok, f
+
+
 def frame_generator(
     video_path: str | Path,
     start_frame: int = 0,
@@ -116,7 +144,7 @@ def frame_generator(
         while True:
             if end_frame is not None and idx >= end_frame:
                 break
-            ret, frame = cap.read()
+            ret, frame = _leer(cap)
             if not ret:
                 break
             if frame.ndim == 3:
@@ -177,7 +205,7 @@ def read_pts_and_max_projection(video_path: str | Path, stride: int = 5
             # se "agarran" (grab), sin pasarlos a imagen: mismo timestamp, ~25 %
             # menos de tiempo en esta lectura (verificado bit a bit).
             if idx % stride == 0:
-                ret, frame = cap.read()
+                ret, frame = _leer(cap)
             else:
                 ret, frame = cap.grab(), None
             if not ret:

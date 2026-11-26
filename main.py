@@ -150,6 +150,21 @@ def _resumen_brillo(summary: dict, b: dict) -> None:
     summary["aviso gel oscuro"] = aviso_gel_oscuro(b) or None
 
 
+def _sugerir_gel_oscuro(args) -> str:
+    """Si salta el aviso de gel oscuro SIN --gel-oscuro, sugerirla (solo texto de consola)."""
+    if getattr(args, "gel_oscuro", False):
+        return ""
+    return (" Si el gel es oscuro sobre un fondo claro, volver a correr con --gel-oscuro "
+            "--metodo textura (en la ventana: casilla 'Gel oscuro' y metodo 'textura').")
+
+
+AVISO_GEL_OSCURO_BORDES = (
+    "AVISO: --gel-oscuro con el metodo de bordes NO funciona: con la imagen invertida el "
+    "borde del gel es demasiado suave y los numeros no son confiables (medido en Zelie, "
+    "data/_mediciones_fases/zelie_rescate/, variante C). Usar --metodo textura. Se sigue "
+    "igual, con la imagen invertida.")
+
+
 def parse_args():
     p = argparse.ArgumentParser(
         description="Pipeline de contractilidad de geles 3D (bordes subpíxel + RANSAC)",
@@ -187,6 +202,11 @@ def parse_args():
                         "para videos donde el borde no es nitido (videos de Andres). "
                         "center_px pasa a ser la posicion de la franja por textura y el "
                         "grosor es aproximado (constante). Ver src/textura.py.")
+    p.add_argument("--gel-oscuro", action="store_true",
+                   help="Gel OSCURO sobre fondo claro (videos de Zelie): invierte cada fotograma "
+                        "(255 - valor) al leerlo, antes de girarlo y de todo lo demas. Solo sirve "
+                        "con --metodo textura (por bordes el borde invertido es demasiado suave). "
+                        "Apagada por defecto. Medido en data/_mediciones_fases/zelie_rescate/.")
     p.add_argument("--resolucion-completa", action="store_true",
                    help="Solo con --metodo textura: no achicar los videos de mas de 1920 px "
                         "(4K). Mucho mas lento (~1 h o mas por video); sirve para comparar "
@@ -299,6 +319,7 @@ def main_textura(args):
     summary = {
         "video": args.video,
         "metodo": "textura",
+        "gel oscuro (imagen invertida)": "si" if args.gel_oscuro else "no",
         "frames totales": n,
         "frames rechazados": 0,
         "frames baja calidad": 0,
@@ -337,7 +358,7 @@ def main_textura(args):
     brillo = brillo_franja_y_fondo(m["ref"], cs - gs / 2, cs + gs / 2, m["x0"], m["x1"])
     _resumen_brillo(summary, brillo)
     if summary["aviso gel oscuro"]:
-        print(f"  AVISO: {summary['aviso gel oscuro']}")
+        print(f"  AVISO: {summary['aviso gel oscuro']}{_sugerir_gel_oscuro(args)}")
     if m["escala"] < 1:
         print(f"  video grande: se mide achicado x{m['escala']:.2f} (mucho mas rapido); "
               f"todo se informa en pixeles del video original.")
@@ -364,8 +385,12 @@ def main_textura(args):
 
 def main():
     args = parse_args()
+    from src import io_utils
+    io_utils.fijar_gel_oscuro(args.gel_oscuro)
     if args.metodo == "textura":
         return main_textura(args)
+    if args.gel_oscuro:
+        print(AVISO_GEL_OSCURO_BORDES)
 
     config = PipelineConfig(
         n_columns=args.n_columns,
@@ -416,6 +441,7 @@ def main():
 
     summary = {
         "video": args.video,
+        "gel oscuro (imagen invertida)": "si" if args.gel_oscuro else "no",
         "frames totales": len(df),
         "frames rechazados": n_rejected,
         "frames baja calidad": n_low_quality,
@@ -510,7 +536,7 @@ def main():
 
     # ---------------- avisos (solo cuando hay que hacer algo) ----------------
     if summary.get("aviso gel oscuro"):
-        print(f"  AVISO: {summary['aviso gel oscuro']}")
+        print(f"  AVISO: {summary['aviso gel oscuro']}{_sugerir_gel_oscuro(args)}")
     if dt_ident == dt_ident and dt_ident >= UMBRAL_DT_IDENTICOS:
         print(f"  AVISO: los intervalos entre fotogramas son todos iguales "
               f"({100*dt_ident:.0f}%): es probable que el archivo no traiga los tiempos reales "

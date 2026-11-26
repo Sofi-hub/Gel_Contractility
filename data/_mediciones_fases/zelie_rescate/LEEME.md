@@ -101,7 +101,7 @@ encuentra en los 13.
 3. **Todos llevan avisos**: 002 y 007 "respuesta chica para textura" (< 1.5 px: la amplitud puede variar
    15–20 %); 005 y 014 "muy pocos eventos" (2). Las amplitudes van de 0.28 a 0.84 % del grosor.
 
-## Si se programara (sin implementar; para decidir)
+## Si se programara (IMPLEMENTADO el 2026-11-26 como `main.py --gel-oscuro`; Zelie 005 da lo mismo que E)
 
 - **Qué:** una opción explícita (por ejemplo `--gel-oscuro`) que invierta la imagen, usable solo con
   `--metodo textura`. Por bordes no sirve (variante C).

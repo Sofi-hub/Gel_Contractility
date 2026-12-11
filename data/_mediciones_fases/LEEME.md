@@ -49,6 +49,7 @@ análisis: son scripts y tablas para decidir.
 | `avisos_revision/` | 2026-11-15 | umbrales de los avisos de la revisión general, en 11 + 9 + 17 videos → orientación dudosa 0.4–2 y gel oscuro (percentil 25 ≥ 110 o contraste < 0.30): saltan en los 17 de Zelie y en ninguno de los 20 validados; video muy corto < 20 s: 4 de Zelie; "pocos eventos" (1–2): 491 y 4 de Zelie por textura |
 | `requisitos_uso/` | 2026-11-15 | respuesta / ruido en los 20 videos procesados → por debajo de ~10 no se cuenta; desde 15, sí (si no hay sacudidas). Para `docs/requisitos-de-uso.md` |
 | `zelie_rescate/` | 2026-11-15 | Zelie: giro correcto e imagen invertida, 13 videos (sin los 4 de < 20 s) → girar solo: 0; invertida por bordes: 0 (y un "confiable" falso); **invertida + textura ubica el gel en los 13 y da 4 con conteo confiable** (002, 005, 007, 014); el resto falla por latido continuo o evento al inicio, no por la imagen. Sin implementar |
+| `deriva_e5/` | 2026-12-11 | E5: ventana de la deriva con eventos lentos y débiles → hoy pierde el conteo (también con eventos de 2 s a 10 × ruido); **variante C (escalera de ventanas cuando no se mide la duración) los recupera sin cambiar ninguno de los 25 videos**. Sin implementar |
 
 Nota: `b2_sensibilidad/`, `h30_ransac/` y `verificacion_limpieza_11/` tienen el mismo LEEME (uno solo que
 describe las tres mediciones de esa tarde).

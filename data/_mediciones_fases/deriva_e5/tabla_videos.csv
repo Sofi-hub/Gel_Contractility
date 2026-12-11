@@ -1,0 +1,101 @@
+video,variante,win_s,n,reportable,amp_px,dur_medida,por_ventana
+Video_prueba,A,2.0,29,True,2.0937000000000126,True,1.5 s: 29 | 2 s: 29 | 3 s: 29
+Video_prueba,B8,2.0,29,True,2.0937000000000126,True,1.5 s: 29 | 2 s: 29 | 3 s: 29
+Video_prueba,B6,2.0,29,True,2.0937000000000126,True,1.5 s: 29 | 2 s: 29 | 3 s: 29
+Video_prueba,C,2.0,29,True,2.0937000000000126,True,1.5 s: 29 | 2 s: 29 | 3 s: 29
+Video_063_CTRL1_5V,A,2.0,6,True,1.5897999999999968,True,1.5 s: 6 | 2 s: 6 | 3 s: 6
+Video_063_CTRL1_5V,B8,2.0,6,True,1.5897999999999968,True,1.5 s: 6 | 2 s: 6 | 3 s: 6
+Video_063_CTRL1_5V,B6,2.0,6,True,1.5897999999999968,True,1.5 s: 6 | 2 s: 6 | 3 s: 6
+Video_063_CTRL1_5V,C,2.0,6,True,1.5897999999999968,True,1.5 s: 6 | 2 s: 6 | 3 s: 6
+Video_268_EXP3_FAPS2_40V,A,2.0,6,True,1.5468500000000063,True,1.5 s: 6 | 2 s: 6 | 3 s: 6
+Video_268_EXP3_FAPS2_40V,B8,2.0,6,True,1.5468500000000063,True,1.5 s: 6 | 2 s: 6 | 3 s: 6
+Video_268_EXP3_FAPS2_40V,B6,2.0,6,True,1.5468500000000063,True,1.5 s: 6 | 2 s: 6 | 3 s: 6
+Video_268_EXP3_FAPS2_40V,C,2.0,6,True,1.5468500000000063,True,1.5 s: 6 | 2 s: 6 | 3 s: 6
+Video_466_EXP5_FAPS4_40V,A,2.0,5,True,4.358199999999954,True,1.5 s: 5 | 2 s: 5 | 3 s: 5
+Video_466_EXP5_FAPS4_40V,B8,2.0,5,True,4.358199999999954,True,1.5 s: 5 | 2 s: 5 | 3 s: 5
+Video_466_EXP5_FAPS4_40V,B6,2.0,5,True,4.358199999999954,True,1.5 s: 5 | 2 s: 5 | 3 s: 5
+Video_466_EXP5_FAPS4_40V,C,2.0,5,True,4.358199999999954,True,1.5 s: 5 | 2 s: 5 | 3 s: 5
+Video_583_EXP6_CTRL4_40V,A,2.0,6,True,3.095449999999971,True,1.5 s: 6 | 2 s: 6 | 3 s: 6
+Video_583_EXP6_CTRL4_40V,B8,2.0,6,True,3.095449999999971,True,1.5 s: 6 | 2 s: 6 | 3 s: 6
+Video_583_EXP6_CTRL4_40V,B6,2.0,6,True,3.095449999999971,True,1.5 s: 6 | 2 s: 6 | 3 s: 6
+Video_583_EXP6_CTRL4_40V,C,2.0,6,True,3.095449999999971,True,1.5 s: 6 | 2 s: 6 | 3 s: 6
+Video_491_EXP5_CTRL1_36HZ,A,3.1,2,True,1.015199999999993,True,2.33 s: 2 | 3.1 s: 2 | 4.65 s: 2
+Video_491_EXP5_CTRL1_36HZ,B8,3.1,2,True,1.015199999999993,True,2.33 s: 2 | 3.1 s: 2 | 4.65 s: 2
+Video_491_EXP5_CTRL1_36HZ,B6,3.1,2,True,1.015199999999993,True,2.33 s: 2 | 3.1 s: 2 | 4.65 s: 2
+Video_491_EXP5_CTRL1_36HZ,C,3.1,2,True,1.015199999999993,True,2.33 s: 2 | 3.1 s: 2 | 4.65 s: 2
+Video_476,A,2.0,6,True,1.690849999999955,True,1.5 s: 6 | 2 s: 6 | 3 s: 6
+Video_476,B8,2.0,6,True,1.690849999999955,True,1.5 s: 6 | 2 s: 6 | 3 s: 6
+Video_476,B6,2.0,6,True,1.690849999999955,True,1.5 s: 6 | 2 s: 6 | 3 s: 6
+Video_476,C,2.0,6,True,1.690849999999955,True,1.5 s: 6 | 2 s: 6 | 3 s: 6
+Video_613,A,2.0,24,False,0.31989999999996144,True,1.5 s: sin meseta | 2 s: sin meseta | 3 s: sin meseta
+Video_613,B8,2.0,24,False,0.31989999999996144,True,1.5 s: sin meseta | 2 s: sin meseta | 3 s: sin meseta
+Video_613,B6,2.0,24,False,0.31989999999996144,True,1.5 s: sin meseta | 2 s: sin meseta | 3 s: sin meseta
+Video_613,C,2.0,24,False,0.31989999999996144,True,1.5 s: sin meseta | 2 s: sin meseta | 3 s: sin meseta
+Video_068_hw30,A,2.0,0,False,,False,1.5 s: sin meseta | 2 s: sin meseta | 3 s: sin meseta
+Video_068_hw30,B8,2.0,0,False,,False,1.5 s: sin meseta | 2 s: sin meseta | 3 s: sin meseta
+Video_068_hw30,B6,2.0,0,False,,False,1.5 s: sin meseta | 2 s: sin meseta | 3 s: sin meseta
+Video_068_hw30,C,2.0,0,False,,False,1.5 s: sin meseta | 2 s: sin meseta | 3 s: sin meseta
+Video_304,A,2.0,0,False,,False,1.5 s: sin meseta | 2 s: sin meseta | 3 s: sin meseta
+Video_304,B8,2.0,0,False,,False,1.5 s: sin meseta | 2 s: sin meseta | 3 s: sin meseta
+Video_304,B6,2.0,0,False,,False,1.5 s: sin meseta | 2 s: sin meseta | 3 s: sin meseta
+Video_304,C,2.0,0,False,,False,1.5 s: sin meseta | 2 s: sin meseta | 3 s: sin meseta
+Video_341,A,2.0,22,False,0.9956000000000245,True,1.5 s: sin meseta | 2 s: sin meseta | 3 s: sin meseta
+Video_341,B8,3.1,25,False,1.0033999999999992,True,2.33 s: sin meseta | 3.1 s: sin meseta | 4.65 s: sin meseta
+Video_341,B6,3.1,25,False,1.0033999999999992,True,2.33 s: sin meseta | 3.1 s: sin meseta | 4.65 s: sin meseta
+Video_341,C,2.0,22,False,0.9956000000000245,True,1.5 s: sin meseta | 2 s: sin meseta | 3 s: sin meseta
+10V_1,A,2.0,6,True,1.1641182543310151,True,1.5 s: 6 | 2 s: 6 | 3 s: 6
+10V_1,B8,2.0,6,True,1.1641182543310151,True,1.5 s: 6 | 2 s: 6 | 3 s: 6
+10V_1,B6,2.0,6,True,1.1641182543310151,True,1.5 s: 6 | 2 s: 6 | 3 s: 6
+10V_1,C,2.0,6,True,1.1641182543310151,True,1.5 s: 6 | 2 s: 6 | 3 s: 6
+10V_2,A,2.0,0,False,,False,1.5 s: sin meseta | 2 s: sin meseta | 3 s: sin meseta
+10V_2,B8,2.0,0,False,,False,1.5 s: sin meseta | 2 s: sin meseta | 3 s: sin meseta
+10V_2,B6,2.0,0,False,,True,1.5 s: sin meseta | 2 s: sin meseta | 3 s: sin meseta
+10V_2,C,2.0,0,False,,False,1.5 s: sin meseta | 2 s: sin meseta | 3 s: sin meseta
+10V_3,A,2.0,8,False,5.704268030265439,True,1.5 s: sin meseta | 2 s: sin meseta | 3 s: sin meseta
+10V_3,B8,2.0,8,False,5.704268030265439,True,1.5 s: sin meseta | 2 s: sin meseta | 3 s: sin meseta
+10V_3,B6,2.0,8,False,5.704268030265439,True,1.5 s: sin meseta | 2 s: sin meseta | 3 s: sin meseta
+10V_3,C,2.0,8,False,5.704268030265439,True,1.5 s: sin meseta | 2 s: sin meseta | 3 s: sin meseta
+20V_1,A,2.0,0,False,,False,1.5 s: sin meseta | 2 s: sin meseta | 3 s: sin meseta
+20V_1,B8,2.0,0,False,,False,1.5 s: sin meseta | 2 s: sin meseta | 3 s: sin meseta
+20V_1,B6,2.0,0,False,,True,1.5 s: sin meseta | 2 s: sin meseta | 3 s: sin meseta
+20V_1,C,2.0,0,False,,False,1.5 s: sin meseta | 2 s: sin meseta | 3 s: sin meseta
+20V_2,A,2.0,0,False,,False,1.5 s: sin meseta | 2 s: sin meseta | 3 s: sin meseta
+20V_2,B8,2.0,0,False,,False,1.5 s: sin meseta | 2 s: sin meseta | 3 s: sin meseta
+20V_2,B6,2.0,0,False,,True,1.5 s: sin meseta | 2 s: sin meseta | 3 s: sin meseta
+20V_2,C,2.0,0,False,,False,1.5 s: sin meseta | 2 s: sin meseta | 3 s: sin meseta
+20V_3,A,2.0,6,True,1.641635518376006,True,1.5 s: 6 | 2 s: 6 | 3 s: 6
+20V_3,B8,2.0,6,True,1.641635518376006,True,1.5 s: 6 | 2 s: 6 | 3 s: 6
+20V_3,B6,2.0,6,True,1.641635518376006,True,1.5 s: 6 | 2 s: 6 | 3 s: 6
+20V_3,C,2.0,6,True,1.641635518376006,True,1.5 s: 6 | 2 s: 6 | 3 s: 6
+40V_1,A,2.0,5,True,1.6701936171741636,True,1.5 s: 5 | 2 s: 5 | 3 s: 5
+40V_1,B8,2.0,5,True,1.6701936171741636,True,1.5 s: 5 | 2 s: 5 | 3 s: 5
+40V_1,B6,2.0,5,True,1.6701936171741636,True,1.5 s: 5 | 2 s: 5 | 3 s: 5
+40V_1,C,2.0,5,True,1.6701936171741636,True,1.5 s: 5 | 2 s: 5 | 3 s: 5
+40V_2,A,2.0,1,False,0.8055072740642117,False,1.5 s: sin meseta | 2 s: sin meseta | 3 s: sin meseta
+40V_2,B8,2.0,1,False,0.8055072740642117,True,1.5 s: sin meseta | 2 s: sin meseta | 3 s: sin meseta
+40V_2,B6,2.0,1,False,0.8055072740642117,True,1.5 s: sin meseta | 2 s: sin meseta | 3 s: sin meseta
+40V_2,C,2.0,1,False,0.8055072740642117,False,1.5 s: sin meseta | 2 s: sin meseta | 3 s: sin meseta
+40V_3,A,2.0,6,True,0.7631565084154772,True,1.5 s: 6 | 2 s: 6 | 3 s: 6
+40V_3,B8,2.0,6,True,0.7631565084154772,True,1.5 s: 6 | 2 s: 6 | 3 s: 6
+40V_3,B6,2.0,6,True,0.7631565084154772,True,1.5 s: 6 | 2 s: 6 | 3 s: 6
+40V_3,C,2.0,6,True,0.7631565084154772,True,1.5 s: 6 | 2 s: 6 | 3 s: 6
+Zelie_005,A,4.8,2,True,1.661468241274605,True,3.6 s: 2 | 4.8 s: 2 | 7.2 s: 2
+Zelie_005,B8,4.8,2,True,1.661468241274605,True,3.6 s: 2 | 4.8 s: 2 | 7.2 s: 2
+Zelie_005,B6,4.8,2,True,1.661468241274605,True,3.6 s: 2 | 4.8 s: 2 | 7.2 s: 2
+Zelie_005,C,4.8,2,True,1.661468241274605,True,3.6 s: 2 | 4.8 s: 2 | 7.2 s: 2
+Zelie_007,A,4.9,3,True,0.806622143551067,True,3.68 s: 3 | 4.9 s: 3 | 7.35 s: 3
+Zelie_007,B8,4.9,3,True,0.806622143551067,True,3.68 s: 3 | 4.9 s: 3 | 7.35 s: 3
+Zelie_007,B6,4.9,3,True,0.806622143551067,True,3.68 s: 3 | 4.9 s: 3 | 7.35 s: 3
+Zelie_007,C,4.9,3,True,0.806622143551067,True,3.68 s: 3 | 4.9 s: 3 | 7.35 s: 3
+Zelie_011,A,5.3,2,False,6.4996295891797615,True,3.97 s: 3 | 5.3 s: 2 | 7.95 s: 2
+Zelie_011,B8,5.3,2,False,6.4996295891797615,True,3.97 s: 3 | 5.3 s: 2 | 7.95 s: 2
+Zelie_011,B6,5.3,2,False,6.4996295891797615,True,3.97 s: 3 | 5.3 s: 2 | 7.95 s: 2
+Zelie_011,C,5.3,2,False,6.4996295891797615,True,3.97 s: 3 | 5.3 s: 2 | 7.95 s: 2
+Zelie_014,A,3.9,2,True,3.6899827031306813,True,2.92 s: 2 | 3.9 s: 2 | 5.85 s: 2
+Zelie_014,B8,3.9,2,True,3.6899827031306813,True,2.92 s: 2 | 3.9 s: 2 | 5.85 s: 2
+Zelie_014,B6,3.9,2,True,3.6899827031306813,True,2.92 s: 2 | 3.9 s: 2 | 5.85 s: 2
+Zelie_014,C,3.9,2,True,3.6899827031306813,True,2.92 s: 2 | 3.9 s: 2 | 5.85 s: 2
+Zelie_017,A,5.2,3,False,4.1864845116137985,True,3.9 s: sin meseta | 5.2 s: 3 | 7.8 s: 3
+Zelie_017,B8,5.2,3,False,4.1864845116137985,True,3.9 s: sin meseta | 5.2 s: 3 | 7.8 s: 3
+Zelie_017,B6,5.2,3,False,4.1864845116137985,True,3.9 s: sin meseta | 5.2 s: 3 | 7.8 s: 3
+Zelie_017,C,5.2,3,False,4.1864845116137985,True,3.9 s: sin meseta | 5.2 s: 3 | 7.8 s: 3

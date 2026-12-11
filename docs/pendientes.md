@@ -19,6 +19,9 @@ correspondiente (`test_orientacion_fondo.py` → 5, `test_ventana_borde.py` → 
   **Peor de lo que decía la revisión** (`tests/test_deriva.py`, 2026-11-26): con 5 eventos de 1.2 s a
   8 × ruido la ventana queda en 2 s sin aviso y el conteo sale **0, NO REPORTABLE**; con `--win-s 4`, 5
   confiables. No se pierde solo amplitud: se pierde el conteo.
+  **Medido el 2026-12-11** (`data/_mediciones_fases/deriva_e5/LEEME.md`): la variante C (si no se mide la
+  duración, ventanas 2 → 3 → 4 → 6 s hasta que el conteo sea estable) recupera los sintéticos sin falsos y deja
+  idénticos los 25 videos. **Falta el visto bueno** para implementarla (con aviso).
 - **8. Piso de eventos y tope de la grilla de k (E6, "1 evento confiable"):** medir qué cambia; cuidado
   con 491 (2 eventos). Hoy solo avisa "muy pocos eventos". Puede cambiar veredictos → solo medir.
 - **9. Zelie:** decidido (2026-11-26): gel claro = recomendación, y opción `--gel-oscuro` (con

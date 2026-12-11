@@ -213,6 +213,8 @@ cumplen sus requisitos, con la salida de MuscleMotion al lado ("OK" no quiere de
   1.5× esa ventana. Una mediana corta "baja con el evento" y se come la
   contracción (Video_491, eventos de ~1 s). Detalle en
   `docs/historia/propuesta-fase-2-2.md`.
+  Si ningún evento es "claro" (≥ 10 × ruido) y no se puede medir la duración, se prueban 2, 3, 4 y 6 s
+  y se usa la primera con conteo estable (E5, 2026-12-11, `data/_mediciones_fases/deriva_e5/`).
 
 ## Modo de trabajo (acordado con Franco, 2026-10-26)
 

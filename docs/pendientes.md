@@ -1,6 +1,6 @@
 # Pendientes (solo lo abierto)
 
-Actualizado 2026-11-26. **Lista única de lo que falta.** Lo hecho y cómo se decidió está en
+Actualizado 2026-12-11. **Lista única de lo que falta.** Lo hecho y cómo se decidió está en
 `docs/historia/pendientes-hasta-2026-10-26.md` (copia completa de la lista anterior) y en los
 LEEME de `data/_mediciones_fases/` (índice: `data/_mediciones_fases/LEEME.md`).
 Regla: cuando algo se termina, se borra de acá y se anota en una línea en `ESTADO` (historia).
@@ -8,20 +8,12 @@ Regla: cuando algo se termina, se borra de acá y se anota en una línea en `EST
 ## 0. Revisión general 2026-11-15 (`docs/revision-general-2026-11.md`): lo que sigue
 Hechos los pasos 1–4 (avisos, E1–E3, textos, tests). Quedan, en este orden (numeración de la sección 6).
 Los tests del paso 4 que dicen "ACTUAL" documentan lo de hoy y se reescriben si se aprueba el paso
-correspondiente (`test_orientacion_fondo.py` → 5, `test_ventana_borde.py` → 6, `test_deriva.py` → 7):
+correspondiente (`test_orientacion_fondo.py` → 5, `test_ventana_borde.py` → 6):
 - **5. Regla de orientación:** medir alternativas en 11 + 9 + 17 (no girar en la duda; decidir por dónde
   se sigue la franja). En los 20 validados tiene que dar idéntico; en Zelie cambia el giro → tabla.
   Hoy solo avisa (duda 0.4–2).
 - **6. Disparo de ±30 (E4):** separar "sin borde" de "dudoso" y quedarse con ±15 si ±30 no mejora.
   Puede cambiar números → solo medir y tabla.
-- **7. Ventana de la deriva con eventos lentos y débiles (E5)** y control de ventana con un evento al
-  inicio: medir con 491, los 5 de eventos largos de Zelie y sintéticos. Puede cambiar → solo medir.
-  **Peor de lo que decía la revisión** (`tests/test_deriva.py`, 2026-11-26): con 5 eventos de 1.2 s a
-  8 × ruido la ventana queda en 2 s sin aviso y el conteo sale **0, NO REPORTABLE**; con `--win-s 4`, 5
-  confiables. No se pierde solo amplitud: se pierde el conteo.
-  **Medido el 2026-12-11** (`data/_mediciones_fases/deriva_e5/LEEME.md`): la variante C (si no se mide la
-  duración, ventanas 2 → 3 → 4 → 6 s hasta que el conteo sea estable) recupera los sintéticos sin falsos y deja
-  idénticos los 25 videos. **Falta el visto bueno** para implementarla (con aviso).
 - **8. Piso de eventos y tope de la grilla de k (E6, "1 evento confiable"):** medir qué cambia; cuidado
   con 491 (2 eventos). Hoy solo avisa "muy pocos eventos". Puede cambiar veredictos → solo medir.
 - **9. Zelie:** decidido (2026-11-26): gel claro = recomendación, y opción `--gel-oscuro` (con

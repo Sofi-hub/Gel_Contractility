@@ -65,6 +65,9 @@ Videos de Andrés (textura, `data/_mediciones_fases/textura/LEEME.md`): 4 de 9 r
 
 ## Historia (una línea por paso; detalle en `docs/historia/` y en los LEEME de mediciones)
 
+- **2026-12-11:** revisión, paso 7 (E5): si no se puede medir la duración de las contracciones, la ventana
+  de la deriva se elige por escalera (2, 3, 4, 6 s: la primera con conteo estable); si ninguna, 2 s y AVISO.
+  Ningún número de los 25 videos cambia (`deriva_e5/`); recupera eventos lentos y débiles.
 - **2026-11-26:** requisitos de uso decididos (`docs/requisitos-de-uso.md`, en dos partes: guía para quien
   graba y requisitos técnicos) y opción `--gel-oscuro` (invierte la imagen; con `--metodo textura`; apagada
   por defecto; casilla en la ventana; `tests/test_gel_oscuro.py`; Zelie 005 igual a `zelie_rescate` E). Sin

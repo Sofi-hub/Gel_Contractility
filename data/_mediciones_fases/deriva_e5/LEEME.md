@@ -60,7 +60,7 @@ Tabla completa: `tabla_sinteticos.csv`.
 Zelie: 005 (2), 007 (3) y 014 (2) confiables; 011 y 017 NO REPORTABLES por el evento pegado al inicio, **igual
 en las cuatro variantes** (tienen duración medida, ventana ~5 s: su problema no es E5). Tabla: `tabla_videos.csv`.
 
-## Recomendación (falta el visto bueno de Franco)
+## Recomendación — **aprobada e implementada el 2026-12-11** (`ventana_deriva`, `ventana_origen`)
 **C + el aviso de D.** Es la única que recupera los eventos lentos y débiles, también con un evento al
 inicio, sin falsos en el ruido y **sin mover ningún número de los 25 videos**. B mejora menos y mueve 341.
 El aviso de D se agregaría cuando la duración no se pudo medir ("ventana elegida por estabilidad: X s" o

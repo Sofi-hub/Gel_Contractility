@@ -247,6 +247,7 @@ def promedio_alineado(r: np.ndarray, picos: np.ndarray, fps: float,
 WIN_MIN_S = 2.0           # ventana minima del detrend (s)
 WIN_FACTOR = 3.0          # la ventana mide al menos 3 veces el evento mas largo
 WIN_ESTABILIDAD = (0.75, 1.0, 1.5)   # el conteo tiene que ser el mismo con estas ventanas
+WIN_ESCALERA = (2.0, 3.0, 4.0, 6.0)  # E5: ventanas a probar si no se pudo medir la duracion
 
 
 def duracion_eventos(v: np.ndarray, fps: float, win_largo_s: float = 10.0,
@@ -290,12 +291,26 @@ def ventana_deriva(v: np.ndarray, fps: float) -> dict:
     el evento" y al restarla se come la contraccion: medido en Video_491, cuyos
     eventos duran ~1 s, la mediana de 2 s se comia la mitad (H33). En los
     otros cinco videos (eventos de <= 0.6 s) da 2 s, como antes.
+
+    E5 (2026-12-11, aprobado): si NINGUN evento llega a "claro" la duracion no se
+    puede medir, y quedarse en 2 s se comia eventos lentos y debiles (5 de 1.2 s a
+    8 x ruido: 0 contados; con 2 s de duracion fallaba hasta 10 x ruido). Entonces se
+    prueba una ESCALERA de ventanas (2, 3, 4, 6 s) y se usa la primera cuyo conteo
+    tiene meseta y es el mismo con 0.75 / 1 / 1.5 x (el mismo control que valida el
+    conteo). Si ninguna, 2 s y `ventana_origen` = "minimo" (aviso). Medido en
+    data/_mediciones_fases/deriva_e5/: los 25 videos (11 + 9 + 5 de Zelie) dan
+    identico y en solo ruido no aparece ningun conteo confiable.
     """
     d = duracion_eventos(v, fps)
     dmax = d["duracion_max_s"]
-    win = WIN_MIN_S if not np.isfinite(dmax) else max(WIN_MIN_S, WIN_FACTOR * dmax)
-    win = float(np.ceil(win * 10) / 10)          # a la decima de segundo, hacia arriba
-    return {"win_s": win, **d}
+    if np.isfinite(dmax):
+        win = float(np.ceil(max(WIN_MIN_S, WIN_FACTOR * dmax) * 10) / 10)  # decima, hacia arriba
+        return {"win_s": win, "ventana_origen": "duracion", **d}
+    for w in WIN_ESCALERA:
+        conteos = {_contar(v, fps, f * w, None) for f in WIN_ESTABILIDAD}
+        if len(conteos) == 1 and None not in conteos:
+            return {"win_s": float(w), "ventana_origen": "escalera", **d}
+    return {"win_s": WIN_MIN_S, "ventana_origen": "minimo", **d}
 
 
 def _contar(v, fps, win_s, sep_s):
@@ -633,6 +648,7 @@ def analizar(df: pd.DataFrame, canal: str, k: float | None, win_s: float,
     res["win_s_usado"] = float(win_s)
     res["win_s_automatico"] = bool(win_auto)
     res["duracion_evento_max_s"] = vent["duracion_max_s"]
+    res["ventana_origen"] = vent["ventana_origen"] if win_auto else "a mano"
     res["ventana_corta"] = bool(np.isfinite(vent["duracion_max_s"])
                                 and win_s < WIN_FACTOR * vent["duracion_max_s"])
     res["conteo_por_ventana"] = " | ".join(
@@ -705,6 +721,10 @@ def imprimir(nombre: str, a: dict, detallado: bool = False) -> None:
     if a.get("ventana_corta"):
         print("  AVISO: la ventana para quitar la deriva se fijo a mano mas corta que 3 veces "
               "la contraccion mas larga: puede recortar las contracciones.")
+    if a.get("ventana_origen") == "minimo":
+        print("  AVISO: no se pudo medir cuanto dura cada contraccion y ninguna ventana para quitar "
+              "la deriva (2-6 s) da un conteo estable; se uso 2 s, que puede recortar "
+              "contracciones lentas (de 1 s o mas).")
     if a.get("hay_meseta") and not a.get("conteo_estable_ventana", True):
         print(f"  AVISO: el conteo cambia segun la ventana usada para quitar la deriva "
               f"({a['conteo_por_ventana']}).")
@@ -789,7 +809,8 @@ def _imprimir_detalle_senal(a: dict) -> None:
     dmax = a.get("duracion_evento_max_s", float("nan"))
     print(f"  [detalle] ventana de la deriva: {a['win_s_usado']:g} s "
           f"({'automatica' if a.get('win_s_automatico') else 'fijada a mano'}"
-          + (f"; evento claro mas largo {dmax:.2f} s" if np.isfinite(dmax) else "")
+          + (f"; evento claro mas largo {dmax:.2f} s" if np.isfinite(dmax)
+             else f"; sin eventos claros, ventana por {a.get('ventana_origen', '?')}")
           + f") | conteo con otras ventanas: {a['conteo_por_ventana']}")
     print(f"  [detalle] umbral: k = {a['k_usado']:g} "
           f"({'automatico' if a.get('k_automatico') else 'fijado a mano'}) | {a['meseta_motivo']}")

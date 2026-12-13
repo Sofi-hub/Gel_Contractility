@@ -51,3 +51,39 @@ frecuencias que la regresión). Resultados: `variantes.csv` (todo), `cambios.csv
     lateral, no una mejora. Si se extiende la grilla, ese `k` de respaldo debería quedar fijo en 8.56.
   - Ningún video de los 20 pasa de NO REPORTABLE a reportable ni al revés: el problema de E6 (una meseta
     que empieza en k ≥ 20) **no aparece en estos videos**; es preventivo.
+
+## Sintéticos: ¿el piso de 2 tiene respaldo? (2026-12-13, pedido de Franco)
+Script: `sinteticos.py 60` (60 semillas × 3 ruidos = 180 series por fila; ~7 min). Resultados:
+`sinteticos.csv` (resumen) y `sinteticos_detalle.csv`. Series de 70 s a 30 fps por la detección entera
+(`analizar`), ruido σ = 0.04 px: gaussiano blanco, gaussiano correlacionado (ρ = 0.6) y **colas pesadas**
+(t de Student, 3 g.l.: ruido con picos sueltos). Sacudida = salto de 2 fotogramas en un solo sentido;
+evento real = pulso tipo 491 (subida 0.3 s, meseta 0.7 s). Amplitudes 8, 15 y 30 × σ.
+
+% de series con **conteo reportable**, por tipo de ruido (gaussiano blanco / correlacionado / colas pesadas):
+
+| escenario | piso 1 (hoy) | piso 2 | piso 3 |
+|---|---|---|---|
+| ruido puro (no hay nada) | 0 / 0 / **15** | 0 / 0 / **5** | 0 / 0 / 0 |
+| 1 sacudida (15 σ) | 100 / 100 / 47 | 0 / 0 / 18 | 0 / 0 / 7 |
+| 2 sacudidas (15 σ) | 100 / 100 / 50 | 100 / 100 / 50 | 0 / 0 / 17 |
+| 1 evento real (15 σ) | 100 / 100 / 67 | 0 / 0 / 18 | 0 / 0 / 5 |
+| 2 eventos reales (15 σ) | 92 / 90 / 60 | 87 / 85 / 57 | **0 / 0** / 17 |
+| 3 eventos reales (15 σ) | 83 / 85 / 57 | 83 / 85 / 57 | 77 / 78 / 55 |
+
+(8 σ y 30 σ dan lo mismo en el sentido; ver `sinteticos.csv`. Los 3 eventos no llegan a 100 % con ruido
+gaussiano porque a veces caen pegados y se cuentan 2.)
+
+Qué dice:
+1. **La meseta no distingue una sacudida de una contracción:** 1 sacudida y 1 evento real dan lo mismo,
+   y 2 sacudidas igual que 2 eventos. El piso **no es un filtro de sacudidas**: solo fija cuántos
+   saltos sueltos hacen falta para engañar al conteo. Lo que distingue una sacudida es la forma o la
+   imagen (C2, detector de vibración), no el conteo.
+2. **Con ruido gaussiano no hay falsos con ningún piso** (0 en ruido puro). El problema está en el ruido
+   **con picos sueltos** (colas pesadas, parecido a un borde que se pierde, como 068 a ±15): ahí el ruido
+   puro da 15 % de "conteos reportables" con piso 1, casi todos de 1 evento; con piso 2 bajan a 5 %
+   (todos de 2 eventos); con piso 3, a 0.
+3. **Piso 3 elimina esos falsos, pero no se puede:** pierde todo conteo de 2 eventos reales (0 % con ruido
+   gaussiano) y 491.
+4. Conclusión: **el 2 es un compromiso, no un valor que salga solo.** Tiene un motivo (con 1 evento la
+   meseta es casi automática y es el falso más común con ruido de picos: lo baja ×3) y un límite (no
+   frena 2 saltos sueltos). El 3 sería más seguro contra el ruido, pero rompe un caso real.

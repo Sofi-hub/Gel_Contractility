@@ -14,8 +14,11 @@ correspondiente (`test_orientacion_fondo.py` → 5, `test_ventana_borde.py` → 
   son ejemplo de lo que no cumple). Hoy solo avisa (duda 0.4–2).
 - **6. Disparo de ±30 (E4):** separar "sin borde" de "dudoso" y quedarse con ±15 si ±30 no mejora.
   Puede cambiar números → solo medir y tabla.
-- **8. Piso de eventos y tope de la grilla de k (E6, "1 evento confiable"):** medir qué cambia; cuidado
-  con 491 (2 eventos). Hoy solo avisa "muy pocos eventos". Puede cambiar veredictos → solo medir.
+- **6. Disparo de ±30 (E4): medido** (`data/_mediciones_fases/e4_ventana_borde/`): no cambia ningún número
+  en los 20. Esperando visto bueno.
+- **8. Piso de 2 eventos (E6, "1 evento confiable"): medido** (`data/_mediciones_fases/e6_piso_grilla/`, con
+  sintéticos): nada cambia en los 20; con ruido de picos sueltos baja los falsos ×3. Esperando visto bueno.
+  El tope de la grilla de k pasó a "En espera" (sección 3).
 - **9 y 10 (Zelie y respuesta forzada a 1 Hz):** pasan a "En espera" (sección 3), 2026-12-13.
 - **Hallados al escribir los tests del paso 4 (2026-11-26; no arreglados):**
   - **Sesgo del borde junto al límite de la ventana** (`edge_detection.py`, `tests/test_bordes.py` 3b):
@@ -79,6 +82,10 @@ correspondiente (`test_orientacion_fondo.py` → 5, `test_ventana_borde.py` → 
   fotograma (10). Al equipo solo se le hacen preguntas de biología o de laboratorio (2026-11-11).
 
 ## 3. En espera (medido, sin implementar hasta que aparezca un caso)
+- **E6, tope de la grilla de k (24.4)** (Franco, 2026-12-13): en los 20 no corta ninguna meseta que cambie un
+  conteo (268, 583, 20V_3 y 40V_1 tocan el tope y siguen igual). Retomar si aparece un video con una meseta
+  que empiece en k ≥ 20. Si se extiende, el k de respaldo sin meseta tiene que quedar fijo en 8.56
+  (`data/_mediciones_fases/e6_piso_grilla/LEEME.md`).
 - **Zelie (2026-12-13):** informaron "40 V, 10 ms" y "10 y 15 Hz", que no coincide con el ~1 Hz medido; a
   30 fps tampoco se resolvería 10–15 Hz. Sus videos quedan como **ejemplo de lo que no cumple**
   (`zelie_17/LEEME.md` §9). En espera hasta que lleguen videos que cumplan: la respuesta forzada para

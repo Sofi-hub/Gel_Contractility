@@ -1,6 +1,6 @@
 # Historia del proyecto
 
-Documentos de etapas **ya cerradas**. Explican cómo y por qué se tomó cada decisión, con las mediciones de ese momento. **No describen el estado actual**: para eso, `../ESTADO-arranque-chat-nuevo.md` y `../../CLAUDE.md`. Los números de acá pueden estar superados, y las rutas `claude/...` que aparecen adentro corresponden hoy a `docs/` o a `docs/historia/`.
+Documentos de etapas **ya cerradas**. Explican cómo y por qué se tomó cada decisión, con las mediciones de ese momento. **No describen el estado actual**: para eso, `../registro-de-cambios.md` y `../../CLAUDE.md`. Los números de acá pueden estar superados, y las rutas `claude/...` que aparecen adentro corresponden hoy a `docs/` o a `docs/historia/`.
 
 En orden cronológico:
 

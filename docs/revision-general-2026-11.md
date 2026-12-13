@@ -1,6 +1,6 @@
 # Revisión general del proyecto (2026-11-15, solo lectura)
 
-Revisado sobre el commit `a2fd98e`. Se leyó: `CLAUDE.md`, `docs/ESTADO-arranque-chat-nuevo.md`,
+Revisado sobre el commit `a2fd98e`. Se leyó: `CLAUDE.md`, `docs/registro-de-cambios.md`,
 `docs/pendientes.md`, `docs/requisitos-de-uso.md`, `data/_mediciones_fases/LEEME.md` y
 `zelie_17/LEEME.md`; todo `src/`, `main.py`, `scripts/contraction_report.py`,
 `scripts/procesar_carpeta.py`, la parte de `interfaz.py` que arma los comandos, y `tests/`.

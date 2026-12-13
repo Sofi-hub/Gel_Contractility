@@ -4,7 +4,7 @@
 
 > **Documento histórico (archivado 2026-10-08).** Junta las tres rondas que antes estaban en `gel_fix.md` (ronda 1),
 > `LEEME.md` (ronda 2) y `LEEME_v3.md` (ronda 3). Los números de esta página son de septiembre; los vigentes están en
-> `../ESTADO-arranque-chat-nuevo.md`.
+> `../registro-de-cambios.md`.
 
 ---
 

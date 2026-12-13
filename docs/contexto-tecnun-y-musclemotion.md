@@ -44,3 +44,10 @@ Los cinco videos de `OK` que se compararon: Video_063, Video_268, Video_466, Vid
   MuscleMotion como parte del flujo (regla de `CLAUDE.md`).
 - No asumir que "OK" = "correcto". Es "cumple los requerimientos de Tecnun".
 - La ruta es de la PC del usuario, no del entorno de sesión: hay que pedir la carpeta o leerla por el puente al equipo.
+
+## Resumen que estaba en CLAUDE.md (movido el 2026-12-13)
+
+Para Tecnun, que usa MuscleMotion (mide intensidad y falla a veces). `data/raw_videos/OK-…/OK/` = videos que
+cumplen sus requisitos, con la salida de MuscleMotion al lado ("OK" no quiere decir que MuscleMotion midió bien);
+`RARITOS-…/RARITOS/` = los que MuscleMotion maneja mal (`docs/raritos.md`). Detalle:
+`docs/contexto-tecnun-y-musclemotion.md` y `docs/comparacion-musclemotion.md`.

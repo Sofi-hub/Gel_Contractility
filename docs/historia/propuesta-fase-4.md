@@ -327,7 +327,7 @@ comparación en `data/fase4_regeneracion.md`):
 - Error de modelo peor / grosor: prueba 0.38 %, 063 0.54 %, 268 0.33 %, 466 1.01 %, 583 0.70 %,
   491 0.50 %. `junto_al_borde`: prueba 2, 063 1, resto 0.
 
-Documentación actualizada: `CLAUDE.md`, `claude/ESTADO-arranque-chat-nuevo.md`,
+Documentación actualizada: `CLAUDE.md`, `claude/registro-de-cambios.md`,
 `claude/hallazgos-revision-codigo.md`, `claude/protocolo-analisis-videos.md`.
 
 **Fase 4 cerrada.** Siguiente: `RARITOS`.

@@ -1,7 +1,7 @@
 # Comparación contra MuscleMotion en los cinco videos de `OK`
 
 > **Nota (2026-10-08): los conteos "nuestro" y "meseta" de esta tabla son de septiembre.** Los vigentes están en
-> `ESTADO-arranque-chat-nuevo.md`: 063 = 6, 268 = 6, 466 = 5, 583 = 6, y **491 = 2 eventos reportables** desde la
+> `registro-de-cambios.md`: 063 = 6, 268 = 6, 466 = 5, 583 = 6, y **491 = 2 eventos reportables** desde la
 > Fase 2.2 (antes "sin meseta"). Las conclusiones sobre MuscleMotion no cambian. Un argumento nuevo, de los RARITOS
 > (`raritos.md`): en Video_476 el brillo da un salto cada 5 fotogramas exactos, también en el fondo vacío
 > (probablemente por la compresión del video), y MuscleMotion lo cuenta como ~90 picos; la medida por bordes no lo ve.

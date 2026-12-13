@@ -3,7 +3,7 @@
 Actualizado 2026-12-11. **Lista única de lo que falta.** Lo hecho y cómo se decidió está en
 `docs/historia/pendientes-hasta-2026-10-26.md` (copia completa de la lista anterior) y en los
 LEEME de `data/_mediciones_fases/` (índice: `data/_mediciones_fases/LEEME.md`).
-Regla: cuando algo se termina, se borra de acá y se anota en una línea en `ESTADO` (historia).
+Regla: cuando algo se termina, se borra de acá y se anota en una línea en `docs/registro-de-cambios.md`.
 
 ## 0. Revisión general 2026-11-15 (`docs/revision-general-2026-11.md`): lo que sigue
 Hechos los pasos 1–4 (avisos, E1–E3, textos, tests). Quedan, en este orden (numeración de la sección 6).

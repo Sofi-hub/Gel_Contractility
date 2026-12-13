@@ -139,7 +139,7 @@ En `docs/`:
 |---|---|
 | `guia-salida-consola.md` | **para usarlo:** la ventana, los comandos y qué significa cada línea que se imprime |
 | `pendientes.md` | la lista única de lo que falta |
-| `ESTADO-arranque-chat-nuevo.md` | el estado actual, los resultados de referencia y el texto para arrancar un chat nuevo |
+| `registro-de-cambios.md` | el estado actual, los resultados de referencia y el texto para arrancar un chat nuevo |
 | `protocolo-analisis-videos.md` | reglas del método y chequeos de aceptación antes de informar un número |
 | `referencia-archivos-y-graficos.md` | qué contiene cada archivo, cada columna y cada eje |
 | `DOCUMENTACION.md` | el método explicado sin código, para quien diseña el experimento |

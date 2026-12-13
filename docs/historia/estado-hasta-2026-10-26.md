@@ -8,7 +8,7 @@ Actualizado 2026-10-17. Sirve para dos cosas: es el resumen del estado actual, y
 
 ```
 Continuamos gel_contractility (Tecnun), con el código.
-ANTES DE EMPEZAR leé del proyecto CLAUDE.md, claude/ESTADO-arranque-chat-nuevo.md y claude/pendientes.md (sección 0). Leé el código desde mi carpeta (repo git): C:\Users\Franco Rita\Facultad\Espana\Análisis_de_Datos\gel_contractility_git\Gel_Contractility. Leé también data/_mediciones_fases/andres/LEEME.md. Traé los videos solo si una tarea lo pide, y NUNCA los originales de Andrés (520 MB, 4K): usá copias chicas hechas con scripts/achicar_video.py y no cargues un video entero en memoria.
+ANTES DE EMPEZAR leé del proyecto CLAUDE.md, claude/registro-de-cambios.md y claude/pendientes.md (sección 0). Leé el código desde mi carpeta (repo git): C:\Users\Franco Rita\Facultad\Espana\Análisis_de_Datos\gel_contractility_git\Gel_Contractility. Leé también data/_mediciones_fases/andres/LEEME.md. Traé los videos solo si una tarea lo pide, y NUNCA los originales de Andrés (520 MB, 4K): usá copias chicas hechas con scripts/achicar_video.py y no cargues un video entero en memoria.
 
 Reglas de siempre: medir y proponer primero, explicarme en simple, respuestas cortas, comandos de git juntos al final. Los documentos viven en docs/ del repo, con copia de los vigentes en el proyecto: si cambiás uno, actualizá los dos y verificá que lo que copiás a mi carpeta llegó bien (re-traerlo y comparar). Verificación de cada cambio: todos los tests (incluidos test_lote, test_visor, test_basal y test_orientacion), `python tests/test_regresion.py` y, si se toca ROI, bordes, RANSAC o la lectura del video, `--completo`. Versiones fijas en requirements.txt.
 

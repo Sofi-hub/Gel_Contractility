@@ -51,6 +51,8 @@ análisis: son scripts y tablas para decidir.
 | `zelie_rescate/` | 2026-11-15 | Zelie: giro correcto e imagen invertida, 13 videos (sin los 4 de < 20 s) → girar solo: 0; invertida por bordes: 0 (y un "confiable" falso); **invertida + textura ubica el gel en los 13 y da 4 con conteo confiable** (002, 005, 007, 014); el resto falla por latido continuo o evento al inicio, no por la imagen. Sin implementar |
 | `deriva_e5/` | 2026-12-11 | E5: ventana de la deriva con eventos lentos y débiles → hoy pierde el conteo (también con eventos de 2 s a 10 × ruido); **variante C (escalera de ventanas cuando no se mide la duración) los recupera sin cambiar ninguno de los 25 videos**. **Implementada el 2026-12-11** |
 | `veredicto_calidad/` | 2026-12-13 | qué diría "no medible / con reserva / sin reservas" (< 10, 10–15, ≥ 15 × ruido) en los 20 videos → ningún conteo cambia; choca en 40V_3 (9.4, reportable); 476 y 491 quedan "con reserva" (14.7, 14.9). **Implementado el 2026-12-13** |
+| `e4_ventana_borde/` | 2026-12-13 | E4 (paso 6): disparo de ±30 solo por "sin borde" (no dudosos) y volver a ±15 si ±30 no mejora → **ningún número cambia en los 20** (068 y 341 siguen en ±30, el resto en ±15); solo cambia el test sintético de la burbuja. Sin implementar, esperando visto bueno |
+| `e6_piso_grilla/` | 2026-12-13 | E6 (paso 8): piso de 2 eventos → nada cambia en los 20 (491 intacto; piso 3 lo rompe); grilla de k hasta 66 → mismo conteo y veredicto, pero cambia `k` en 583 y 20V_3 y el conteo mostrado de los NO REPORTABLE (k de respaldo). Sin implementar, esperando visto bueno |
 
 Nota: `b2_sensibilidad/`, `h30_ransac/` y `verificacion_limpieza_11/` tienen el mismo LEEME (uno solo que
 describe las tres mediciones de esa tarde).

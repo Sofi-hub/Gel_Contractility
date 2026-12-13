@@ -1,0 +1,101 @@
+video,var,eventos,reportable,k,meseta,toca_tope,resp_ruido,veredicto
+Video_prueba,A,29,True,9.415,5.315-15.163,False,79.7,sin reservas
+Video_prueba,B,29,True,9.415,5.315-15.163,False,79.7,sin reservas
+Video_prueba,C,29,True,9.415,5.315-15.163,False,79.7,sin reservas
+Video_prueba,D,29,True,9.415,5.315-15.163,False,79.7,sin reservas
+Video_prueba,E,29,True,9.415,5.315-15.163,False,79.7,sin reservas
+Video_063_CTRL1_5V,A,6,True,11.392,9.415-13.785,False,65.9,sin reservas
+Video_063_CTRL1_5V,B,6,True,11.392,9.415-13.785,False,65.9,sin reservas
+Video_063_CTRL1_5V,C,6,True,11.392,9.415-13.785,False,65.9,sin reservas
+Video_063_CTRL1_5V,D,6,True,11.392,9.415-13.785,False,65.9,sin reservas
+Video_063_CTRL1_5V,E,6,True,11.392,9.415-13.785,False,65.9,sin reservas
+Video_268_EXP3_FAPS2_40V,A,6,True,12.532,5.846-24.421,True,31.3,sin reservas
+Video_268_EXP3_FAPS2_40V,B,6,True,12.532,5.846-26.863,False,31.3,sin reservas
+Video_268_EXP3_FAPS2_40V,C,6,True,12.532,5.846-24.421,True,31.3,sin reservas
+Video_268_EXP3_FAPS2_40V,D,6,True,12.532,5.846-26.863,False,31.3,sin reservas
+Video_268_EXP3_FAPS2_40V,E,6,True,12.532,5.846-24.421,True,31.3,sin reservas
+Video_466_EXP5_FAPS4_40V,A,5,True,11.392,6.431-20.182,False,23.9,sin reservas
+Video_466_EXP5_FAPS4_40V,B,5,True,11.392,6.431-20.182,False,23.9,sin reservas
+Video_466_EXP5_FAPS4_40V,C,5,True,11.392,6.431-20.182,False,23.9,sin reservas
+Video_466_EXP5_FAPS4_40V,D,5,True,11.392,6.431-20.182,False,23.9,sin reservas
+Video_466_EXP5_FAPS4_40V,E,5,True,11.392,6.431-20.182,False,23.9,sin reservas
+Video_583_EXP6_CTRL4_40V,A,6,True,16.68,12.532-24.421,True,42.7,sin reservas
+Video_583_EXP6_CTRL4_40V,B,6,True,22.201,12.532-39.33,False,42.7,sin reservas
+Video_583_EXP6_CTRL4_40V,C,6,True,16.68,12.532-24.421,True,42.7,sin reservas
+Video_583_EXP6_CTRL4_40V,D,6,True,22.201,12.532-39.33,False,42.7,sin reservas
+Video_583_EXP6_CTRL4_40V,E,6,True,16.68,12.532-24.421,True,42.7,sin reservas
+Video_491_EXP5_CTRL1_36HZ,A,2,True,10.357,7.781-13.785,False,14.9,con reserva
+Video_491_EXP5_CTRL1_36HZ,B,2,True,10.357,7.781-13.785,False,14.9,con reserva
+Video_491_EXP5_CTRL1_36HZ,C,2,True,10.357,7.781-13.785,False,14.9,con reserva
+Video_491_EXP5_CTRL1_36HZ,D,2,True,10.357,7.781-13.785,False,14.9,con reserva
+Video_491_EXP5_CTRL1_36HZ,E,2,False,8.559,,False,14.9,
+Video_476,A,6,True,9.415,7.074-12.532,False,14.7,con reserva
+Video_476,B,6,True,9.415,7.074-12.532,False,14.7,con reserva
+Video_476,C,6,True,9.415,7.074-12.532,False,14.7,con reserva
+Video_476,D,6,True,9.415,7.074-12.532,False,14.7,con reserva
+Video_476,E,6,True,9.415,7.074-12.532,False,14.7,con reserva
+Video_613,A,24,False,8.559,,False,11.2,
+Video_613,B,6,False,13.785,,False,18.5,
+Video_613,C,24,False,8.559,,False,11.2,
+Video_613,D,6,False,13.785,,False,18.5,
+Video_613,E,24,False,8.559,,False,11.2,
+Video_068_hw30,A,0,False,8.559,,False,,
+Video_068_hw30,B,0,False,13.785,,False,,
+Video_068_hw30,C,0,False,8.559,,False,,
+Video_068_hw30,D,0,False,13.785,,False,,
+Video_068_hw30,E,0,False,8.559,,False,,
+Video_304,A,0,False,8.559,,False,,
+Video_304,B,0,False,13.785,,False,,
+Video_304,C,0,False,8.559,,False,,
+Video_304,D,0,False,13.785,,False,,
+Video_304,E,0,False,8.559,,False,,
+Video_341,A,22,False,8.559,,False,9.7,
+Video_341,B,0,False,13.785,,False,,
+Video_341,C,22,False,8.559,,False,9.7,
+Video_341,D,0,False,13.785,,False,,
+Video_341,E,22,False,8.559,,False,9.7,
+10V_1,A,6,True,11.392,7.074-16.68,False,19.9,sin reservas
+10V_1,B,6,True,11.392,7.074-16.68,False,19.9,sin reservas
+10V_1,C,6,True,11.392,7.074-16.68,False,19.9,sin reservas
+10V_1,D,6,True,11.392,7.074-16.68,False,19.9,sin reservas
+10V_1,E,6,True,11.392,7.074-16.68,False,19.9,sin reservas
+10V_2,A,0,False,8.559,,False,,
+10V_2,B,0,False,13.785,,False,,
+10V_2,C,0,False,8.559,,False,,
+10V_2,D,0,False,13.785,,False,,
+10V_2,E,0,False,8.559,,False,,
+10V_3,A,8,False,8.559,,False,15.6,
+10V_3,B,5,False,13.785,,False,15.9,
+10V_3,C,8,False,8.559,,False,15.6,
+10V_3,D,5,False,13.785,,False,15.9,
+10V_3,E,8,False,8.559,,False,15.6,
+20V_1,A,0,False,8.559,,False,,
+20V_1,B,0,False,13.785,,False,,
+20V_1,C,0,False,8.559,,False,,
+20V_1,D,0,False,13.785,,False,,
+20V_1,E,0,False,8.559,,False,,
+20V_2,A,0,False,8.559,,False,,
+20V_2,B,0,False,13.785,,False,,
+20V_2,C,0,False,8.559,,False,,
+20V_2,D,0,False,13.785,,False,,
+20V_2,E,0,False,8.559,,False,,
+20V_3,A,6,True,16.68,12.532-24.421,True,27.9,sin reservas
+20V_3,B,6,True,18.348,12.532-26.863,False,27.9,sin reservas
+20V_3,C,6,True,16.68,12.532-24.421,True,27.9,sin reservas
+20V_3,D,6,True,18.348,12.532-26.863,False,27.9,sin reservas
+20V_3,E,6,True,16.68,12.532-24.421,True,27.9,sin reservas
+40V_1,A,5,True,16.68,10.357-24.421,True,31.5,sin reservas
+40V_1,B,5,True,16.68,10.357-29.549,False,31.5,sin reservas
+40V_1,C,5,True,16.68,10.357-24.421,True,31.5,sin reservas
+40V_1,D,5,True,16.68,10.357-29.549,False,31.5,sin reservas
+40V_1,E,5,True,16.68,10.357-24.421,True,31.5,sin reservas
+40V_2,A,1,False,8.559,,False,9.0,
+40V_2,B,0,False,13.785,,False,,
+40V_2,C,1,False,8.559,,False,9.0,
+40V_2,D,0,False,13.785,,False,,
+40V_2,E,1,False,8.559,,False,9.0,
+40V_3,A,6,True,4.832,4.392-5.846,False,9.5,no medible
+40V_3,B,6,True,4.832,4.392-5.846,False,9.5,no medible
+40V_3,C,6,True,4.832,4.392-5.846,False,9.5,no medible
+40V_3,D,6,True,4.832,4.392-5.846,False,9.5,no medible
+40V_3,E,6,True,4.832,4.392-5.846,False,9.5,no medible

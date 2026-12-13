@@ -1,0 +1,5 @@
+video,hw,limite_%,sin_borde_%,dudosos_%,center_px_nan_%,eventos,reportable,motivo,igual_a_vigente
+068_FAPS2_5V,15,68.5,18.8,41.7,18.8,1,True,,False
+068_FAPS2_5V,30,0.1,0.0,0.0,0.0,0,False,,True
+341_EXP3_FAPS6_5_10HZ,15,34.4,0.0,0.0,0.0,16,False,,False
+341_EXP3_FAPS6_5_10HZ,30,0.0,0.0,0.0,0.0,22,False,,True

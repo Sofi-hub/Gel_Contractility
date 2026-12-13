@@ -110,6 +110,24 @@ Entre 10 y 15 no hay ningún video limpio, así que la frontera exacta no se con
 Superar 10 es necesario, no suficiente (613 y 10V_3 fallan por vibración, no por tamaño). Con respuestas
 de menos de ~1.5 px medidas por textura, la amplitud tiene un margen de 15–20 % (el programa ya lo avisa).
 
+## Ejemplo real de lo que no cumple: los videos de Zelie (2026-12-13)
+
+Los 17 videos de Zelie se usan como ejemplo de lo que hay que evitar (decisión de Franco; detalle en
+`data/_mediciones_fases/zelie_17/LEEME.md`, §9). Figuras lado a lado en `data/_mediciones_fases/zelie_17/ejemplos/`
+(`ok_063_referencia_gel_claro*` contra `zelie_009_*` y `zelie_001_*`).
+
+| Qué no cumple | Requisito | Cómo se ve en Zelie |
+|---|---|---|
+| Borde poco nítido, gel oscuro sobre fondo claro | B2, B1 | contraste 0.19–0.32 y 3–4 grises/px (validados: 1.1–3.8 y 18–51) |
+| Orientación | B3 | la regla automática los gira por error (hay que pasar `--rotar 0`) |
+| Latido continuo, sin reposo | A3 | 004, 006, 009, 013, 015 laten a ~1 Hz sin parar: no hay conteo posible |
+| Duración e inicio | A1, A2, A4 | 4 videos de 10–17 s; 011 y 017 empiezan en una contracción |
+| Fotogramas perdidos | C4 | 6–13 % (validado hasta 5 %) |
+| Estímulo por encima de lo que ve la cámara | C2 | informaron 10 y 15 Hz: a 30 fps son 2–3 fotogramas por pulso |
+
+Resultado: por bordes, 0 de 17 medibles; con `--gel-oscuro --metodo textura`, 4 de 13 con conteo confiable
+y amplitudes chicas. Ningún número de Zelie entra en los resultados validados.
+
 ## Recomendaciones
 
 | # | Recomendación | Por qué | Evidencia | Firmeza |

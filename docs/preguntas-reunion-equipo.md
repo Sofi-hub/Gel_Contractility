@@ -267,4 +267,9 @@ de los 17. Detalle: `data/_mediciones_fases/zelie_17/LEEME.md` (secciones 4 y 7)
 distinto; por qué se ven distinto (gel oscuro sobre fondo claro) y por qué algunos son cortos. Se sugirió
 grabar con unos segundos de reposo al inicio. Sin respuesta todavía.
 
+**Respuesta (2026-12-13, dos mensajes):** "40 V, 10 ms" y "10 Hz y 15 Hz fueron las estimulaciones". No
+coincide con el ~1 Hz medido; los videos quedan como ejemplo de lo que no cumple (`zelie_17/LEEME.md` §9).
+Pregunta opcional, solo si se quiere confirmar: **¿qué video tuvo 10 Hz y cuál 15 Hz? ¿El estímulo fue
+continuo o en trenes (cuánto dura cada tren y cada cuánto se repite)?**
+
 8. **¿Con qué cámara y programa se grabó?** Se pierden 6–13 % de los fotogramas (en los de Cami, 1–5 %).

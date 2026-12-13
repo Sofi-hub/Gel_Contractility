@@ -1,0 +1,21 @@
+carpeta,eventos,conteo,amp_sobre_ruido,veredicto,choque,cambia_lectura,motivo
+40V_2,1,NO REPORTABLE,9.0,no medible,False,False,no hay meseta en el escaneo de k
+40V_3,6,reportable,9.4,no medible,True,False,
+Video_341,22,NO REPORTABLE,9.7,no medible,False,False,no hay meseta en el escaneo de k
+Video_613,24,NO REPORTABLE,11.0,con reserva,False,False,no hay meseta en el escaneo de k
+Video_476,6,reportable,14.7,con reserva,False,True,
+Video_491_EXP5_CTRL1_36HZ,2,reportable,14.9,con reserva,False,True,
+10V_3,8,NO REPORTABLE,15.2,sin reservas,False,False,no hay meseta en el escaneo de k
+10V_1,6,reportable,20.1,sin reservas,False,False,
+Video_466_EXP5_FAPS4_40V,5,reportable,23.9,sin reservas,False,False,
+Video_prueba,29,reportable,24.6,sin reservas,False,False,
+20V_3,6,reportable,27.8,sin reservas,False,False,
+40V_1,5,reportable,31.5,sin reservas,False,False,
+Video_268_EXP3_FAPS2_40V,6,reportable,31.6,sin reservas,False,False,
+Video_583_EXP6_CTRL4_40V,6,reportable,43.0,sin reservas,False,False,
+Video_063_CTRL1_5V,6,reportable,66.2,sin reservas,False,False,
+10V_2,0,NO REPORTABLE,,— (sin eventos),False,False,no hay meseta en el escaneo de k
+20V_1,0,NO REPORTABLE,,— (sin eventos),False,False,no hay meseta en el escaneo de k
+20V_2,0,NO REPORTABLE,,— (sin eventos),False,False,no hay meseta en el escaneo de k
+Video_068_hw30,0,NO REPORTABLE,,— (sin eventos),False,False,no hay meseta en el escaneo de k
+Video_304,0,NO REPORTABLE,,— (sin eventos),False,False,no hay meseta en el escaneo de k

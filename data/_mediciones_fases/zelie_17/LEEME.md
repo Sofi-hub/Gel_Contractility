@@ -209,3 +209,20 @@ Qué sale:
    ser una respuesta muy chica a un estímulo de 1 Hz. Lo mismo puede valer para 002 y 003 (sin medir).
 5. **Amplitud dudosa en 013 y 015**: la textura da ~1.2–1.3 px pico a pico y el centroide ~2–3 px. En 009 coinciden
    (3.1 px). Sin explicar; hasta entenderlo, la amplitud de esos dos no se puede citar.
+
+## 9. Protocolo informado por Zelie y decisión (2026-12-13)
+
+Lo que llegó (dos mensajes, sin más detalle): **"40 V, 10 ms"** y **"10 Hz y 15 Hz fueron las
+estimulaciones"**. Se anota tal cual, sin interpretarlo.
+
+- **No coincide con lo medido:** cinco videos (004, 006, 009, 013, 015) laten a **1.000–1.005 Hz** (§8), con
+  una serie limpia (009: 3–4 px, ~73 × ruido). La medida no está en duda; lo que no se sabe es cómo se
+  relaciona con el mensaje (¿10/15 Hz dentro de trenes que se repiten a 1 Hz? ¿otros videos? ¿confusión con
+  los 10 ms del pulso?).
+- **Aunque fuera 10–15 Hz continuo, la cámara no lo resuelve:** a ~30 fps hay 3 fotogramas por período a
+  10 Hz y 2 a 15 Hz (15 Hz es el límite de Nyquist). No se pueden separar pulsos ni medir la respuesta por pulso.
+- **Decisión de Franco:** los videos de Zelie quedan como **ejemplo real de lo que no cumple los requisitos de
+  uso** (`docs/requisitos-de-uso.md`): gel oscuro con borde poco nítido, latido continuo sin reposo, videos
+  cortos o que empiezan en una contracción, fotogramas perdidos 6–13 %, estímulo por encima de lo que resuelve
+  la cámara. **No se adapta el método a ellos.** La respuesta forzada a 1 Hz (§8) y la ubicación de la franja
+  en textura (§7) pasan a "en espera" en `docs/pendientes.md`. `--gel-oscuro` se mantiene como está.

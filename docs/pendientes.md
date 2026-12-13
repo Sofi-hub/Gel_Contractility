@@ -1,6 +1,6 @@
 # Pendientes (solo lo abierto)
 
-Actualizado 2026-12-11. **Lista única de lo que falta.** Lo hecho y cómo se decidió está en
+Actualizado 2026-12-13. **Lista única de lo que falta.** Lo hecho y cómo se decidió está en
 `docs/historia/pendientes-hasta-2026-10-26.md` (copia completa de la lista anterior) y en los
 LEEME de `data/_mediciones_fases/` (índice: `data/_mediciones_fases/LEEME.md`).
 Regla: cuando algo se termina, se borra de acá y se anota en una línea en `docs/registro-de-cambios.md`.
@@ -9,18 +9,14 @@ Regla: cuando algo se termina, se borra de acá y se anota en una línea en `doc
 Hechos los pasos 1–4 (avisos, E1–E3, textos, tests). Quedan, en este orden (numeración de la sección 6).
 Los tests del paso 4 que dicen "ACTUAL" documentan lo de hoy y se reescriben si se aprueba el paso
 correspondiente (`test_orientacion_fondo.py` → 5, `test_ventana_borde.py` → 6):
-- **5. Regla de orientación:** medir alternativas en 11 + 9 + 17 (no girar en la duda; decidir por dónde
-  se sigue la franja). En los 20 validados tiene que dar idéntico; en Zelie cambia el giro → tabla.
-  Hoy solo avisa (duda 0.4–2).
+- **5. Regla de orientación:** medir alternativas en 11 + 9 (no girar en la duda; decidir por dónde
+  se sigue la franja). En los 20 validados tiene que dar idéntico. Zelie ya no manda (2026-12-13: sus videos
+  son ejemplo de lo que no cumple). Hoy solo avisa (duda 0.4–2).
 - **6. Disparo de ±30 (E4):** separar "sin borde" de "dudoso" y quedarse con ±15 si ±30 no mejora.
   Puede cambiar números → solo medir y tabla.
 - **8. Piso de eventos y tope de la grilla de k (E6, "1 evento confiable"):** medir qué cambia; cuidado
   con 491 (2 eventos). Hoy solo avisa "muy pocos eventos". Puede cambiar veredictos → solo medir.
-- **9. Zelie:** decidido (2026-11-26): gel claro = recomendación, y opción `--gel-oscuro` (con
-  `--metodo textura`) para los videos ya grabados. Queda el giro: con fondo claro hay que pasar `--rotar 0`
-  (paso 5).
-- **10. Respuesta forzada para frecuencias altas (1 Hz)**, solo si Zelie confirma el estímulo. Hoy avisa
-  "no validada".
+- **9 y 10 (Zelie y respuesta forzada a 1 Hz):** pasan a "En espera" (sección 3), 2026-12-13.
 - **Hallados al escribir los tests del paso 4 (2026-11-26; no arreglados):**
   - **Sesgo del borde junto al límite de la ventana** (`edge_detection.py`, `tests/test_bordes.py` 3b):
     a menos de ~2.5 px de un extremo, `np.gradient` usa la diferencia de un solo lado y el borde sale
@@ -65,9 +61,6 @@ correspondiente (`test_orientacion_fondo.py` → 5, `test_ventana_borde.py` → 
   Redactar en el chat; Claude Code solo para figuras y capturas.
 - **Requisitos de uso: que el programa diga "no medible / con reserva / sin reservas"** (< 10, 10–15,
   ≥ 15 × ruido; decidido en `requisitos-de-uso.md`, D). Cambia la salida: medir y aprobar aparte.
-- **Zelie:** con la franja ubicada a mano la textura mide (3 de 11 con conteo confiable;
-  `data/_mediciones_fases/zelie_17/LEEME.md` §7). Falta decidir si se arregla la ubicación de la franja en
-  `--metodo textura`; el latido continuo (5 videos) no se resuelve con eso.
 - **Videos de Andrés:** pasos 2 y 4 rehechos el 2026-10-27, ya con la cinética de la respuesta forzada.
   Falta solo mirar en Windows cómo se ve en la ventana (Números y Comparar).
 - **Textura en 583/466/063/268: medido, falta decidir** —
@@ -88,6 +81,11 @@ correspondiente (`test_orientacion_fondo.py` → 5, `test_ventana_borde.py` → 
   fotograma (10). Al equipo solo se le hacen preguntas de biología o de laboratorio (2026-11-11).
 
 ## 3. En espera (medido, sin implementar hasta que aparezca un caso)
+- **Zelie (2026-12-13):** informaron "40 V, 10 ms" y "10 y 15 Hz", que no coincide con el ~1 Hz medido; a
+  30 fps tampoco se resolvería 10–15 Hz. Sus videos quedan como **ejemplo de lo que no cumple**
+  (`zelie_17/LEEME.md` §9). En espera hasta que lleguen videos que cumplan: la respuesta forzada para
+  frecuencias altas (ex paso 10; hoy avisa "no validada"), la ubicación de la franja en `--metodo textura`
+  (§7; 3 de 11 con la franja a mano) y el giro con fondo claro (`--rotar 0`).
 - **B2, ruido solo en tramos quietos:** no cambia ningún resultado hoy (`b2_ruido_quieto/`,
   `b2_sensibilidad/`). Retomar con un video reportable donde el ruido inflado haga perder eventos.
 - **C1, medida de actividad** (068, 304, 341): baja prioridad (el equipo pidió solo la basal).

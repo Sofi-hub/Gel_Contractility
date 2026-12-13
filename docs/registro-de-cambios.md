@@ -4,6 +4,9 @@ Una línea por paso, la más nueva arriba; el detalle está en `docs/historia/` 
 
 ## Historia (una línea por paso; detalle en `docs/historia/` y en los LEEME de mediciones)
 
+- **2026-12-13:** Zelie informó el protocolo ("40 V, 10 ms"; "10 y 15 Hz"), que no coincide con el ~1 Hz
+  medido. Decisión: sus videos quedan como ejemplo de lo que no cumple (`requisitos-de-uso.md`,
+  `zelie_17/LEEME.md` §9); respuesta forzada a 1 Hz y franja de Zelie pasan a "en espera". Solo docs.
 - **2026-12-13:** el informe HTML, la ventana y la ficha titulan la fila "Basal" (ya no "antes del
   estímulo") y dicen el tramo según la columna `tren`: "antes de la primera estimulada" o "no se sabe
   cuándo empezó el estímulo"; "sin basal" se muestra como "sin datos medibles" (`informe.texto_basal`,

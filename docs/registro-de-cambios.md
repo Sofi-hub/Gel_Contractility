@@ -4,6 +4,10 @@ Una línea por paso, la más nueva arriba; el detalle está en `docs/historia/` 
 
 ## Historia (una línea por paso; detalle en `docs/historia/` y en los LEEME de mediciones)
 
+- **2026-12-13:** el informe HTML, la ventana y la ficha titulan la fila "Basal" (ya no "antes del
+  estímulo") y dicen el tramo según la columna `tren`: "antes de la primera estimulada" o "no se sabe
+  cuándo empezó el estímulo"; "sin basal" se muestra como "sin datos medibles" (`informe.texto_basal`,
+  `tests/test_visor.py`, con Video_prueba y Zelie 006). Revisado con `/code-review`. Solo texto mostrado.
 - **2026-12-11:** revisión, paso 7 (E5): si no se puede medir la duración de las contracciones, la ventana
   de la deriva se elige por escalera (2, 3, 4, 6 s: la primera con conteo estable); si ninguna, 2 s y AVISO.
   Ningún número de los 25 videos cambia (`deriva_e5/`); recupera eventos lentos y débiles.

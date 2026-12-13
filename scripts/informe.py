@@ -137,13 +137,30 @@ def frase_resultado(d: dict) -> tuple[str, str]:
                     f"(se tratan como espontáneas). Amplitud mediana: <b>{amp}</b>.")
 
 
-def texto_basal(res: dict) -> str:
-    """C8: el resumen de la basal tal como lo guardó el reporte (hoja resumen)."""
+def texto_basal(res: dict, tren=None) -> str:
+    """C8: el resumen de la basal tal como lo guardó el reporte (hoja resumen).
+    `tren`: la columna "tren" de procesar_carpeta.leer_fila ("si" / "no"; None = no se sabe).
+
+    No afirma "antes del estímulo" si no se encontró el tren (revisión 2026-11-15, como la
+    consola). basal_definicion = "0-10 s" vale tanto sin tren como con un tren que empieza
+    después de los 10 s (Video_prueba): por eso hace falta `tren` para distinguirlos."""
     t = res.get("basal_resumen") if res else None
     if not isinstance(t, str) or not t:
         return "— (resultado anterior al 2026-10-15: aparece al rehacer el paso 2)"
     fin = _num(res.get("basal_fin_s"))
-    return (f"0–{fin:.1f} s: " if fin is not None else "") + t
+    tramo = f"0–{fin:.1f} s: " if fin is not None else ""
+    if t.startswith("sin basal"):
+        # lo guarda resumen_basal con < 10 fotogramas medidos (p. ej. la ROI falla): no se
+        # sabe si el video empieza con el estímulo, así que no se repite esa afirmación
+        return tramo + "sin datos medibles en la basal"
+    dfn = res.get("basal_definicion")
+    if dfn == "hasta la primera estimulada" or (dfn == "0-10 s" and tren == "si"):
+        cual = " (antes de la primera estimulada)"
+    elif dfn == "0-10 s" and tren == "no":
+        cual = " (no se sabe cuándo empezó el estímulo)"
+    else:  # resultado viejo, o sin saber si hubo tren: como antes
+        cual = ""
+    return (f"0–{fin:.1f} s{cual}: " if fin is not None else "") + t
 
 
 def texto_forzada(res: dict):
@@ -292,7 +309,7 @@ def armar_html(d: dict) -> str:
         filas.append(("Tiempo al pico (TTP), mediana", cinetica_txt(res, "ttp")))
         filas.append(("Relajación al 50 % (RT50), mediana", cinetica_txt(res, "rt50")))
     if res:
-        filas.append(("Basal (antes del estímulo)", html.escape(texto_basal(res))))
+        filas.append(("Basal", html.escape(texto_basal(res, f.get("tren")))))
     tf = texto_forzada(res)
     if tf:
         filas.append(("Respuesta forzada (al reloj del estimulador)", html.escape(tf)))

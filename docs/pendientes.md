@@ -33,9 +33,16 @@ correspondiente (`test_orientacion_fondo.py` → 5, `test_ventana_borde.py` → 
   de tiempo que cae a fotograma/fps sin aviso, nombres de hoja con `--compare`, columnas repetidas en zona
   manual angosta, bordes pegados al borde de la imagen, segunda frecuencia en la respuesta forzada) y los
   riesgos de uso 2, 4, 9, 10, 12 y 13 de la sección 4.
-- **Texto que quedó sin tocar:** el informe HTML y la ventana siguen titulando la fila "Basal (antes del
-  estímulo)" (`scripts/informe.py`, `visor.py`); la consola ya no lo afirma. Y cuando no hay datos en la basal el
-  resumen guardado dice "sin basal (el video empieza con el estimulo)", que tampoco se sabe.
+- **Basal, lo que queda** (el informe y la ventana se arreglaron el 2026-12-13; hallado por `/code-review`):
+  - El resumen guardado (Excel) dice "sin basal (el video empieza con el estimulo)", que no se sabe
+    (`contraction_report.py`, `resumen_basal`; Zelie 006, 007, 015). El informe ya no lo repite.
+  - `basal_definicion = "0-10 s"` vale sin tren y con un tren que empieza después de 10 s; la **consola**
+    (`imprimir_basal`) dice "no sabe cuando empezo el estimulo" también en Video_prueba, que tiene tren.
+    Guardar un tercer valor cambia la huella: medir y aprobar.
+  - Video < 10 s: `resumen_basal` no recorta `fin` al largo del video ("0–10.0 s" en uno de 6 s). Cambia un
+    número guardado: medir y aprobar.
+  - Las cadenas "0-10 s" / "hasta la primera estimulada" están copiadas en `informe.texto_basal`; pasarlas
+    a constantes de `contraction_report.py` (limpieza, sin cambio de números).
 
 ## 1. Próximo (no depende del equipo)
 - **Visor en vivo mientras se graba** (no es el análisis completo): que el equipo vea si la franja se

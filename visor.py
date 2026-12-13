@@ -713,7 +713,7 @@ def tabla_comparar(rs: list[Resultado]) -> list[tuple[str, list[str]]]:
         fila("2.º método", lambda r: str(r.veredicto.get("veredicto", "—")) if r.veredicto else "—"),
         fila("Avisos", lambda r: str(len(r.avisos)) if r.avisos else "ninguno"),
         fila("Marcadas dudosas (a mano)", lambda r: str(len(leer_marcas(r)))),
-        fila("Basal (antes del estímulo)", lambda r: informe.texto_basal(r.res)),
+        fila("Basal", lambda r: informe.texto_basal(r.res, r.fila.get("tren"))),
         fila("Respuesta forzada", lambda r: informe.texto_forzada(r.res) or "—"),
     ]
 
@@ -1179,7 +1179,7 @@ class PestanaResultados(PestanaBase):
                 filas.append((nom, txt.replace(" (más rápida que la cámara: a 30 fps no se puede dar un valor)",
                                                "  (no medible a 30 fps)")))
         if res:
-            filas.append(("Basal", informe.texto_basal(res)))
+            filas.append(("Basal", informe.texto_basal(res, f.get("tren"))))
         tf = informe.texto_forzada(res)
         if tf:
             filas.append(("Respuesta forzada", tf))

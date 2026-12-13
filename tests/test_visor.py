@@ -233,6 +233,28 @@ check("basal: resultado viejo -> avisa que falta el paso 2",
       "rehacer el paso 2" in informe.texto_basal({"amplitud_relativa_pct": 1.0}))
 check("basal: texto guardado", informe.texto_basal({"basal_resumen": "0 contraccion(es)", "basal_fin_s": 10.0})
       == "0–10.0 s: 0 contraccion(es)")
+# Revisión 2026-11-15: el informe y la ventana no afirman "antes del estímulo" (como la consola)
+_b10 = {"basal_resumen": "0 contraccion(es)", "basal_fin_s": 10.0, "basal_definicion": "0-10 s"}
+check("basal sin tren: 'no se sabe cuándo empezó el estímulo'",
+      informe.texto_basal(_b10, "no") == "0–10.0 s (no se sabe cuándo empezó el estímulo): 0 contraccion(es)")
+check("basal 0-10 s CON tren (empieza después de 10 s, Video_prueba): 'antes de la primera estimulada'",
+      informe.texto_basal(_b10, "si") == "0–10.0 s (antes de la primera estimulada): 0 contraccion(es)")
+check("basal 0-10 s sin saber si hubo tren: sin nota (como antes)",
+      informe.texto_basal(_b10) == "0–10.0 s: 0 contraccion(es)")
+check("basal cortada por la primera estimulada: '0–9.3 s (antes de la primera estimulada)'",
+      informe.texto_basal({**_b10, "basal_fin_s": 9.34, "basal_definicion": "hasta la primera estimulada"},
+                          "si") == "0–9.3 s (antes de la primera estimulada): 0 contraccion(es)")
+check("'sin basal (el video empieza con el estimulo)' -> 'sin datos medibles', sin contradecirse",
+      informe.texto_basal({**_b10, "basal_resumen": "sin basal (el video empieza con el estimulo)"}, "no")
+      == "0–10.0 s: sin datos medibles en la basal")
+# sobre los resultados reales que encontró /code-review (2026-12-13)
+for _c, _espera in (("Video_prueba", "antes de la primera estimulada"),
+                    ("Zelie_Video_006", "sin datos medibles en la basal")):
+    if (P / _c).is_dir():
+        _h = informe.armar_html(informe.leer(P / _c))
+        check(f"{_c}: informe con fila 'Basal' que dice '{_espera}', nunca 'antes del estímulo'",
+              ">Basal<" in _h and _espera in _h and "antes del estímulo" not in _h
+              and "empieza con el estimulo" not in _h)
 
 # ---- respuesta forzada (2026-10-19): texto del resumen; sin calcular nada ----
 check("forzada: sin columnas -> no se muestra", informe.texto_forzada({"amplitud_relativa_pct": 1.0}) is None)

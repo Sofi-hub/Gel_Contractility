@@ -1,5 +1,5 @@
 """Decisión automática de la ventana del borde, +-15 -> +-30 (main.py, B1). Paso 4 de
-docs/revision-general-2026-11.md (2026-11-26). Documenta el comportamiento ACTUAL.
+docs/revision-general-2026-11.md (2026-11-26); caso 3 reescrito con el paso 6 (E4, 2026-12-13).
 
     python tests/test_ventana_borde.py
 
@@ -7,10 +7,11 @@ Tres videos sintéticos chicos, por main.py de verdad (como la ventana):
 1. Gel quieto con un pulso de 3 px: se queda en +-15.
 2. Gel que se corre 22 px en la mitad del video (el borde sale de +-15): pasa a +-30
    y mide el corrimiento.
-3. E4 ACTUAL: gel quieto (borde siempre dentro de +-15) con 3 fotogramas "tapados" en
-   el 60 % de las columnas (burbuja): esos fotogramas salen dudosos y, como son > 1 %,
-   pasa a +-30 igual, y se queda con +-30 SIN comparar. Esperado que cambie con el
-   paso 6 de la revisión (E4).
+3. E4: gel quieto (borde siempre dentro de +-15) con 3 fotogramas "tapados" en el 60 %
+   de las columnas (burbuja): salen dudosos, no sin borde, asi que NO disparan +-30
+   (antes del paso 6 pasaba a +-30 y se quedaba sin comparar).
+4. E4: gel quieto con 3 fotogramas SIN gel en todo el ancho: salen sin borde con +-15 y con
+   +-30 por igual; +-30 no mejora, asi que se queda con +-15.
 """
 from __future__ import annotations
 import subprocess
@@ -41,13 +42,14 @@ def gel(desp, k, h=240, w=360):
     return np.clip(img + rng.normal(0, 1.5, img.shape), 0, 255).astype(np.uint8)
 
 
-def grabar(ruta, desps, tapados=()):
+def grabar(ruta, desps, tapados=(), ancho_tapado=(72, 288), ruido_tapado=1.5):
     vw = cv2.VideoWriter(str(ruta), cv2.VideoWriter_fourcc(*"FFV1"), FPS, (360, 240), False)
     for k, d in enumerate(desps):
         f = gel(d, k)
         if k in tapados:            # "burbuja": el gel desaparece en el 60 % central
-            f[:, 72:288] = np.clip(40 + np.random.default_rng(k).normal(0, 1.5, (240, 216)),
-                                   0, 255).astype(np.uint8)
+            a, b = ancho_tapado
+            f[:, a:b] = np.clip(40 + np.random.default_rng(k).normal(0, ruido_tapado, (240, b - a)),
+                                0, 255).astype(np.uint8)
         vw.write(f)
     vw.release()
 
@@ -97,19 +99,31 @@ with tempfile.TemporaryDirectory() as tmp:
     else:
         check("corrido: main.py corre", False)
 
-    # 3. E4 ACTUAL: quieto con 3 fotogramas tapados (3.3 % > 1 %)
+    # 3. E4: quieto con 3 fotogramas tapados (dudosos, no sin borde): se queda en +-15
     v3 = tmp / "burbuja.avi"
     grabar(v3, np.zeros(N), tapados=(20, 50, 70))
     res, df, txt = correr(v3, tmp / "o3")
     if res is not None:
-        elec = str(res["half_window eleccion"])
-        check(f"E4 ACTUAL: borde siempre dentro de +-15; con +-15 los 3 tapados (3.3 % > 1 %) "
-              f"salen sin borde o dudosos: {elec}", "3.3% sin borde o dudosos" in elec)
-        check(f"E4 ACTUAL: pasa a +-{res['half_window']} igual y se queda sin comparar "
-              f"({res['half_window eleccion']}). Esperado que cambie con el paso 6 (E4).",
-              int(res["half_window"]) == 30)
+        q = df["frame_quality"]
+        check(f"E4: los tapados salen dudosos ({int((q == 'LOW_QUALITY').sum())}) y no sin borde "
+              f"({int((q == 'REJECTED').sum())})", (q == "REJECTED").sum() == 0
+              and (q == "LOW_QUALITY").sum() >= 1)
+        check(f"E4: se queda en +-{res['half_window']} ({res['half_window eleccion']})",
+              int(res["half_window"]) == 15 and "alcanzo" in str(res["half_window eleccion"]))
     else:
         check("burbuja: main.py corre", False)
+
+    # 4. E4: fotogramas sin gel en todo el ancho: +-30 no mejora -> vuelve a +-15
+    v4 = tmp / "sin_gel.avi"
+    grabar(v4, np.zeros(N), tapados=(20, 50, 70), ancho_tapado=(0, 360), ruido_tapado=0.0)
+    res, df, txt = correr(v4, tmp / "o4")
+    if res is not None:
+        elec = str(res["half_window eleccion"])
+        check(f"E4: dispara por sin borde y +-30 no mejora: {elec}",
+              "no mejora" in elec and "no mejora" in txt)
+        check(f"E4: se queda en +-{res['half_window']}", int(res["half_window"]) == 15)
+    else:
+        check("sin gel: main.py corre", False)
 
 print("\nTODO OK" if ok else "\nHAY FALLAS")
 sys.exit(0 if ok else 1)

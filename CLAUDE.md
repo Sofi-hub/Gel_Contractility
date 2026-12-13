@@ -48,7 +48,7 @@ Es para Tecnun, que hoy usa MuscleMotion: `docs/contexto-tecnun-y-musclemotion.m
     tests/test_ransac.py            el RANSAC propio da lo mismo que el de sklearn (grados 1-3)
     tests/test_bordes.py            borde subpíxel y process_frame sobre bordes sintéticos
     tests/test_tiempos.py           timestamps y fotogramas perdidos
-    tests/test_ventana_borde.py     decisión automática ±15 -> ±30 (B1)
+    tests/test_ventana_borde.py     decisión automática ±15 -> ±30 (B1, E4: solo sin borde, y si mejora)
     tests/test_deriva.py            ventana de la deriva con eventos lentos y débiles (E5, escalera)
     tests/test_visor.py             la pestaña Resultados muestra lo de los Excel (ficha de cada contraccion)
     tests/test_lote.py              la tabla de procesar_carpeta lee bien los Excel (no recalcula)
@@ -96,7 +96,8 @@ Detalle, números y evidencia: `docs/hallazgos-del-metodo.md`.
 2. **Estimuladas vs espontáneas por enganche de fase**, no por amplitud ni por ventana temporal. Instante =
    inicio (10 %); con `--frecuencia-estimulo`, búsqueda solo a ±10 %. Espontáneas: mediana e IQR, nunca un número.
 3. **El eje temporal sale de los timestamps del contenedor** (`--base-tiempo pts` siempre), no de `fotograma / fps`.
-4. **`k` automático dentro de la meseta:** gana la de `k` más bajo; los falsos se filtran antes. Sin meseta,
+4. **`k` automático dentro de la meseta:** gana la de `k` más bajo; los falsos se filtran antes; una
+   meseta necesita ≥ 2 eventos (1 evento no es conteo). Sin meseta,
    `[NO REPORTABLE]`.
 5. **A 30 fps TTP y RT50 no son medibles en contracciones rápidas:** solo una cota (`< 100 ms`) si la subida
    abarca < 5 fotogramas. Pico = primer fotograma al 95 % del máximo (B6).

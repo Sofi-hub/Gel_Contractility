@@ -94,6 +94,18 @@ def _signo_evento(r: np.ndarray) -> int:
 K_GRILLA = tuple(round(3.0 * 1.1 ** n, 3) for n in range(23))
 # Una meseta tiene que abarcar al menos este factor en k (no "N puntos de la grilla").
 FACTOR_MESETA = 1.25
+# E6 (paso 8 de la revision 2026-11, aprobado 2026-12-13): una meseta tiene que tener al
+# menos 2 eventos para ser un conteo. POR QUE: con 1 evento la regla de la meseta casi no
+# prueba nada. El conteo de 1 es estable desde el segundo pico mas alto hasta el mas alto
+# (basta que uno sobresalga un 25 % sobre el resto), y el control invertido solo compara el
+# salto mas grande hacia arriba con el mas grande hacia abajo. Medido con 2880 sinteticos
+# (data/_mediciones_fases/e6_piso_grilla/LEEME.md): con ruido de picos sueltos (como un
+# borde que se pierde), el ruido PURO da 15 % de "conteos reportables" con piso 1, casi
+# todos de 1 evento; con piso 2, 5 %; con piso 3, 0 -- pero el 3 pierde todo conteo de 2
+# eventos reales (y 491, linea base). El 2 es el piso mas alto que no rompe un caso real.
+# Lo que NO hace: no distingue una sacudida de una contraccion (2 sacudidas pasan igual).
+# En los 20 videos de referencia no cambia nada; frena Zelie 006/015 y 068 a +-15.
+PISO_EVENTOS = 2
 
 
 def detectar(r: np.ndarray, umbral: float, fps: float, sep_s: float | None = None):
@@ -189,6 +201,7 @@ def elegir_k_meseta(estab: pd.DataFrame, min_puntos: int = 2,
     # pero con 1 falso en k=6, y la meseta real es k=8..15).
     limpio = e[e["falsos_control"] == 0]
     mesetas = []
+    debajo_del_piso = False
     idx = list(limpio.index)
     i = 0
     while i < len(idx):
@@ -200,8 +213,12 @@ def elegir_k_meseta(estab: pd.DataFrame, min_puntos: int = 2,
         n_ev = int(limpio.loc[idx[i], "eventos"])
         k_i, k_j = float(limpio.loc[idx[i], "k"]), float(limpio.loc[idx[j], "k"])
         # Un conteo de 0 eventos tambien es "estable", pero no es un
-        # resultado: significa que el umbral se comio todo.
-        if n_ev > 0 and (j - i + 1) >= min_puntos and k_j / k_i >= factor_min - 1e-9:
+        # resultado: significa que el umbral se comio todo. Y uno de 1 no es un
+        # conteo (PISO_EVENTOS, arriba).
+        es_meseta = (j - i + 1) >= min_puntos and k_j / k_i >= factor_min - 1e-9
+        if 0 < n_ev < PISO_EVENTOS and es_meseta:
+            debajo_del_piso = True
+        if n_ev >= PISO_EVENTOS and es_meseta:
             mesetas.append((float(limpio.loc[idx[i], "k"]),
                             float(limpio.loc[idx[j], "k"]), n_ev, j - i + 1))
         i = j + 1
@@ -212,6 +229,9 @@ def elegir_k_meseta(estab: pd.DataFrame, min_puntos: int = 2,
         else:
             motivo = ("el conteo no se estabiliza en ningun tramo con 0 falsos: "
                       "no hay meseta")
+            if debajo_del_piso:
+                motivo += (f" (un evento solo no alcanza: hacen falta {PISO_EVENTOS} para que "
+                           "el conteo sea confiable)")
         return {"k": None, "hay_meseta": False, "motivo": motivo}
 
     k_lo, k_hi, n_ev, n_pts = mesetas[0]      # la de k mas bajo

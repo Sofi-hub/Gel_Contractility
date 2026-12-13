@@ -34,6 +34,10 @@ CASOS = {
 
     # --- bateria, ROI corregida ---
     "V268 v4":           ([14, 9, 7, 6, 6, 6, 6, 6],        [4, 0, 0, 0, 0, 0, 0, 0],  6),
+
+    # --- piso de eventos (E6, 2026-12-13): una meseta de 1 evento NO es conteo ---
+    "1 evento solo (Zelie 006)": ([4, 2, 1, 1, 1, 1, 0, 0],  [0]*8,                    None),
+    "2 eventos (como 491)":      ([5, 3, 2, 2, 2, 1, 0, 0],  [1, 0, 0, 0, 0, 0, 0, 0],  2),
     "V466 v4":           ([12, 6, 5, 5, 5, 5, 5, 4],        [11, 8, 1, 0, 0, 0, 0, 0], 5),
     # V466 v4: el tramo de 5 eventos empieza en k=6, pero ahi todavia hay 1
     # falso. Hay que filtrar los falsos ANTES de buscar el tramo constante,

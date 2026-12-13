@@ -27,9 +27,10 @@ en vez de avisar y seguir emitiendo números. `--verbose` (en los tres scripts)
 imprime el detalle técnico; sin él la consola muestra solo resultados y AVISOS
 cuando hay que actuar, y todo queda igual en los Excel. La ventana de búsqueda del
 borde es automática (B1, 2026-10-10): ±15 px y, si el borde se sale (más del 20 %
-de los fotogramas con bordes en el límite de la ventana, o más del 1 % sin borde **o
-dudosos**), `main.py` reprocesa solo con ±30 y lo dice (y se queda con ±30 sin comparar:
-E4 de `docs/revision-general-2026-11.md`, pendiente). `--half-window N` la fija a mano. Qué significa cada línea de
+de los fotogramas con bordes en el límite de la ventana, o más del 1 % **sin borde**; los
+dudosos no cuentan), `main.py` reprocesa con ±30 y se queda con ±30 **solo si mejora** (menos
+fotogramas en el límite o sin borde); si no, vuelve a ±15 y lo dice (E4, 2026-12-13:
+`data/_mediciones_fases/e4_ventana_borde/`). `--half-window N` la fija a mano. Qué significa cada línea de
 la consola: `docs/guia-salida-consola.md`.
 
 Los resultados vigentes están en `data/processed_data/<carpeta>/`,

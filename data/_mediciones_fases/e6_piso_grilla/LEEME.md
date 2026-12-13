@@ -1,6 +1,6 @@
 # E6: piso de eventos y tope de la grilla de k (paso 8 de la revisión 2026-11) — 2026-12-13
 
-Solo medición; **el programa no cambió.** Script: `medir.py` (lee las series ya procesadas, mismas
+Medición; **implementado el 2026-12-13** con visto bueno de Franco (el piso 2; la grilla queda en espera). Script: `medir.py` (lee las series ya procesadas, mismas
 frecuencias que la regresión). Resultados: `variantes.csv` (todo), `cambios.csv` (solo lo que cambia).
 
 ## Variantes

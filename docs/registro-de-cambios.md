@@ -4,6 +4,13 @@ Una línea por paso, la más nueva arriba; el detalle está en `docs/historia/` 
 
 ## Historia (una línea por paso; detalle en `docs/historia/` y en los LEEME de mediciones)
 
+- **2026-12-13:** pasos 6 y 8 de la revisión. **E4:** el pase a ±30 se dispara por > 20 % en el límite o
+  > 1 % **sin borde** (no dudosos) y se queda con ±15 si ±30 no mejora (`main.py`; tests 3 y 4 de
+  `test_ventana_borde.py`). **E6:** piso de **2 eventos** para que una meseta sea conteo
+  (`PISO_EVENTOS`, con su justificación en `hallazgos-del-metodo.md`; medido con 2880 sintéticos).
+  Ningún número de los 20 cambia. El tope de la grilla de k queda en espera de un caso real. Aprobado por
+  Franco.
+
 - **2026-12-13:** veredicto de calidad de la respuesta: "no medible / con reserva / sin reservas" (< 10,
   10–15, ≥ 15 × ruido), solo con conteo reportable, en consola, Excel, informe, ventana y tabla de carpeta
   (`contraction_report.veredicto_calidad`, con la amplitud que se informa; `tests/test_veredicto.py`). El texto aclara que "con reserva" no es

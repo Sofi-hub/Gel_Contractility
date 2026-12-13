@@ -78,6 +78,22 @@ frecuencia **indistinguible de los 0.1 Hz configurados**.
 Si no hay meseta, el conteo **no se reporta**: se marca `[NO REPORTABLE]` y
 `conteo_reportable = False`. Hay regresión: `python tests/test_seleccion_k.py`.
 
+**Piso de 2 eventos (E6, 2026-12-13).** Una meseta de **1 evento no es un conteo**. Por qué: con un
+solo evento la regla de la meseta casi no prueba nada. El conteo de 1 es estable desde el segundo pico
+más alto hasta el más alto (basta que uno sobresalga un 25 %), y el control invertido solo compara el
+salto más grande hacia arriba con el más grande hacia abajo. Medido con 2880 series sintéticas
+(`data/_mediciones_fases/e6_piso_grilla/LEEME.md`):
+- Con ruido gaussiano no hay falsos con ningún piso. Con **ruido de picos sueltos** (como un borde que se
+  pierde), el ruido puro da 15 % de "conteos reportables" con piso 1, casi todos de 1 evento; con piso 2,
+  5 %; con piso 3, 0.
+- **Piso 3 no se puede:** pierde todo conteo de 2 eventos reales, y 491 (línea base). **El 2 es el piso
+  más alto que no rompe un caso real**: tiene un motivo (1 evento es el caso degenerado y el falso más
+  común), pero no sale solo de la medición.
+- **Lo que no hace:** la meseta no distingue una sacudida de una contracción (2 sacudidas pasan igual);
+  eso lo tiene que ver la forma o la imagen (C2).
+- En los 20 videos de referencia no cambia nada; frena Zelie 006 y 015 y 068 a ±15 (que daba "1
+  contracción, conteo reportable" con el borde perdido).
+
 **5. A 30 fps la cinética de contracción (TTP, RT50) no es medible en las
 muestras rápidas.** En tres de los cinco videos la contracción entera dura 2
 fotogramas y la subida 1. Ahí sólo se puede afirmar una cota (`TTP < 100 ms`:

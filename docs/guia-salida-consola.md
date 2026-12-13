@@ -178,7 +178,7 @@ Dónde quedó todo:
 | `zona elegida a mano (--x-start/--x-end)` | se forzó la zona a mano | usarla solo si la automática falla, y anotarlo al informar. Si además dice que es más angosta que el mínimo o que varía más del 6 %, elegir otra; con `--exigir-roi` el análisis se corta |
 | `la zona no incluye la parte mas angosta del gel (la cintura)` | se eligió un tramo raro | mirar `00_roi_profile` |
 | `no se encontro una zona plana del gel con el criterio normal; se uso uno mas flojo` | el gel no tiene un tramo uniforme claro (desenfoque, forma rara) | no confiar en los números sin mirar la figura |
-| `nota: el borde se sale de la ventana de +-15 px ... Se vuelve a procesar con +-30 px` | más del 20 % de los fotogramas con bordes en el límite, o más del 1 % sin borde **o dudosos**. Lo más común: el gel se mueve mucho (ver 2.4). También pasa si no hay un borde nítido (Zelie) | nada si el gel se mueve mucho; si además hay avisos de poco contraste o de gel oscuro, no confiar en los números |
+| `nota: el borde se sale de la ventana de +-15 px ... Se vuelve a procesar con +-30 px` | más del 20 % de los fotogramas con bordes en el límite, o más del 1 % **sin borde** (los dudosos no cuentan, desde 2026-12-13). Si ±30 no mejora, sale `nota: +-30 px no mejora ...: se queda con +-15 px`. Lo más común: el gel se mueve mucho (ver 2.4). También pasa si no hay un borde nítido (Zelie) | nada si el gel se mueve mucho; si además hay avisos de poco contraste o de gel oscuro, no confiar en los números |
 | `AVISO: orientación dudosa (cociente X ...)` (2026-11-15) | no está claro si el gel está horizontal o vertical. Dice si giró el video o no. Validados: horizontales 2.8–13.8, verticales 0.04–0.09; Zelie (fondo claro, gira por error) 0.47–0.96 | mirar la figura 00; si el programa giró y el gel estaba horizontal, volver a correr con `--rotar 0` (o `--rotar 90` en el caso contrario) |
 | `AVISO: el gel parece MAS OSCURO que el fondo ...` (2026-11-15) | tres cuartos de la imagen son claros (percentil 25 del brillo ≥ 110; validados 1–78, Zelie 139–149), o la franja medida casi no se distingue de lo que la rodea (contraste < 0.30; validados ≥ 0.54, Zelie 0.09–0.13). El programa busca un gel claro sobre fondo oscuro | los números de esa corrida pueden no ser del gel: no usarlos sin mirar la figura 00. Si el gel es oscuro sobre fondo claro, el aviso sugiere volver a correr con `--gel-oscuro --metodo textura` (en la ventana: casilla "Gel oscuro" y método "textura"; `docs/requisitos-de-uso.md`, B1). Con la opción puesta el aviso puede seguir saltando (la imagen invertida tiene poco contraste: Zelie 0.16–0.23) |
 | `AVISO: --gel-oscuro con el metodo de bordes NO funciona ...` (2026-11-26) | se pidió `--gel-oscuro` sin `--metodo textura`. Con la imagen invertida el borde es demasiado suave (Zelie, variante C de `zelie_rescate/`) | volver a correr con `--metodo textura` |
@@ -194,7 +194,7 @@ Dónde quedó todo:
 ```
 Zona analizada del gel: columnas 391 a 542 (151 px de ancho)
   variacion del grosor dentro de la zona: 0.28% (aceptable hasta 6%) -> OK
-  nota: el borde se sale de la ventana de +-15 px (68% de los fotogramas con bordes en el limite, 60% sin borde o dudosos). Lo mas comun es que el gel se mueva mucho; tambien pasa si no hay un borde nitido. Se vuelve a procesar con +-30 px.
+  nota: el borde se sale de la ventana de +-15 px (68% de los fotogramas con bordes en el limite, 19% sin borde). Lo mas comun es que el gel se mueva mucho; tambien pasa si no hay un borde nitido. Se vuelve a procesar con +-30 px.
   nota: la camara perdio ~44 fotogramas (2.3%). ...
 Fotogramas: 1843 | sin borde (descartados): 0 | dudosos: 0
 ```
@@ -391,7 +391,9 @@ Video_613   (2179 fotogramas, 73.8 s, 30.00 fps)
 **Qué pasa:** hay 24 picos hacia un lado y casi la misma cantidad hacia el otro (23 falsos de control), todos al principio y al final del video. Una contracción no va para los dos lados, pero una vibración sí: la imagen entera tiembla (Franco lo confirmó mirando el video). Entre los segundos 5 y 63 la señal es plana.
 **Qué informar:** "no hay contracciones detectables". La sensibilidad es de unos 0.2 px, alrededor del 0.1 % del grosor.
 **En las figuras:** el título dice en rojo "NO REPORTABLE — candidatos para auditar"; los candidatos van en gris y los falsos de control como triángulos rojos hacia abajo. Si los rojos acompañan a los grises, es vibración o ruido.
-- "no hay meseta" = no existe ninguna zona estable del umbral.
+- "no hay meseta" = no existe ninguna zona estable del umbral. Si sale "(un evento solo no alcanza ...)",
+  la única zona estable tenía 1 evento: un evento suelto no es un conteo (piso de 2, desde 2026-12-13;
+  por qué: `docs/hallazgos-del-metodo.md`, hallazgo 4).
 
 ### Ejemplo de actividad continua (Video_068, con la ventana de ±30 automática)
 

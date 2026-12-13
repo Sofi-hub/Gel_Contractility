@@ -1,6 +1,6 @@
 # E4: disparo de ±30 (paso 6 de la revisión 2026-11) — 2026-12-13
 
-Solo medición; **el programa no cambió.** Script: `medir.py` (lee las series; ver su encabezado).
+Medición; **implementado el 2026-12-13** con visto bueno de Franco. Script: `medir.py` (lee las series; ver su encabezado).
 Resultado: `ventana_068_341.csv`.
 
 ## Qué se propone

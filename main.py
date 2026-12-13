@@ -61,14 +61,22 @@ def _trazabilidad() -> dict:
 # el resto < 1 %. Con +-30 para todos, 466 engancha otro gradiente (5 -> 2
 # eventos): por eso 30 es solo el plan B. El 20 % sale de pocos casos
 # (pendientes.md, D4).
+# E4 (paso 6 de la revision 2026-11, aprobado 2026-12-13): el 1 % cuenta solo los
+# fotogramas SIN BORDE (REJECTED), no los dudosos (LOW_QUALITY: muchas columnas
+# descartadas, p. ej. una burbuja, con el borde bien dentro de +-15). Y despues de
+# reprocesar se COMPARA: si +-30 no baja (% en el limite + % sin borde), se queda
+# con +-15, porque +-30 puede enganchar otro gradiente (466: 5 -> 2 eventos).
+# Medido en los 20 (data/_mediciones_fases/e4_ventana_borde/): no cambia ningun
+# numero; 068 y 341 siguen pasando a +-30 y +-30 mejora mucho en los dos.
 HW_NORMAL, HW_AMPLIA, UMBRAL_LIMITE, UMBRAL_SIN_BORDE = 15, 30, 0.20, 0.01
 
 
 def _falla_ventana(df):
-    """(fraccion de fotogramas con bordes en el limite, fraccion sin borde o dudosos)."""
+    """(fraccion de fotogramas con bordes en el limite, fraccion SIN BORDE). Los dudosos
+    (LOW_QUALITY) no cuentan para el disparo de +-30 (E4)."""
     lim = float((df["n_bordes_en_limite"] > 0).mean())
-    mal = float((df["frame_quality"] != "OK").mean())
-    return lim, mal
+    sin_borde = float((df["frame_quality"] == "REJECTED").mean())
+    return lim, sin_borde
 
 
 def brillo_franja_y_fondo(img, y_top: float, y_bot: float, x0: int, x1: int) -> dict:
@@ -219,8 +227,8 @@ def parse_args():
                    help="Semi-ancho (px) de la ventana de busqueda del borde. Por defecto es "
                         "AUTOMATICO: +-15 px y, si el borde se sale de la ventana (mas del "
                         f"{100*UMBRAL_LIMITE:.0f}%% de los fotogramas con bordes en el limite, o mas "
-                        "del 1%% sin borde o dudosos), se reprocesa solo con +-30 (y se queda con "
-                        "+-30 sin comparar). Pasar un numero lo fija.")
+                        "del 1%% sin borde), se reprocesa con +-30 y se queda con +-30 solo si mejora "
+                        "(menos fotogramas en el limite o sin borde). Pasar un numero lo fija.")
     g.add_argument("--min-gradient", type=float, default=5.0,
                    help="Gradiente minimo para aceptar un borde. Se mide sobre la imagen ya "
                         "pasada por CLAHE, asi que su valor cambia si usas --no-clahe.")
@@ -425,14 +433,23 @@ def main():
     if args.half_window is None and (lim > UMBRAL_LIMITE or mal > UMBRAL_SIN_BORDE):
         print(f"  nota: el borde se sale de la ventana de +-{HW_NORMAL} px "
               f"({100*lim:.0f}% de los fotogramas con bordes en el limite, {100*mal:.0f}% sin "
-              f"borde o dudosos). Lo mas comun es que el gel se mueva mucho; tambien pasa si "
+              f"borde). Lo mas comun es que el gel se mueva mucho; tambien pasa si "
               f"no hay un borde nitido. Se vuelve a procesar con +-{HW_AMPLIA} px.")
-        lim15, mal15 = lim, mal
+        lim15, mal15, df15 = lim, mal, df
         config.half_window = HW_AMPLIA
         df = process_video(args.video, config, verbose=False, n_procesos=args.procesos)
         lim, mal = _falla_ventana(df)
-        hw_motivo = (f"automatica: +-15 fallo ({100*lim15:.1f}% en el limite, "
-                     f"{100*mal15:.1f}% sin borde o dudosos)")
+        if lim + mal < lim15 + mal15:
+            hw_motivo = (f"automatica: +-15 fallo ({100*lim15:.1f}% en el limite, "
+                         f"{100*mal15:.1f}% sin borde); +-30 mejora ({100*lim:.1f}%, {100*mal:.1f}%)")
+        else:
+            print(f"  nota: +-{HW_AMPLIA} px no mejora ({100*lim:.0f}% en el limite, {100*mal:.0f}% "
+                  f"sin borde): se queda con +-{HW_NORMAL} px.")
+            hw_motivo = (f"automatica: +-15 fallo ({100*lim15:.1f}% en el limite, "
+                         f"{100*mal15:.1f}% sin borde), pero +-30 no mejora ({100*lim:.1f}%, "
+                         f"{100*mal:.1f}%): se queda con +-15")
+            config.half_window = HW_NORMAL
+            df, lim, mal = df15, lim15, mal15
     roi = df.attrs.get("roi", {})
 
     n_rejected = int((df["frame_quality"] == "REJECTED").sum())

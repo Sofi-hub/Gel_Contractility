@@ -15,6 +15,14 @@
   {
    "fecha": "2026-11-26",
    "motivo": "huella ampliada (sin cambio de numeros)"
+  },
+  {
+   "fecha": "2026-12-13",
+   "motivo": "veredicto de calidad (no medible / con reserva / sin reservas); solo agrega 2 campos, ningun numero cambia"
+  },
+  {
+   "fecha": "2026-12-13",
+   "motivo": "veredicto con la amplitud informada (grupo principal); ningun veredicto cambia"
   }
  ],
  "videos": {
@@ -101,6 +109,8 @@
    "n_estimulados": 6,
    "periodo_s": 10.00043,
    "periodo_err_s": 0.0023,
+   "respuesta_sobre_ruido": 79.71462014923728,
+   "veredicto_calidad": "sin reservas",
    "ttp_s": null,
    "rt50_s": null,
    "basal": {
@@ -248,6 +258,8 @@
    "n_estimulados": 5,
    "periodo_s": 9.99812,
    "periodo_err_s": 0.00304,
+   "respuesta_sobre_ruido": 65.85595360165196,
+   "veredicto_calidad": "sin reservas",
    "ttp_s": null,
    "rt50_s": null,
    "basal": {
@@ -393,6 +405,8 @@
    "n_estimulados": 6,
    "periodo_s": 10.00132,
    "periodo_err_s": 0.0023,
+   "respuesta_sobre_ruido": 31.33141235124533,
+   "veredicto_calidad": "sin reservas",
    "ttp_s": null,
    "rt50_s": null,
    "basal": {
@@ -506,6 +520,8 @@
    "n_estimulados": 5,
    "periodo_s": 10.00184,
    "periodo_err_s": 0.00542,
+   "respuesta_sobre_ruido": 23.889196488831494,
+   "veredicto_calidad": "sin reservas",
    "ttp_s": 0.18333996342021308,
    "rt50_s": 0.2264475189478592,
    "basal": {
@@ -621,6 +637,8 @@
    "n_estimulados": 6,
    "periodo_s": 10.00024,
    "periodo_err_s": 0.0023,
+   "respuesta_sobre_ruido": 42.696368536230416,
+   "veredicto_calidad": "sin reservas",
    "ttp_s": 0.18902327859586698,
    "rt50_s": 0.2524442389397539,
    "basal": {
@@ -728,6 +746,8 @@
    "n_estimulados": null,
    "periodo_s": null,
    "periodo_err_s": null,
+   "respuesta_sobre_ruido": 14.934416990644204,
+   "veredicto_calidad": "con reserva",
    "ttp_s": 0.5565025464027968,
    "rt50_s": 0.47985378116571464,
    "basal": {
@@ -815,6 +835,8 @@
    "n_estimulados": 6,
    "periodo_s": 10.00051,
    "periodo_err_s": 0.0026,
+   "respuesta_sobre_ruido": 14.715647750445141,
+   "veredicto_calidad": "con reserva",
    "ttp_s": null,
    "rt50_s": null,
    "basal": {
@@ -966,6 +988,8 @@
    "n_estimulados": 4,
    "periodo_s": 1.06694,
    "periodo_err_s": 0.0061,
+   "respuesta_sobre_ruido": 11.179771707600114,
+   "veredicto_calidad": null,
    "ttp_s": null,
    "rt50_s": null,
    "basal": {
@@ -1064,6 +1088,8 @@
    "n_estimulados": null,
    "periodo_s": null,
    "periodo_err_s": null,
+   "respuesta_sobre_ruido": null,
+   "veredicto_calidad": null,
    "ttp_s": null,
    "rt50_s": null,
    "basal": {
@@ -1108,6 +1134,8 @@
    "n_estimulados": null,
    "periodo_s": null,
    "periodo_err_s": null,
+   "respuesta_sobre_ruido": null,
+   "veredicto_calidad": null,
    "ttp_s": null,
    "rt50_s": null,
    "basal": {
@@ -1198,6 +1226,8 @@
    "n_estimulados": 7,
    "periodo_s": 0.8084,
    "periodo_err_s": 0.00501,
+   "respuesta_sobre_ruido": 9.704089597330038,
+   "veredicto_calidad": null,
    "ttp_s": null,
    "rt50_s": null,
    "basal": {
@@ -1310,6 +1340,8 @@
    "n_estimulados": 6,
    "periodo_s": 10.09769,
    "periodo_err_s": 0.0023,
+   "respuesta_sobre_ruido": 19.90159060585911,
+   "veredicto_calidad": "sin reservas",
    "ttp_s": null,
    "rt50_s": null,
    "basal": {
@@ -1411,6 +1443,8 @@
    "n_estimulados": null,
    "periodo_s": null,
    "periodo_err_s": null,
+   "respuesta_sobre_ruido": null,
+   "veredicto_calidad": null,
    "ttp_s": null,
    "rt50_s": null,
    "basal": {
@@ -1501,6 +1535,8 @@
    "n_estimulados": 6,
    "periodo_s": 10.09994,
    "periodo_err_s": 0.0023,
+   "respuesta_sobre_ruido": 15.636177341989038,
+   "veredicto_calidad": null,
    "ttp_s": null,
    "rt50_s": null,
    "basal": {
@@ -1655,6 +1691,8 @@
    "n_estimulados": null,
    "periodo_s": null,
    "periodo_err_s": null,
+   "respuesta_sobre_ruido": null,
+   "veredicto_calidad": null,
    "ttp_s": null,
    "rt50_s": null,
    "basal": {
@@ -1727,6 +1765,8 @@
    "n_estimulados": null,
    "periodo_s": null,
    "periodo_err_s": null,
+   "respuesta_sobre_ruido": null,
+   "veredicto_calidad": null,
    "ttp_s": null,
    "rt50_s": null,
    "basal": {
@@ -1813,6 +1853,8 @@
    "n_estimulados": 6,
    "periodo_s": 10.09896,
    "periodo_err_s": 0.0023,
+   "respuesta_sobre_ruido": 27.90436143276135,
+   "veredicto_calidad": "sin reservas",
    "ttp_s": null,
    "rt50_s": 0.1531267893294217,
    "basal": {
@@ -1926,6 +1968,8 @@
    "n_estimulados": 5,
    "periodo_s": 10.1016,
    "periodo_err_s": 0.00304,
+   "respuesta_sobre_ruido": 31.461735326353928,
+   "veredicto_calidad": "sin reservas",
    "ttp_s": null,
    "rt50_s": null,
    "basal": {
@@ -2031,6 +2075,8 @@
    "n_estimulados": null,
    "periodo_s": null,
    "periodo_err_s": null,
+   "respuesta_sobre_ruido": 8.954331069320613,
+   "veredicto_calidad": null,
    "ttp_s": null,
    "rt50_s": null,
    "basal": {
@@ -2143,6 +2189,8 @@
    "n_estimulados": 6,
    "periodo_s": 10.0977,
    "periodo_err_s": 0.0023,
+   "respuesta_sobre_ruido": 9.462438291799945,
+   "veredicto_calidad": "no medible",
    "ttp_s": null,
    "rt50_s": null,
    "basal": {

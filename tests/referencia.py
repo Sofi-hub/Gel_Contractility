@@ -135,6 +135,8 @@ def huella(serie_path: Path, frecuencia=None) -> dict:
         "n_estimulados": _num(rit.get("n_estimulados")),
         "periodo_s": _num(rit.get("periodo_s")),
         "periodo_err_s": _num(rit.get("periodo_err_s")),
+        "respuesta_sobre_ruido": _num(r.get("respuesta_sobre_ruido")),
+        "veredicto_calidad": r.get("veredicto_calidad"),
         "ttp_s": _num(r.get("ttp_s")),
         "rt50_s": _num(r.get("rt50_s")),
     }

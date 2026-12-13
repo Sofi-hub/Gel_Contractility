@@ -1,0 +1,21 @@
+video,reportable,grupo,todos,v_todos,informada,v_informada,cambia
+40V_2,False,todos,9.0,—,9.0,—,False
+40V_3,True,estimulados,9.5,no medible,9.5,no medible,False
+Video_341,False,todos,9.7,—,9.7,—,False
+Video_613,False,todos,11.2,—,11.2,—,False
+Video_476,True,estimulados,14.7,con reserva,14.7,con reserva,False
+Video_491_EXP5_CTRL1_36HZ,True,todos,14.9,con reserva,14.9,con reserva,False
+10V_3,False,estimulados,15.2,—,15.6,—,False
+10V_1,True,estimulados,19.9,sin reservas,19.9,sin reservas,False
+Video_466_EXP5_FAPS4_40V,True,estimulados,23.9,sin reservas,23.9,sin reservas,False
+20V_3,True,estimulados,27.9,sin reservas,27.9,sin reservas,False
+Video_268_EXP3_FAPS2_40V,True,estimulados,31.3,sin reservas,31.3,sin reservas,False
+40V_1,True,estimulados,31.5,sin reservas,31.5,sin reservas,False
+Video_583_EXP6_CTRL4_40V,True,estimulados,42.7,sin reservas,42.7,sin reservas,False
+Video_063_CTRL1_5V,True,estimulados,65.8,sin reservas,65.9,sin reservas,False
+Video_prueba,True,estimulados,24.5,sin reservas,79.7,sin reservas,False
+10V_2,False,todos,,—,,—,False
+20V_1,False,todos,,—,,—,False
+20V_2,False,todos,,—,,—,False
+Video_068_hw30,False,todos,,—,,—,False
+Video_304,False,todos,,—,,—,False

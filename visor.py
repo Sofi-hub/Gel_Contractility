@@ -702,6 +702,8 @@ def tabla_comparar(rs: list[Resultado]) -> list[tuple[str, list[str]]]:
         fila("Amplitud, mediana (% del grosor)", amp_pct),
         fila("Amplitud, mediana (px)", lambda r: _txt_num(r.fila.get("amplitud_px"))
              if r.fila.get("reportable") else "—"),
+        fila("Calidad de la respuesta", lambda r: (informe.texto_calidad(r.res) or "—")
+             if r.fila.get("reportable") else "—"),
         fila("Grupo de la amplitud", lambda r: (r.fila.get("amplitud_grupo") or "—")
              if r.fila.get("reportable") else "—"),
         fila("TTP (mediana)", cin("ttp")),

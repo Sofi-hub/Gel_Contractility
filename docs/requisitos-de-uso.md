@@ -91,8 +91,10 @@ de Zelie.
 ### D. Tamaño de la respuesta (lo controla el programa; se informa en el resultado)
 
 **Decidido 2026-11-26:** respuesta / ruido **< 10 = no medible**; **10–15 = medible con reserva**;
-**≥ 15 = medible sin reservas**. Por ahora vale como criterio de lectura de este documento: que el
-programa lo diga en el resultado es otro cambio (cambia la salida), y se mide y aprueba aparte.
+**≥ 15 = medible sin reservas**. **Desde el 2026-12-13 el programa lo dice** (consola, Excel, informe,
+ventana y tabla de carpeta), solo con conteo reportable; con NO REPORTABLE manda eso. "Con reserva" **no
+quiere decir que la medición esté mal**: quiere decir que en esa franja todavía no hay videos de prueba que
+confirmen la amplitud (ver la tabla de abajo). Medido en `data/_mediciones_fases/veredicto_calidad/`.
 
 `data/_mediciones_fases/requisitos_uso/amplitud_sobre_ruido.csv` (20 videos ya procesados):
 
@@ -102,7 +104,7 @@ programa lo diga en el resultado es otro cambio (cambia la salida), y se mide y 
 | 9.5 | Andrés 40V_3 | sí, raspando (medido en 4K deja de pasar) |
 | 9.7 | 341 | no (trenes de frecuencia, otro tipo de video) |
 | 11 | 613 | no (vibración hacia los dos lados) |
-| 15 | 476, 491 | sí |
+| 14.7, 14.9 | 476, 491 | sí ("con reserva": antes figuraban redondeados a 15) |
 | 15 | Andrés 10V_3 | no (sacudida) |
 | 20–66 | 10V_1, 466, prueba, 20V_3, 40V_1, 268, 583, 063 | sí, los 8 |
 

@@ -56,6 +56,10 @@ cuaderno) y la regeneración lo devolvió a 29. Línea base: Video_prueba 29 eve
 
 ## Resultados de referencia (vigentes; TTP/RT50 con el pico de B6, 2026-10-15)
 
+Veredicto de calidad (2026-12-13; `veredicto_calidad/`): **sin reservas** en todos los reportables de
+abajo salvo **476 y 491, "con reserva"** (14.7 y 14.9 × ruido) y **40V_3, "no medible"** (9.5: conteo sí,
+amplitud no). Ningún conteo cambió.
+
 | video | eventos | amplitud (estimulados) | TTP | RT50 |
 |---|---|---|---|---|
 | Video_prueba | 29 (6 estimulados) | 2.31 % = 6.81 px | < ~100 ms | < ~100 ms |

@@ -433,6 +433,37 @@ def asimetria_ruido(t, r, picos, lejos=LEJOS_EVENTO_S):
     return s, (float(p99 / abs(p1)) if p1 != 0 else float("nan"))
 
 
+# --- Veredicto de calidad de la respuesta (requisitos-de-uso.md D; 2026-12-13) ---
+# respuesta / ruido = amplitud mediana informada (la del grupo principal) / ruido del canal. Medido en los
+# 20 videos: data/_mediciones_fases/veredicto_calidad/LEEME.md. No cambia ningun conteo.
+CALIDAD_NO_MEDIBLE = 10.0      # por debajo: la amplitud no es confiable
+CALIDAD_SIN_RESERVAS = 15.0    # desde aca: como los videos validados (20-66 x ruido)
+CALIDAD_TEXTOS = {
+    "sin reservas": "la contraccion es {x:.0f} veces el ruido, como en los videos validados "
+                    "(20-66 veces). Conteo y amplitud se informan sin reservas.",
+    "con reserva": "la contraccion es {x:.1f} veces el ruido (entre {lo:g} y {hi:g}). Con reserva NO "
+                   "quiere decir que la medicion este mal: se ve bien y el conteo es confiable, pero "
+                   "todavia no hay videos de prueba en esta franja que confirmen la amplitud. Se puede "
+                   "informar, aclarando \"con reserva\".",
+    "no medible": "la contraccion es {x:.1f} veces el ruido (menos de {lo:g}): el conteo se puede "
+                  "usar, pero la AMPLITUD no es confiable y no conviene informarla.",
+}
+
+
+def veredicto_calidad(amplitud_px, ruido_px, reportable: bool) -> dict:
+    """{'respuesta_sobre_ruido', 'veredicto_calidad', 'calidad_texto'}. Solo hay veredicto
+    con conteo reportable y al menos un evento: si el conteo es NO REPORTABLE, manda eso."""
+    a, rr = float(amplitud_px), float(ruido_px)
+    x = a / rr if np.isfinite(a) and np.isfinite(rr) and rr > 0 else float("nan")
+    if not (reportable and np.isfinite(x)):
+        return {"respuesta_sobre_ruido": x, "veredicto_calidad": None, "calidad_texto": None}
+    v = ("no medible" if x < CALIDAD_NO_MEDIBLE
+         else "con reserva" if x < CALIDAD_SIN_RESERVAS else "sin reservas")
+    return {"respuesta_sobre_ruido": x, "veredicto_calidad": v,
+            "calidad_texto": CALIDAD_TEXTOS[v].format(x=x, lo=CALIDAD_NO_MEDIBLE,
+                                                      hi=CALIDAD_SIN_RESERVAS)}
+
+
 def analizar(df: pd.DataFrame, canal: str, k: float | None, win_s: float,
              sep_s: float, half_s: float, separar: bool = True,
              min_captura: float = 0.75,
@@ -682,6 +713,14 @@ def analizar(df: pd.DataFrame, canal: str, k: float | None, win_s: float,
     # --- C8 (2026-10-15): resumen de la BASAL --------------------------------
     # Solo agrega claves basal_*; no cambia nada de lo anterior.
     res.update(resumen_basal(t, r, ev, grosor_reposo, res))
+    # con la amplitud QUE SE INFORMA (grupo principal: estimuladas si hay tren); si no
+    # existe, la de todos los eventos (veredicto_calidad/LEEME.md, segunda tabla)
+    amp_inf = res.get("amplitud_px", np.nan)
+    if amp_inf is None or not np.isfinite(float(amp_inf)):
+        amp_inf = res.get("amplitud_traslacion_px", np.nan)
+    res.update(veredicto_calidad(amp_inf,
+                                 res.get("ruido_canal_px", np.nan),
+                                 bool(res.get("conteo_reportable")) and bool(res.get("n_eventos"))))
     return res
 
 
@@ -766,6 +805,8 @@ def imprimir(nombre: str, a: dict, detallado: bool = False) -> None:
         iv = a["intervalo_mediano_s"]
         print(f"    tiempo tipico entre eventos: {iv:.3f} s  ({1 / iv:.4f} Hz)")
     print(f"    amplitud mediana (todos los eventos): {a['amplitud_traslacion_px']:.3f} px")
+    if a.get("veredicto_calidad"):
+        print(f"  CALIDAD DE LA RESPUESTA: {a['veredicto_calidad'].upper()} -> {a['calidad_texto']}")
 
     # --- ritmo ---
     rit = a.get("ritmo")

@@ -220,6 +220,7 @@ Video_476   (2165 fotogramas, 73.1 s, 30.00 fps)
     momentos (s): 11.32, 21.40, 31.36, 41.39, 51.36, 61.36
     tiempo tipico entre eventos: 9.998 s  (0.1000 Hz)
     amplitud mediana (todos los eventos): 1.691 px
+  CALIDAD DE LA RESPUESTA: CON RESERVA -> la contraccion es 14.7 veces el ruido (entre 10 y 15). Con reserva NO quiere decir que la medicion este mal: ...
 
   RITMO (estimuladas vs espontaneas, por el reloj del estimulador)
     busqueda libre: tren periodico a 0.1000 Hz, no se configuro ninguna frecuencia  [6 de 6 pulsos, p = 0.001]
@@ -289,6 +290,15 @@ Hay tres casos posibles:
 **Cómo decide (para explicarlo en simple):** el programa busca picos que sobresalgan del ruido y prueba muchos umbrales, desde 3 hasta 24 veces el ruido. En cada uno hace un **control**: busca picos también en la señal dada vuelta. Una contracción va hacia un solo lado, así que lo que aparece del lado contrario es ruido o vibración (los "falsos de control"). El conteo es confiable solo si existe una **zona estable**: un rango de umbrales donde el número de contracciones no cambia y los falsos son 0. Es la figura `05_estabilidad_umbral`.
 - **`umbral: 9.4 x ruido, dentro de la zona estable k = 7.1-12.5, con 0 falsos de control`**: el umbral elegido está en el medio de esa zona. Que la zona sea ancha significa que el resultado no depende del umbral.
 - **`(hay otra zona estable con 5 eventos...)`**: aparece en algunos videos (063). Se usa la de umbral más bajo, porque al subir el umbral se empiezan a perder contracciones reales.
+- **`CALIDAD DE LA RESPUESTA`** (desde 2026-12-13; solo con conteo confiable): cuántas veces el ruido mide
+  la contracción (amplitud mediana ÷ ruido de fondo) y qué se puede informar:
+  - **SIN RESERVAS** (≥ 15): como los videos validados (20–66). Conteo y amplitud se informan.
+  - **CON RESERVA** (10–15): **no es una medición mala.** La contracción se ve y el conteo es confiable;
+    lo único que pasa es que todavía no hay videos de prueba en esa franja que confirmen la amplitud. Se
+    informa igual, aclarando "con reserva". Ejemplos: 476 (14.7) y 491 (14.9), que son resultados vigentes.
+  - **NO MEDIBLE** (< 10): el conteo se puede usar, pero la amplitud no es confiable y no conviene
+    informarla (40V_3, 9.5).
+  Con `NO REPORTABLE` no hay veredicto: manda eso. Medido en `data/_mediciones_fases/veredicto_calidad/`.
 - **`momentos (s)`**: cuándo empezó cada contracción, en segundos desde el inicio del video.
 - **`tiempo tipico entre eventos`**: la mediana del tiempo entre una contracción y la siguiente. En 476: 10 s = 0.1 Hz, igual que el estimulador.
 - **`amplitud mediana (todos los eventos): X px`**: cuánto se desplaza la franja, en píxeles, mezclando estimuladas y espontáneas. Para informar, usar la de la sección CONTRACTILIDAD. Sirve solo para comparar videos con el mismo aumento. Para comparar entre videos se usa el % de la sección CONTRACTILIDAD.

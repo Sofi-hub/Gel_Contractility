@@ -4,6 +4,11 @@ Una línea por paso, la más nueva arriba; el detalle está en `docs/historia/` 
 
 ## Historia (una línea por paso; detalle en `docs/historia/` y en los LEEME de mediciones)
 
+- **2026-12-13:** veredicto de calidad de la respuesta: "no medible / con reserva / sin reservas" (< 10,
+  10–15, ≥ 15 × ruido), solo con conteo reportable, en consola, Excel, informe, ventana y tabla de carpeta
+  (`contraction_report.veredicto_calidad`, con la amplitud que se informa; `tests/test_veredicto.py`). El texto aclara que "con reserva" no es
+  una medición mala. Ningún conteo cambia; la huella suma 2 campos (476 y 491 "con reserva", 40V_3 "no
+  medible"). Aprobado por Franco.
 - **2026-12-13:** Zelie informó el protocolo ("40 V, 10 ms"; "10 y 15 Hz"), que no coincide con el ~1 Hz
   medido. Decisión: sus videos quedan como ejemplo de lo que no cumple (`requisitos-de-uso.md`,
   `zelie_17/LEEME.md` §9); respuesta forzada a 1 Hz y franja de Zelie pasan a "en espera". Solo docs.

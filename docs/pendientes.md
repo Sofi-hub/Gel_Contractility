@@ -59,8 +59,6 @@ correspondiente (`test_orientacion_fondo.py` → 5, `test_ventana_borde.py` → 
   corrigiendo la sección 11 (adelgazamiento = solo diagnóstico). Índices acordados en el chat del
   2026-11-26. Hacerlo después de la opción `--gel-oscuro` (ya hecha), para que describa la versión final.
   Redactar en el chat; Claude Code solo para figuras y capturas.
-- **Requisitos de uso: que el programa diga "no medible / con reserva / sin reservas"** (< 10, 10–15,
-  ≥ 15 × ruido; decidido en `requisitos-de-uso.md`, D). Cambia la salida: medir y aprobar aparte.
 - **Videos de Andrés:** pasos 2 y 4 rehechos el 2026-10-27, ya con la cinética de la respuesta forzada.
   Falta solo mirar en Windows cómo se ve en la ventana (Números y Comparar).
 - **Textura en 583/466/063/268: medido, falta decidir** —

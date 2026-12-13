@@ -28,3 +28,13 @@ Qué sale:
 3. **476 y 491 caen en "con reserva"** (14.7 y 14.9): en `requisitos-de-uso.md` figuraban redondeados como 15.
 4. **613 y 10V_3**: el veredicto por tamaño es mejor que el conteo; si se muestran los dos, manda el más
    restrictivo (NO REPORTABLE).
+
+## Segunda medición: con la amplitud que se informa (2026-12-13, decisión de Franco)
+
+El code review hizo notar que la tabla de arriba usa la amplitud de **todos** los eventos, mientras que el
+informe muestra la del **grupo principal** (`amplitud_px`: las estimuladas si hay tren). Franco eligió usar la
+que se informa. Script `veredicto_informada.py` → `veredicto_informada.csv`.
+
+**Ningún veredicto cambia en los 20 videos.** El único cociente que se mueve mucho es el de Video_prueba
+(24.5 → 79.7: sus estimuladas son mucho más grandes que las espontáneas); 10V_3 15.2 → 15.6 y 063 65.8 → 65.9.
+Implementado así: el veredicto usa `amplitud_px` (y la de todos los eventos si esa no existe).

@@ -223,6 +223,14 @@ def cinetica_txt(res: dict, m: str) -> str:
             f"(más rápida que la cámara: a 30 fps no se puede dar un valor)")
 
 
+def texto_calidad(res: dict) -> str:
+    """'CON RESERVA: ...' tal como lo guardo el reporte; vacio si no hay (o es viejo)."""
+    v, t = (res or {}).get("veredicto_calidad"), (res or {}).get("calidad_texto")
+    if v is None or v != v:
+        return ""
+    return f"{str(v).upper()}: {t}" if isinstance(t, str) else str(v).upper()
+
+
 def avisos(d: dict) -> list[str]:
     if d.get("avisos_consola") is not None:
         out = [a for a in d["avisos_consola"] if "NO REPORTABLE" not in a.upper()]
@@ -306,6 +314,9 @@ def armar_html(d: dict) -> str:
                       f"{_f(f.get('amplitud_px'))} px"
                       + (f"<br><span class='mut'>IC 95 % de la mediana: {_rango(ic)} %</span>"
                          if isinstance(ic, str) else "")))
+        tc = texto_calidad(res)
+        if tc:
+            filas.append(("Calidad de la respuesta", html.escape(tc)))
         filas.append(("Tiempo al pico (TTP), mediana", cinetica_txt(res, "ttp")))
         filas.append(("Relajación al 50 % (RT50), mediana", cinetica_txt(res, "rt50")))
     if res:

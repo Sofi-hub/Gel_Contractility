@@ -42,6 +42,7 @@ EXTENSIONES = {".mp4", ".avi", ".mov"}
 COLUMNAS = ["video", "estado", "eventos", "reportable", "motivo_no_reportable",
             "tren", "periodo_s", "periodo_err_s", "frecuencia_Hz", "n_estimulados",
             "captura_pct", "amplitud_pct", "amplitud_px", "amplitud_grupo",
+            "calidad", "respuesta_sobre_ruido",
             "forzada_p", "forzada_pulsos", "forzada_amplitud_pct", "forzada_amplitud_px",
             "forzada_ttp_ms", "forzada_rt50_ms",
             "roi_cumple", "half_window", "n_avisos", "avisos", "informe", "carpeta"]
@@ -107,6 +108,10 @@ def leer_fila(carpeta: Path) -> dict:
             fila["amplitud_px"] = _num(r.get("amplitud_traslacion_px"))
         g = r.get("cinetica_grupo_principal")
         fila["amplitud_grupo"] = "" if g is None or g != g else str(g)
+        # veredicto de calidad (2026-12-13): vacio en resultados anteriores
+        v = r.get("veredicto_calidad")
+        fila["calidad"] = "" if v is None or v != v else str(v)
+        fila["respuesta_sobre_ruido"] = _num(r.get("respuesta_sobre_ruido"))
     else:
         fila["amplitud_pct"] = fila["amplitud_px"] = fila["amplitud_grupo"] = None
     # respuesta forzada (2026-10-19): solo si el reporte la calculo (conteo NO reportable)

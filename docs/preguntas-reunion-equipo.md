@@ -230,10 +230,10 @@ laboratorio; las de ingeniería las decidimos nosotros.
 ### Abiertas
 - **10:** ¿una contracción puede durar menos de 30 milésimas de segundo?
 - **12:** 341 quieto después del tren de 5 Hz.
-- **13:** en qué segundo empieza cada tren en 341 y 304.
-- **14:** 491, el gel se pasa del reposo al terminar el tren de 36 Hz.
 
 ### Respondidas o cerradas
+- **13 y 14 (trenes, 2026-12-14):** cerradas **sin preguntar** (decisión de Franco: probablemente no se
+  pueden hacer). Quedan anotadas por si surge la ocasión.
 - **11 (video sin contracciones):** respondida, **lo pueden grabar**. Sirve para probar D5.
 - **9 (20V_1 bifásico):** cerrada, **sin explicación del equipo**.
 

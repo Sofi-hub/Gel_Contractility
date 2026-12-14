@@ -55,3 +55,8 @@ mueven ≤ 10 % (ver CSV).
 
 ## Preguntas para el equipo (biología o laboratorio; no se suponen)
 Están anotadas como 13 y 14 en `docs/preguntas-reunion-equipo.md`.
+
+## Decisión (Franco, 2026-12-14)
+Cerrado. No se suma al reporte: con un solo video que responde claro (491) no vale la pena. La curva
+amplitud-frecuencia de 341 y 304 no se puede armar sin los tiempos del estimulador. Las preguntas 13 y 14
+quedan anotadas y no se hacen.

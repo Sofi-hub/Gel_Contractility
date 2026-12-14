@@ -44,7 +44,7 @@ def cociente_orientacion(img: np.ndarray) -> float:
     return float(vy / max(vx, 1e-9))
 
 
-# Revisión 2026-11-15 (solo el AVISO; la regla de giro no cambia). La duda iba de
+# Revisión 2026-11-15 (el aviso) y paso 5, 2026-12-13 (en la duda no se gira). La duda iba de
 # 0.5 a 2 y dejaba afuera a Zelie 009, 010 y 011 (0.47-0.50), que la regla gira por
 # error (gel horizontal sobre fondo claro). Medido: validados horizontales 2.8-13.8,
 # validados verticales 0.04-0.09 (los horizontales girados: 0.07-0.33); Zelie
@@ -58,33 +58,29 @@ def dudosa_orientacion(cociente: float) -> bool:
 
 
 def elegir_rotacion(max_proj: np.ndarray) -> tuple[int, float, bool]:
-    """(rotación en grados, cociente, dudosa). Se gira si el cociente es < 1.
-    'dudosa' si está entre 0.4 y 2 (solo dispara un aviso; ningún video validado cae ahí)."""
+    """(rotación en grados, cociente, dudosa). Se gira solo si el cociente es < 0.4
+    (vertical claro). En la duda (0.4-2) NO se gira y se avisa: paso 5 de la revisión,
+    2026-12-13, alternativa (a). Antes giraba si < 1 y con fondo claro giraba por error
+    un gel horizontal (los 17 de Zelie). En los 20 validados da el mismo giro
+    (data/_mediciones_fases/orientacion_regla/LEEME.md)."""
     c = cociente_orientacion(max_proj)
-    return (90 if c < 1.0 else 0), c, dudosa_orientacion(c)
+    return (90 if c < DUDA_ORIENTACION[0] else 0), c, dudosa_orientacion(c)
 
 
 def texto_orientacion(rot: int, cociente: float, dudosa: bool, automatica: bool,
                       figura: str) -> list[str]:
-    """Líneas de consola sobre la orientación (solo texto). Con la orientación dudosa
-    NO se afirma "el gel está VERTICAL": con fondo claro la regla gira por error un
-    gel horizontal (los 17 de Zelie)."""
+    """Líneas de consola sobre la orientación (solo texto). En la duda el video no se
+    gira (elegir_rotacion) y se avisa cómo girarlo a mano."""
     if not automatica:
         return [f"  Cada fotograma se gira {rot}° (fijado con --rotar)."] if rot else []
     if dudosa:
-        if rot:
-            return [f"  AVISO: orientación dudosa (cociente {cociente:.2f}; claro = menos de "
-                    f"{DUDA_ORIENTACION[0]:g} o más de {DUDA_ORIENTACION[1]:g}). El programa GIRA "
-                    f"cada fotograma {rot}° porque el gel parece vertical, pero no es seguro: "
-                    f"con fondo claro la regla se equivoca. Mirar {figura}; si el gel está "
-                    f"horizontal en el video, volver a correr con --rotar 0."]
         return [f"  AVISO: orientación dudosa (cociente {cociente:.2f}; claro = menos de "
                 f"{DUDA_ORIENTACION[0]:g} o más de {DUDA_ORIENTACION[1]:g}). El video NO se gira "
-                f"(el gel parece horizontal). Mirar {figura}; si está vertical, volver a "
+                f"(en la duda no se gira). Mirar {figura}; si el gel está vertical, volver a "
                 f"correr con --rotar 90."]
     if rot:
         return [f"  El gel está VERTICAL en el video: cada fotograma se gira {rot}° "
-                f"(cociente de orientación {cociente:.2f}; < 1 = vertical)."]
+                f"(cociente de orientación {cociente:.2f}; < 0.4 = vertical)."]
     return []
 
 

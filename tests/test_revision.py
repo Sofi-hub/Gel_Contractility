@@ -195,13 +195,15 @@ vert = "\n".join(io_utils.texto_orientacion(90, 0.05, False, True, "00_roi_profi
 check("vertical claro (0.05): dice VERTICAL y no es un aviso", "VERTICAL" in vert and "AVISO" not in vert)
 for c in (0.47, 0.72, 0.96):
     dud = io_utils.dudosa_orientacion(c)
-    t_ = "\n".join(io_utils.texto_orientacion(90, c, dud, True, "00_roi_profile"))
-    check(f"cociente {c} (Zelie): AVISO de orientacion dudosa, sin afirmar VERTICAL, y sugiere --rotar 0",
-          dud and "AVISO" in t_ and "VERTICAL" not in t_ and "--rotar 0" in t_)
+    rot_ = 90 if c < io_utils.DUDA_ORIENTACION[0] else 0   # la regla de elegir_rotacion
+    t_ = "\n".join(io_utils.texto_orientacion(rot_, c, dud, True, "00_roi_profile"))
+    check(f"cociente {c} (Zelie): no se gira, AVISO de orientacion dudosa, sin afirmar VERTICAL, "
+          f"y sugiere --rotar 90", rot_ == 0 and dud and "AVISO" in t_ and "VERTICAL" not in t_
+          and "--rotar 90" in t_)
 check("cociente 3.0 y 0.33 (validados): no es dudosa",
       not io_utils.dudosa_orientacion(3.0) and not io_utils.dudosa_orientacion(0.33))
 check("horizontal claro: no se imprime nada", io_utils.texto_orientacion(0, 5.0, False, True, "x") == [])
-check("la regla de giro no cambio: gira si el cociente es < 1",
+check("vertical claro (cociente < 0.4): se gira 90",
       io_utils.elegir_rotacion(np.tile(np.r_[np.zeros(50), np.full(50, 200.0)], (80, 1)))[0] == 90)
 
 img = np.full((400, 300), 40.0)

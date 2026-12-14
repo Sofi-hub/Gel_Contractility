@@ -1,4 +1,4 @@
-# Paso 5 de la revisión 2026-11: regla de orientación (2026-12-13) — SOLO MEDIDO
+# Paso 5 de la revisión 2026-11: regla de orientación (2026-12-13) — (a) IMPLEMENTADA el mismo día, aprobada por Franco
 
 Pedido de Franco: medir alternativas a la regla actual (`io_utils.elegir_rotacion`: gira 90° si el
 cociente < 1; "dudosa" entre 0.4 y 2, solo aviso). En los 20 validados (11 por bordes + 9 de Andrés)

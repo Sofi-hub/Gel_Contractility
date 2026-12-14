@@ -6,12 +6,9 @@ LEEME de `data/_mediciones_fases/` (índice: `data/_mediciones_fases/LEEME.md`).
 Regla: cuando algo se termina, se borra de acá y se anota en una línea en `docs/registro-de-cambios.md`.
 
 ## 0. Revisión general 2026-11-15 (`docs/revision-general-2026-11.md`): lo que sigue
-Hechos los pasos 1–4 (avisos, E1–E3, textos, tests). Quedan, en este orden (numeración de la sección 6; 6 y 8 hechos el 2026-12-13).
+Hechos los pasos 1–4 (avisos, E1–E3, textos, tests). Quedan, en este orden (numeración de la sección 6; 5, 6 y 8 hechos el 2026-12-13).
 Los tests del paso 4 que dicen "ACTUAL" documentan lo de hoy y se reescriben si se aprueba el paso
-correspondiente (`test_orientacion_fondo.py` → 5):
-- **5. Regla de orientación:** medir alternativas en 11 + 9 (no girar en la duda; decidir por dónde
-  se sigue la franja). En los 20 validados tiene que dar idéntico. Zelie ya no manda (2026-12-13: sus videos
-  son ejemplo de lo que no cumple). Hoy solo avisa (duda 0.4–2).
+correspondiente:
 - **6. Disparo de ±30 (E4):** separar "sin borde" de "dudoso" y quedarse con ±15 si ±30 no mejora.
   Puede cambiar números → solo medir y tabla.
 - **9 y 10 (Zelie y respuesta forzada a 1 Hz):** pasan a "En espera" (sección 3), 2026-12-13.

@@ -23,17 +23,16 @@ correspondiente:
   interfaz) y proponer cómo conectarle nuestra medida de `center_px` por fotograma (bordes + RANSAC, sin
   umbral automático, sin cinética: en vivo solo la curva y avisos de movimiento/sacudida). Medir si llega
   a 30 fps en la notebook. No urgente.
-- **Documentación de la aplicación para Tecnun, en dos piezas, extremadamente claras y sin dudas
-  posibles:** (a) **MANUAL DE USO** para un usuario normal: paso a paso con la ventana (un video, una
-  carpeta), cómo leer los resultados, qué significa cada aviso, qué hacer si sale NO REPORTABLE, qué
-  archivos genera; incluye la Parte 1 de `requisitos-de-uso.md`. No explica el método. (b) **DOCUMENTO
-  TÉCNICO** para el PA de Tecnun (con quien Franco va a trabajar), para entender y supervisar: qué mide y
-  cómo, por qué cada decisión (con evidencia), cómo se verifica (regresión, controles, tests), límites
-  conocidos y cómo revisar un resultado dudoso. Base: `Analisis_Contractilidad_v4.ipynb` (estructura y
-  figuras), agregando textura, respuesta forzada, giro, avisos, `--gel-oscuro`, verificación y límites, y
-  corrigiendo la sección 11 (adelgazamiento = solo diagnóstico). Índices acordados en el chat del
-  2026-11-26. Hacerlo después de la opción `--gel-oscuro` (ya hecha), para que describa la versión final.
-  Redactar en el chat; Claude Code solo para figuras y capturas.
+- **Documentación para Tecnun (para el PA de Tecnun, en castellano; decidido con Franco 2026-12-14):**
+  tres piezas, todo redactado y verificado en Claude Code contra el código y las mediciones.
+  (a) **MANUAL DE USO:** cómo usar la ventana (un video, una carpeta), qué devuelve, qué significa cada
+  aviso, qué hacer con NO REPORTABLE; incluye la Parte 1 de `requisitos-de-uso.md`. No explica el método.
+  (b) **DOCUMENTO TÉCNICO en dos profundidades, un solo texto:** cada sección empieza con un recuadro
+  "en corto" (lectura rápida: qué hace el paso) y sigue con el detalle (por qué cada decisión, con
+  evidencia), sin llegar al código línea por línea. Mismas secciones y figuras para las dos lecturas.
+  Peso en "por qué confiar": verificación (regresión, controles, MuscleMotion) y límites conocidos.
+  Se escribe primero el detalle y después los recuadros. Base: `Analisis_Contractilidad_v4.ipynb`,
+  corrigiendo la sección 11 (adelgazamiento = solo diagnóstico).
 - **Videos de Andrés:** pasos 2 y 4 rehechos el 2026-10-27, ya con la cinética de la respuesta forzada.
   Falta solo mirar en Windows cómo se ve en la ventana (Números y Comparar).
 

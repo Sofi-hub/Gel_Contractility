@@ -33,6 +33,10 @@ correspondiente:
      los fotogramas sin medida). Si son varias, proponer marcarlas.
   8. **Límite del 6 % de la zona** (sección 4): fijado en el protocolo inicial, sin medición. 8 de los 11
      quedan entre 4.85 y 5.93 %. ¿Cambian conteos o amplitudes con 5 % u 8 %?
+  9. **Grado del polinomio del borde** (sección 5): recta contra parábola se midió solo en 063
+     (septiembre); grado 3 nunca. Error de modelo y conteos con grado 1, 2 y 3 en los 11.
+  10. **Burbuja real o simulada** (sección 5): ¿RANSAC descarta una burbuja que corre el borde 1–3 px en
+     unas columnas? Hoy solo hay una prueba sintética de septiembre con la versión vieja.
 - **Visor en vivo mientras se graba** (no es el análisis completo): que el equipo vea si la franja se
   mueve, si hubo un golpe/sacudida o si se olvidaron de conectar el estimulador. Hay una versión de una
   compañera (interfaz avanzada) que mide GROSOR, que es ciego a la traslación (hallazgo 1 de CLAUDE.md):

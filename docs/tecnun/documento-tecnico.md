@@ -377,3 +377,132 @@ mismo gel sintético horizontal y vertical: da el mismo pulso (3.03 px) y la mis
 `tests/test_roi.py`, `tests/test_orientacion*.py`; figura `00_roi_profile_<video>.png` y hojas `resumen` y
 `roi_alternativas` del Excel; `data/_mediciones_fases/fase3_columnas/`, `orientacion/`,
 `orientacion_regla/`.
+
+---
+
+## 5. Bordes con precisión subpíxel y ajuste robusto
+
+> **En corto:** *(se escribe al final)*
+
+### 5.1 El borde en una columna
+Dentro de la zona útil se eligen entre 40 y 60 columnas (sección 4). En cada fotograma y en cada columna
+se recorre la imagen de arriba abajo y se busca dónde cambia más rápido el brillo: ahí está el borde
+(oscuro → claro en el borde superior, claro → oscuro en el inferior).
+
+- **No se busca en toda la columna**, sino en una **ventana** alrededor de donde el mapa de máximos dice
+  que está el borde: ±15 px, o ±30 px cuando hace falta (5.3). Así el programa no se "engancha" con otra
+  estructura lejos del borde.
+- **Precisión subpíxel.** El cambio de brillo más fuerte cae en un píxel entero, pero el borde real
+  puede estar entre dos píxeles. Se ajusta una parábola al valor de ese píxel y sus dos vecinos, y se
+  toma el vértice. Así la posición sale con decimales.
+- **Si el borde no se ve, no se inventa.** Si el cambio de brillo más fuerte es demasiado débil
+  (gradiente < 5), o cae justo en el extremo de la ventana, esa columna queda **sin borde** en ese
+  fotograma.
+
+**Qué tan preciso es.** Sobre bordes sintéticos de posición conocida (un escalón suave, en 21 posiciones
+entre dos píxeles), el error es **< 0.1 px**, también cerca del extremo de la ventana (< 0.02 px de
+diferencia). Esto es en sintéticos; en fotogramas reales, la exactitud es la de la sección 1.3 (bien
+desde ~1 px; por debajo, en videos ruidosos, se subestima).
+
+**Una corrección reciente (2026-12-14).** Hasta esa fecha, un borde a menos de ~2.5 px del extremo de la
+ventana salía corrido hasta 0.42 px, porque el gradiente se calculaba solo con los píxeles de adentro.
+En Video_466 eso daba un error típico de 0.34 px en esos bordes, tiraba 376 bordes buenos y aceptaba 42
+malos. Se corrigió usando también el píxel de afuera. Los conteos de los 11 videos no cambiaron; las
+amplitudes cambiaron ≤ 2 %, el TTP y el RT50 de 466 unos 40 ms, y el veredicto de 491 y 476 pasó de "con
+reserva" a "sin reservas" (sección 11). Fue un cambio medido y aprobado; la referencia de la regresión se
+volvió a congelar.
+
+### 5.2 Ajuste robusto a lo largo del borde (RANSAC)
+Con un borde por columna se tienen 40–60 puntos por borde y por fotograma. No se promedian sin más: una
+burbuja, una mancha o un reflejo pueden correr el borde en unas pocas columnas. Se ajusta una **curva de
+grado 2** (una parábola suave, porque el borde no es del todo recto ni dentro de la zona útil) con
+**RANSAC**: se prueban curvas que pasan por 4 columnas al azar, gana la que deja más columnas cerca, y las
+que quedan lejos se descartan como **outliers** en ese fotograma.
+
+**Qué es "lejos": un umbral que se adapta.** Se mide la dispersión típica de las columnas alrededor de la
+curva en ese mismo fotograma (la MAD, una medida de dispersión que no se deja arrastrar por los valores
+raros) y se descarta lo que se aparta más de **3 veces** esa dispersión (con un piso de 0.4 px). No hay un
+número fijo calibrado sobre un video.
+
+Por qué así, con evidencia:
+
+- **Grado 2 y umbral adaptativo**, en vez de recta y umbral fijo de 1.5 px (que era la versión inicial).
+  Medido en septiembre de 2026, **solo en Video_063**, con el gel quieto simulado y solo ruido de medición:
+  el ajuste viejo metía por sí solo una oscilación de 0.249 px de desvío; el nuevo, 0.090 px. En ese
+  video la recta confundía la curvatura natural del borde con burbujas, y el conjunto de columnas
+  descartadas cambiaba de un fotograma al siguiente: eso metía saltos falsos en la serie.
+- **3 × la dispersión, no 2 ni 4** (2026-10-10, los 11 videos por bordes): con 2 se descartan el doble de
+  columnas, el ruido sube en 10 de 11 y Video_063 pierde una contracción (6 → 5). Con 4 los conteos de los
+  videos reportables no cambian, pero el ruido sube en 466 y cambian instantes en 466 y 476. Ninguno gana
+  en todos; se quedó 3.
+- **RANSAC contra no descartar nada** (mínimos cuadrados con todas las columnas, 2026-10-10, 8 videos):
+  sin RANSAC, el ruido que fija el umbral de detección sube en 063 (×5, y pierde la contracción
+  espontánea de 0.31 s), 476, 268 y 583, y baja algo en 466 y Video_prueba. Ninguno gana en todos; RANSAC
+  se quedó.
+- **Cantidad de intentos:** 1000 en vez de 200 da resultados idénticos en los 11; el algoritmo se detiene
+  solo antes de llegar a 200.
+- **Se probaron otras formas de ubicar el borde** (ajustar una curva en S en vez de la parábola, y
+  quitar ruido a la imagen antes): mismos conteos, 2 a 35 veces más lentas, y la curva en S cambiaba la
+  amplitud de 063 en +4 %. Se descartaron.
+
+El RANSAC es un código propio que hace exactamente los mismos pasos que el de la biblioteca scikit-learn
+(se usa solo su sorteo de columnas), pero unas 5 veces más rápido. Un test comprueba que los dos dan lo
+mismo.
+
+### 5.3 De los bordes a las cuatro series
+Con las dos curvas ajustadas (superior e inferior) se arman, en cada fotograma:
+
+- **posición del borde superior y del inferior**: la mediana de cada curva a lo largo de la zona;
+- **grosor**: la mediana de la distancia entre las dos curvas;
+- **centro (`center_px`)**: el punto medio entre los dos bordes. Es la serie sobre la que se detecta
+  (sección 6).
+
+**Calidad de cada fotograma**, que queda en el Excel:
+
+- **sin medida** (`REJECTED`): alguno de los dos bordes tiene menos de 10 columnas con borde. El
+  fotograma no tiene valor y no se interpola (sección 3.3).
+- **dudoso** (`LOW_QUALITY`): se descartó el 30 % o más de las columnas (sumando los dos bordes). Tiene
+  valor, pero queda marcado.
+- También se guardan, como **diagnóstico sin umbral**, la fracción de columnas descartadas y el **error de
+  modelo** (cuánto se aparta la parábola de la forma estable del borde). En los 5 videos de `RARITOS`
+  el error de modelo va de 0.06 a 1.04 % del grosor; en los otros no se resumió. La fracción de columnas descartadas **no** se usa para
+  aceptar o rechazar la zona: medido en 063 y 466, ordenaba las zonas al revés de su ruido.
+
+**Ventana ±15 o ±30, automática.** Si en más del 20 % de los fotogramas hay bordes pegados (≤ 2 px) al
+extremo de la ventana, o más del 1 % de los fotogramas queda sin medida, el programa vuelve a medir con
+±30 px y se queda con ±30 **solo si mejora**. Hoy pasa en 068 y 341; los otros 9 quedan en ±15. No se usa
+±30 para todos porque en Video_466 hay un **segundo escalón de brillo** ~15–20 px adentro del gel, casi
+tan fuerte como el borde verdadero: con ±30 a veces gana el falso, y 466 pasa de 5 contracciones a 2.
+
+**Un caso que muestra por qué se cuentan los bordes en el límite:** en 341, con ±15, el borde se salía de
+la ventana sin dejar ninguna columna sin borde (0 %): el error no se veía, y daba 16 candidatos en vez de
+22. En 068, con ±15, daba "1 contracción, conteo reportable", que era falso. Contar los bordes en el
+límite es lo que detecta esos casos.
+
+### 5.4 Límites de este paso
+- **El grado 2 y el umbral de 3 × dispersión salieron de un solo video.** La comparación con la recta se
+  midió en septiembre de 2026 solo en Video_063. Después se confirmaron en los 11 contra otras opciones
+  de umbral (2 y 4) y contra no usar RANSAC, pero **un polinomio de grado 3 nunca se midió** en videos
+  reales.
+- **Que RANSAC descarte bien una burbuja no está probado en un video real.** Solo hay una prueba con
+  burbujas sintéticas, de septiembre, con una versión anterior. Una burbuja que corre el borde ~2 px
+  podría quedar dentro del umbral y no descartarse; no hay un caso real medido.
+- **El gradiente mínimo de 5 no está medido**: se mide sobre la imagen ya mejorada con CLAHE y solo actúa
+  en 068 (2.5 % de los bordes). En los otros 10 videos el gradiente más bajo es 9. Funciona como
+  protección, no como un valor ajustado.
+- **Junto al borde de la imagen, el aviso no funciona.** Si el gel está a menos de 15 px del borde de la
+  imagen, la ventana se recorta, y un borde pegado a ese recorte no cuenta como "en el límite" (E11,
+  comprobado en un test, sin arreglar). En ese caso el cambio automático a ±30 no se dispara. No pasa en
+  ningún video de referencia.
+- **La posición de cada borde incluye las columnas descartadas.** La mediana se toma sobre la curva
+  ajustada (no sobre los bordes medidos) en todas las columnas, también en las que RANSAC descartó. Como
+  es la curva y no el borde medido, una burbuja no entra directamente, pero tomarla solo sobre las
+  columnas aceptadas es una alternativa que no se midió.
+- **±30 se decide para todo el video**, no por tramo. Si el borde se sale solo en un tramo, el resto del
+  video también se mide con ±30.
+
+**Dónde mirar:** `src/edge_detection.py`, `src/robust_fitting.py`, `src/pipeline.py` (`process_frame`) y
+`main.py` (cambio a ±30); `tests/test_bordes.py`, `tests/test_ransac.py`, `tests/test_ventana_borde.py`;
+figura de inliers/outliers de `src/qc_visualization.py`; `data/_mediciones_fases/borde_limite_ventana/`,
+`h30_ransac/`, `b3_h29/`, `b4_sigmoid_denoise/`, `b1_ventana/`, `b1_gradiente_466/`,
+`e4_ventana_borde/`, `fase4_chequeo2/` y `docs/historia/diagnostico-video063-roi-y-ransac.md`.

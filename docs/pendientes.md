@@ -16,6 +16,18 @@ correspondiente:
   forzada) y los riesgos de uso 2, 4, 9, 10, 12 y 13 de la sección 4. (E4 y E8: hechos, ver registro.)
 
 ## 1. Próximo (no depende del equipo)
+- **¿El método es mejor o peor de lo que creemos? (2026-12-14, surgidas al escribir el documento técnico).**
+  Solo medición, en `data/_mediciones_fases/<tema>/`; cada resultado entra al documento como esté:
+  1. **Sensibilidad:** contracciones sintéticas de amplitud conocida sumadas a la señal real de los 11
+     videos (en sus tramos sin eventos): ¿desde cuántas veces el ruido se detectan, y cuántas se pierden?
+  2. **Exactitud bajo 1 px en los 11** (hoy solo 063 y 466): ¿se subestiman 491, 063 y 268?
+  3. **Iluminación simulada** sobre fotogramas reales (cambio gradual y parpadeo cada 5 fotogramas, como
+     476): ¿se mueve `center_px`? Mientras no llegue el video de control.
+  4. **Video sin contracciones, aproximado:** detección sobre el tramo quieto de 341 (14–32 s) y los de
+     491 entre trenes: ¿inventa eventos?
+  5. **MuscleMotion pico a pico con la versión vigente** (la comparación es de septiembre).
+  6. **Conteo a mano a ciegas** (patrón oro): Franco u otra persona cuenta sin ver los resultados, en
+     5–6 videos. Necesita a una persona; Claude prepara el protocolo y la planilla.
 - **Visor en vivo mientras se graba** (no es el análisis completo): que el equipo vea si la franja se
   mueve, si hubo un golpe/sacudida o si se olvidaron de conectar el estimulador. Hay una versión de una
   compañera (interfaz avanzada) que mide GROSOR, que es ciego a la traslación (hallazgo 1 de CLAUDE.md):

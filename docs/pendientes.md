@@ -38,14 +38,6 @@ correspondiente:
   Redactar en el chat; Claude Code solo para figuras y capturas.
 - **Videos de Andrés:** pasos 2 y 4 rehechos el 2026-10-27, ya con la cinética de la respuesta forzada.
   Falta solo mirar en Windows cómo se ve en la ventana (Números y Comparar).
-- **Textura en 583/466/063/268: medido, falta decidir** —
-  `data/_mediciones_fases/textura_falla_bordes/`. En 583, 063 y 268 la textura no se equivoca (ve
-  movimiento real que los bordes tapan bajo su propio ruido); en 466 sí falla en el fotograma más
-  rápido. **Marcar esos fotogramas como sin medida NO sirve** (medido el 2026-10-27, sección B del
-  LEEME): la correlación baja marca el tramo rápido de la contracción, no una medición mala, y el
-  conteo de 466 sube de 6 a 8/12/13 en vez de bajar a 5. **Falta decidir** si se deja así (466 se
-  mide con bordes y da 5, que es lo vigente) o si se cambia el método de textura para que el
-  corrimiento no se parta (medir contra el fotograma de reposo). Hoy no afecta ningún resultado.
 
 ## 2. Esperando al equipo (preguntas en `preguntas-reunion-equipo.md`)
 - **Video sin contracciones** (gel sin células o que no laten): el equipo confirmó que lo graba; sirve

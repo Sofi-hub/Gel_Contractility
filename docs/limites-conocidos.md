@@ -47,3 +47,9 @@
   ondulación a ~6 Hz, que un tétanos fusionado no tiene. No está confirmado.
 - A 30 fps, TTP y RT50 no son medibles cuando la contracción dura menos de ~5
   fotogramas.
+- **`--metodo textura` puede partir en dos una contracción muy rápida** (466: 6 eventos en vez de 5).
+  En el fotograma de máxima velocidad la imagen sale movida y la correlación de fase pierde el
+  enganche. Descartar esos fotogramas empeora (6 → 8/12/13), porque son el tramo rápido de la
+  contracción. **Decisión de Franco (2026-12-14): se deja así.** 466 se mide con bordes (5, vigente) y
+  los videos que necesitan textura no son el foco. Si hiciera falta: medir contra el fotograma de
+  reposo en vez del anterior. Detalle: `data/_mediciones_fases/textura_falla_bordes/LEEME.md`.

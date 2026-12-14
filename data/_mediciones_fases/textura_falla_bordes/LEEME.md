@@ -216,3 +216,6 @@ arregla nada, porque es el dato que importa.
    cambio del método, hay que medirlo aparte y hoy no hace falta para ningún resultado.
 4. Lo de la medición anterior sigue en pie: en 583, 063 y 268 la textura **no** se equivoca, ve
    movimiento real que los bordes tapan bajo su propio ruido.
+
+## Decisión (Franco, 2026-12-14)
+Se deja así: no se cambia el método de textura. Anotado en `docs/limites-conocidos.md`.

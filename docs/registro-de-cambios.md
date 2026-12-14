@@ -4,6 +4,8 @@ Una línea por paso, la más nueva arriba; el detalle está en `docs/historia/` 
 
 ## Historia (una línea por paso; detalle en `docs/historia/` y en los LEEME de mediciones)
 
+- **2026-12-14:** **textura en 466, decidido dejarlo así** (Franco): la textura puede partir una
+  contracción muy rápida; 466 se mide con bordes. Sale de pendientes y pasa a `limites-conocidos.md`.
 - **2026-12-14:** medición **respuesta por tren** (`trenes_respuesta/`, sin implementar): 491 = tétanos
   fusionado en los dos trenes de 36 Hz (0.38 y 0.44 % del grosor); 341 = 5 Hz indistinguible del basal,
   10 Hz no ubicado; curva amplitud-frecuencia sin puntos suficientes. **Trenes cerrado** (decisión de

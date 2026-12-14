@@ -506,3 +506,98 @@ límite es lo que detecta esos casos.
 figura de inliers/outliers de `src/qc_visualization.py`; `data/_mediciones_fases/borde_limite_ventana/`,
 `h30_ransac/`, `b3_h29/`, `b4_sigmoid_denoise/`, `b1_ventana/`, `b1_gradiente_466/`,
 `e4_ventana_borde/`, `fase4_chequeo2/` y `docs/historia/diagnostico-video063-roi-y-ransac.md`.
+
+---
+
+## 6. La señal: posición del centro, deriva y ruido
+
+> **En corto:** *(se escribe al final)*
+
+### 6.1 La serie que se analiza
+De las cuatro series de la sección 5, la detección usa **la posición del centro de la franja**
+(`center_px`), por lo explicado en 1.2: la contracción es sobre todo un desplazamiento, y el grosor no lo
+ve. Las otras tres series se guardan y sirven de diagnóstico.
+
+**Hacia qué lado.** En unos montajes la franja baja en la pantalla al contraerse y en otros sube (491 sube;
+los otros cinco de referencia bajan). El programa no lo supone: cuenta cuántos fotogramas se apartan más
+de 4 veces el ruido hacia cada lado y toma como sentido de la contracción el lado con más. A partir de ahí
+la señal se da vuelta si hace falta, para que las contracciones siempre "suban" en las figuras. El sentido
+queda en el Excel (`signo`).
+
+### 6.2 Quitar la deriva con una mediana móvil
+Además de las contracciones, la franja se corre despacio a lo largo del video (foco, temperatura,
+asentamiento del gel). Esa **deriva** se quita antes de contar: a cada fotograma se le resta la
+**mediana** de la señal en una ventana de tiempo centrada en él.
+
+**Por qué mediana y no un filtro de frecuencias.** La mediana de una ventana no se deja arrastrar por un
+evento corto: si la contracción ocupa menos de la mitad de la ventana, la mediana queda en el nivel de
+reposo y la contracción sobrevive entera. Un filtro pasabanda, en cambio, convierte cada contracción en
+un valle con dos picos falsos a los costados y deforma justo la forma que se quiere medir. Por eso está
+prohibido en el proyecto.
+
+**Qué tan larga es la ventana.** Si es corta, la mediana "sube con la contracción" y al restarla se la
+come. Si es larga, deja pasar deriva. La regla:
+
+1. Se miden las contracciones **claras** (≥ 10 veces el ruido) con una ventana provisoria larga (10 s), y
+   se toma la duración de la más larga.
+2. La ventana es **al menos 3 veces esa duración, y nunca menos de 2 s**. En los videos de referencia
+   con contracciones de ≤ 0.6 s da 2 s. En Video_491, con contracciones de ~1 s, la ventana fija de 2 s se
+   comía la mitad de cada una y el video salía sin conteo; con la regla da su ventana y sus 2 eventos.
+3. **Si ninguna contracción es clara** y no se puede medir la duración, se prueban ventanas de 2, 3, 4 y
+   6 s y se usa la primera con un conteo estable (la "escalera", agregada el 2026-12-11). Si ninguna da un
+   conteo estable, queda en 2 s y el programa lo avisa.
+4. **Control:** el conteo se repite con 0.75, 1 y 1.5 veces la ventana elegida y tiene que dar lo mismo
+   (sección 2.1). Si no, no es reportable.
+
+**Evidencia de la escalera** (2026-12-11): en señales sintéticas con 5 contracciones lentas y débiles
+(0.3 a 2 s, de 6 a 15 veces el ruido, 3 repeticiones de cada caso), la regla anterior fallaba sobre todo
+con las lentas: con contracciones de 2 s a 10 veces el ruido, 0 de 3 bien contadas. Con la escalera,
+todos los casos quedan en 2 o 3 de 3. En 10 señales de
+solo ruido no apareció ningún conteo confiable. En los 25 videos reales probados (los 20 de referencia y
+5 de Zelie) no cambió nada.
+
+**La ventana cuenta fotogramas, no segundos.** Con fotogramas perdidos, una ventana cubre algo más de
+tiempo que el nominal. Se probó medirla en segundos (2026-10-10, 11 videos): mismos eventos, instantes y
+cinética en todos los reportables; el ruido cambia ≤ 2.3 %. Se dejó como estaba.
+
+### 6.3 El ruido, medido con la MAD
+El umbral de detección se expresa en **veces el ruido** (sección 7), así que el ruido tiene que medirse
+de una forma que no se deje inflar por las propias contracciones. Se usa la **MAD** (desviación absoluta
+mediana, escalada para que con ruido normal coincida con el desvío estándar) de la señal ya sin deriva.
+Como es una mediana, unas pocas contracciones casi no la mueven.
+
+Hay **una sola** función de MAD y **una sola** mediana móvil en todo el programa, y las dos ignoran los
+fotogramas sin medida. Hubo una época con nueve copias que no los toleraban: **un solo fotograma sin
+medida dejaba a Video_prueba en 0 eventos**. Un fotograma sin medida no cuenta para el ruido ni puede ser
+una contracción, y no se interpola.
+
+**Cuánto ruido hay.** Medido el 2026-11-15 (antes de la corrección del borde de 5.1, que lo cambió 1–8 %):
+de 0.024 px (063) a 0.182 px (466) en los videos reportables por bordes, y de 0.053 a 0.081 px en los de
+Andrés reportables. En los no reportables va de 0.029 px (613) a 3.7 px (068, actividad continua). Con eso,
+las contracciones reportables quedan entre **9.4 y 66 veces el ruido**.
+
+### 6.4 Grosor en reposo
+La amplitud se informa en % del **grosor en reposo** (1.3). El grosor en reposo de cada contracción es
+la mediana móvil del grosor en ese instante: la misma ventana que quita la deriva, aplicada a la serie del
+grosor. Así un gel que se afina despacio a lo largo del video no cambia la escala de las contracciones.
+
+### 6.5 Límites de este paso
+- **El ruido se mide con todo el video, contracciones incluidas.** Con muchas contracciones grandes la MAD
+  sube algo y el umbral también. Se probó medirlo solo en los tramos quietos (B2, 2026-10-10): el ruido
+  baja hasta 27 %, pero ningún conteo ni instante cambia hoy. Queda en espera de un video donde sí importe.
+- **El sentido se decide por mayoría de fotogramas.** Si hubiera más sacudidas hacia un lado que
+  contracciones hacia el otro, el sentido saldría al revés. El control con la señal invertida (sección 7)
+  debería delatarlo, pero no hay un caso real ni una prueba que lo mida.
+- **Contracciones de más de ~3 s no están probadas.** La duración se mide con una ventana provisoria de
+  10 s, que ya empieza a comerse eventos de ~3 s, y la escalera llega hasta 6 s. La prueba sintética
+  llegó a contracciones de 2 s.
+- **La deriva rápida no se quita.** Lo que cambia en menos tiempo que la ventana (una sacudida, un golpe
+  de foco) queda en la señal y llega a la detección. Ahí lo tienen que frenar el control con la señal
+  invertida y la meseta del umbral (secciones 7 y 11).
+- **El ruido de la sección 6.3 es de una medición anterior** al último cambio del borde. Los valores
+  vigentes de cada video están en la hoja `resumen` de su Excel.
+
+**Dónde mirar:** `src/estadistica.py` (MAD, mediana móvil, búsqueda de picos),
+`scripts/contraction_report.py` (`_signo_evento`, `duracion_eventos`, `ventana_deriva`);
+`tests/test_deriva.py`, `tests/test_nan.py`; `data/_mediciones_fases/deriva_e5/`, `h16_ventana_tiempo/`,
+`b2_ruido_quieto/`, `requisitos_uso/` y `docs/historia/propuesta-fase-2-2.md`.

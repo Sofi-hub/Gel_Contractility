@@ -37,6 +37,10 @@ correspondiente:
      (septiembre); grado 3 nunca. Error de modelo y conteos con grado 1, 2 y 3 en los 11.
   10. **Burbuja real o simulada** (sección 5): ¿RANSAC descarta una burbuja que corre el borde 1–3 px en
      unas columnas? Hoy solo hay una prueba sintética de septiembre con la versión vieja.
+  11. **Contracciones largas (> 2 s)** (sección 6): la prueba sintética de la deriva llegó a 2 s, y la
+     ventana provisoria de 10 s ya se come eventos de ~3 s. Sintéticos de 3, 4 y 6 s.
+  12. **Sentido de la contracción** (sección 6): se elige por mayoría de fotogramas > 4 × ruido. ¿Qué pasa
+     con sacudidas hacia el lado contrario? Sintético con sacudidas más frecuentes que las contracciones.
 - **Visor en vivo mientras se graba** (no es el análisis completo): que el equipo vea si la franja se
   mueve, si hubo un golpe/sacudida o si se olvidaron de conectar el estimulador. Hay una versión de una
   compañera (interfaz avanzada) que mide GROSOR, que es ciego a la traslación (hallazgo 1 de CLAUDE.md):

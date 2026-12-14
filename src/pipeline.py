@@ -395,6 +395,17 @@ def process_video(
             result["time_s"] = idx / fps
         rows.append(result)
 
+    # E8 (aprobado 2026-12-14; data/_mediciones_fases/e8_marcas_faltantes/): con MENOS
+    # marcas que fotogramas, antes los sobrantes usaban fotograma / fps y el eje
+    # retrocedia. No se mezclan bases ni se inventan marcas: TODA la serie pasa a
+    # fotograma / fps, con aviso.
+    if usar_pts and len(rows) > n_pts:
+        print(f"  AVISO: el video trae {n_pts} marcas de tiempo para {len(rows)} fotogramas; "
+              "el eje de tiempo se arma con fotograma / fps.")
+        usar_pts = False
+        for fila in rows:
+            fila["time_s"] = fila["frame"] / fps
+
     df = pd.DataFrame(rows)
     df.attrs["fps"] = fps
     df.attrs["fps_declarado"] = meta["fps"]

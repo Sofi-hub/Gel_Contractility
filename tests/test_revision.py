@@ -188,6 +188,19 @@ check("basal sin tren: no dice 'antes del estimulo'",
 b2 = {**b, "basal_fin_s": 8.4, "basal_definicion": "hasta la primera estimulada"}
 check("basal con tren: 'hasta la primera contraccion estimulada'",
       "hasta la primera contraccion estimulada" in consola(cr.imprimir_basal, b2))
+# 2026-12-14 (data/_mediciones_fases/basal_definicion/): tercer valor, video corto, texto "sin basal"
+b3 = {**b, "basal_definicion": cr.BASAL_DEF_10S_TREN}
+check("basal con tren despues de 10 s: 'antes de la primera contraccion estimulada', sin 'no sabe'",
+      "antes de la primera contraccion estimulada" in consola(cr.imprimir_basal, b3)
+      and "no sabe cuando" not in consola(cr.imprimir_basal, b3))
+_t = np.arange(0, 6.0, 1 / 30)
+_r = np.random.default_rng(0).normal(0, 0.01, len(_t))
+_a = cr.resumen_basal(_t, _r, pd.DataFrame(), None, {"conteo_reportable": False})
+check(f"video de 6 s: la basal termina con el video ({_a['basal_fin_s']:.2f} s), no en 10 s",
+      _a["basal_fin_s"] < 6.0)
+_a = cr.resumen_basal(_t[:5], _r[:5], pd.DataFrame(), None, {"conteo_reportable": False})
+check("menos de 10 fotogramas: 'sin basal' sin afirmar que el video empieza con el estimulo",
+      _a["basal_resumen"].startswith("sin basal") and "estimulo" not in _a["basal_resumen"])
 
 # ------------------------------------------------------------------ avisos de main.py
 print("Avisos de main.py")

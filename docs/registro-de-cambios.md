@@ -4,6 +4,11 @@ Una línea por paso, la más nueva arriba; el detalle está en `docs/historia/` 
 
 ## Historia (una línea por paso; detalle en `docs/historia/` y en los LEEME de mediciones)
 
+- **2026-12-14:** **E8:** con menos marcas de tiempo que fotogramas, toda la serie pasa a fotograma / fps
+  con AVISO (antes el eje retrocedía). **Basal:** tercer valor `"0-10 s (antes de la primera estimulada)"`
+  (consola e informe ya no dicen "no sabe" con tren), fin recortado en videos < 10 s y texto "sin basal"
+  sin afirmar que empieza con el estímulo. Ningún número cambia; la etiqueta cambia en 10 de 20 (referencia
+  congelada). Medido en `e8_marcas_faltantes/` y `basal_definicion/`. Aprobado por Franco.
 - **2026-12-14:** limpieza: las cadenas de `basal_definicion` pasan a constantes de `contraction_report.py`
   (`BASAL_DEF_10S`, `BASAL_DEF_ESTIM`), que `informe.texto_basal` importa; E4 sale de pendientes. Sin cambio de números.
 - **2026-12-13:** paso 5 de la revisión, **regla de orientación (a)**: se gira solo si el cociente es < 0.4;

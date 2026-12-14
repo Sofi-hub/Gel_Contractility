@@ -34,7 +34,7 @@ import procesar_carpeta as pc                  # noqa: E402
 from src.excel import read_excel as leer_excel  # noqa: E402
 from src.output_paths import buscar_serie      # noqa: E402
 from src.cinetica import partir_ic             # noqa: E402
-from contraction_report import BASAL_DEF_10S, BASAL_DEF_ESTIM  # noqa: E402
+from contraction_report import BASAL_DEF_10S, BASAL_DEF_ESTIM, BASAL_DEF_10S_TREN  # noqa: E402
 
 FIGURAS = [  # (prefijo, título, explicación)
     ("09_contracciones", "Contracciones detectadas",
@@ -155,7 +155,7 @@ def texto_basal(res: dict, tren=None) -> str:
         # sabe si el video empieza con el estímulo, así que no se repite esa afirmación
         return tramo + "sin datos medibles en la basal"
     dfn = res.get("basal_definicion")
-    if dfn == BASAL_DEF_ESTIM or (dfn == BASAL_DEF_10S and tren == "si"):
+    if dfn in (BASAL_DEF_ESTIM, BASAL_DEF_10S_TREN) or (dfn == BASAL_DEF_10S and tren == "si"):
         cual = " (antes de la primera estimulada)"
     elif dfn == BASAL_DEF_10S and tren == "no":
         cual = " (no se sabe cuándo empezó el estímulo)"

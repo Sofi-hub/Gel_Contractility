@@ -12,24 +12,13 @@ correspondiente:
 - **9 y 10 (Zelie y respuesta forzada a 1 Hz):** pasan a "En espera" (sección 3), 2026-12-13.
 - **Hallados al escribir los tests del paso 4 (2026-11-26; no arreglados):**
   - **Sesgo del borde junto al límite de la ventana** (`edge_detection.py`, `tests/test_bordes.py` 3b):
-    a menos de ~2.5 px de un extremo, `np.gradient` usa la diferencia de un solo lado y el borde sale
-    corrido hacia afuera hasta ~0.42 px (lejos del extremo, < 0.02 px). Son los bordes que cuentan "en el
-    límite"; si son menos del 20 % de los fotogramas quedan medidos con ese sesgo. Puede cambiar números.
-  - **E8 es peor:** con menos marcas de tiempo que fotogramas, los sobrantes usan fotograma / fps y el eje
-    **retrocede** (no solo se desvía), sin aviso y con "base de tiempo: pts" (`tests/test_tiempos.py`).
+    medido el 2026-12-14 (`data/_mediciones_fases/borde_limite_ventana/`). Ningún conteo cambia; sí
+    amplitudes (≤ 2 %), TTP/RT50 de 466 y el veredicto de 491 y 476. **Falta decidir.**
   - E11 confirmado tal como lo describe la revisión (`test_bordes.py`); E4 ya resuelto (2026-12-13).
 - **Sin número en la sección 6, anotados en la revisión:** E7–E12 (recorte de la textura a ±10 px, eje
   de tiempo que cae a fotograma/fps sin aviso, nombres de hoja con `--compare`, columnas repetidas en zona
   manual angosta, bordes pegados al borde de la imagen, segunda frecuencia en la respuesta forzada) y los
   riesgos de uso 2, 4, 9, 10, 12 y 13 de la sección 4.
-- **Basal, lo que queda** (el informe y la ventana se arreglaron el 2026-12-13; hallado por `/code-review`):
-  - El resumen guardado (Excel) dice "sin basal (el video empieza con el estimulo)", que no se sabe
-    (`contraction_report.py`, `resumen_basal`; Zelie 006, 007, 015). El informe ya no lo repite.
-  - `basal_definicion = "0-10 s"` vale sin tren y con un tren que empieza después de 10 s; la **consola**
-    (`imprimir_basal`) dice "no sabe cuando empezo el estimulo" también en Video_prueba, que tiene tren.
-    Guardar un tercer valor cambia la huella: medir y aprobar.
-  - Video < 10 s: `resumen_basal` no recorta `fin` al largo del video ("0–10.0 s" en uno de 6 s). Cambia un
-    número guardado: medir y aprobar.
 
 ## 1. Próximo (no depende del equipo)
 - **Visor en vivo mientras se graba** (no es el análisis completo): que el equipo vea si la franja se

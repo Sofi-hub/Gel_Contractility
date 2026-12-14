@@ -345,6 +345,8 @@ BASAL_MAX_S = 10.0   # protocolo de Tecnun: los primeros ~10 s son basales, sin 
 # valores de "basal_definicion" (se guardan en el Excel; scripts/informe.py los lee de aca)
 BASAL_DEF_10S = "0-10 s"
 BASAL_DEF_ESTIM = "hasta la primera estimulada"
+# 2026-12-14: hay tren y empieza despues de 10 s (antes se guardaba "0-10 s", igual que sin tren)
+BASAL_DEF_10S_TREN = "0-10 s (antes de la primera estimulada)"
 
 
 def resumen_basal(t, r, ev, grosor_reposo, res) -> dict:
@@ -363,11 +365,16 @@ def resumen_basal(t, r, ev, grosor_reposo, res) -> dict:
         t1 = float(np.nanmin(on)) if np.isfinite(on).any() else float(est["tiempo_s"].min())
         if t1 < fin:
             fin, origen = t1, BASAL_DEF_ESTIM
+        else:
+            origen = BASAL_DEF_10S_TREN
+    # 2026-12-14: en un video de menos de 10 s la basal termina con el video
+    if len(t) and np.isfinite(t).any():
+        fin = min(fin, float(np.nanmax(t)))
     mb = (t < fin) & np.isfinite(r)
     out["basal_fin_s"] = float(fin)
     out["basal_definicion"] = origen
     if mb.sum() < 10:
-        out["basal_resumen"] = "sin basal (el video empieza con el estimulo)"
+        out["basal_resumen"] = "sin basal (menos de 10 fotogramas medidos en la basal)"
         return out
     g = float(np.nanmedian(grosor_reposo[mb])) if grosor_reposo is not None else float("nan")
     p95 = float(np.percentile(np.abs(r[mb]), 95))
@@ -414,6 +421,9 @@ def imprimir_basal(a: dict) -> None:
     # cuando empezo el estimulo si encontro el tren; si no, son los primeros 10 s.
     if a.get("basal_definicion") == BASAL_DEF_ESTIM:
         print(f"  BASAL (0 a {a.get('basal_fin_s', 0):.1f} s: hasta la primera contraccion estimulada)")
+    elif a.get("basal_definicion") == BASAL_DEF_10S_TREN:
+        print(f"  BASAL (primeros {a.get('basal_fin_s', 0):.1f} s, antes de la primera contraccion "
+              f"estimulada)")
     else:
         print(f"  BASAL (primeros {a.get('basal_fin_s', 0):.1f} s; el programa no sabe cuando "
               f"empezo el estimulo)")

@@ -12,9 +12,8 @@ mapa de máximos es el del video). Casos:
    2 huecos, y el eje respeta los huecos (no los "come" como fotograma / fps).
 3. Fotogramas TARDÍOS (dt 1.5 seguido de 0.5, H14): 0 perdidos.
 4. Tiempos "inventados" (todos los dt iguales): dt_identicos_frac = 1 (dispara el aviso).
-5. E8 (comportamiento ACTUAL, revisión 2026-11): con MENOS marcas que fotogramas, los
-   fotogramas sobrantes caen a fotograma / fps SIN AVISO y la base sigue diciendo "pts".
-   Esperado que cambie si se arregla E8.
+5. E8 (arreglado 2026-12-14): con MENOS marcas que fotogramas, TODA la serie pasa a
+   fotograma / fps (el eje no retrocede), la base dice "frames" y la consola avisa.
 """
 from __future__ import annotations
 import contextlib
@@ -115,18 +114,14 @@ with tempfile.TemporaryDirectory() as tmp:
     check(f"tiempos inventados: dt idénticos {100 * df.attrs['dt_identicos_frac']:.0f} % (100)",
           df.attrs["dt_identicos_frac"] > 0.99)
 
-    # 5. E8 ACTUAL: 5 marcas menos que fotogramas
+    # 5. E8: 5 marcas menos que fotogramas
     corto = hue[:N - 5]
     df, txt = correr(ruta, corto)
     t = df["time_s"].to_numpy()
-    sobrantes = t[N - 5:]
-    check(f"E8 ACTUAL: con {len(corto)} marcas y {N} fotogramas, los 5 últimos usan "
-          f"fotograma / fps ({sobrantes[0]:.3f} s, menor que el anterior {t[N - 6]:.3f} s: "
-          f"el eje RETROCEDE)", np.allclose(sobrantes, np.arange(N - 5, N) / FPS)
-          and sobrantes[0] < t[N - 6])
-    check(f"E8 ACTUAL: base de tiempo sigue diciendo '{df.attrs['base_tiempo']}' y no hay AVISO "
-          f"en la consola. Esperado que cambie si se arregla E8.",
-          df.attrs["base_tiempo"] == "pts" and "AVISO" not in txt)
+    check(f"E8: con {len(corto)} marcas y {N} fotogramas, toda la serie usa fotograma / fps "
+          f"y el eje no retrocede", np.allclose(t, np.arange(N) / FPS) and (np.diff(t) > 0).all())
+    check(f"E8: base de tiempo '{df.attrs['base_tiempo']}' y AVISO en la consola",
+          df.attrs["base_tiempo"] == "frames" and "marcas de tiempo para" in txt)
 
 print("\nTODO OK" if ok else "\nHAY FALLAS")
 sys.exit(0 if ok else 1)

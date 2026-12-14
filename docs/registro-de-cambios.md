@@ -4,6 +4,8 @@ Una línea por paso, la más nueva arriba; el detalle está en `docs/historia/` 
 
 ## Historia (una línea por paso; detalle en `docs/historia/` y en los LEEME de mediciones)
 
+- **2026-12-14:** `test_forzada.py`: reporte y respuesta forzada tienen que coincidir en TTP/RT50 dentro
+  de **un fotograma** (antes 5 %); con el borde arreglado difieren 13–18 ms. Justificación en el hallazgo 5.
 - **2026-12-14:** **borde junto al límite de la ventana:** el gradiente es central también en los extremos
   (con el píxel de afuera). Ningún conteo cambia; amplitudes ≤ 2 %, TTP/RT50 de 466 (183/226 → 221/183 ms) y
   476 y 491 pasan a "sin reservas" (15.1 y 15.2 × ruido). Medido con ±30 como juez en

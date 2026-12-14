@@ -105,7 +105,11 @@ primer instante en que se llega al máximo"); antes era el fotograma más alto, 
 en una meseta lo decidía el ruido (466 TTP 255 → 183 ms). El reporte da el
 valor sólo si la subida (o la bajada al 50 %) abarca ≥ 5 fotogramas, y si no,
 sólo la cota. Para medirlo hacen falta 200–300 fps. Ver
-`docs/metricas-cinetica-TTP-RT50.md`.
+`docs/metricas-cinetica-TTP-RT50.md`. **Aun cuando se informa un valor, su resolución es de un
+fotograma (33 ms):** con el arreglo del borde (2026-12-14) el TTP/RT50 de 466 pasó de 183/226 a
+221/183 ms, y el reporte y la respuesta forzada (dos maneras independientes) quedaron a 13–18 ms
+entre sí. Por eso `test_forzada.py` exige que coincidan dentro de **un fotograma**, no del 5 %
+(~10 ms, un tercio de fotograma), que antes se cumplía en parte por casualidad. Decisión de Franco.
 
 ## Reglas Estrictas para el Código
 

@@ -10,7 +10,8 @@ sintéticos de cinética CONOCIDA (subida de 0.2 s, caída con tau 0.25 s: TTP 1
 RT50 173 ms) -> la mediana los recupera a +-20 %; (e) pulsos rápidos (subida de
 1 fotograma) -> no se informa valor, solo la cota; (f) en los videos REPORTABLES
 466 y 583, la mediana pulso a pulso coincide con el TTP/RT50 del reporte dentro
-del 5 % (es la comprobación que justifica usarla en los NO REPORTABLES).
+de un fotograma (es la comprobación que justifica usarla en los NO REPORTABLES; era
+el 5 % hasta el 2026-12-14).
 
     python tests/test_forzada.py
 """
@@ -88,7 +89,10 @@ def probar_cinetica():
 
 def probar_contra_reporte():
     """En los videos REPORTABLES la mediana pulso a pulso tiene que dar lo mismo
-    que el TTP/RT50 que ya informa el reporte (dentro del 5 %)."""
+    que el TTP/RT50 que ya informa el reporte, dentro de UN FOTOGRAMA (Franco, 2026-12-14).
+    Antes era el 5 % (~10 ms, un tercio de fotograma a 30 fps): con el arreglo del borde
+    (data/_mediciones_fases/borde_limite_ventana/) las dos medidas quedaron a 13-18 ms,
+    menos de lo que el video resuelve (hallazgo 5). Ver docs/hallazgos-del-metodo.md."""
     import pandas as pd
     P = Path(__file__).resolve().parents[1] / "data" / "processed_data"
     fallos = []
@@ -105,6 +109,7 @@ def probar_contra_reporte():
         g = float(meta.get("grosor medio (px)", np.nan))
         if not np.isfinite(g):
             g = float(np.nanmedian(dia["thickness_px"]))
+        un_fotograma_ms = 1000 * float(np.nanmedian(np.diff(dia["time_s"].to_numpy(float))))
         m = respuesta_forzada(dia["time_s"].to_numpy(float),
                               dia["center_px"].to_numpy(float), g, 10.0)
         hr = pd.read_excel(contr[0], sheet_name=None)
@@ -115,13 +120,13 @@ def probar_contra_reporte():
                 continue
             base_ms = 1000 * float(base)
             v = m.get(f"forzada_{q}_ms")
-            dif = abs(v / base_ms - 1) if v and np.isfinite(v) else np.inf
-            ok = m.get(f"forzada_{q}_reportable") and dif <= 0.05
+            dif = abs(v - base_ms) if v and np.isfinite(v) else np.inf
+            ok = m.get(f"forzada_{q}_reportable") and dif <= un_fotograma_ms
             print(f"  {carpeta[6:9]} {q.upper()}: forzada {v:.0f} ms contra el reporte "
-                  f"{base_ms:.0f} ms ({100 * (v - base_ms) / base_ms:+.0f} %)  "
+                  f"{base_ms:.0f} ms ({v - base_ms:+.0f} ms; 1 fotograma = {un_fotograma_ms:.0f} ms)  "
                   f"{'OK' if ok else 'FALLA'}")
             if not ok:
-                fallos.append(f"{carpeta[6:9]} {q}: {dif:.1%} de diferencia")
+                fallos.append(f"{carpeta[6:9]} {q}: {dif:.0f} ms de diferencia (> 1 fotograma)")
     return fallos
 
 

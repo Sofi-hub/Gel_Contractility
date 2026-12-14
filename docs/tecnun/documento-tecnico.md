@@ -710,3 +710,127 @@ Valores de la referencia de regresión vigente (2026-12-14). Cada Excel los trae
 `PISO_EVENTOS`); `tests/test_deteccion.py`, `tests/test_seleccion_k.py`, `tests/test_revision.py`;
 figura de estabilidad del umbral; `data/_mediciones_fases/e6_piso_grilla/`, `h13_ruido_asimetrico/`,
 `d3_amplitud_tramos/`, `requisitos_uso/` y `docs/historia/propuesta-fase-2-2.md`.
+
+---
+
+## 8. Estimuladas, espontáneas y basal
+
+> **En corto:** *(se escribe al final)*
+
+### 8.1 El criterio: el ritmo del estimulador
+Una contracción **estimulada** es la que responde a un pulso del estimulador. Para separarlas no se usa
+la amplitud (con estímulo débil, estimuladas y espontáneas tienen tamaños parecidos) ni una ventana de
+tiempo (las espontáneas siguen apareciendo durante el tren). Se usa lo único que define a una
+estimulada: **cae en el ritmo del estimulador** ("enganche de fase"). El estimulador dispara cada `T`
+segundos; las espontáneas no saben nada de ese reloj.
+
+El programa busca el reloj (período y desfase) que mejor explica un grupo de las contracciones, llama
+**estimuladas** a las que caen en él y **espontáneas** a las demás.
+
+- **El instante de cada contracción es su inicio** (cuando cruza el 10 % de su amplitud), no su pico. En
+  las contracciones lentas el pico es una meseta de varios fotogramas casi iguales, y cuál queda como
+  máximo lo decide el ruido. Con el pico, el desvío de los latidos respecto del reloj era de ±40 ms en
+  Video_466 y 583; con el inicio, 17 y 10 ms.
+- **Con `--frecuencia-estimulo`** (lo recomendado, si el equipo la informa), el período se busca solo
+  entre 0.9 y 1.1 veces el configurado. **Sin ella**, se busca cualquier período entre 0.3 s y un
+  tercio del video.
+- **Hacen falta al menos 4 estimuladas**, y que el 75 % de los pulsos esperados entre la primera y la
+  última tenga una contracción. Un pulso del medio que falla (por fatiga, por ejemplo) se tolera y queda
+  marcado; dos de seis, no.
+
+### 8.2 ¿El tren es real o lo armó el azar?
+Entre muchos instantes cualesquiera siempre se encuentra algún ritmo en el que varios caen alineados. Por
+eso cada análisis hace una prueba: sortea **1000 veces** la misma cantidad de contracciones al azar en el
+mismo tramo, les aplica **la misma búsqueda**, y mira cuántas veces el azar arma un tren tan bueno como el
+del video. Se exige que eso pase en **≤ 1 %** de los sorteos (p ≤ 0.01). El sorteo usa una semilla fija:
+dos corridas dan lo mismo.
+
+**Por qué conviene informar la frecuencia.** Con la búsqueda dirigida, el azar tiene muchos menos
+intentos y la prueba es más exigente con él. Medido en sintéticos (2026-10, 6 estimuladas entre
+espontáneas a ~0.3 por segundo): sin frecuencia el tren real no se confirmaba en 6 de 20 series; con
+ella, en 0 de 20. En 25 series de solo espontáneas (los intervalos reales de Video_prueba, mezclados),
+la búsqueda dirigida no inventó ningún tren.
+
+**La amplitud nunca decide sola.** Interviene solo junto con el tiempo, en dos reglas:
+
+- **sacar un latido del tren** si se corre más de 1 fotograma de su lugar **y** su amplitud está fuera
+  de 0.5–2 veces la de las demás estimuladas. En los videos de referencia solo pasa con un evento de
+  Video_prueba (4.82 s: 2.1 px contra 6.8 px del tren);
+- **rescatar como "estimulada dudosa"** un latido que se corrió más de lo tolerado (hasta ±10 % del
+  período), solo si cae dentro del tren y su amplitud es compatible. Se informa aparte.
+
+### 8.3 Qué pasa en los videos de referencia
+
+| video | estimuladas | período medido | error |
+|---|---|---|---|
+| Video_prueba | 6 | 10.00043 s | ± 0.0023 s |
+| Video_063 | 5 | 9.99836 s | ± 0.0030 s |
+| Video_268 | 6 | 10.00132 s | ± 0.0023 s |
+| Video_466 | 5 | 10.00305 s | ± 0.0030 s |
+| Video_583 | 6 | 10.00036 s | ± 0.0023 s |
+| Video_476 | 6 | 10.00050 s | ± 0.0027 s |
+| 4 de Andrés reportables | 5–6 | 10.098–10.102 s | ± 0.0023–0.0030 s |
+
+Valores de la referencia de regresión vigente (2026-12-14), todos con `--frecuencia-estimulo 0.1`. La
+frecuencia de 0.1 Hz la confirmó el equipo. Los seis de Tecnun dan un período indistinguible de 10 s.
+**Los de Andrés dan ~1 % más largo** (sección 3.5): probablemente es la cámara, no el método, pero no
+está confirmado.
+
+Video_491 tiene 2 contracciones: no alcanza para buscar un tren. Los videos no reportables no tienen
+estimuladas, aunque la búsqueda libre encuentre algún ritmo (613 y 341): sin conteo, no se informa.
+
+### 8.4 Las espontáneas: nunca un solo número
+Las espontáneas no siguen un reloj (en Video_prueba sus intervalos varían un 91 %), así que no se
+describen con "una frecuencia". Se informa la **mediana y el rango intercuartil** de sus intervalos y la
+frecuencia evento a evento, en una hoja aparte del Excel.
+
+**Una espontánea puede ser local.** La de 0.31 s de Video_063 mueve solo una parte del gel (sección 7.2):
+su amplitud depende de dónde quedó la zona útil. Para las estimuladas, que mueven todo el gel parecido,
+no pasa.
+
+### 8.5 La basal
+La **basal** es lo que pasa antes del estímulo: por protocolo, de 0 s hasta el menor entre **10 s** y el
+inicio de la primera estimulada. Se informa:
+
+- si el conteo es reportable: **cuántas contracciones**, su **frecuencia** (mediana e IQR, con al menos
+  4) y su **amplitud mediana**;
+- siempre: la **actividad basal**, el percentil 95 del desplazamiento (en % del grosor). No depende de
+  ningún umbral, así que también se da en los videos no reportables.
+
+**Por qué el percentil 95 y no "fracción del tiempo activa".** Se probó medir qué parte del tiempo la
+señal supera el ruido, y no sirve: en 068 la actividad continua infla el ruido y da 0 % activo; con
+otra medida del ruido, en los videos quietos la deriva lenta da 30–70 % "activo". El percentil 95
+ordena bien: videos quietos 0.01–0.21 %, con actividad 0.39–2.09 %.
+
+| video | contracciones en la basal | actividad basal |
+|---|---|---|
+| Video_prueba | 17 en 10 s (1.76 Hz, IQR 1.67–1.77; 0.71 %) | 0.67 % |
+| Video_063 | 1 (la de 0.31 s, junto al inicio) | 0.02 % |
+| 268, 466, 583, 476, 491 | 0 | 0.04–0.21 % |
+| 068, 304, 341 (no reportables) | no contable | 0.39–2.09 % |
+
+Valores de la referencia vigente (2026-12-14).
+
+### 8.6 Límites de este paso
+- **Sin `--frecuencia-estimulo`, espontáneas regulares pueden salir como "estimuladas".** Con las
+  espontáneas de Video_prueba mezcladas al azar, la búsqueda libre armó un tren en el 28 % de los casos.
+  Por eso el veredicto aclara si se configuró una frecuencia, y se recomienda informarla siempre.
+- **Con actividad espontánea muy densa** (~1 por segundo) y solo 6 estimuladas, ni la búsqueda dirigida
+  alcanza a probar el tren: en sintéticos, 17 de 20 series sin tren. Es un límite de la evidencia, no de
+  la regla.
+- **Una espontánea que cae justo en el lugar de un pulso**, con amplitud parecida, se cuenta como
+  estimulada. Nada la distingue.
+- **Los valores de las reglas no se variaron:** el 75 % de pulsos con respuesta, el 0.5–2 veces de la
+  amplitud y el ±10 % de búsqueda se fijaron por criterio y se comprobaron en los videos de referencia,
+  sin medir qué pasa con otros valores.
+- **Los 10 s de basal vienen del protocolo**, no de una medición. Una contracción de la basal a menos
+  de media ventana del inicio queda marcada (`junto_al_borde`), porque su reposo se estima con pocos
+  fotogramas.
+- **Los trenes rápidos** (5, 10 o 36 Hz, en 341 y 491) no se separan con este método: a 30 fps, un tren
+  de 36 Hz da una sola contracción sostenida. Ver la sección 12.
+
+**Dónde mirar:** `src/rhythm_split.py`, `scripts/contraction_report.py` (`resumen_basal`);
+`tests/test_ritmo.py`, `tests/test_basal.py`; figura `10_ritmo_*.png`; hojas `trenes_*`, `ritmo_*`,
+`grilla_*`, `sacados_*`, `dudosos_*`, `espont_*` y `basal` del Excel;
+`docs/separacion-estimuladas-espontaneas.md`, `data/_mediciones_fases/c8_basal/`, `basal_definicion/`,
+`trenes_respuesta/` y `docs/historia/propuesta-fase-3-ritmo-cinetica.md`.

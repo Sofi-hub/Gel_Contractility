@@ -18,6 +18,8 @@ correspondiente:
 ## 1. Próximo (no depende del equipo)
 - **¿El método es mejor o peor de lo que creemos? (2026-12-14, surgidas al escribir el documento técnico).**
   Solo medición, en `data/_mediciones_fases/<tema>/`; cada resultado entra al documento como esté:
+  **Decisión de Franco (2026-12-14):** antes de enviar el documento se miden solo 1, 4 y 2; el resto va
+  como límite escrito y "próximas validaciones".
   1. **Sensibilidad:** contracciones sintéticas de amplitud conocida sumadas a la señal real de los 11
      videos (en sus tramos sin eventos): ¿desde cuántas veces el ruido se detectan, y cuántas se pierden?
   2. **Exactitud bajo 1 px en los 11** (hoy solo 063 y 466): ¿se subestiman 491, 063 y 268?
@@ -43,6 +45,8 @@ correspondiente:
      con sacudidas hacia el lado contrario? Sintético con sacudidas más frecuentes que las contracciones.
   13. **Factor 1.25 de la meseta y paso 1.1 de la grilla** (sección 7): nunca se variaron. ¿Cambian
      conteos con 1.2 o 1.5? Hay casos cerca: el 7.º candidato de 583 (×1.21) y la meseta de 40V_3 (×1.32).
+  14. **Reglas de la separación** (sección 8): 75 % de pulsos con respuesta, amplitud 0.5–2× y ±10 % de
+     búsqueda, fijados por criterio y sin variar. Sensibilidad en sintéticos y en los 7 con tren.
 - **Visor en vivo mientras se graba** (no es el análisis completo): que el equipo vea si la franja se
   mueve, si hubo un golpe/sacudida o si se olvidaron de conectar el estimulador. Hay una versión de una
   compañera (interfaz avanzada) que mide GROSOR, que es ciego a la traslación (hallazgo 1 de CLAUDE.md):

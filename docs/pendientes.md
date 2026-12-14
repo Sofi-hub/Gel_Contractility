@@ -31,6 +31,8 @@ correspondiente:
   7. **Contracciones sobre un fotograma perdido** (sección 3 del documento técnico): ¿cuántas de los 20
      videos tienen el pico o la subida en un hueco de la grabación? Hoy el reporte no lo marca (sí marca
      los fotogramas sin medida). Si son varias, proponer marcarlas.
+  8. **Límite del 6 % de la zona** (sección 4): fijado en el protocolo inicial, sin medición. 8 de los 11
+     quedan entre 4.85 y 5.93 %. ¿Cambian conteos o amplitudes con 5 % u 8 %?
 - **Visor en vivo mientras se graba** (no es el análisis completo): que el equipo vea si la franja se
   mueve, si hubo un golpe/sacudida o si se olvidaron de conectar el estimulador. Hay una versión de una
   compañera (interfaz avanzada) que mide GROSOR, que es ciego a la traslación (hallazgo 1 de CLAUDE.md):

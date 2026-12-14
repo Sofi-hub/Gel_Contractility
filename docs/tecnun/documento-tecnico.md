@@ -289,3 +289,91 @@ de fotogramas perdidos.
 **Dónde mirar:** `src/io_utils.py` (`read_pts_seconds`), `src/pipeline.py` (armado del eje y avisos),
 `tests/test_tiempos.py`; detalle en `docs/base-de-tiempo-y-frames-perdidos.md` y
 `data/_mediciones_fases/e8_marcas_faltantes/`, `d6_avisos/`.
+
+---
+
+## 4. Zona útil del gel y giro automático
+
+> **En corto:** *(se escribe al final)*
+
+### 4.1 Por qué no se mide en todo el gel
+El gel tiene forma de reloj de arena: angosto y de grosor parejo en el centro, ancho cerca de los
+anclajes. Cerca de un anclaje la deformación depende de cómo está sujeto el gel, no de las células. Por
+eso se mide solo en la **zona útil** (*gauge region*): el tramo central, de grosor parejo, que incluye la
+parte más angosta (la **cintura**).
+
+### 4.2 Cómo se elige, sin intervención
+1. Se arma el **mapa de máxima intensidad**: una imagen donde cada píxel guarda el valor más alto que
+   tuvo en todo el video. Todo lo que se movió en algún momento queda marcado, así que el mapa muestra
+   dónde puede estar el gel en cualquier instante.
+2. Sobre ese mapa se sigue la franja columna a columna y se mide su grosor y la nitidez de sus bordes.
+3. Se estima la **cintura**: el grosor típico de la parte angosta, usando solo columnas con los dos
+   bordes nítidos.
+4. Se busca el tramo más largo que cumple, de más a menos exigente:
+
+| nivel | qué exige |
+|---|---|
+| `gauge_plana` | bordes nítidos, grosor cerca de la cintura y perfil plano |
+| `gauge_cintura` | bordes nítidos y grosor cerca de la cintura |
+| `gauge_relajada` | bordes nítidos, con el doble de tolerancia en el grosor |
+| `solo_nitidez` | solo bordes nítidos |
+| `franja_completa` | todo lo que se pudo seguir |
+| `gauge_rescate_plana` | si nada anterior cumple el criterio: la ventana más ancha que sí lo cumple y contiene la cintura |
+
+5. **Criterio de aceptación:** dentro de la zona elegida, el grosor no puede variar más de **6 %**
+   ((máximo − mínimo) / mínimo) y la zona tiene que contener la cintura. Si no cumple, la consola avisa.
+   Con `--exigir-roi`, el análisis se detiene en vez de seguir.
+
+**Cuántas columnas se miden.** Entre 40 y 60 columnas, separadas al menos 3 px; por eso la zona mínima es
+de 120 px. Los dos números están medidos, no elegidos a ojo:
+- con columnas a menos de 2–3 px, el error de una se parece al de la vecina, así que medir más columnas no
+  agrega información;
+- con menos de 40 columnas, Video_063 da contracciones falsas.
+
+**Ninguna regla depende del tamaño del gel.** Una versión anterior exigía que la zona ocupara el 35 % del
+gel. Se había fijado mirando un solo video y fallaba en los demás. Hoy el mínimo sale solo del número de
+columnas y de su separación.
+
+### 4.3 Qué pasa en los videos de referencia
+
+| videos | zona elegida | variación de grosor |
+|---|---|---|
+| 063, 068 | `gauge_plana` | 0.28–0.35 % |
+| Video_prueba, 268, 304, 341, 466, 476, 491, 583, 613 | `gauge_cintura` | 2.64–5.93 % |
+| 9 de Andrés (textura) | mitad central fija (ver sección 10) | no aplica |
+
+Los 11 videos por bordes cumplen el criterio sin elegir la zona a mano.
+
+### 4.4 Giro automático
+Todo el método supone el gel **horizontal**, con un borde arriba y otro abajo. Los videos de Andrés lo
+tienen **vertical**. El programa compara cuánto varía la imagen promedio de arriba abajo contra cuánto
+varía de izquierda a derecha (el **cociente de orientación**):
+
+| caso | cociente medido |
+|---|---|
+| los 11 de referencia, horizontales | 3.0–13.8 |
+| los mismos, girados 90° a propósito | 0.07–0.33 |
+| los 9 de Andrés, verticales | 0.04–0.09 |
+| los 17 de Zelie (horizontales, fondo claro) | 0.47–0.96 |
+
+**Regla:** si el cociente es < 0.4, cada fotograma se gira 90° al leerlo. Entre 0.4 y 2 **no se gira** y
+se avisa que la orientación es dudosa, con la indicación para girarlo a mano (`--rotar`). Probado con un
+mismo gel sintético horizontal y vertical: da el mismo pulso (3.03 px) y la misma forma.
+
+### 4.5 Límites de este paso
+- **El 6 % no está medido.** Viene del protocolo de análisis del inicio del proyecto. No hay una medición
+  de qué cambia con un límite de 5 % u 8 %. Importa, porque 8 de los 11 videos quedan entre 4.85 y 5.93 %,
+  cerca del borde.
+- **La regla del giro salió de un solo tipo de fondo.** Antes giraba si el cociente era < 1, y con fondo
+  claro giraba por error los geles horizontales de Zelie. Se corrigió con una zona de duda (0.4–2), pero
+  el umbral de 0.4 sale de los 37 videos que tenemos.
+- **Con gel oscuro sobre fondo claro, la zona no se encuentra.** En los 17 videos de Zelie, la detección
+  por bordes cae a `franja_completa` y no cumple el criterio en ninguno. Esos videos solo se pueden medir,
+  y no todos, por textura con `--gel-oscuro` (sección 10).
+- **La zona se elige una vez para todo el video.** Si el gel se corre mucho a lo largo de la grabación, la
+  zona elegida sobre el mapa de máximos puede dejar de ser la mejor en algún tramo. No se midió.
+
+**Dónde mirar:** `src/preprocessing.py` (`auto_detect_roi`), `src/io_utils.py` (giro),
+`tests/test_roi.py`, `tests/test_orientacion*.py`; figura `00_roi_profile_<video>.png` y hojas `resumen` y
+`roi_alternativas` del Excel; `data/_mediciones_fases/fase3_columnas/`, `orientacion/`,
+`orientacion_regla/`.

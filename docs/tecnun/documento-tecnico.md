@@ -199,3 +199,93 @@ estos videos, no lo son.
 
 **Dónde mirar:** controles y meseta en `scripts/contraction_report.py`; regresión en `tests/referencia.py`
 y `tests/test_regresion.py`; comparación en `docs/comparacion-musclemotion.md` y `docs/raritos.md`.
+
+---
+
+## 3. Lectura del video y eje de tiempo
+
+> **En corto:** *(se escribe al final)*
+
+### 3.1 Qué se lee
+El programa lee el video crudo fotograma a fotograma con OpenCV. No lo convierte ni lo recorta antes, y
+no hace falta ImageJ. De cada fotograma guarda también su **marca de tiempo**: el instante en que fue
+grabado, que el archivo de video trae guardado (en inglés, *PTS*, *presentation timestamp*).
+
+### 3.2 El tiempo sale de las marcas del video, no de "fotograma / fps"
+La forma habitual de calcular el tiempo es dividir el número de fotograma por los fotogramas por segundo
+(fps) que declara el archivo. **Eso da un eje equivocado cuando la grabación pierde fotogramas**, y los
+videos de Tecnun los pierden:
+
+- El fps que declara un `.mp4` es un **promedio** (fotogramas / duración). Si se perdieron fotogramas, el
+  promedio baja: en videos de la misma cámara va de 28.97 a 29.87.
+- Con `fotograma / fps`, el eje "se come" los huecos y las contracciones aparecen más juntas de lo que
+  ocurrieron.
+
+**El fps real de la cámara es 30.** El intervalo típico entre marcas es 33.333 ms en los 5 videos
+medidos, y eso no lo cambia un hueco ocasional.
+
+**La prueba de que importa: la frecuencia del estimulador.** En los 5 videos estimulados a 0.1 Hz, con el
+eje por marcas la frecuencia medida es indistinguible de la configurada (diferencias de −0.07 % a
++0.06 %). Con `fotograma / fps`, Video_466, que perdió más fotogramas, daba un período de 9.51 s en vez
+de 10 s (**+5.15 % de error** en la frecuencia). Con las marcas da 10.006 s.
+
+### 3.3 Cuántos fotogramas se pierden
+Se cuenta como hueco un intervalo de más de 1.8 veces el típico. Los intervalos un poco largos seguidos
+de uno corto son fotogramas que llegaron **tarde**, no perdidos, y no se cuentan.
+
+| video | fotogramas perdidos |
+|---|---|
+| Video_063 | 0.65 % |
+| Video_prueba | 1.18 % |
+| Video_341 | 1.24 % |
+| Video_491 | 1.44 % |
+| Video_583 | 1.45 % |
+| Video_268 | 1.51 % |
+| Video_476 | 1.68 % |
+| Video_304 | 1.85 % |
+| Video_613 | 1.89 % |
+| Video_068 | 2.28 % |
+| **Video_466** | **4.29 %** |
+
+En los videos de otra persona del equipo (Zelie) se pierden entre 6 y 13 %.
+
+**Qué pasa con un fotograma perdido:** no existe en la serie, y no se inventa. El eje de tiempo salta en
+ese lugar, y los cálculos que dependen del tiempo (frecuencia, cinética) usan los instantes reales.
+
+**Ojo, no confundir con los fotogramas "sin medida".** Un fotograma que sí se grabó pero en el que no se
+pudo medir el borde queda como **sin medida**: tampoco se inventa, y si cae en el pico de una contracción
+o al lado, el reporte marca esa contracción (`junto_a_hueco`). Un fotograma que la cámara **no grabó** no
+se marca así (ver 3.5).
+
+### 3.4 Avisos del eje de tiempo
+El programa avisa en la consola, y deja constancia en el Excel, cuando el eje no se puede armar con las
+marcas:
+
+- **El video no trae marcas usables:** el eje se arma con `fotograma / fps`, con aviso.
+- **Hay menos marcas que fotogramas:** toda la serie pasa a `fotograma / fps`, con aviso. No se mezclan
+  las dos formas ni se inventan las marcas que faltan. No ocurre en ninguno de los 20 videos de
+  referencia; se agregó para archivos cortados o de otro equipo.
+- **Marcas inventadas por el archivo:** si ≥ 99 % de los intervalos son idénticos, las marcas no
+  vienen de la cámara sino del programa que armó el archivo. En los videos reales, entre 35 y 50 % de los
+  intervalos son idénticos; ninguno de los 11 de referencia dispara el aviso.
+
+La hoja `resumen` del Excel guarda la base de tiempo usada, el fps según las marcas, los huecos y el %
+de fotogramas perdidos.
+
+### 3.5 Límites de este paso
+- **Si la cámara pone mal las marcas, el eje queda mal.** El programa confía en las marcas del archivo.
+  En los 9 videos de Andrés, el período del estimulador sale **10.10 s en vez de 10.00 (−1 % en la
+  frecuencia)**. Lo más probable es que la cámara grabe a ~29.7 fps reales aunque el archivo diga 30, pero
+  no está confirmado: haría falta el archivo original de la cámara. Ese ~1 % de error en las frecuencias
+  y los tiempos de esos videos no se corrige.
+- **Una contracción que cae sobre un fotograma perdido no se marca.** Su pico o su subida pudieron caer
+  en el hueco, y entonces el instante, la amplitud o la cinética de esa contracción son menos seguros,
+  pero el reporte no lo avisa. Con 0.65–4.29 % de fotogramas perdidos, puede pasar.
+- **El aviso de marcas inventadas solo detecta el caso extremo** (marcas todas iguales). Un error sutil
+  de la cámara, como el de los videos de Andrés, no lo detecta.
+- **El caso "menos marcas que fotogramas" solo se probó con datos sintéticos**: no apareció en ningún
+  video real.
+
+**Dónde mirar:** `src/io_utils.py` (`read_pts_seconds`), `src/pipeline.py` (armado del eje y avisos),
+`tests/test_tiempos.py`; detalle en `docs/base-de-tiempo-y-frames-perdidos.md` y
+`data/_mediciones_fases/e8_marcas_faltantes/`, `d6_avisos/`.

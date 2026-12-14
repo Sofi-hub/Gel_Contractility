@@ -9,8 +9,6 @@ Regla: cuando algo se termina, se borra de acá y se anota en una línea en `doc
 Hechos los pasos 1–4 (avisos, E1–E3, textos, tests). Quedan, en este orden (numeración de la sección 6; 5, 6 y 8 hechos el 2026-12-13).
 Los tests del paso 4 que dicen "ACTUAL" documentan lo de hoy y se reescriben si se aprueba el paso
 correspondiente:
-- **6. Disparo de ±30 (E4):** separar "sin borde" de "dudoso" y quedarse con ±15 si ±30 no mejora.
-  Puede cambiar números → solo medir y tabla.
 - **9 y 10 (Zelie y respuesta forzada a 1 Hz):** pasan a "En espera" (sección 3), 2026-12-13.
 - **Hallados al escribir los tests del paso 4 (2026-11-26; no arreglados):**
   - **Sesgo del borde junto al límite de la ventana** (`edge_detection.py`, `tests/test_bordes.py` 3b):
@@ -19,7 +17,7 @@ correspondiente:
     límite"; si son menos del 20 % de los fotogramas quedan medidos con ese sesgo. Puede cambiar números.
   - **E8 es peor:** con menos marcas de tiempo que fotogramas, los sobrantes usan fotograma / fps y el eje
     **retrocede** (no solo se desvía), sin aviso y con "base de tiempo: pts" (`tests/test_tiempos.py`).
-  - E4 y E11 confirmados tal como los describe la revisión (`test_ventana_borde.py`, `test_bordes.py`).
+  - E11 confirmado tal como lo describe la revisión (`test_bordes.py`); E4 ya resuelto (2026-12-13).
 - **Sin número en la sección 6, anotados en la revisión:** E7–E12 (recorte de la textura a ±10 px, eje
   de tiempo que cae a fotograma/fps sin aviso, nombres de hoja con `--compare`, columnas repetidas en zona
   manual angosta, bordes pegados al borde de la imagen, segunda frecuencia en la respuesta forzada) y los
@@ -32,8 +30,6 @@ correspondiente:
     Guardar un tercer valor cambia la huella: medir y aprobar.
   - Video < 10 s: `resumen_basal` no recorta `fin` al largo del video ("0–10.0 s" en uno de 6 s). Cambia un
     número guardado: medir y aprobar.
-  - Las cadenas "0-10 s" / "hasta la primera estimulada" están copiadas en `informe.texto_basal`; pasarlas
-    a constantes de `contraction_report.py` (limpieza, sin cambio de números).
 
 ## 1. Próximo (no depende del equipo)
 - **Visor en vivo mientras se graba** (no es el análisis completo): que el equipo vea si la franja se

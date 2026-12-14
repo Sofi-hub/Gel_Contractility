@@ -342,6 +342,9 @@ def _contar(v, fps, win_s, sep_s):
 
 
 BASAL_MAX_S = 10.0   # protocolo de Tecnun: los primeros ~10 s son basales, sin estimulo
+# valores de "basal_definicion" (se guardan en el Excel; scripts/informe.py los lee de aca)
+BASAL_DEF_10S = "0-10 s"
+BASAL_DEF_ESTIM = "hasta la primera estimulada"
 
 
 def resumen_basal(t, r, ev, grosor_reposo, res) -> dict:
@@ -352,14 +355,14 @@ def resumen_basal(t, r, ev, grosor_reposo, res) -> dict:
     grosor en reposo (no depende de detectar nada; sirve tambien con actividad
     continua). Medido en los 11 videos: data/_mediciones_fases/c8_basal/."""
     out = {}
-    fin, origen = BASAL_MAX_S, "0-10 s"
+    fin, origen = BASAL_MAX_S, BASAL_DEF_10S
     rit = res.get("ritmo") or {}
     if rit.get("hay_estimulacion") and len(ev) and "grupo" in ev:
         est = ev[ev["grupo"] == "estimulados"]
         on = est["onset_s"].to_numpy(float)
         t1 = float(np.nanmin(on)) if np.isfinite(on).any() else float(est["tiempo_s"].min())
         if t1 < fin:
-            fin, origen = t1, "hasta la primera estimulada"
+            fin, origen = t1, BASAL_DEF_ESTIM
     mb = (t < fin) & np.isfinite(r)
     out["basal_fin_s"] = float(fin)
     out["basal_definicion"] = origen
@@ -409,7 +412,7 @@ def imprimir_basal(a: dict) -> None:
     print()
     # Revision 2026-11-15: no se afirma "antes del estimulo". El programa solo sabe
     # cuando empezo el estimulo si encontro el tren; si no, son los primeros 10 s.
-    if a.get("basal_definicion") == "hasta la primera estimulada":
+    if a.get("basal_definicion") == BASAL_DEF_ESTIM:
         print(f"  BASAL (0 a {a.get('basal_fin_s', 0):.1f} s: hasta la primera contraccion estimulada)")
     else:
         print(f"  BASAL (primeros {a.get('basal_fin_s', 0):.1f} s; el programa no sabe cuando "

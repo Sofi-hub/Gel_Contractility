@@ -4,6 +4,8 @@ Una línea por paso, la más nueva arriba; el detalle está en `docs/historia/` 
 
 ## Historia (una línea por paso; detalle en `docs/historia/` y en los LEEME de mediciones)
 
+- **2026-12-14:** limpieza: las cadenas de `basal_definicion` pasan a constantes de `contraction_report.py`
+  (`BASAL_DEF_10S`, `BASAL_DEF_ESTIM`), que `informe.texto_basal` importa; E4 sale de pendientes. Sin cambio de números.
 - **2026-12-13:** paso 5 de la revisión, **regla de orientación (a)**: se gira solo si el cociente es < 0.4;
   en la duda (0.4–2) no se gira y se avisa (`--rotar 90`). Los 20 validados dan el mismo giro (idénticos);
   los 17 de Zelie dejan de girarse por error. Medido en `data/_mediciones_fases/orientacion_regla/`

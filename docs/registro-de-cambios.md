@@ -4,6 +4,10 @@ Una línea por paso, la más nueva arriba; el detalle está en `docs/historia/` 
 
 ## Historia (una línea por paso; detalle en `docs/historia/` y en los LEEME de mediciones)
 
+- **2026-12-14:** **borde junto al límite de la ventana:** el gradiente es central también en los extremos
+  (con el píxel de afuera). Ningún conteo cambia; amplitudes ≤ 2 %, TTP/RT50 de 466 (183/226 → 221/183 ms) y
+  476 y 491 pasan a "sin reservas" (15.1 y 15.2 × ruido). Medido con ±30 como juez en
+  `borde_limite_ventana/`; referencia congelada. Aprobado por Franco.
 - **2026-12-14:** **E8:** con menos marcas de tiempo que fotogramas, toda la serie pasa a fotograma / fps
   con AVISO (antes el eje retrocedía). **Basal:** tercer valor `"0-10 s (antes de la primera estimulada)"`
   (consola e informe ya no dicen "no sabe" con tren), fin recortado en videos < 10 s y texto "sin basal"

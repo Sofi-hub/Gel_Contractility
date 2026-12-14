@@ -296,7 +296,7 @@ Hay tres casos posibles:
   - **SIN RESERVAS** (≥ 15): como los videos validados (20–66). Conteo y amplitud se informan.
   - **CON RESERVA** (10–15): **no es una medición mala.** La contracción se ve y el conteo es confiable;
     lo único que pasa es que todavía no hay videos de prueba en esa franja que confirmen la amplitud. Se
-    informa igual, aclarando "con reserva". Ejemplos: 476 (14.7) y 491 (14.9), que son resultados vigentes.
+    informa igual, aclarando "con reserva". Ejemplos: 476 (14.7) y 491 (14.9) hasta el 2026-12-14; con el arreglo del borde dan 15.1 y 15.2 y quedan "sin reservas", justo en el corte.
   - **NO MEDIBLE** (< 10): el conteo se puede usar, pero la amplitud no es confiable y no conviene
     informarla (40V_3, 9.5).
   Con `NO REPORTABLE` no hay veredicto: manda eso. Medido en `data/_mediciones_fases/veredicto_calidad/`.

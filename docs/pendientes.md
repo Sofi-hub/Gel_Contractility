@@ -11,9 +11,6 @@ Los tests del paso 4 que dicen "ACTUAL" documentan lo de hoy y se reescriben si 
 correspondiente:
 - **9 y 10 (Zelie y respuesta forzada a 1 Hz):** pasan a "En espera" (sección 3), 2026-12-13.
 - **Hallados al escribir los tests del paso 4 (2026-11-26; no arreglados):**
-  - **Sesgo del borde junto al límite de la ventana** (`edge_detection.py`, `tests/test_bordes.py` 3b):
-    medido el 2026-12-14 (`data/_mediciones_fases/borde_limite_ventana/`). Ningún conteo cambia; sí
-    amplitudes (≤ 2 %), TTP/RT50 de 466 y el veredicto de 491 y 476. **Falta decidir.**
   - E11 confirmado tal como lo describe la revisión (`test_bordes.py`); E4 ya resuelto (2026-12-13).
 - **Sin número en la sección 6, anotados en la revisión:** E7–E12 (recorte de la textura a ±10 px, eje
   de tiempo que cae a fotograma/fps sin aviso, nombres de hoja con `--compare`, columnas repetidas en zona

@@ -55,27 +55,28 @@ apareció reescrito con `win_s` fijo de 2 s (28 eventos; probablemente el
 cuaderno) y la regeneración lo devolvió a 29. Línea base: Video_prueba 29 eventos (6 estimulados, T = 10.00043 ±
 0.0023 s); 063: 6; 268: 6; 466: 5 (ROI automática); 583: 6; 491: 2.
 
-## Resultados de referencia (vigentes; TTP/RT50 con el pico de B6, 2026-10-15)
+## Resultados de referencia (vigentes; TTP/RT50 con el pico de B6, 2026-10-15; borde del 2026-12-14)
 
 Veredicto de calidad (2026-12-13; `veredicto_calidad/`): **sin reservas** en todos los reportables de
-abajo salvo **476 y 491, "con reserva"** (14.7 y 14.9 × ruido) y **40V_3, "no medible"** (9.5: conteo sí,
-amplitud no). Ningún conteo cambió.
+abajo salvo **40V_3, "no medible"** (9.5: conteo sí, amplitud no). 476 y 491 eran "con reserva" (14.7 y
+14.9 × ruido) y desde el arreglo del borde (2026-12-14) quedan "sin reservas" por poco (15.1 y 15.2).
+Ningún conteo cambió.
 
 | video | eventos | amplitud (estimulados) | TTP | RT50 |
 |---|---|---|---|---|
 | Video_prueba | 29 (6 estimulados) | 2.31 % = 6.81 px | < ~100 ms | < ~100 ms |
-| Video_063 | 6 (5 estimulados) | 0.56 % = 1.59 px | < ~100 ms | < ~100 ms |
+| Video_063 | 6 (5 estimulados) | 0.57 % = 1.59 px | < ~100 ms | < ~100 ms |
 | Video_268 | 6 | 0.57 % = 1.55 px | < ~100 ms | < ~100 ms |
-| Video_466 | 5 | 2.16 % = 4.36 px | 183 ms | 226 ms |
-| Video_583 | 6 | 1.31 % = 3.10 px | 189 ms | 252 ms |
-| Video_491 | 2 (sin tren) | 0.40 % = 1.02 px (todos) | 557 ms | 480 ms |
+| Video_466 | 5 | 2.21 % = 4.44 px | 221 ms | 183 ms |
+| Video_583 | 6 | 1.29 % = 3.06 px | 190 ms | 249 ms |
+| Video_491 | 2 (sin tren) | 0.40 % = 1.01 px (todos) | 556 ms | 481 ms |
 
 Regresión *[corregido 2026-12-13: hoy son los 11 por bordes + los 9 de Andrés por textura]*: los 11 videos de `tests/referencia.py` contra `tests/referencia_regresion.json` (Video_prueba 29 y
 063 con 6 son los de siempre). Los cinco con tren dan 0.1 Hz (confirmado por el equipo), captura 100 %, p = 0.001.
 491 (36 Hz): dos contracciones de ~1 s en sentido contrario, compatible con un tétanos fusionado; no citar
 sin el equipo.
 
-RARITOS (`docs/raritos.md`): 476 normal (6 estimuladas, 0.64 %); 613 NO REPORTABLE (vibración);
+RARITOS (`docs/raritos.md`): 476 normal (6 estimuladas, 0.65 %); 613 NO REPORTABLE (vibración);
 068 y 304 actividad continua (el conteo no aplica); 341 NO REPORTABLE (mezcla).
 
 Videos de Andrés (textura, `data/_mediciones_fases/textura/LEEME.md`): 4 de 9 reportables (10V_1, 20V_3,

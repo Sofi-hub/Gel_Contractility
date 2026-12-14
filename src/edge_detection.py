@@ -70,8 +70,17 @@ def subpixel_edge_parabolic(
     if window.size < 3:
         return EdgePoint(y=np.nan, quality=0.0, valid=False)
 
-    # Gradiente central: g[i] ~ (I[i+1] - I[i-1]) / 2
-    grad = np.gradient(window) * polarity
+    # Gradiente central: g[i] ~ (I[i+1] - I[i-1]) / 2, TAMBIEN en los extremos
+    # de la ventana, con el pixel de afuera (existe: la ventana solo dice donde
+    # buscar). Antes np.gradient(window) usaba la diferencia de un solo lado en
+    # los extremos: el borde a < 1.5 px del limite salia corrido hasta 0.42 px,
+    # se tiraban bordes buenos y se aceptaban bordes de afuera. Aprobado por
+    # Franco 2026-12-14: data/_mediciones_fases/borde_limite_ventana/.
+    if search_start >= 1 and search_end + 1 <= len(profile):
+        ext = profile[search_start - 1:search_end + 1]
+        grad = (ext[2:] - ext[:-2]) / 2.0 * polarity
+    else:   # ventana pegada al borde de la imagen: no hay pixel de afuera
+        grad = np.gradient(window) * polarity
 
     idx_max = int(np.argmax(grad))
     peak_val = grad[idx_max]

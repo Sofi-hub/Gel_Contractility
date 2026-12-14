@@ -104,7 +104,7 @@ confirmen la amplitud (ver la tabla de abajo). Medido en `data/_mediciones_fases
 | 9.5 | Andrés 40V_3 | sí, raspando (medido en 4K deja de pasar) |
 | 9.7 | 341 | no (trenes de frecuencia, otro tipo de video) |
 | 11 | 613 | no (vibración hacia los dos lados) |
-| 14.7, 14.9 | 476, 491 | sí ("con reserva": antes figuraban redondeados a 15) |
+| 15.1, 15.2 | 476, 491 | sí (eran 14.7 y 14.9, "con reserva", hasta el arreglo del borde del 2026-12-14: están en el corte) |
 | 15 | Andrés 10V_3 | no (sacudida) |
 | 20–66 | 10V_1, 466, prueba, 20V_3, 40V_1, 268, 583, 063 | sí, los 8 |
 

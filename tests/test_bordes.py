@@ -7,8 +7,8 @@ sintéticos de posición CONOCIDA. Paso 4 de docs/revision-general-2026-11.md (2
    subpíxel tiene error < 0.1 px, en los dos sentidos (superior e inferior).
 2. Una columna sin borde (perfil plano o con gradiente < min_gradient) sale NaN, no
    un número inventado.
-3. Un borde en la última muestra de la ventana no se interpola: sale NaN. 3b: a menos de
-   ~2.5 px del extremo de la ventana el borde sale corrido hasta ~0.42 px (ACTUAL, hallado acá).
+3. Un borde en la última muestra de la ventana no se interpola: sale NaN. 3b: cerca del
+   extremo de la ventana el error es el mismo que lejos (< 0.02 px; arreglado 2026-12-14).
 4. process_frame cuenta los bordes pegados (<= 2 px) al límite de la ventana
    (n_bordes_en_limite, lo que usa main.py para pasar a +-30).
 5. Comportamiento ACTUAL de E11 (revisión 2026-11): si la ventana se recorta contra
@@ -70,20 +70,16 @@ extremo = ed.subpixel_edge_parabolic(escalon(64.0, sigma=0.5), 35, 65, polarity=
 check("borde en la última muestra de la ventana: no válido (no se puede interpolar)",
       not extremo.valid)
 
-# 3b. Hallado al escribir este test (2026-11-26; NO arreglado, anotado en pendientes):
-# a menos de ~2.5 px de un extremo de la ventana, np.gradient usa la diferencia de un solo
-# lado en la última muestra y el pico se corre hacia afuera hasta ~0.42 px. Esos bordes
-# son justo los que cuentan "en el límite" (<= 2 px), así que el pase a +-30 los ve; pero
-# si son pocos (< 20 % de los fotogramas) quedan medidos con ese sesgo.
+# 3b. Arreglado el 2026-12-14 (data/_mediciones_fases/borde_limite_ventana/): antes, a menos
+# de ~1.5 px de un extremo, np.gradient usaba la diferencia de un solo lado y el borde salia
+# corrido hasta ~0.42 px. Ahora el gradiente es central tambien en los extremos.
 sesgo = {}
 for y0 in (92.4, 92.6, 92.8, 66.2, 66.4):
     p = ed.subpixel_edge_parabolic(escalon(y0), 65, 95, polarity=1)
     sesgo[y0] = p.y - y0
-check("ACTUAL: lejos del extremo error < 0.02 px (92.4: %+.3f); a 2.2-2.4 px del extremo "
-      "%+.3f / %+.3f (fin) y %+.3f / %+.3f (inicio)" % (sesgo[92.4], sesgo[92.6], sesgo[92.8],
-                                                       sesgo[66.4], sesgo[66.2]),
-      abs(sesgo[92.4]) < 0.02 and 0.35 < sesgo[92.8] < 0.5 and -0.5 < sesgo[66.2] < -0.35)
-
+check("cerca del extremo el error es como lejos (< 0.02 px): " +
+      ", ".join(f"{k}: {v:+.3f}" for k, v in sesgo.items()),
+      all(abs(v) < 0.02 for v in sesgo.values()))
 
 # 4 y 5. process_frame sobre un fotograma sintético (sin CLAHE para que el perfil sea el puesto)
 def fotograma(y_sup, y_inf, h=240, w=200):
@@ -103,11 +99,16 @@ check(f"bordes centrados: center_px {r['center_px']:.3f} (puesto 120.4), grosor 
       abs(r["center_px"] - 120.4) < 0.1 and abs(r["thickness_px"] - 80.0) < 0.1
       and r["n_bordes_en_limite"] == 0 and r["frame_quality"] == "OK")
 
-r = process_frame(fotograma(92.8, 172.8), x, guia_sup, guia_inf, cfg)   # 12.8 px de la guía: 2.2 px del límite
-check(f"bordes a 12.8 px de la guía (+-15): los 120 cuentan en el límite "
-      f"({r['n_bordes_en_limite']}); center_px {r['center_px']:.3f} contra 132.8 puesto "
-      f"(sesgo ACTUAL ~0.4-0.5 px con la imagen en uint8, ver 3b)",
-      r["n_bordes_en_limite"] == 120 and 0.3 < r["center_px"] - 132.8 < 0.6)
+# 2026-12-14: con el sesgo arreglado, un borde a 2.2 px del límite ya no "cae" a 1.8 px; se
+# prueba a 1.6 px del límite (13.4 px de la guía): cuenta en el límite y se mide bien.
+r = process_frame(fotograma(93.4, 173.4), x, guia_sup, guia_inf, cfg)
+check(f"bordes a 13.4 px de la guía (+-15): los 120 cuentan en el límite "
+      f"({r['n_bordes_en_limite']}); center_px {r['center_px']:.3f} contra 133.4 puesto (< 0.1 px)",
+      r["n_bordes_en_limite"] == 120 and abs(r["center_px"] - 133.4) < 0.1)
+r = process_frame(fotograma(92.8, 172.8), x, guia_sup, guia_inf, cfg)
+check(f"bordes a 12.8 px (2.2 px del límite): no cuentan en el límite ({r['n_bordes_en_limite']}) "
+      f"y center_px {r['center_px']:.3f} contra 132.8 (< 0.1 px; antes salía ~0.45 px corrido)",
+      r["n_bordes_en_limite"] == 0 and abs(r["center_px"] - 132.8) < 0.1)
 
 r = process_frame(fotograma(110.0, 190.0), x, guia_sup, guia_inf, cfg)   # 30 px: fuera de la ventana
 check(f"bordes a 30 px de la guía (fuera de +-15): fotograma {r['frame_quality']}, sin medida",

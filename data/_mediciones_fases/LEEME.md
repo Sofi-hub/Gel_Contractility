@@ -56,6 +56,7 @@ análisis: son scripts y tablas para decidir.
 | `orientacion_regla/` | 2026-12-13 | paso 5, regla de orientación: (a) no girar en la duda 0.4–2, (b) elegir la orientación donde se sigue la franja → los 20 idénticos con las dos (ninguno cae en la duda). Zelie (info): (a) deja bien los 17; (b) gira mal 008 y 009 (margen 3 %). **(a) implementada el 2026-12-13 (Franco)** |
 | `e8_marcas_faltantes/` | 2026-12-14 | E8: menos marcas de tiempo que fotogramas → en los 20 videos marcas = fotogramas = filas y 0 retrocesos; **un arreglo no cambia ninguno**. Propuesta: con marcas faltantes, toda la serie a fotograma/fps + AVISO. **En espera de aprobación** |
 | `borde_limite_ventana/` | 2026-12-14 | sesgo del borde a < 2.5 px del límite: gradiente central con el píxel de afuera → conteos iguales en los 11; amplitudes ≤ 2 %, TTP/RT50 de 466 cambian ~40 ms, veredicto de 491 y 476 pasa a "sin reservas". **En espera de aprobación** |
+| `basal_definicion/` | 2026-12-14 | basal: (a) texto "sin basal", (b) tercer valor de `basal_definicion` con tren después de 10 s, (c) fin recortado en videos < 10 s → ningún número cambia; (b) cambia la etiqueta en 10 de 20. **En espera de aprobación** |
 
 Nota: `b2_sensibilidad/`, `h30_ransac/` y `verificacion_limpieza_11/` tienen el mismo LEEME (uno solo que
 describe las tres mediciones de esa tarde).

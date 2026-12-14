@@ -1,6 +1,6 @@
 # Pendientes (solo lo abierto)
 
-Actualizado 2026-12-13. **Lista única de lo que falta.** Lo hecho y cómo se decidió está en
+Actualizado 2026-12-14. **Lista única de lo que falta.** Lo hecho y cómo se decidió está en
 `docs/historia/pendientes-hasta-2026-10-26.md` (copia completa de la lista anterior) y en los
 LEEME de `data/_mediciones_fases/` (índice: `data/_mediciones_fases/LEEME.md`).
 Regla: cuando algo se termina, se borra de acá y se anota en una línea en `docs/registro-de-cambios.md`.
@@ -10,12 +10,10 @@ Hechos los pasos 1–4 (avisos, E1–E3, textos, tests). Quedan, en este orden (
 Los tests del paso 4 que dicen "ACTUAL" documentan lo de hoy y se reescriben si se aprueba el paso
 correspondiente:
 - **9 y 10 (Zelie y respuesta forzada a 1 Hz):** pasan a "En espera" (sección 3), 2026-12-13.
-- **Hallados al escribir los tests del paso 4 (2026-11-26; no arreglados):**
-  - E11 confirmado tal como lo describe la revisión (`test_bordes.py`); E4 ya resuelto (2026-12-13).
-- **Sin número en la sección 6, anotados en la revisión:** E7–E12 (recorte de la textura a ±10 px, eje
-  de tiempo que cae a fotograma/fps sin aviso, nombres de hoja con `--compare`, columnas repetidas en zona
-  manual angosta, bordes pegados al borde de la imagen, segunda frecuencia en la respuesta forzada) y los
-  riesgos de uso 2, 4, 9, 10, 12 y 13 de la sección 4.
+- **Sin número en la sección 6, anotados en la revisión:** E7 y E9–E12 (recorte de la textura a ±10 px,
+  nombres de hoja con `--compare`, columnas repetidas en zona manual angosta, bordes pegados al borde de
+  la imagen —E11, confirmado en `test_bordes.py`, sin arreglar—, segunda frecuencia en la respuesta
+  forzada) y los riesgos de uso 2, 4, 9, 10, 12 y 13 de la sección 4. (E4 y E8: hechos, ver registro.)
 
 ## 1. Próximo (no depende del equipo)
 - **Visor en vivo mientras se graba** (no es el análisis completo): que el equipo vea si la franja se

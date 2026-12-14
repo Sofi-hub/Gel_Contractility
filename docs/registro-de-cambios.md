@@ -4,6 +4,7 @@ Una línea por paso, la más nueva arriba; el detalle está en `docs/historia/` 
 
 ## Historia (una línea por paso; detalle en `docs/historia/` y en los LEEME de mediciones)
 
+- **2026-12-14:** limpieza de la sección 0 de `pendientes.md` (salen E4 y E8, ya hechos).
 - **2026-12-14:** **textura en 466, decidido dejarlo así** (Franco): la textura puede partir una
   contracción muy rápida; 466 se mide con bordes. Sale de pendientes y pasa a `limites-conocidos.md`.
 - **2026-12-14:** medición **respuesta por tren** (`trenes_respuesta/`, sin implementar): 491 = tétanos

@@ -46,13 +46,15 @@ correspondiente:
   conteo de 466 sube de 6 a 8/12/13 en vez de bajar a 5. **Falta decidir** si se deja así (466 se
   mide con bordes y da 5, que es lo vigente) o si se cambia el método de textura para que el
   corrimiento no se parta (medir contra el fotograma de reposo). Hoy no afecta ningún resultado.
-- **Trenes:** ubicados en 491 y 341 (ver `data/_mediciones_fases/trenes_frecuencia/LEEME.md`); falta
-  respuesta por tren y curva amplitud-frecuencia.
+- **Trenes:** respuesta por tren medida (`data/_mediciones_fases/trenes_respuesta/LEEME.md`): 491 =
+  tétanos fusionado en los dos trenes; 341 = 5 Hz no se distingue del basal y 10 Hz no ubicado. La curva
+  amplitud-frecuencia no tiene puntos suficientes: espera los tiempos de los trenes (pregunta 13).
+  Falta decidir las propuestas de esa medición.
 
 ## 2. Esperando al equipo (preguntas en `preguntas-reunion-equipo.md`)
 - **Video sin contracciones** (gel sin células o que no laten): el equipo confirmó que lo graba; sirve
   para probar D5.
-- **Preguntas sin respuesta:** 341 quieto ~18 s después del tren de 5 Hz (12) y contracción de 1
+- **Preguntas sin respuesta:** 341 quieto ~18 s después del tren de 5 Hz (12), tiempos de los trenes (13), rebote después del tétanos en 491 (14) y contracción de 1
   fotograma (10). Al equipo solo se le hacen preguntas de biología o de laboratorio (2026-11-11).
 
 ## 3. En espera (medido, sin implementar hasta que aparezca un caso)

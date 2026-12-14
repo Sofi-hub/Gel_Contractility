@@ -4,6 +4,9 @@ Una línea por paso, la más nueva arriba; el detalle está en `docs/historia/` 
 
 ## Historia (una línea por paso; detalle en `docs/historia/` y en los LEEME de mediciones)
 
+- **2026-12-14:** medición **respuesta por tren** (`trenes_respuesta/`, sin implementar): 491 = tétanos
+  fusionado en los dos trenes de 36 Hz (0.38 y 0.44 % del grosor); 341 = 5 Hz indistinguible del basal,
+  10 Hz no ubicado; curva amplitud-frecuencia sin puntos suficientes. Preguntas 13 y 14 al equipo.
 - **2026-12-14:** `test_forzada.py`: reporte y respuesta forzada tienen que coincidir en TTP/RT50 dentro
   de **un fotograma** (antes 5 %); con el borde arreglado difieren 13–18 ms. Justificación en el hallazgo 5.
 - **2026-12-14:** **borde junto al límite de la ventana:** el gradiente es central también en los extremos

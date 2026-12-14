@@ -219,9 +219,19 @@ laboratorio; las de ingeniería las decidimos nosotros.
     no se ve. ¿Es esperable que deje de latir un rato después de estimularlo?**
     (`data/_mediciones_fases/trenes_frecuencia/LEEME.md`)
 
+### Preguntas nuevas (2026-12-14, `data/_mediciones_fases/trenes_respuesta/LEEME.md`)
+13. **¿Tienen anotado, o pueden sacar del programa del estimulador, en qué segundo empieza cada tren en
+    341 (5 y 10 Hz) y en 304 (1 y 2 Hz)?** En 341 la actividad espontánea del inicio es tan grande como la
+    posible respuesta a 5 Hz, y el de 10 Hz no se encuentra. A los ~33 s el tejido vuelve a moverse de
+    golpe y oscila parejo durante ~21 s: ¿eso es el tren de 10 Hz, o el tren dura 1 s?
+14. **En 491, al terminar cada tren de 36 Hz el gel se pasa un poco al otro lado del reposo (~0.5 s)
+    antes de volver. ¿Es esperable en un tétanos, o les suena a algo del montaje?**
+
 ### Abiertas
 - **10:** ¿una contracción puede durar menos de 30 milésimas de segundo?
 - **12:** 341 quieto después del tren de 5 Hz.
+- **13:** en qué segundo empieza cada tren en 341 y 304.
+- **14:** 491, el gel se pasa del reposo al terminar el tren de 36 Hz.
 
 ### Respondidas o cerradas
 - **11 (video sin contracciones):** respondida, **lo pueden grabar**. Sirve para probar D5.

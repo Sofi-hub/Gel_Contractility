@@ -41,6 +41,8 @@ correspondiente:
      ventana provisoria de 10 s ya se come eventos de ~3 s. Sintéticos de 3, 4 y 6 s.
   12. **Sentido de la contracción** (sección 6): se elige por mayoría de fotogramas > 4 × ruido. ¿Qué pasa
      con sacudidas hacia el lado contrario? Sintético con sacudidas más frecuentes que las contracciones.
+  13. **Factor 1.25 de la meseta y paso 1.1 de la grilla** (sección 7): nunca se variaron. ¿Cambian
+     conteos con 1.2 o 1.5? Hay casos cerca: el 7.º candidato de 583 (×1.21) y la meseta de 40V_3 (×1.32).
 - **Visor en vivo mientras se graba** (no es el análisis completo): que el equipo vea si la franja se
   mueve, si hubo un golpe/sacudida o si se olvidaron de conectar el estimulador. Hay una versión de una
   compañera (interfaz avanzada) que mide GROSOR, que es ciego a la traslación (hallazgo 1 de CLAUDE.md):

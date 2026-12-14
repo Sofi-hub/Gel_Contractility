@@ -601,3 +601,112 @@ grosor. Así un gel que se afina despacio a lo largo del video no cambia la esca
 `scripts/contraction_report.py` (`_signo_evento`, `duracion_eventos`, `ventana_deriva`);
 `tests/test_deriva.py`, `tests/test_nan.py`; `data/_mediciones_fases/deriva_e5/`, `h16_ventana_tiempo/`,
 `b2_ruido_quieto/`, `requisitos_uso/` y `docs/historia/propuesta-fase-2-2.md`.
+
+---
+
+## 7. Detección de contracciones y elección del umbral
+
+> **En corto:** *(se escribe al final)*
+
+### 7.1 Qué es una contracción
+Sobre la señal sin deriva (sección 6), una **contracción** es un pico que cumple dos cosas, con el mismo
+umbral para las dos:
+
+- **altura**: sube al menos `k` veces el ruido sobre el reposo;
+- **prominencia**: sobresale al menos `k` veces el ruido sobre el valle que lo separa del pico vecino más
+  alto.
+
+**No hay una separación mínima en tiempo.** Antes se exigía que dos contracciones estuvieran a más de
+0.3 s. Eso fallaba de dos maneras: en Video_prueba fundía dos contracciones reales a 0.27 s una de otra
+(daba 28 en vez de 29), aunque la señal volvía al reposo entre las dos; y en contracciones lentas contaba
+un repunte de ruido en la cola como otra contracción. La prominencia resuelve los dos casos y la opción se
+borró.
+
+### 7.2 El umbral `k` no se elige a mano: la meseta
+Un umbral fijo da conteos distintos según el video. Con `k = 8`, Video_583 daba 9 contracciones (1 falsa
+según el control) y, peor, sin avisar, impedía encontrar el tren del estimulador. Por eso `k` se elige solo:
+
+1. **Se cuenta con muchos umbrales**: 23 valores de `k` de 3 a 24.4, cada uno 1.1 veces el anterior.
+2. **En cada uno se corre el control con la señal invertida** (sección 2.1). Los umbrales con algún falso
+   se descartan **primero**. El orden importa: en una versión anterior (2026-10), en Video_466 el tramo de
+   5 contracciones empezaba en `k` = 6, donde todavía había 1 falso; descartar primero los falsos dejaba
+   una meseta válida en vez de ninguna.
+3. Entre los que quedan, una **meseta** es un tramo de umbrales seguidos con el mismo conteo, que abarca
+   **al menos un factor 1.25 en `k`** (de 8 a 10, por ejemplo) y tiene **al menos 2 contracciones**.
+4. Si hay varias mesetas, **gana la de `k` más bajo**: al subir el umbral se pierden contracciones reales,
+   así que la primera meseta sin falsos es la que ya dejó afuera el ruido y todavía no empezó a perder
+   señal. Dentro de ella se usa el `k` del centro. El reporte lista **todas** las mesetas, para que un
+   video con dos lo diga.
+5. **Sin meseta, no hay conteo**: el video sale **NO REPORTABLE**. El programa igual muestra lo que
+   encuentra con un `k` intermedio (8.56), solo para revisar, marcado así en la figura.
+
+**Por qué "la de `k` más bajo" y no "la más larga".** En Video_063 hay dos mesetas: hoy, 6 contracciones con
+`k` de 10.4 a 15.2, y 5 con `k` de 16.7 a 24.4 (los rangos se movieron con las correcciones del borde; las
+dos mesetas están desde 2026-10). La más larga daría 5. La sexta es una contracción espontánea de
+0.31 s, chica, y es real en el sentido de que **no es ruido del borde**: medida en tramos a lo largo de
+todo el gel, no existe en el tercio izquierdo y crece hacia la derecha hasta 0.52 px. Es una contracción
+**local**. Pero está a 0.31 s del inicio del video, así que su reposo se estima con muy pocos fotogramas.
+Que el conteo correcto de 063 sea 6 y no 5 depende de aceptar ese evento; nadie lo contó a mano.
+
+**Evidencia de la regla en conjunto:** en 300 señales sintéticas de conteo conocido (2026-10, con
+contracciones rápidas, lentas, en ráfaga, largas y de dos tamaños mezclados), "la meseta de `k` más bajo"
+nunca eligió mal. Esos escenarios siguen como test: el conteo tiene que salir exacto y reportable.
+
+### 7.3 Piso de 2 contracciones (2026-12-13)
+Una meseta de **una sola contracción no es un conteo**. Con un solo evento, la meseta casi no prueba nada:
+basta que un pico sobresalga un 25 % sobre los demás para que el conteo de 1 sea "estable". En 2880
+señales sintéticas con ruido de picos sueltos (como un borde que se pierde por momentos), el ruido **solo**
+daba un conteo "reportable" en el 15 % de los casos con piso 1, en el 5 % con piso 2 y en 0 % con piso 3.
+**El piso 3 no se puede usar**: pierde todo conteo real de 2 contracciones, entre ellos Video_491. El 2 es
+el piso más alto que no rompe un caso real. Es un compromiso, no un valor que salga solo de la medición:
+con ese tipo de ruido, el 5 % de falsos reportables sigue ahí.
+
+En los 20 videos de referencia el piso no cambió nada. Frenó tres casos falsos: dos videos de Zelie y
+068 medido con la ventana del borde equivocada, que daba "1 contracción, conteo reportable".
+
+### 7.4 Umbral a mano
+Se puede fijar `k` a mano (`--k`). Si cae dentro de una meseta, el conteo es reportable. Si cae afuera, el
+programa cuenta con ese `k` pero el video sale **NO REPORTABLE**, con el motivo: el conteo a ese umbral no
+está verificado.
+
+### 7.5 Qué pasa en los videos de referencia
+
+| video | contracciones | meseta |
+|---|---|---|
+| Video_prueba | 29 | `k` = 5.3–15.2 |
+| Video_063 | 6 | `k` = 10.4–15.2 (otra de 5, de 16.7 a 24.4) |
+| Video_268 | 6 | `k` = 5.8–24.4 (tope de la grilla) |
+| Video_466 | 5 | `k` = 5.8–18.3 |
+| Video_583 | 6 | `k` = 12.5–24.4 (tope de la grilla) |
+| Video_491 | 2 | `k` = 8.6–13.8 |
+| Video_476 | 6 | `k` = 7.1–12.5 |
+| 613, 068, 304, 341 | — | sin meseta: NO REPORTABLE |
+
+Valores de la referencia de regresión vigente (2026-12-14). Cada Excel los trae en la hoja `resumen`
+(`mesetas`).
+
+### 7.6 Límites de este paso
+- **No se sabe desde qué tamaño se detecta una contracción.** Lo que hay es una observación sobre los 20
+  videos (2026-11-15): con la contracción por debajo de ~10 veces el ruido no se logra un conteo, desde ~15
+  sí, si no hay sacudidas. No hay una prueba con contracciones de tamaño conocido sumadas a la señal real
+  (es la medición 1 de pendientes).
+- **El control con la señal invertida supone que el ruido es igual hacia los dos lados.** Con ruido que
+  tiene una cola larga **hacia el mismo lado que las contracciones**, en sintéticos llegó a dar 18
+  contracciones reportables donde había 6. En todos los otros casos probados se equivoca hacia el lado
+  seguro (dice NO REPORTABLE). Las inventadas tienen una marca: duran 1 fotograma, contra 2.5–3 de las
+  reales. La asimetría del ruido se guarda en el Excel como diagnóstico, sin umbral.
+- **La meseta no distingue una sacudida de una contracción.** Dos sacudidas iguales hacia el mismo lado
+  pasan igual que dos contracciones. Lo tiene que ver el control invertido (si la sacudida va a los dos
+  lados) o la revisión de la imagen (sección 13).
+- **El factor 1.25 y el paso 1.1 de la grilla no se variaron.** Se fijaron en la Fase 2.2 y se
+  comprobó que dan los mismos conteos que la regla anterior, pero no se midió qué pasa con 1.2 o 1.5. Hay
+  casos cerca del límite: en Video_583 un séptimo candidato queda afuera con una meseta de factor 1.21, y
+  en 40V_3 (Andrés) la meseta es de 1.32.
+- **La grilla termina en 24.4.** Ninguna meseta de los 20 videos cambia de conteo por eso, pero un video
+  con contracciones de más de ~25 veces el ruido sin otra meseta más abajo podría quedar cortado.
+- **El conteo de 063 (6) depende de un evento local al inicio del video** (7.2).
+
+**Dónde mirar:** `scripts/contraction_report.py` (`detectar`, `escaneo_estabilidad`, `elegir_k_meseta`,
+`PISO_EVENTOS`); `tests/test_deteccion.py`, `tests/test_seleccion_k.py`, `tests/test_revision.py`;
+figura de estabilidad del umbral; `data/_mediciones_fases/e6_piso_grilla/`, `h13_ruido_asimetrico/`,
+`d3_amplitud_tramos/`, `requisitos_uso/` y `docs/historia/propuesta-fase-2-2.md`.

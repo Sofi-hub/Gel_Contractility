@@ -35,3 +35,27 @@ bajo 15) cruza el corte.
 Aplicar el arreglo (más correcto: el sesgo desaparece y lejos del límite no cambia nada), regenerar
 los 11 y congelar la referencia nueva. Cambian números informados: amplitudes ≤ 2 %, TTP/RT50 de 466
 y el veredicto de 491 y 476. Alternativa: dejarlo como está y documentarlo en `limites-conocidos.md`.
+
+## Prueba con ±30 como juez (2026-12-14, pedida por Franco)
+`juez30.py` corre `process_video` (466 y 063, en serie). Envuelve `extract_edges_for_frame` en memoria
+(no toca `src/`), y en cada borde que cae a < 3 px del extremo de la ventana ±15 mide tres veces: hoy ±15,
+arreglo ±15 y **juez** (el código de hoy con ±30, donde ese borde queda lejos del extremo).
+`analizar.py` resume. Se excluyen 50 bordes de 466 donde el juez agarra otro borde (> 1.5 px de ambos).
+
+| | 466 | 063 |
+|---|---|---|
+| bordes a < 3 px del extremo | 1064 | 979 |
+| hoy vs juez, a < 1 px del extremo: error mediano / P95 | **0.34 / 0.55 px** | 0.005 / 0.012 px |
+| hoy vs juez, a 1–2 px: P95 | 0.23 px | 0.02 px |
+| arreglo vs juez (todas las distancias) | 0.000 px | 0.000 px |
+| columnas que hoy se descartan y el arreglo mide | **376**, todas iguales al juez | 0 |
+| columnas que hoy se miden y el arreglo descarta | 42: hoy erraban 0.15–2.4 px (13 > 1 px) | 0 |
+
+**Lectura honesta:** que el arreglo dé *exactamente* lo mismo que el juez es en parte por construcción:
+lejos del extremo, el juez hace la misma cuenta (diferencia central) que el arreglo. Lo que la prueba sí
+muestra con datos reales, y no solo con el sintético:
+1. El error de hoy en el extremo existe en un video real (466: 0.34 px típico, 0.55 px P95).
+2. Hoy se tiran 376 bordes buenos en 466 (el gradiente de un lado pone el máximo en el último píxel).
+3. Hoy se aceptan 42 bordes malos: el borde verdadero estaba fuera de la ventana; el arreglo los descarta.
+Con el arreglo, la medida **no depende de dónde corta la ventana**: la ventana solo dice dónde buscar.
+En 063 casi no hay diferencia; los cambios de veredicto (491, 476) salen del punto 2/3 en pocos fotogramas.

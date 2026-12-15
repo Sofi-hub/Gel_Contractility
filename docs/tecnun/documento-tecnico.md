@@ -198,9 +198,12 @@ que sus números sean los verdaderos. Demuestra que son **verificables** y que l
 estos videos, no lo son.
 
 ### 2.4 Lo que todavía no está probado
-- **Inmunidad a cambios de iluminación.** Que medir bordes no se engaña con un cambio de luz es un
-  argumento razonable, pero no está medido: falta un video del gel quieto con un cambio de luz o un
-  parpadeo.
+- **Inmunidad a cambios de iluminación.** Falta un video real del gel quieto con un cambio de luz o un
+  parpadeo. Lo que hay es una **simulación** (medición 6, 2026-12-15): sobre fotogramas reales en reposo
+  de los 11 videos, cambiar solo la luz (±20 %, gradientes, parpadeo cada 5 fotogramas, recompresión)
+  corre la franja 0.004–0.04 px en el fotograma típico. El peor fotograma llega a 2–3 veces el ruido y
+  nunca pasa de un tercio del umbral: no alcanza para contar una contracción. Sombras, reflejos o cambios
+  de foco reales no están en la simulación.
 - **Un video sin contracciones.** El programa nunca se probó con un gel real que no late; el equipo
   confirmó que lo puede grabar. Lo que hay es una **aproximación** (medición 2, 2026-12-15): cuatro tramos
   reales donde el gel no se contrae (341 de 14 a 32 s, y 491 antes, entre y después de sus dos trenes; 73 s
@@ -1248,12 +1251,14 @@ y 491, 73 s), ninguna contracción informada; los 4 dan NO REPORTABLE.
 conocida, la mediana está a ≤ 2 % desde 1 px; 491, 063 y 268 (1.0–1.6 px) no se subestiman.
 **Contracciones sobre un fotograma perdido** (medición 5, 2026-12-15, sección 3.5): ninguna de las 83
 informadas tiene un hueco en el pico o la subida; no se marcan porque hoy no pasa.
+**Iluminación simulada** (medición 6, 2026-12-15, sección 2.4): un cambio de luz sin movimiento corre la
+franja como mucho un tercio del umbral en los 11 videos; no genera contracciones.
 
 Cada punto es una medición anotada en `docs/pendientes.md` ("¿El método es mejor o peor de lo que
 creemos?"), con su número:
 
-- **Un video sin contracciones real** (2, medida solo la aproximación) y **cambios de iluminación** (6): no
-  hay un video de control real.
+- **Un video sin contracciones real** (2) y **cambios de iluminación** (6): medidas solo las
+  aproximaciones (tramos quietos y luz simulada); no hay un video de control real.
 - **Conteo a mano a ciegas** (4): la validación más directa; el protocolo está listo (2026-12-15), falta
   que alguien cuente.
 - **Sentido con sacudidas** (7).

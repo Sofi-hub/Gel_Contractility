@@ -31,8 +31,8 @@ correspondiente:
   5. ~~Contracciones sobre un fotograma perdido~~ **hecha 2026-12-15**
      (`data/_mediciones_fases/m05_contraccion_sobre_hueco/`): 0 de 83 informadas con hueco en pico o subida;
      no hace falta marca nueva por ahora (volver si se miden videos con más pérdida, como los de Zelie).
-  6. **Iluminación simulada** sobre fotogramas reales (cambio gradual y parpadeo cada 5 fotogramas, como
-     476): ¿se mueve `center_px`? Mientras no llegue el video de control.
+  6. ~~Iluminación simulada~~ **hecha 2026-12-15** (`data/_mediciones_fases/m06_iluminacion/`): el peor
+     fotograma llega a un tercio del umbral; no genera contracciones. Sigue faltando el video de control real.
   7. **Sentido de la contracción** (sección 6): se elige por mayoría de fotogramas > 4 × ruido. ¿Qué pasa
      con sacudidas hacia el lado contrario? Sintético con sacudidas más frecuentes que las contracciones.
   8. **MuscleMotion pico a pico con la versión vigente** (la comparación es de septiembre).

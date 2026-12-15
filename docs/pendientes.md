@@ -28,9 +28,9 @@ correspondiente:
   4. **Conteo a mano a ciegas** (patrón oro): Franco u otra persona cuenta sin ver los resultados, en
      5–6 videos. **Protocolo listo 2026-12-15, falta el conteo** (`data/_mediciones_fases/m04_conteo_ciegas/`:
      6 videos, planillas, `preparar_videos.py`; la comparación con el programa ya está fijada en su LEEME).
-  5. **Contracciones sobre un fotograma perdido** (sección 3 del documento técnico): ¿cuántas de los 20
-     videos tienen el pico o la subida en un hueco de la grabación? Hoy el reporte no lo marca (sí marca
-     los fotogramas sin medida). Si son varias, proponer marcarlas.
+  5. ~~Contracciones sobre un fotograma perdido~~ **hecha 2026-12-15**
+     (`data/_mediciones_fases/m05_contraccion_sobre_hueco/`): 0 de 83 informadas con hueco en pico o subida;
+     no hace falta marca nueva por ahora (volver si se miden videos con más pérdida, como los de Zelie).
   6. **Iluminación simulada** sobre fotogramas reales (cambio gradual y parpadeo cada 5 fotogramas, como
      476): ¿se mueve `center_px`? Mientras no llegue el video de control.
   7. **Sentido de la contracción** (sección 6): se elige por mayoría de fotogramas > 4 × ruido. ¿Qué pasa

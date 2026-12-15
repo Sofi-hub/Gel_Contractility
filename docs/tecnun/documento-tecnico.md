@@ -304,7 +304,10 @@ de fotogramas perdidos.
   y los tiempos de esos videos no se corrige.
 - **Una contracción que cae sobre un fotograma perdido no se marca.** Su pico o su subida pudieron caer
   en el hueco, y entonces el instante, la amplitud o la cinética de esa contracción son menos seguros,
-  pero el reporte no lo avisa. Con 0.65–4.29 % de fotogramas perdidos, puede pasar.
+  pero el reporte no lo avisa. **Medido (2026-12-15, medición 5):** en los 11 videos reportables, ninguna
+  de las 83 contracciones informadas tiene un hueco en el pico ni en la subida; 2 tienen un fotograma
+  faltante en la bajada, con un RT50 que ya se informa solo como cota. Por eso no se agregó una marca. En
+  videos con más pérdida (los de Zelie, 6–13 %) puede pasar más seguido.
 - **El aviso de marcas inventadas solo detecta el caso extremo** (marcas todas iguales). Un error sutil
   de la cámara, como el de los videos de Andrés, no lo detecta.
 - **El caso "menos marcas que fotogramas" solo se probó con datos sintéticos**: no apareció en ningún
@@ -974,7 +977,7 @@ grosor es una escala propia del gel, así que el cociente no depende del aumento
 - **La imagen movida** (*motion blur*, sección 1.3) suaviza la subida y puede alargar el TTP medido en
   las contracciones más rápidas. No se midió cuánto.
 - **Un fotograma perdido en la subida** alarga el TTP medido de esa contracción, y no se marca (sección
-  3.5).
+  3.5). En los videos actuales no ocurre en ninguna contracción informada (medición 5).
 - **Video_491 no es comparable con los otros:** su contracción es sostenida (~1 s, probablemente un
   tétanos fusionado por el tren de 36 Hz), así que su TTP no es el de una contracción aislada.
 
@@ -1243,14 +1246,16 @@ hay una zona gris donde, en 063, se perdió sin aviso una contracción real en 1
 y 491, 73 s), ninguna contracción informada; los 4 dan NO REPORTABLE.
 **Exactitud por debajo de 1 px** (medición 3, 2026-12-15, sección 1.3): en los 11, con una traslación
 conocida, la mediana está a ≤ 2 % desde 1 px; 491, 063 y 268 (1.0–1.6 px) no se subestiman.
+**Contracciones sobre un fotograma perdido** (medición 5, 2026-12-15, sección 3.5): ninguna de las 83
+informadas tiene un hueco en el pico o la subida; no se marcan porque hoy no pasa.
 
 Cada punto es una medición anotada en `docs/pendientes.md` ("¿El método es mejor o peor de lo que
 creemos?"), con su número:
 
 - **Un video sin contracciones real** (2, medida solo la aproximación) y **cambios de iluminación** (6): no
   hay un video de control real.
-- **Conteo a mano a ciegas** (4): la validación más directa; no existe.
-- **Contracciones sobre un fotograma perdido** (5): no se marcan.
+- **Conteo a mano a ciegas** (4): la validación más directa; el protocolo está listo (2026-12-15), falta
+  que alguien cuente.
 - **Sentido con sacudidas** (7).
 - **Comparación pico a pico con MuscleMotion con la versión vigente** (8): la que hay es de septiembre.
 - **Contracciones de más de 2 s** (9), **factor de la meseta** (10), **reglas de la separación** (11),

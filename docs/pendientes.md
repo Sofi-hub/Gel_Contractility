@@ -26,7 +26,8 @@ correspondiente:
      Sigue faltando el video de control real (sección 2).
   3. ~~Exactitud bajo 1 px en los 11~~ **hecha 2026-12-15** (`data/_mediciones_fases/m03_exactitud_subpixel/`).
   4. **Conteo a mano a ciegas** (patrón oro): Franco u otra persona cuenta sin ver los resultados, en
-     5–6 videos. Necesita a una persona; Claude prepara el protocolo y la planilla.
+     5–6 videos. **Protocolo listo 2026-12-15, falta el conteo** (`data/_mediciones_fases/m04_conteo_ciegas/`:
+     6 videos, planillas, `preparar_videos.py`; la comparación con el programa ya está fijada en su LEEME).
   5. **Contracciones sobre un fotograma perdido** (sección 3 del documento técnico): ¿cuántas de los 20
      videos tienen el pico o la subida en un hueco de la grabación? Hoy el reporte no lo marca (sí marca
      los fotogramas sin medida). Si son varias, proponer marcarlas.

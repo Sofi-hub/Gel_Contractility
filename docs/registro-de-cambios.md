@@ -4,6 +4,8 @@ Una línea por paso, la más nueva arriba; el detalle está en `docs/historia/` 
 
 ## Historia (una línea por paso; detalle en `docs/historia/` y en los LEEME de mediciones)
 
+- **2026-12-15:** medición 4 (conteo a mano a ciegas, `m04_conteo_ciegas/`): protocolo, instrucciones, planillas
+  vacías y `preparar_videos.py` (6 videos con nombre neutro al azar); falta que alguien cuente. Sin cambio de números.
 - **2026-12-15:** medición 3 (exactitud bajo 1 px en los 11, `m03_exactitud_subpixel/`): mediana ≤ 2 % desde 1 px;
   491, 063 y 268 no se subestiman; el "0.2 → 0.08" de septiembre en 466 no se reproduce. Documento técnico 1.3, 2.4,
   5.1, 12.2 y 12.3. Sin cambio de números.

@@ -834,3 +834,96 @@ Valores de la referencia vigente (2026-12-14).
 `grilla_*`, `sacados_*`, `dudosos_*`, `espont_*` y `basal` del Excel;
 `docs/separacion-estimuladas-espontaneas.md`, `data/_mediciones_fases/c8_basal/`, `basal_definicion/`,
 `trenes_respuesta/` y `docs/historia/propuesta-fase-3-ritmo-cinetica.md`.
+
+---
+
+## 9. Cinética: TTP y RT50
+
+> **En corto:** *(se escribe al final)*
+
+### 9.1 Qué se mide
+Para cada contracción ya detectada (sección 7), sobre la señal sin deriva:
+
+- **inicio** (*onset*): cuando la señal cruza el 10 % de la amplitud, yendo hacia atrás desde el pico;
+- **pico**: el **primer** fotograma que llega al 95 % del máximo. Es la definición que dio el equipo ("el
+  primer instante en que se llega al máximo"). Antes se usaba el fotograma más alto, pero en una
+  contracción con meseta ese lo decide el ruido;
+- **TTP** (*time to peak*): del inicio al pico;
+- **RT50**: del pico hasta que la señal cae a la **mitad de la amplitud**;
+- **fin** (*offset*): cuando vuelve a cruzar el 10 %.
+
+Los cruces se interpolan entre fotogramas y el tiempo sale de las marcas del video (sección 3).
+
+**Diferencias con el script de MATLAB que usaba el equipo** (`Contraction_Analysis.mlx`, revisado en
+septiembre de 2026). Ese script calculaba otra cosa bajo el nombre de RT50 (la mitad de la duración de la
+relajación); dividía la amplitud relativa por una señal que oscila alrededor de cero; corría todos los
+inicios 5 fotogramas hacia atrás (167 ms sumados a cada TTP), y fundía contracciones a menos de 17 s.
+Además corría sobre la salida de MuscleMotion, con el eje de tiempo comprimido (sección 2.3). Este
+método no hereda ninguno de esos errores.
+
+### 9.2 A 30 fps, en las contracciones rápidas no hay TTP que medir
+En la mayoría de los videos la contracción es muy rápida para la cámara. En el promedio de las
+contracciones de Video_prueba, la señal pasa de nivel de ruido a 147 veces el ruido **en un solo
+fotograma**, y la contracción entera dura cuatro. Ahí, "TTP = 67 ms" no mide la biología: mide el
+intervalo entre fotogramas (33 ms). En cambio, en Video_583 la señal sube durante ocho fotogramas, hace
+meseta y baja: ahí el TTP sí significa algo.
+
+Por eso la regla es:
+
+- **Una contracción es medible** para TTP (o RT50) si esa parte abarca **al menos 5 fotogramas**. Con 5
+  fotogramas, el error por el muestreo es de ~20 %.
+- **El video da un valor** solo si son medibles al menos la mitad de sus contracciones y el conteo es
+  reportable. El valor es la mediana de las medibles (de las estimuladas, si hay tren).
+- **Si no, solo se da una cota**: `TTP < 100 ms` (tres intervalos entre fotogramas), nunca un número.
+- Cada contracción trae además un **intervalo** [mínimo, máximo] donde puede estar su valor verdadero,
+  teniendo en cuenta que cada cruce ocurrió en algún momento entre dos fotogramas y que en una meseta el
+  pico puede estar en cualquiera de sus fotogramas.
+
+Para medir el TTP de una contracción rápida harían falta ~10 fotogramas en la subida: **200–300 fps**. Es
+una decisión de cómo se graba, no del programa.
+
+### 9.3 Qué pasa en los videos de referencia
+
+| video | TTP | RT50 |
+|---|---|---|
+| Video_466 | 221 ms | 183 ms |
+| Video_583 | 190 ms | 249 ms |
+| Video_491 | 556 ms | 481 ms |
+| 20V_3 (Andrés) | solo cota | 153 ms |
+| Video_prueba, 063, 268, 476 y los otros reportables | solo cota | solo cota |
+
+Valores de la referencia vigente (2026-12-14). En los de Andrés que salen NO REPORTABLES la cinética se
+puede sacar de la respuesta forzada (sección 10).
+
+**Qué tan exactos son, con evidencia:**
+
+- **En sintéticos de cinética conocida** (TTP de 300 ms, muestreado a 30 fps con ruido), la mediana cae a
+  menos de un fotograma del valor verdadero. Con TTP de 40 ms (como una contracción rápida), el programa
+  lo declara no medible y el valor verdadero queda dentro del intervalo de cada contracción. Esto está
+  en los tests.
+- **En videos reales, la precisión es de un fotograma (~33 ms), no mejor.** La prueba: la corrección del
+  borde del 2026-12-14 (sección 5.1) cambió el TTP de 466 de 183 a 221 ms y el RT50 de 226 a 183 ms, sin
+  cambiar ninguna contracción. Y dos formas independientes de medir 466 (el reporte y la respuesta
+  forzada) dan valores a 13–18 ms entre sí. Los valores de la tabla hay que leerlos con ±1 fotograma.
+
+### 9.4 La amplitud relativa
+La amplitud de cada contracción se informa también en % del grosor en reposo (sección 6.4). Se divide por
+el grosor y no por la posición de la franja, que es una fila de la imagen y no significa nada físico. El
+grosor es una escala propia del gel, así que el cociente no depende del aumento.
+
+### 9.5 Límites de este paso
+- **No hay una referencia real.** Los TTP y RT50 de videos reales nunca se compararon con un video del
+  mismo gel grabado a alta velocidad. La exactitud está probada en sintéticos; en videos reales solo se
+  sabe que dos formas de medir coinciden dentro de un fotograma.
+- **El umbral de 5 fotogramas y el 95 % del pico son definiciones**, no valores medidos: el primero da un
+  error de cuantización de ~20 %; el segundo viene del equipo.
+- **La imagen movida** (*motion blur*, sección 1.3) suaviza la subida y puede alargar el TTP medido en
+  las contracciones más rápidas. No se midió cuánto.
+- **Un fotograma perdido en la subida** alarga el TTP medido de esa contracción, y no se marca (sección
+  3.5).
+- **Video_491 no es comparable con los otros:** su contracción es sostenida (~1 s, probablemente un
+  tétanos fusionado por el tren de 36 Hz), así que su TTP no es el de una contracción aislada.
+
+**Dónde mirar:** `src/cinetica.py`; `tests/test_cinetica.py`, `tests/test_forzada.py`; hojas de cinética
+del Excel; `docs/metricas-cinetica-TTP-RT50.md` (ojo: sus valores son anteriores a 2026-10-15),
+`data/_mediciones_fases/b6_pico_primer_instante/`, `cinetica_forzada/`, `borde_limite_ventana/`.

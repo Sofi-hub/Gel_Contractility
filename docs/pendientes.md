@@ -47,6 +47,8 @@ correspondiente:
      conteos con 1.2 o 1.5? Hay casos cerca: el 7.º candidato de 583 (×1.21) y la meseta de 40V_3 (×1.32).
   14. **Reglas de la separación** (sección 8): 75 % de pulsos con respuesta, amplitud 0.5–2× y ±10 % de
      búsqueda, fijados por criterio y sin variar. Sensibilidad en sintéticos y en los 7 con tren.
+  15. **TTP/RT50 contra una grabación rápida** (sección 9): nunca se compararon con un video del mismo gel
+     a 200–300 fps. Necesita que el equipo grabe uno; también serviría para medir el efecto del motion blur.
 - **Visor en vivo mientras se graba** (no es el análisis completo): que el equipo vea si la franja se
   mueve, si hubo un golpe/sacudida o si se olvidaron de conectar el estimulador. Hay una versión de una
   compañera (interfaz avanzada) que mide GROSOR, que es ciego a la traslación (hallazgo 1 de CLAUDE.md):

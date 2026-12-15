@@ -1,0 +1,122 @@
+Video_prueba: 29 ev, rep=True, k=9.41, ruido=0.0854 px, 0.0 s
+   rapida sem 0 listo
+   rapida sem 1 listo
+   rapida sem 2 listo
+   rapida sem 3 listo
+   rapida sem 4 listo
+   lenta sem 0 listo
+   lenta sem 1 listo
+   lenta sem 2 listo
+   lenta sem 3 listo
+   lenta sem 4 listo
+Video_063_CTRL1_5V: 6 ev, rep=True, k=12.53, ruido=0.0237 px, 0.0 s
+   rapida sem 0 listo
+   rapida sem 1 listo
+   rapida sem 2 listo
+   rapida sem 3 listo
+   rapida sem 4 listo
+   lenta sem 0 listo
+   lenta sem 1 listo
+   lenta sem 2 listo
+   lenta sem 3 listo
+   lenta sem 4 listo
+Video_268_EXP3_FAPS2_40V: 6 ev, rep=True, k=12.53, ruido=0.0494 px, 0.1 s
+   rapida sem 0 listo
+   rapida sem 1 listo
+   rapida sem 2 listo
+   rapida sem 3 listo
+   rapida sem 4 listo
+   lenta sem 0 listo
+   lenta sem 1 listo
+   lenta sem 2 listo
+   lenta sem 3 listo
+   lenta sem 4 listo
+Video_466_EXP5_FAPS4_40V: 5 ev, rep=True, k=10.36, ruido=0.1977 px, 0.0 s
+   rapida sem 0 listo
+   rapida sem 1 listo
+   rapida sem 2 listo
+   rapida sem 3 listo
+   rapida sem 4 listo
+   lenta sem 0 listo
+   lenta sem 1 listo
+   lenta sem 2 listo
+   lenta sem 3 listo
+   lenta sem 4 listo
+Video_583_EXP6_CTRL4_40V: 6 ev, rep=True, k=16.68, ruido=0.0706 px, 0.0 s
+   rapida sem 0 listo
+   rapida sem 1 listo
+   rapida sem 2 listo
+   rapida sem 3 listo
+   rapida sem 4 listo
+   lenta sem 0 listo
+   lenta sem 1 listo
+   lenta sem 2 listo
+   lenta sem 3 listo
+   lenta sem 4 listo
+Video_491_EXP5_CTRL1_36HZ: 2 ev, rep=True, k=10.36, ruido=0.0665 px, 0.0 s
+   rapida sem 0 listo
+   rapida sem 1 listo
+   rapida sem 2 listo
+   rapida sem 3 listo
+   rapida sem 4 listo
+   lenta sem 0 listo
+   lenta sem 1 listo
+   lenta sem 2 listo
+   lenta sem 3 listo
+   lenta sem 4 listo
+Video_476: 6 ev, rep=True, k=9.41, ruido=0.1130 px, 0.0 s
+   rapida sem 0 listo
+   rapida sem 1 listo
+   rapida sem 2 listo
+   rapida sem 3 listo
+   rapida sem 4 listo
+   lenta sem 0 listo
+   lenta sem 1 listo
+   lenta sem 2 listo
+   lenta sem 3 listo
+   lenta sem 4 listo
+Video_613: 24 ev, rep=False, k=8.56, ruido=0.0286 px, 0.0 s
+   rapida sem 0 listo
+   rapida sem 1 listo
+   rapida sem 2 listo
+   rapida sem 3 listo
+   rapida sem 4 listo
+   lenta sem 0 listo
+   lenta sem 1 listo
+   lenta sem 2 listo
+   lenta sem 3 listo
+   lenta sem 4 listo
+Video_068_hw30: 0 ev, rep=False, k=8.56, ruido=3.6693 px, 0.1 s
+   rapida sem 0 listo
+   rapida sem 1 listo
+   rapida sem 2 listo
+   rapida sem 3 listo
+   rapida sem 4 listo
+   lenta sem 0 listo
+   lenta sem 1 listo
+   lenta sem 2 listo
+   lenta sem 3 listo
+   lenta sem 4 listo
+Video_304: 0 ev, rep=False, k=8.56, ruido=0.4150 px, 0.1 s
+   rapida sem 0 listo
+   rapida sem 1 listo
+   rapida sem 2 listo
+   rapida sem 3 listo
+   rapida sem 4 listo
+   lenta sem 0 listo
+   lenta sem 1 listo
+   lenta sem 2 listo
+   lenta sem 3 listo
+   lenta sem 4 listo
+Video_341: 22 ev, rep=False, k=8.56, ruido=0.1026 px, 0.0 s
+   rapida sem 0 listo
+   rapida sem 1 listo
+   rapida sem 2 listo
+   rapida sem 3 listo
+   rapida sem 4 listo
+   lenta sem 0 listo
+   lenta sem 1 listo
+   lenta sem 2 listo
+   lenta sem 3 listo
+   lenta sem 4 listo
+FIN

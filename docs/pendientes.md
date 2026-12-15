@@ -20,8 +20,8 @@ correspondiente:
   Solo medición, en `data/_mediciones_fases/<tema>/`; cada resultado entra al documento como esté:
   **Decisión de Franco (2026-12-14):** antes de enviar el documento se miden solo 1, 2 y 3; el resto va como
   límite escrito y "próximas validaciones". Orden por importancia para el PA y costo (aprobado 2026-12-15).
-  1. **Sensibilidad:** contracciones sintéticas de amplitud conocida sumadas a la señal real de los 11
-     videos (en sus tramos sin eventos): ¿desde cuántas veces el ruido se detectan, y cuántas se pierden?
+  1. ~~Sensibilidad~~ **hecha 2026-12-15** (`data/_mediciones_fases/m01_sensibilidad/`). Se deja el número
+     para que no cambien las citas del documento técnico.
   2. **Video sin contracciones, aproximado:** detección sobre el tramo quieto de 341 (14–32 s) y los de
      491 entre trenes: ¿inventa eventos?
   3. **Exactitud bajo 1 px en los 11** (hoy solo 063 y 466): ¿se subestiman 491, 063 y 268?
@@ -65,7 +65,7 @@ correspondiente:
   evidencia), sin llegar al código línea por línea. Mismas secciones y figuras para las dos lecturas.
   Peso en "por qué confiar": verificación (regresión, controles, MuscleMotion) y límites conocidos.
   **Estado (2026-12-15): (b) escrito completo, 13 secciones con recuadros** (`docs/tecnun/documento-tecnico.md`);
-  falta sumarle las mediciones 1, 2 y 3 de arriba. (a), el manual, sin empezar.
+  medición 1 sumada; faltan la 2 y la 3 de arriba. (a), el manual, sin empezar.
 - **Videos de Andrés:** pasos 2 y 4 rehechos el 2026-10-27, ya con la cinética de la respuesta forzada.
   Falta solo mirar en Windows cómo se ve en la ventana (Números y Comparar).
 

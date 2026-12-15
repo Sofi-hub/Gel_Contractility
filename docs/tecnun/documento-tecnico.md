@@ -1,6 +1,6 @@
 # Medición automática de la contractilidad de geles 3D — documento técnico
 
-Para el PA de Tecnun. Borrador completo (2026-12-15); falta sumar las mediciones 1, 2 y 3 de pendientes.
+Para el PA de Tecnun. Borrador completo (2026-12-15); medición 1 (sensibilidad) sumada; faltan la 2 y la 3 de pendientes.
 
 **Cómo leer este documento.** Cada sección empieza con un recuadro **En corto**, que dice qué hace ese
 paso en pocas líneas. Leyendo solo los recuadros se recorre el método completo. El texto que sigue a cada
@@ -708,10 +708,22 @@ Valores de la referencia de regresión vigente (2026-12-14). Cada Excel los trae
 (`mesetas`).
 
 ### 7.6 Límites de este paso
-- **No se sabe desde qué tamaño se detecta una contracción.** Lo que hay es una observación sobre los 20
-  videos (2026-11-15): con la contracción por debajo de ~10 veces el ruido no se logra un conteo, desde ~15
-  sí, si no hay sacudidas. No hay una prueba con contracciones de tamaño conocido sumadas a la señal real
-  (es la medición 1 de pendientes).
+- **Desde qué tamaño se detecta una contracción (medido el 2026-12-15, medición 1).** Se sumaron
+  contracciones sintéticas de tamaño conocido a la señal real de los 11 videos de referencia, en tramos sin
+  contracciones, y se corrió la detección entera (1430 corridas, dos formas de contracción).
+  - En los 7 reportables se detectan todas desde **10 a 24 veces el ruido**, según el video (0.4–2.4 px):
+    Video_prueba 10, 268 y 466 12, 491 14–16, 476 14, 063 18–20, 583 20–24. Por debajo de ~8 veces el ruido,
+    casi ninguna. El umbral es alto a propósito: el método prefiere perder una contracción chica antes que
+    inventar una.
+  - Las contracciones reales de esos 7 videos miden de 13.7 a 41.7 veces el ruido: todas quedan por encima
+    de esa zona.
+  - **Entre ~10 y ~20 veces el ruido hay una zona gris.** Ahí el resultado casi siempre pasa a NO
+    REPORTABLE, pero no siempre. En **063**, sintéticas de 10–16 veces el ruido suben el `k` elegido y se
+    pierde **sin aviso** la contracción real más chica (15.8 veces el ruido): pasó en 19 de 106 corridas que
+    siguieron reportables. En **583**, cuando `k` baja, la ráfaga de vibración del final se cuenta como
+    contracciones (9 corridas reportables). En los otros 5 reportables no se vio una pérdida real sin aviso.
+  - Vale solo para sintéticas de estas dos formas (subida de 0.07 y 0.3 s). Mide cuánto se detecta, no si
+    la amplitud es exacta. Detalle en `data/_mediciones_fases/m01_sensibilidad/`.
 - **El control con la señal invertida supone que el ruido es igual hacia los dos lados.** Con ruido que
   tiene una cola larga **hacia el mismo lado que las contracciones**, en sintéticos llegó a dar 18
   contracciones reportables donde había 6. En todos los otros casos probados se equivoca hacia el lado
@@ -1110,7 +1122,9 @@ mediana informada ÷ ruido):
 
 **De dónde salen 10 y 15.** De una **observación** sobre los 20 videos (2026-11-15): por debajo de ~10 veces
 el ruido no se logra un conteo y desde ~15 sí, salvo con sacudidas. **No de una prueba de exactitud de la
-amplitud en función del ruido**, que no existe (mediciones 1 y 3 de pendientes). "Con reserva" significa
+amplitud en función del ruido**, que no existe (medición 3 de pendientes). La medición 1 (2026-12-15) midió
+otra cosa, desde qué tamaño se **detecta** una contracción: todas desde 10–24 veces el ruido, según el video
+(7.6). "Con reserva" significa
 eso: no hay videos de prueba en esa franja que confirmen la amplitud.
 
 **En los videos de referencia:**
@@ -1207,10 +1221,14 @@ Los requisitos de grabación que evitan la mayoría de estos casos (gel derecho 
 cámara fija, 60 s con los primeros 10 s sin estimular) están en `docs/requisitos-de-uso.md`.
 
 ### 12.2 Lo que no está probado
+
+**Ya medido** (antes estaba en esta lista): **sensibilidad** (medición 1, 2026-12-15, sección 7.6). En los 7
+reportables se detectan todas las contracciones desde 10–24 veces el ruido. Entre ~10 y ~20 veces el ruido
+hay una zona gris donde, en 063, se perdió sin aviso una contracción real en 19 de 106 corridas.
+
 Cada punto es una medición anotada en `docs/pendientes.md` ("¿El método es mejor o peor de lo que
 creemos?"), con su número:
 
-- **Sensibilidad** (1): desde qué tamaño se detecta una contracción y cuántas se pierden.
 - **Un video sin contracciones** (2) y **cambios de iluminación** (6): no hay un video de control real.
 - **Exactitud por debajo de 1 px** (3): solo medida en 063 y 466; 491, 063 y 268 tienen contracciones de
   1.0–1.6 px.

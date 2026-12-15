@@ -58,6 +58,7 @@ análisis: son scripts y tablas para decidir.
 | `borde_limite_ventana/` | 2026-12-14 | sesgo del borde a < 2.5 px del límite: gradiente central con el píxel de afuera → conteos iguales en los 11; amplitudes ≤ 2 %, TTP/RT50 de 466 cambian ~40 ms, veredicto de 491 y 476 pasa a "sin reservas"; juez ±30 en 466: hoy 0.34 px de error en el extremo, 376 bordes buenos tirados y 42 malos aceptados. **Implementado el 2026-12-14** |
 | `basal_definicion/` | 2026-12-14 | basal: (a) texto "sin basal", (b) tercer valor de `basal_definicion` con tren después de 10 s, (c) fin recortado en videos < 10 s → ningún número cambia; (b) cambia la etiqueta en 10 de 20. **Implementado el 2026-12-14** |
 | `trenes_respuesta/` | 2026-12-14 | respuesta a cada tren: 491 = tétanos fusionado (0.38 y 0.44 % del grosor, 15–17 × ruido, controles limpios); 341 = 5 Hz no se distingue del basal (88 % de controles pasan), actividad cae al 8 % después; 10 Hz no ubicado; curva amplitud-frecuencia sin puntos suficientes. Sin implementar |
+| `m01_sensibilidad/` | 2026-12-15 | medición 1, sensibilidad: sintéticas sobre la señal real de los 11 → en los 7 reportables, todas detectadas desde 10–24 × ruido (0.4–2.4 px); casi ninguna < 8 ×; zona gris: 063 pierde sin aviso una real en 19 de 106 corridas reportables. Sin implementar |
 
 Nota: `b2_sensibilidad/`, `h30_ransac/` y `verificacion_limpieza_11/` tienen el mismo LEEME (uno solo que
 describe las tres mediciones de esa tarde).

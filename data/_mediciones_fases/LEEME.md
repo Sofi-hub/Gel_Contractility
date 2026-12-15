@@ -60,6 +60,7 @@ análisis: son scripts y tablas para decidir.
 | `trenes_respuesta/` | 2026-12-14 | respuesta a cada tren: 491 = tétanos fusionado (0.38 y 0.44 % del grosor, 15–17 × ruido, controles limpios); 341 = 5 Hz no se distingue del basal (88 % de controles pasan), actividad cae al 8 % después; 10 Hz no ubicado; curva amplitud-frecuencia sin puntos suficientes. Sin implementar |
 | `m01_sensibilidad/` | 2026-12-15 | medición 1, sensibilidad: sintéticas sobre la señal real de los 11 → en los 7 reportables, todas detectadas desde 10–24 × ruido (0.4–2.4 px); casi ninguna < 8 ×; zona gris: 063 pierde sin aviso una real en 19 de 106 corridas reportables. Sin implementar |
 | `m02_gel_quieto/` | 2026-12-15 | medición 2, gel quieto aproximado: 4 tramos sin contracciones de 341 y 491 (73 s) → ninguna contracción informada; los 4 NO REPORTABLE; 0 candidatos con el umbral de cada video. Sin implementar |
+| `m03_exactitud_subpixel/` | 2026-12-15 | medición 3, exactitud bajo 1 px en los 11 (traslación conocida de fotogramas reales) → mediana ≤ 2 % desde 1 px; 491, 063 y 268 no se subestiman; 0.5 px: −10 a +4 %; no se reproduce "0.2 → 0.08" de septiembre en 466. Sin implementar |
 
 Nota: `b2_sensibilidad/`, `h30_ransac/` y `verificacion_limpieza_11/` tienen el mismo LEEME (uno solo que
 describe las tres mediciones de esa tarde).

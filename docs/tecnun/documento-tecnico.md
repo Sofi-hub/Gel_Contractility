@@ -1,6 +1,6 @@
 # Medición automática de la contractilidad de geles 3D — documento técnico
 
-Para el PA de Tecnun. Borrador completo (2026-12-15); mediciones 1 (sensibilidad) y 2 (gel quieto) sumadas; falta la 3 de pendientes.
+Para el PA de Tecnun. Borrador completo (2026-12-15); mediciones 1 (sensibilidad), 2 (gel quieto) y 3 (exactitud bajo 1 px) sumadas.
 
 **Cómo leer este documento.** Cada sección empieza con un recuadro **En corto**, que dice qué hace ese
 paso en pocas líneas. Leyendo solo los recuadros se recorre el método completo. El texto que sigue a cada
@@ -75,19 +75,25 @@ los videos reportables, la relación entre las dos medidas va de **0.86 a 0.99**
 **Qué tan estable es.** En los 6 videos de referencia, la amplitud cambia ≤ 4 % con o sin la mejora de
 contraste (CLAHE) y con o sin el ajuste robusto (RANSAC).
 
-**Qué tan exacta es.** Se probó corriendo fotogramas reales de 063 y 466, y uno sintético, una distancia
-conocida (de 0.1 a 3 px):
+**Qué tan exacta es.** Se corrieron fotogramas reales en reposo de **los 11 videos de referencia** una
+distancia conocida, de 0.1 a 3 px, y se midió con la configuración de cada video (medición 3, 2026-12-15;
+antes solo se había hecho en 063 y 466, en septiembre):
 
-- **desde ~1 px, el error es de pocos %** (por ejemplo, 3 px se miden como 2.91–3.02 px);
-- **por debajo de ~1 px, en un video ruidoso como 466, el método subestima**: con la configuración que se
-  usa (con CLAHE), 0.5 px se miden como ~0.47 y 0.2 px como ~0.08. En 063, más limpio, sigue midiendo
-  bien hasta 0.1 px;
+- **desde 1 px, la mediana de 15 fotogramas está a ≤ 2 % en los 11** (3 px se miden como 2.99–3.01 px);
+- **las amplitudes más chicas no se subestiman**: 491, 063 y 268 (1.0–1.6 px) miden 1 px como 0.99–1.00
+  y 1.5 px como 1.50–1.52, con ±5 % entre fotogramas;
+- **a 0.5 px**, la mediana da 0.45–0.52 px; los peores son 466 (−10 %) y 476 (−8 %);
+- **466, el más ruidoso, varía mucho de un fotograma a otro**: a 1 px, entre 0.73 y 1.25 (percentiles
+  10–90). Sus contracciones reales son de ~4.4 px, donde varía entre 0.93 y 1.04;
+- en septiembre, 0.2 px en 466 se medían como ~0.08. **Hoy no se reproduce** (da 0.185 de mediana), y ese
+  número ya no se usa;
 - **con la imagen movida** (*motion blur*: la franja se desplaza durante la exposición del fotograma), lo
   que se mide es la posición media durante la exposición, no la final.
 
 Las amplitudes reales de los videos de referencia van de ~1 a ~7 px. Las más chicas (491: 1.01 px; 063 y
-268: ~1.6 px) están cerca del límite de 1 px. La prueba corre fotogramas enteros, así que es una
-contracción idealizada: no reproduce la deformación real del gel.
+268: ~1.6 px) quedan donde el método mide bien. La prueba corre fotogramas enteros, así que es una
+contracción idealizada: no reproduce la deformación real del gel, y el efecto del *motion blur* no se volvió
+a medir desde septiembre (`data/_mediciones_fases/m03_exactitud_subpixel/`).
 
 ### 1.4 Qué no se mide (o no se reporta)
 - **El adelgazamiento de la franja no se reporta**, solo se guarda como diagnóstico. Depende demasiado
@@ -206,7 +212,8 @@ estos videos, no lo son.
   (`data/_mediciones_fases/m02_gel_quieto/`).
 - **Un conteo independiente a mano.** Ver el párrafo anterior. Sería la validación más directa y
   todavía no existe.
-- **Amplitudes menores a ~1 px en videos ruidosos.** Se subestiman (1.3).
+- **Amplitudes reales con deformación y *motion blur*.** La exactitud se midió con una traslación rígida
+  de la imagen (1.3, medición 3): bien desde 1 px en los 11; la deformación real del gel no está probada.
 - **Reglas que salieron de pocos videos.** Algunas decisiones (por ejemplo, el mínimo de 40 columnas o el
   piso de 2 eventos) están medidas, pero sobre los videos disponibles. Si llegan videos muy distintos,
   hay que volver a medirlas.
@@ -424,8 +431,8 @@ se recorre la imagen de arriba abajo y se busca dónde cambia más rápido el br
 
 **Qué tan preciso es.** Sobre bordes sintéticos de posición conocida (un escalón suave, en 21 posiciones
 entre dos píxeles), el error es **< 0.1 px**, también cerca del extremo de la ventana (< 0.02 px de
-diferencia). Esto es en sintéticos; en fotogramas reales, la exactitud es la de la sección 1.3 (bien
-desde ~1 px; por debajo, en videos ruidosos, se subestima).
+diferencia). Esto es en sintéticos; en fotogramas reales, la exactitud es la de la sección 1.3 (en los 11
+videos, mediana a ≤ 2 % desde 1 px; a 0.5 px, de −10 % a +4 %).
 
 **Una corrección reciente (2026-12-14).** Hasta esa fecha, un borde a menos de ~2.5 px del extremo de la
 ventana salía corrido hasta 0.42 px, porque el gradiente se calculaba solo con los píxeles de adentro.
@@ -1200,8 +1207,8 @@ La lista completa, con el texto exacto de cada aviso y qué hacer, está en `doc
 
 > **En corto:** El método no resuelve la actividad continua, la vibración que va hacia un solo lado,
 > los trenes rápidos ni la cinética de contracciones rápidas a 30 fps, y lo dice. Faltan probar 15 cosas,
-> anotadas una por una; las tres más importantes (sensibilidad, gel quieto, exactitud bajo 1 px) se miden
-> antes de enviar este documento. Reproducible no es lo mismo que correcto.
+> anotadas una por una; las tres más importantes (sensibilidad, gel quieto, exactitud bajo 1 px) ya están
+> medidas (2026-12-15). Reproducible no es lo mismo que correcto.
 
 Cada sección termina con sus límites. Esta los junta en un solo lugar, separados en tres grupos: lo que
 el método **no resuelve**, lo que **no está probado** y los números que tienen un **error conocido**.
@@ -1234,14 +1241,14 @@ reportables se detectan todas las contracciones desde 10–24 veces el ruido. En
 hay una zona gris donde, en 063, se perdió sin aviso una contracción real en 19 de 106 corridas.
 **Gel quieto, aproximado** (medición 2, 2026-12-15, sección 2.4): en 4 tramos reales sin contracciones (341
 y 491, 73 s), ninguna contracción informada; los 4 dan NO REPORTABLE.
+**Exactitud por debajo de 1 px** (medición 3, 2026-12-15, sección 1.3): en los 11, con una traslación
+conocida, la mediana está a ≤ 2 % desde 1 px; 491, 063 y 268 (1.0–1.6 px) no se subestiman.
 
 Cada punto es una medición anotada en `docs/pendientes.md` ("¿El método es mejor o peor de lo que
 creemos?"), con su número:
 
 - **Un video sin contracciones real** (2, medida solo la aproximación) y **cambios de iluminación** (6): no
   hay un video de control real.
-- **Exactitud por debajo de 1 px** (3): solo medida en 063 y 466; 491, 063 y 268 tienen contracciones de
-  1.0–1.6 px.
 - **Conteo a mano a ciegas** (4): la validación más directa; no existe.
 - **Contracciones sobre un fotograma perdido** (5): no se marcan.
 - **Sentido con sacudidas** (7).
@@ -1257,14 +1264,14 @@ Además, desde antes: **el ruido medido solo en tramos quietos** (B2, en espera)
 vibraciones con una referencia fija** (C2) y **reglas que salieron de pocos videos** (D4: piso de 40
 columnas, meseta de `k` más bajo, piso de 2 contracciones, cambio a ±30).
 
-**Antes de enviar este documento se miden la 1, la 2 y la 3** (decisión de Franco, 2026-12-14). El resto
+**La 1, la 2 y la 3 se midieron antes de enviar este documento** (decisión de Franco, 2026-12-14; hechas el 2026-12-15). El resto
 queda como próximas validaciones.
 
 ### 12.3 Números con un error conocido
 - **Período y tiempos de los videos de Andrés: ~1 % más largos** (10.10 s en vez de 10.00). Lo más probable
   es que la cámara grabe a ~29.7 fps aunque el archivo diga 30. No se corrige (3.5).
-- **Amplitudes menores a ~1 px en videos ruidosos: subestimadas** (en 466, 0.5 px se miden como ~0.47 y 0.2
-  px como ~0.08) (1.3).
+- **Amplitudes de ~0.5 px: −10 % a +4 %** (mediana de 15 fotogramas; 466 −10 %, 476 −8 %); en 466, ±25 %
+  de un fotograma a otro a 1 px (1.3, medición 3).
 - **TTP y RT50, cuando se informan: ±1 fotograma (~33 ms)** (9.3).
 - **Amplitud por textura en respuestas de ~1 px: ±10–20 %**, mayor que su intervalo de confianza (10.1).
 - **Amplitud por textura contra bordes: 0.87–0.98**; no se sabe cuál está más cerca de la verdad (10.1).

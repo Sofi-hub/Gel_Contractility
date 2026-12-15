@@ -1138,3 +1138,74 @@ La lista completa, con el texto exacto de cada aviso y qué hacer, está en `doc
 (avisos de lectura, zona, orientación y gel oscuro); `tests/test_revision.py`, `tests/test_veredicto.py`;
 `docs/guia-salida-consola.md`; `data/_mediciones_fases/veredicto_calidad/`, `requisitos_uso/`,
 `avisos_revision/`, `d6_avisos/`.
+
+---
+
+## 12. Límites conocidos
+
+> **En corto:** *(se escribe al final)*
+
+Cada sección termina con sus límites. Esta los junta en un solo lugar, separados en tres grupos: lo que
+el método **no resuelve**, lo que **no está probado** y los números que tienen un **error conocido**.
+
+### 12.1 Lo que el método no resuelve (y lo dice)
+
+| situación | qué hace el programa | videos | sección |
+|---|---|---|---|
+| **actividad continua** (el gel nunca está quieto) | la oscilación cuenta como ruido: NO REPORTABLE | 068, 304 | 7, 11 |
+| **vibración del montaje** | si va hacia los dos lados, el control la delata (NO REPORTABLE); si va hacia uno, no siempre | 613; 583 (ráfaga final, queda afuera por poco) | 7 |
+| **trenes rápidos** (5, 10, 36 Hz) | a 30 fps no se separan las contracciones del tren; 36 Hz da una sola contracción sostenida | 491, 341 | 8 |
+| **contracciones rápidas** | TTP y RT50 solo como cota (`< 100 ms`) | Video_prueba, 063, 268, 476 | 9 |
+| **gel con borde no nítido** | por bordes no se mide; hay que elegir `--metodo textura` | los 9 de Andrés | 10 |
+| **gel oscuro sobre fondo claro** | aviso; hay que elegir `--gel-oscuro` con textura | los 17 de Zelie (4 de 13 medibles) | 4, 10 |
+| **videos muy cortos** | aviso; un NO REPORTABLE ahí no quiere decir que no haya contracciones | 4 de Zelie | 11 |
+
+**Video_491** merece una nota aparte. Da 2 contracciones de ~1 s, el doble de largas que las de los otros
+videos y en sentido contrario. Con estimulación a 36 Hz, eso es compatible con un **tétanos fusionado**
+(una contracción sostenida, sin ondulación a la frecuencia del estímulo): sus dos contracciones caen en los
+dos trenes de 1 s del protocolo, con controles limpios (2026-12-14). Pero no está confirmado: es la
+interpretación más probable, no una medición de la biología.
+
+Los requisitos de grabación que evitan la mayoría de estos casos (gel horizontal y claro, cámara fija,
+≥ 60 s, 10 s de basal) están en `docs/requisitos-de-uso.md`.
+
+### 12.2 Lo que no está probado
+Cada punto es una medición anotada en `docs/pendientes.md` ("¿El método es mejor o peor de lo que
+creemos?"), con su número:
+
+- **Sensibilidad** (1): desde qué tamaño se detecta una contracción y cuántas se pierden.
+- **Exactitud por debajo de 1 px** (2): solo medida en 063 y 466; 491, 063 y 268 tienen contracciones de
+  1.0–1.6 px.
+- **Cambios de iluminación** (3) y **un video sin contracciones** (4): no hay un video de control real.
+- **Comparación pico a pico con MuscleMotion con la versión vigente** (5): la que hay es de septiembre.
+- **Conteo a mano a ciegas** (6): la validación más directa; no existe.
+- **Contracciones sobre un fotograma perdido** (7): no se marcan.
+- **Límite del 6 % de la zona** (8), **grado del polinomio** (9), **burbujas reales** (10), **contracciones
+  de más de 2 s** (11), **sentido con sacudidas** (12), **factor de la meseta** (13), **reglas de la
+  separación** (14) y **TTP/RT50 contra una grabación rápida** (15).
+
+Además, desde antes: **el ruido medido solo en tramos quietos** (B2, en espera), **la detección de
+vibraciones con una referencia fija** (C2) y **reglas que salieron de pocos videos** (D4: piso de 40
+columnas, meseta de `k` más bajo, piso de 2 contracciones, cambio a ±30).
+
+**Antes de enviar este documento se miden la 1, la 4 y la 2** (decisión de Franco, 2026-12-14). El resto
+queda como próximas validaciones.
+
+### 12.3 Números con un error conocido
+- **Período y tiempos de los videos de Andrés: ~1 % más largos** (10.10 s en vez de 10.00). Lo más probable
+  es que la cámara grabe a ~29.7 fps aunque el archivo diga 30. No se corrige (3.5).
+- **Amplitudes menores a ~1 px en videos ruidosos: subestimadas** (en 466, 0.5 px se miden como ~0.47 y 0.2
+  px como ~0.08) (1.3).
+- **TTP y RT50, cuando se informan: ±1 fotograma (~33 ms)** (9.3).
+- **Amplitud por textura en respuestas de ~1 px: ±10–20 %**, mayor que su intervalo de confianza (10.1).
+- **Amplitud por textura contra bordes: 0.87–0.98**; no se sabe cuál está más cerca de la verdad (10.1).
+- **Espontáneas locales:** su amplitud depende de dónde quedó la zona útil (063, 8.4).
+
+### 12.4 Reproducible no es lo mismo que correcto
+La regresión (2.2) garantiza que los números de los 20 videos **no cambian sin que se note**. No
+garantiza que sean **correctos**. Lo que respalda que lo sean: los controles de cada análisis (2.1), los
+tests con respuesta conocida y las mediciones de cada decisión, todos citados en su sección. Donde ninguna
+de esas tres cosas existe, el documento lo dice.
+
+**Dónde mirar:** `docs/limites-conocidos.md`, `docs/pendientes.md`, `docs/requisitos-de-uso.md`;
+`data/_mediciones_fases/trenes_respuesta/`, `trenes_frecuencia/`, `fase4_rafaga583/`.

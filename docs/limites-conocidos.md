@@ -53,3 +53,8 @@
   contracción. **Decisión de Franco (2026-12-14): se deja así.** 466 se mide con bordes (5, vigente) y
   los videos que necesitan textura no son el foco. Si hiciera falta: medir contra el fotograma de
   reposo en vez del anterior. Detalle: `data/_mediciones_fases/textura_falla_bordes/LEEME.md`.
+- **En los 9 videos de Andrés el período del estimulador sale 10.10 s en vez de 10.00 (−1 % en la
+  frecuencia)** *[agregado 2026-12-15]*. El programa confía en las marcas de tiempo del archivo. Lo más
+  probable es que la cámara grabe a ~29.7 fps reales aunque el archivo diga 30, pero no está confirmado
+  (haría falta el archivo original de la cámara). Ese ~1 % en frecuencias y tiempos no se corrige, y el
+  aviso de marcas inventadas no lo detecta. Detalle: `docs/tecnun/documento-tecnico.md`, 3.5.

@@ -1209,3 +1209,81 @@ de esas tres cosas existe, el documento lo dice.
 
 **Dónde mirar:** `docs/limites-conocidos.md`, `docs/pendientes.md`, `docs/requisitos-de-uso.md`;
 `data/_mediciones_fases/trenes_respuesta/`, `trenes_frecuencia/`, `fase4_rafaga583/`.
+
+---
+
+## 13. Cómo revisar un resultado dudoso
+
+> **En corto:** *(se escribe al final)*
+
+Un resultado es **dudoso** si sale NO REPORTABLE, si trae avisos, si el veredicto es "con reserva" o "no
+medible", o simplemente si no coincide con lo que se ve en el microscopio. El programa no tiene la última
+palabra: deja todo lo necesario para revisarlo a ojo. Este es el orden recomendado, de lo más rápido a lo
+más lento.
+
+### 13.1 Leer el resultado y los avisos
+En la consola (o en `consola_<video>.txt`): el renglón `RESULTADO`, el motivo si es NO REPORTABLE, el
+veredicto de calidad y los avisos. Cada aviso dice qué mirar (sección 11; texto exacto en
+`docs/guia-salida-consola.md`).
+
+### 13.2 Mirar las figuras, en este orden
+
+| figura | qué pregunta responde | qué es mala señal |
+|---|---|---|
+| `00_roi_profile` | ¿la zona elegida es la parte angosta y pareja del gel? | la zona cae en un hombro del anclaje, o el aviso "no cumple" |
+| `09_contracciones` | ¿lo contado son contracciones? | picos de 1 fotograma; triángulos rojos (falsos del control) al lado de los candidatos; eventos pegados al inicio |
+| `05_estabilidad_umbral` | ¿el conteo depende del umbral? | el conteo baja sin parar, sin tramo plano; o hay dos tramos planos con conteos distintos |
+| `10_ritmo` | ¿las estimuladas caen en el ritmo del estimulador? | latidos corridos varios fotogramas; pulsos sin respuesta |
+| `11_cinetica` | ¿la forma de las contracciones es parecida? | formas muy distintas entre sí, o subidas de 1–2 fotogramas con un TTP informado |
+
+**Cómo leer los NO REPORTABLES.** Los candidatos van en gris y los falsos de control como triángulos
+rojos. Si los rojos acompañan a los grises (mismo tamaño, mismos momentos), lo que hay es ruido o
+vibración. Si los grises son claramente más grandes y regulares, probablemente hay contracciones que el
+método no pudo separar del ruido: mirar el video y, si estaba estimulado, la respuesta forzada (10.2).
+
+### 13.3 Revisar en la ventana
+En la pestaña **Resultados** de la ventana (`Analizar.bat`) se ven los mismos números con un gráfico
+interactivo. Para cada contracción se puede ver **el fotograma del pico**, marcar el resultado como
+**dudoso** (queda guardado aparte, en `marcas_<carpeta>.json`, sin tocar los Excel) y elegir qué pulsos se
+promedian. La pestaña **Comparar** pone dos o más resultados lado a lado.
+
+### 13.4 Mirar el Excel
+- `serie_temporal_<video>.xlsx`: la serie de cada fotograma, con la calidad (`OK`, `LOW_QUALITY`,
+  `REJECTED`), los bordes en el límite de la ventana y las columnas descartadas.
+- `contracciones_<video>.xlsx`: una fila por contracción con sus marcas (`junto_al_borde`,
+  `junto_a_hueco`), las mesetas, los trenes, la basal, la cinética y la hoja `resumen` con los avisos.
+
+### 13.5 Diagnósticos independientes
+Dos scripts que no usan la detección del reporte, para cuando hay que saber si el problema es del video o
+del método:
+
+- **`scripts/motion_check.py`: ¿qué se mueve?** Mide el movimiento por intensidad (sin bordes) dentro del
+  gel y en el fondo. Si el fondo se mueve tanto como el gel, es ruido, parpadeo o compresión del video, no
+  tejido. Y compara el desplazamiento por intensidad con el de los bordes: en los videos reportables
+  coinciden de 0.86 a 0.99 por contracción (1.2).
+- **`scripts/signal_check.py`: ¿hay una población de contracciones?** Sin ningún umbral, mira si la señal
+  tiene una cola larga hacia un lado (las contracciones van hacia un lado; el ruido es simétrico). Ojo:
+  nunca se probó con un gel real sin contracciones (pendiente D5).
+
+### 13.6 Mirar el video
+Si después de todo sigue la duda, la referencia es el video. Con el instante de cada contracción (en
+segundos, del Excel) se va a ese momento y se mira si la franja se corre. Es lento, pero es el único
+control que no depende del programa. Un conteo a mano a ciegas sobre 5–6 videos es justamente la
+validación que falta (medición 6 de pendientes).
+
+### 13.7 Qué no hacer
+- **No bajar o subir `--k` a mano hasta que dé el número esperado.** Si el umbral cae fuera de la zona
+  estable, el programa lo marca NO REPORTABLE, con razón.
+- **No usar `--win-s` a mano** para la ventana de la deriva: la automática ya se controla con 0.75, 1 y 1.5
+  veces.
+- **No informar la amplitud de un "no medible"**, ni el TTP de un video que solo da la cota.
+- **No mezclar videos medidos por bordes y por textura** en una misma comparación de amplitud sin
+  aclararlo: la textura da 0.87–0.98 de lo que dan los bordes (10.1).
+
+### 13.8 Límites de este paso
+- **La revisión a ojo no está estandarizada.** No hay un protocolo escrito de cuándo un resultado
+  revisado pasa a "aceptado"; las marcas de "dudoso" de la ventana son del usuario.
+- **`signal_check` no está validado con un video sin contracciones** (13.5).
+
+**Dónde mirar:** `visor.py`, `comparar.py`, `scripts/motion_check.py`, `scripts/signal_check.py`;
+`tests/test_visor.py`, `tests/test_diagnosticos.py`; `docs/guia-salida-consola.md` (ejemplos de 613 y 068).

@@ -1166,8 +1166,8 @@ videos y en sentido contrario. Con estimulación a 36 Hz, eso es compatible con 
 dos trenes de 1 s del protocolo, con controles limpios (2026-12-14). Pero no está confirmado: es la
 interpretación más probable, no una medición de la biología.
 
-Los requisitos de grabación que evitan la mayoría de estos casos (gel horizontal y claro, cámara fija,
-≥ 60 s, 10 s de basal) están en `docs/requisitos-de-uso.md`.
+Los requisitos de grabación que evitan la mayoría de estos casos (gel derecho que cruce la imagen,
+cámara fija, 60 s con los primeros 10 s sin estimular) están en `docs/requisitos-de-uso.md`.
 
 ### 12.2 Lo que no está probado
 Cada punto es una medición anotada en `docs/pendientes.md` ("¿El método es mejor o peor de lo que

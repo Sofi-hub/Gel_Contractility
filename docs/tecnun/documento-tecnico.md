@@ -927,3 +927,115 @@ grosor es una escala propia del gel, así que el cociente no depende del aumento
 **Dónde mirar:** `src/cinetica.py`; `tests/test_cinetica.py`, `tests/test_forzada.py`; hojas de cinética
 del Excel; `docs/metricas-cinetica-TTP-RT50.md` (ojo: sus valores son anteriores a 2026-10-15),
 `data/_mediciones_fases/b6_pico_primer_instante/`, `cinetica_forzada/`, `borde_limite_ventana/`.
+
+---
+
+## 10. Métodos alternativos: textura, respuesta forzada y gel oscuro
+
+> **En corto:** *(se escribe al final)*
+
+El método por bordes de las secciones 4–9 es el de siempre. Hay tres opciones para los videos donde no
+alcanza. **Ninguna se activa sola**: se eligen a mano (en la ventana o con una opción de consola), y el
+resultado dice con qué se midió.
+
+### 10.1 Medición por textura (`--metodo textura`)
+**Para qué.** En los videos de Andrés (4K, gel vertical) el borde no es un escalón nítido sino una rampa
+granulada, y por bordes dan 0 contracciones. La textura mide lo mismo, el **corrimiento de la franja**,
+pero siguiendo el dibujo interno de toda la franja en vez de sus dos bordes. Sigue siendo geometría
+(cuánto se corre la imagen), no intensidad.
+
+**Cómo.** Se toma como referencia el promedio de los primeros 30 fotogramas. Se ubica la franja por su
+brillo en la **mitad central** de las columnas (no se busca la zona útil de la sección 4). En cada
+fotograma se mide cuánto se corrió la franja respecto de la referencia: primero el corrimiento entero (por
+correlación) y después la fracción de píxel (por el gradiente). De ahí en adelante, deriva, ruido,
+detección, ritmo y cinética son los mismos de las secciones 6–9.
+
+**Qué tan bien mide, con evidencia (2026-10-16 a 19):**
+
+- **Sintéticos de corrimiento conocido:** desde 2 px acierta a ±5 %. Entre 0.5 y 1 px se equivoca hasta
+  10–20 %, y no siempre para el mismo lado. Por debajo de 0.5 px subestima.
+- **Contra los bordes, en los 7 videos reportables por bordes:** todas las contracciones aparecen en el
+  mismo instante (±0.3 s) y el período del tren da 10.000 ± 0.002 s. La amplitud por textura es **0.87 a
+  0.98** de la de bordes. No se sabe cuál de las dos está más cerca de la verdad: en 268 y 466 la
+  diferencia coincide con la del método por intensidad de la sección 1.2.
+- **Videos 4K, achicados a la mitad** (para que tarden ~15 min y no ~1 h): en las respuestas claras (≥ 1.5
+  px) da lo mismo que en 4K completo (0–2 %). En las de ~1 px o menos cambia la amplitud hasta ~16 % (10V_1)
+  o el veredicto (40V_1, 40V_3). En esos videos la incertidumbre del método es mayor que el intervalo de
+  confianza que se informa.
+
+**Por qué no es el método por defecto.** Con menos ruido que los bordes, ve más: en 583 ve la vibración
+y el video queda NO REPORTABLE, y en 466 una contracción se parte en dos. En los videos donde los bordes
+funcionan, los bordes ya están validados.
+
+### 10.2 Respuesta forzada (con `--frecuencia-estimulo`, cuando el conteo es NO REPORTABLE)
+**Para qué.** En varios videos se ve a ojo una respuesta cada 10 s, pero el conteo sale NO REPORTABLE por
+ruido o sacudidas. Si se sabe cuándo dispara el estimulador, se puede preguntar otra cosa: **¿la franja se
+mueve en esos instantes más que en cualquier otro momento?** No cuenta contracciones, no ve espontáneas y
+no cambia el veredicto del conteo. Es un número aparte, marcado como "respuesta al estímulo, no conteo".
+
+**Cómo.**
+
+1. **¿Hay respuesta?** Se "pliega" la señal al período del estimulador (se promedian todos los ciclos) y
+   se mide cuánto sobresale el pico. Se hace lo mismo con 40 períodos que no son el del estimulador. Hay
+   respuesta si el período real gana a casi todos (p ≤ 0.05; con 40 controles, el mínimo posible es 0.024).
+2. **¿Cuánto?** En cada pulso se mide el pico menos el reposo de justo antes. Se compara con lo mismo
+   medido en momentos sin pulso; un pulso "responde" si supera el 95 % de esos controles. La amplitud es la
+   mediana de los pulsos, con su intervalo de confianza del 95 %.
+3. **Cinética**, pulso a pulso, con las reglas de la sección 9. Se mide en cada pulso y no sobre la forma
+   promedio: promediar alarga el TTP de 466 un 42 %, porque los pulsos que no responden y el pequeño
+   desfase del reloj del estimulador ensanchan la forma.
+
+**Validación (2026-10-19 y 2026-10-27):**
+
+- **En 5 videos reportables**, la amplitud forzada coincide con la del conteo normal (≤ 1.5 % de
+  diferencia), y la cinética pulso a pulso también (466 y 583: dentro de un fotograma; ver 9.3).
+- **Controles negativos:** dos videos estimulados sin respuesta visible (613 y 068) **no** pasan (p =
+  0.63 y 0.22).
+- **Sintéticos:** pulsos de 5 veces el ruido se ven siempre, con la amplitud a ±20 %; de 3 veces, se ven
+  pero la amplitud sale 10–30 % alta; de 2 veces, 2 de 5. En 20 señales de solo ruido o con sacudidas, 0
+  respuestas falsas.
+
+**Resultado:** los 5 videos de Andrés que quedan NO REPORTABLES responden al estímulo, con 6 de 6 pulsos
+por encima de los controles en todos. Sus amplitudes van de 0.44 a 6.0 px. El intervalo de confianza de
+la amplitud forzada es ancho: 18–38 % (en los estimulados del conteo normal, 5–18 %).
+
+### 10.3 Gel oscuro sobre fondo claro (`--gel-oscuro`)
+**Para qué.** Todo el método supone un gel **claro** sobre fondo oscuro. En los 17 videos de Zelie es al
+revés: gel oscuro sobre fondo claro, con un borde ~13 veces más suave. Por bordes no se encuentra la zona
+en ninguno (sección 4.5).
+
+**Cómo.** `--gel-oscuro` invierte el brillo de cada fotograma al leerlo, y después se mide **por textura**.
+Con el método de bordes no funciona, y el programa lo avisa.
+
+**Evidencia:** en un sintético (gel oscuro con textura que se corre una distancia conocida, sobre un fondo
+claro quieto), sin la opción no se mide el corrimiento, y con ella se mide a ±5 %. En los videos de Zelie,
+de 13 probados (los otros 4 duran menos de 20 s), **4 dan un conteo confiable** (002, 005, 007 y 014). Los
+demás fallan por actividad continua o por una contracción pegada al inicio, no por la imagen. Esa
+medición es de 2026-11-15, anterior a la opción; con la opción ya implementada se comprobó que 005 da lo
+mismo.
+
+**Aviso automático:** si la imagen tiene el aspecto de un gel oscuro (fondo muy claro o poco contraste),
+la consola lo avisa y sugiere la opción. Salta en los 17 de Zelie y en ninguno de los 20 de referencia.
+
+### 10.4 Límites de este paso
+- **La textura no usa la zona útil**, sino la mitad central fija de las columnas. Si el gel no está
+  centrado en la imagen, puede medir sobre un hombro del anclaje. En 3 de los 11 videos de Zelie medidos
+  así hubo que ubicar la franja a mano.
+- **La textura puede recortar un corrimiento grande sin avisar.** El corrimiento entero tiene un tope
+  (±50 px, o ±10 px si la franja es angosta) y si se pasa se recorta en silencio (E7, anotado en
+  pendientes, sin arreglar). No pasa en los videos de referencia.
+- **Con una franja de menos de ~100 filas, la textura pierde el corrimiento entero** y la serie se va. La
+  franja más chica de los videos reales tiene 287 filas.
+- **En respuestas de ~1 px o menos, la textura tiene ±10–20 % de error** de método (10.1), mayor que el
+  intervalo de confianza informado.
+- **La respuesta forzada supone que el estimulador estaba encendido** y que su período es el que se
+  informó (se busca a ±2 %). Si el estimulador falló, dice "sin respuesta", que es correcto, pero no
+  distingue entre "las células no respondieron" y "no hubo estímulo".
+- **La respuesta forzada solo se validó a 0.1 Hz.** A frecuencias más altas avisa "no validada".
+- **`--gel-oscuro` solo se probó con un sintético y con los videos de Zelie**, que no cumplen los
+  requisitos de grabación. No hay un video de gel oscuro bien grabado.
+
+**Dónde mirar:** `src/textura.py`, `src/forzada.py`, `main.py` (`--metodo`, `--gel-oscuro`);
+`tests/test_textura.py`, `tests/test_forzada.py`, `tests/test_gel_oscuro.py`; hojas `forzada_*` del Excel;
+`data/_mediciones_fases/textura/`, `textura_resolucion/`, `textura_falla_bordes/`, `respuesta_forzada/`,
+`cinetica_forzada/`, `ic_forzada/`, `zelie_17/`, `zelie_rescate/`, `avisos_revision/`.

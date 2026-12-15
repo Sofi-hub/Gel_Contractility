@@ -4,6 +4,8 @@ Una línea por paso, la más nueva arriba; el detalle está en `docs/historia/` 
 
 ## Historia (una línea por paso; detalle en `docs/historia/` y en los LEEME de mediciones)
 
+- **2026-12-15:** medición 2 (gel quieto aproximado, `m02_gel_quieto/`): 4 tramos quietos de 341 y 491, ninguna
+  contracción informada. Documento técnico 2.4, 12.2 y 13.5. Sin cambio de números.
 - **2026-12-15:** medición 1 (sensibilidad, `m01_sensibilidad/`): todas detectadas desde 10–24 × ruido en los 7
   reportables; zona gris con una pérdida sin aviso en 063. Documento técnico 7.6, 11.2 y 12.2. Sin cambio de números.
 - **2026-12-15:** las 15 mediciones de validación, reordenadas por importancia para el PA y costo (aprobado

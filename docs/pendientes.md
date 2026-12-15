@@ -22,8 +22,8 @@ correspondiente:
   límite escrito y "próximas validaciones". Orden por importancia para el PA y costo (aprobado 2026-12-15).
   1. ~~Sensibilidad~~ **hecha 2026-12-15** (`data/_mediciones_fases/m01_sensibilidad/`). Se deja el número
      para que no cambien las citas del documento técnico.
-  2. **Video sin contracciones, aproximado:** detección sobre el tramo quieto de 341 (14–32 s) y los de
-     491 entre trenes: ¿inventa eventos?
+  2. ~~Video sin contracciones, aproximado~~ **hecha 2026-12-15** (`data/_mediciones_fases/m02_gel_quieto/`).
+     Sigue faltando el video de control real (sección 2).
   3. **Exactitud bajo 1 px en los 11** (hoy solo 063 y 466): ¿se subestiman 491, 063 y 268?
   4. **Conteo a mano a ciegas** (patrón oro): Franco u otra persona cuenta sin ver los resultados, en
      5–6 videos. Necesita a una persona; Claude prepara el protocolo y la planilla.
@@ -65,7 +65,7 @@ correspondiente:
   evidencia), sin llegar al código línea por línea. Mismas secciones y figuras para las dos lecturas.
   Peso en "por qué confiar": verificación (regresión, controles, MuscleMotion) y límites conocidos.
   **Estado (2026-12-15): (b) escrito completo, 13 secciones con recuadros** (`docs/tecnun/documento-tecnico.md`);
-  medición 1 sumada; faltan la 2 y la 3 de arriba. (a), el manual, sin empezar.
+  mediciones 1 y 2 sumadas; falta la 3 de arriba. (a), el manual, sin empezar.
 - **Videos de Andrés:** pasos 2 y 4 rehechos el 2026-10-27, ya con la cinética de la respuesta forzada.
   Falta solo mirar en Windows cómo se ve en la ventana (Números y Comparar).
 

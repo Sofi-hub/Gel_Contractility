@@ -1,6 +1,6 @@
 # Medición automática de la contractilidad de geles 3D — documento técnico
 
-Para el PA de Tecnun. Borrador completo (2026-12-15); medición 1 (sensibilidad) sumada; faltan la 2 y la 3 de pendientes.
+Para el PA de Tecnun. Borrador completo (2026-12-15); mediciones 1 (sensibilidad) y 2 (gel quieto) sumadas; falta la 3 de pendientes.
 
 **Cómo leer este documento.** Cada sección empieza con un recuadro **En corto**, que dice qué hace ese
 paso en pocas líneas. Leyendo solo los recuadros se recorre el método completo. El texto que sigue a cada
@@ -195,8 +195,15 @@ estos videos, no lo son.
 - **Inmunidad a cambios de iluminación.** Que medir bordes no se engaña con un cambio de luz es un
   argumento razonable, pero no está medido: falta un video del gel quieto con un cambio de luz o un
   parpadeo.
-- **Un video sin contracciones.** El programa nunca se probó con un gel real que no late. El equipo
-  confirmó que lo puede grabar.
+- **Un video sin contracciones.** El programa nunca se probó con un gel real que no late; el equipo
+  confirmó que lo puede grabar. Lo que hay es una **aproximación** (medición 2, 2026-12-15): cuatro tramos
+  reales donde el gel no se contrae (341 de 14 a 32 s, y 491 antes, entre y después de sus dos trenes; 73 s
+  en total). **En ninguno informa contracciones.** Corriendo el análisis sobre cada tramo como si fuera un
+  video, los 4 dan NO REPORTABLE. Contra el umbral que de verdad se usó en cada video, no pasa ningún
+  candidato, ni derecho ni invertido: el ruido llega a 1.5–4.9 veces su nivel, contra k = 8.6–10.4. Ojo con
+  dos cosas. Son tramos de geles vivos, no un gel sin células, y sin luz cambiante ni sacudidas. Y para un
+  gel quieto el programa dice "no se puede contar", no "0 contracciones"
+  (`data/_mediciones_fases/m02_gel_quieto/`).
 - **Un conteo independiente a mano.** Ver el párrafo anterior. Sería la validación más directa y
   todavía no existe.
 - **Amplitudes menores a ~1 px en videos ruidosos.** Se subestiman (1.3).
@@ -1225,11 +1232,14 @@ cámara fija, 60 s con los primeros 10 s sin estimular) están en `docs/requisit
 **Ya medido** (antes estaba en esta lista): **sensibilidad** (medición 1, 2026-12-15, sección 7.6). En los 7
 reportables se detectan todas las contracciones desde 10–24 veces el ruido. Entre ~10 y ~20 veces el ruido
 hay una zona gris donde, en 063, se perdió sin aviso una contracción real en 19 de 106 corridas.
+**Gel quieto, aproximado** (medición 2, 2026-12-15, sección 2.4): en 4 tramos reales sin contracciones (341
+y 491, 73 s), ninguna contracción informada; los 4 dan NO REPORTABLE.
 
 Cada punto es una medición anotada en `docs/pendientes.md` ("¿El método es mejor o peor de lo que
 creemos?"), con su número:
 
-- **Un video sin contracciones** (2) y **cambios de iluminación** (6): no hay un video de control real.
+- **Un video sin contracciones real** (2, medida solo la aproximación) y **cambios de iluminación** (6): no
+  hay un video de control real.
 - **Exactitud por debajo de 1 px** (3): solo medida en 063 y 466; 491, 063 y 268 tienen contracciones de
   1.0–1.6 px.
 - **Conteo a mano a ciegas** (4): la validación más directa; no existe.
@@ -1325,7 +1335,8 @@ del método:
   coinciden de 0.86 a 0.99 por contracción (1.2).
 - **`scripts/signal_check.py`: ¿hay una población de contracciones?** Sin ningún umbral, mira si la señal
   tiene una cola larga hacia un lado (las contracciones van hacia un lado; el ruido es simétrico). Ojo:
-  nunca se probó con un gel real sin contracciones (pendiente D5).
+  nunca se probó con un gel real sin contracciones (pendiente D5). La detección sí se probó sobre tramos
+  quietos de geles vivos (medición 2, 2.4); `signal_check`, no.
 
 ### 13.6 Mirar el video
 Si después de todo sigue la duda, la referencia es el video. Con el instante de cada contracción (en

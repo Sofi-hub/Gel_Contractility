@@ -59,6 +59,7 @@ análisis: son scripts y tablas para decidir.
 | `basal_definicion/` | 2026-12-14 | basal: (a) texto "sin basal", (b) tercer valor de `basal_definicion` con tren después de 10 s, (c) fin recortado en videos < 10 s → ningún número cambia; (b) cambia la etiqueta en 10 de 20. **Implementado el 2026-12-14** |
 | `trenes_respuesta/` | 2026-12-14 | respuesta a cada tren: 491 = tétanos fusionado (0.38 y 0.44 % del grosor, 15–17 × ruido, controles limpios); 341 = 5 Hz no se distingue del basal (88 % de controles pasan), actividad cae al 8 % después; 10 Hz no ubicado; curva amplitud-frecuencia sin puntos suficientes. Sin implementar |
 | `m01_sensibilidad/` | 2026-12-15 | medición 1, sensibilidad: sintéticas sobre la señal real de los 11 → en los 7 reportables, todas detectadas desde 10–24 × ruido (0.4–2.4 px); casi ninguna < 8 ×; zona gris: 063 pierde sin aviso una real en 19 de 106 corridas reportables. Sin implementar |
+| `m02_gel_quieto/` | 2026-12-15 | medición 2, gel quieto aproximado: 4 tramos sin contracciones de 341 y 491 (73 s) → ninguna contracción informada; los 4 NO REPORTABLE; 0 candidatos con el umbral de cada video. Sin implementar |
 
 Nota: `b2_sensibilidad/`, `h30_ransac/` y `verificacion_limpieza_11/` tienen el mismo LEEME (uno solo que
 describe las tres mediciones de esa tarde).

@@ -1,0 +1,5 @@
+video,desde_s,hasta_s,dur_s,auto_eventos,auto_reportable,auto_k,auto_ruido_px,auto_motivo,auto_signo,k_video,umbral_video_px,pasan_umbral_video,invertida_pasan,max_sobre_ruido_video
+Video_341,14.0,32.0,18.0,1,False,8.56,0.0348,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta (un evento solo no alcanza: hacen falta 2 para que el conteo sea confiable),1,8.56,0.878,0,0,1.5
+Video_491_EXP5_CTRL1_36HZ,0.5,12.3,11.8,0,False,8.56,0.0583,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta,-1,10.36,0.689,0,0,4.2
+Video_491_EXP5_CTRL1_36HZ,15.5,33.3,17.8,0,False,8.56,0.0729,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta,-1,10.36,0.689,0,0,4.9
+Video_491_EXP5_CTRL1_36HZ,36.5,61.7,25.2,0,False,8.56,0.0507,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta,1,10.36,0.689,0,0,3.2

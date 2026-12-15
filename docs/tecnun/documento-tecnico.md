@@ -1039,3 +1039,102 @@ la consola lo avisa y sugiere la opción. Salta en los 17 de Zelie y en ninguno 
 `tests/test_textura.py`, `tests/test_forzada.py`, `tests/test_gel_oscuro.py`; hojas `forzada_*` del Excel;
 `data/_mediciones_fases/textura/`, `textura_resolucion/`, `textura_falla_bordes/`, `respuesta_forzada/`,
 `cinetica_forzada/`, `ic_forzada/`, `zelie_17/`, `zelie_rescate/`, `avisos_revision/`.
+
+---
+
+## 11. Avisos y veredictos
+
+> **En corto:** *(se escribe al final)*
+
+Cada análisis termina con un **resultado** y, si hace falta, con **avisos**. Todo queda en la consola, en
+`consola_<video>.txt` y en la hoja `resumen` del Excel (columnas `avisos` y `motivo_no_reportable`). Los
+avisos **no cambian ningún número**: dicen qué mirar antes de creerlo.
+
+### 11.1 El resultado del conteo
+Hay tres resultados posibles:
+
+1. **`N contracciones (conteo confiable)`**: hay meseta con 0 falsos de control, al menos 2 contracciones,
+   y el conteo no cambia con la ventana de la deriva (secciones 6 y 7). El número se puede informar.
+2. **`NO REPORTABLE`**, con el motivo: no hay meseta; ningún umbral da 0 falsos; el conteo cambia con la
+   ventana de la deriva; o el umbral se fijó a mano fuera de la zona estable. El número **no** se informa.
+   El programa igual muestra los candidatos, en gris y marcados "para auditar".
+3. **`no se detectaron contracciones`**: el control salió bien y no hay nada.
+
+**NO REPORTABLE no quiere decir "no hay contracciones".** Quiere decir que el programa no puede dar un
+número que se sostenga. En los videos de Andrés que salen así, la respuesta forzada (10.2) muestra que hay
+respuesta al estímulo.
+
+### 11.2 Veredicto de calidad (desde 2026-12-13)
+Cuando el conteo es confiable, se agrega cuántas veces el ruido mide la contracción típica (amplitud
+mediana informada ÷ ruido):
+
+| veredicto | respuesta / ruido | qué se puede informar |
+|---|---|---|
+| **sin reservas** | ≥ 15 | conteo y amplitud |
+| **con reserva** | 10–15 | conteo y amplitud, aclarando "con reserva" |
+| **no medible** | < 10 | el conteo; la amplitud no conviene informarla |
+
+**De dónde salen 10 y 15.** De una **observación** sobre los 20 videos (2026-11-15): por debajo de ~10 veces
+el ruido no se logra un conteo y desde ~15 sí, salvo con sacudidas. **No de una prueba de exactitud de la
+amplitud en función del ruido**, que no existe (mediciones 1 y 2 de pendientes). "Con reserva" significa
+eso: no hay videos de prueba en esa franja que confirmen la amplitud.
+
+**En los videos de referencia:**
+
+- **sin reservas:** Video_prueba, 063, 268, 466, 583, 10V_1, 20V_3, 40V_1 (de 20 a 66 veces el ruido; en
+  Video_prueba, con la amplitud de las estimuladas, ~80);
+- **476 y 491: justo en el corte.** Dieron 14.7 y 14.9 ("con reserva") hasta el 2026-12-14; la corrección
+  del borde (5.1) los llevó a 15.1 y 15.2 ("sin reservas"). El veredicto de estos dos depende de décimas:
+  conviene leerlos como "en el límite";
+- **no medible:** 40V_3 (9.4): el conteo es confiable, pero raspando (en 4K completo deja de serlo, 10.1).
+
+### 11.3 Avisos
+Agrupados por paso. Cada uno se agregó por un caso real o un riesgo concreto; entre paréntesis, en qué
+videos salta.
+
+**Lectura del video y zona (secciones 3 y 4)**
+
+- el video no trae marcas de tiempo usables, o trae menos que fotogramas: el eje se arma con `fotograma /
+  fps` (ninguno de los 20);
+- los intervalos entre fotogramas son todos iguales: las marcas no son de la cámara y el período puede
+  salir corrido (pensado para los de Andrés);
+- la zona útil no cumple el criterio (variación > 6 % o sin la cintura): mirar `00_roi_profile` antes de
+  creer los números (ninguno de los 11 por bordes);
+- orientación dudosa: no se gira, se sugiere `--rotar` (los 17 de Zelie, ninguno de los 20);
+- el gel parece más oscuro que el fondo: se sugiere `--gel-oscuro` (los 17 de Zelie, ninguno de los 20).
+
+**Bordes y señal (secciones 5 y 6)**
+
+- la consola dice si la ventana del borde pasó a ±30 o volvió a ±15 porque ±30 no mejoraba (068 y 341
+  pasan a ±30). Es una línea informativa, no un aviso;
+- fotogramas sin medida, y contracciones con un fotograma sin medida en el pico (`junto_a_hueco`);
+- contracción a menos de media ventana del inicio o del fin del video (`junto_al_borde`): su reposo se
+  estima con menos contexto (063: la de 0.31 s);
+- la ventana de la deriva no se pudo elegir por la duración ni por la escalera: queda en 2 s y puede
+  comerse contracciones lentas.
+
+**Conteo, ritmo y método (secciones 7–10)**
+
+- muy pocas contracciones (2): mirar la figura, puede ser un salto o un pico suelto (491);
+- se dio la frecuencia del estímulo pero hay menos de 4 contracciones: no se busca tren;
+- video muy corto (< 20 s) o corto para confirmar el tren (a 0.1 Hz, < 50 s);
+- respuesta chica para el método de textura (< 1.5 px): la amplitud tiene ±15–20 % de error de método;
+- respuesta forzada no validada a esta frecuencia (fuera de 0.1 Hz ± 10 %).
+
+La lista completa, con el texto exacto de cada aviso y qué hacer, está en `docs/guia-salida-consola.md`.
+
+### 11.4 Límites de este paso
+- **Los cortes 10 y 15 son observaciones, no mediciones de exactitud** (11.2). Dos videos (476, 491)
+  cambian de veredicto por décimas.
+- **Los umbrales de los avisos salieron de los videos que hay.** Se fijaron (2026-11-15) para que salten
+  en los 17 de Zelie y en ninguno de los 20 de referencia. Un video distinto puede quedar entre los dos.
+- **Hay casos que no tienen aviso:** una contracción sobre un fotograma que la cámara no grabó (3.5), un
+  borde pegado al límite recortado por el borde de la imagen (5.4), un recorte del corrimiento por textura
+  (10.4) y una sacudida que va hacia un solo lado (7.6).
+- **Un aviso no reemplaza mirar el video.** Los avisos marcan los riesgos conocidos; la revisión de la
+  sección 13 es para lo que no se conoce.
+
+**Dónde mirar:** `scripts/contraction_report.py` (`veredicto_calidad`, avisos del final), `main.py`
+(avisos de lectura, zona, orientación y gel oscuro); `tests/test_revision.py`, `tests/test_veredicto.py`;
+`docs/guia-salida-consola.md`; `data/_mediciones_fases/veredicto_calidad/`, `requisitos_uso/`,
+`avisos_revision/`, `d6_avisos/`.

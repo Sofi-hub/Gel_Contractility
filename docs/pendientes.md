@@ -18,37 +18,37 @@ correspondiente:
 ## 1. Próximo (no depende del equipo)
 - **¿El método es mejor o peor de lo que creemos? (2026-12-14, surgidas al escribir el documento técnico).**
   Solo medición, en `data/_mediciones_fases/<tema>/`; cada resultado entra al documento como esté:
-  **Decisión de Franco (2026-12-14):** antes de enviar el documento se miden solo 1, 4 y 2; el resto va
-  como límite escrito y "próximas validaciones".
+  **Decisión de Franco (2026-12-14):** antes de enviar el documento se miden solo 1, 2 y 3; el resto va como
+  límite escrito y "próximas validaciones". Orden por importancia para el PA y costo (aprobado 2026-12-15).
   1. **Sensibilidad:** contracciones sintéticas de amplitud conocida sumadas a la señal real de los 11
      videos (en sus tramos sin eventos): ¿desde cuántas veces el ruido se detectan, y cuántas se pierden?
-  2. **Exactitud bajo 1 px en los 11** (hoy solo 063 y 466): ¿se subestiman 491, 063 y 268?
-  3. **Iluminación simulada** sobre fotogramas reales (cambio gradual y parpadeo cada 5 fotogramas, como
-     476): ¿se mueve `center_px`? Mientras no llegue el video de control.
-  4. **Video sin contracciones, aproximado:** detección sobre el tramo quieto de 341 (14–32 s) y los de
+  2. **Video sin contracciones, aproximado:** detección sobre el tramo quieto de 341 (14–32 s) y los de
      491 entre trenes: ¿inventa eventos?
-  5. **MuscleMotion pico a pico con la versión vigente** (la comparación es de septiembre).
-  6. **Conteo a mano a ciegas** (patrón oro): Franco u otra persona cuenta sin ver los resultados, en
+  3. **Exactitud bajo 1 px en los 11** (hoy solo 063 y 466): ¿se subestiman 491, 063 y 268?
+  4. **Conteo a mano a ciegas** (patrón oro): Franco u otra persona cuenta sin ver los resultados, en
      5–6 videos. Necesita a una persona; Claude prepara el protocolo y la planilla.
-  7. **Contracciones sobre un fotograma perdido** (sección 3 del documento técnico): ¿cuántas de los 20
+  5. **Contracciones sobre un fotograma perdido** (sección 3 del documento técnico): ¿cuántas de los 20
      videos tienen el pico o la subida en un hueco de la grabación? Hoy el reporte no lo marca (sí marca
      los fotogramas sin medida). Si son varias, proponer marcarlas.
-  8. **Límite del 6 % de la zona** (sección 4): fijado en el protocolo inicial, sin medición. 8 de los 11
-     quedan entre 4.85 y 5.93 %. ¿Cambian conteos o amplitudes con 5 % u 8 %?
-  9. **Grado del polinomio del borde** (sección 5): recta contra parábola se midió solo en 063
-     (septiembre); grado 3 nunca. Error de modelo y conteos con grado 1, 2 y 3 en los 11.
-  10. **Burbuja real o simulada** (sección 5): ¿RANSAC descarta una burbuja que corre el borde 1–3 px en
-     unas columnas? Hoy solo hay una prueba sintética de septiembre con la versión vieja.
-  11. **Contracciones largas (> 2 s)** (sección 6): la prueba sintética de la deriva llegó a 2 s, y la
-     ventana provisoria de 10 s ya se come eventos de ~3 s. Sintéticos de 3, 4 y 6 s.
-  12. **Sentido de la contracción** (sección 6): se elige por mayoría de fotogramas > 4 × ruido. ¿Qué pasa
+  6. **Iluminación simulada** sobre fotogramas reales (cambio gradual y parpadeo cada 5 fotogramas, como
+     476): ¿se mueve `center_px`? Mientras no llegue el video de control.
+  7. **Sentido de la contracción** (sección 6): se elige por mayoría de fotogramas > 4 × ruido. ¿Qué pasa
      con sacudidas hacia el lado contrario? Sintético con sacudidas más frecuentes que las contracciones.
-  13. **Factor 1.25 de la meseta y paso 1.1 de la grilla** (sección 7): nunca se variaron. ¿Cambian
-     conteos con 1.2 o 1.5? Hay casos cerca: el 7.º candidato de 583 (×1.21) y la meseta de 40V_3 (×1.32).
-  14. **Reglas de la separación** (sección 8): 75 % de pulsos con respuesta, amplitud 0.5–2× y ±10 % de
-     búsqueda, fijados por criterio y sin variar. Sensibilidad en sintéticos y en los 7 con tren.
+  8. **MuscleMotion pico a pico con la versión vigente** (la comparación es de septiembre).
+  9. **Contracciones largas (> 2 s)** (sección 6): la prueba sintética de la deriva llegó a 2 s, y la
+     ventana provisoria de 10 s ya se come eventos de ~3 s. Sintéticos de 3, 4 y 6 s.
+  10. **Factor 1.25 de la meseta y paso 1.1 de la grilla** (sección 7): nunca se variaron. ¿Cambian
+      conteos con 1.2 o 1.5? Hay casos cerca: el 7.º candidato de 583 (×1.21) y la meseta de 40V_3 (×1.32).
+  11. **Reglas de la separación** (sección 8): 75 % de pulsos con respuesta, amplitud 0.5–2× y ±10 % de
+      búsqueda, fijados por criterio y sin variar. Sensibilidad en sintéticos y en los 7 con tren.
+  12. **Grado del polinomio del borde** (sección 5): recta contra parábola se midió solo en 063
+      (septiembre); grado 3 nunca. Error de modelo y conteos con grado 1, 2 y 3 en los 11.
+  13. **Límite del 6 % de la zona** (sección 4): fijado en el protocolo inicial, sin medición. 8 de los 11
+      quedan entre 4.85 y 5.93 %. ¿Cambian conteos o amplitudes con 5 % u 8 %?
+  14. **Burbuja real o simulada** (sección 5): ¿RANSAC descarta una burbuja que corre el borde 1–3 px en
+      unas columnas? Hoy solo hay una prueba sintética de septiembre con la versión vieja.
   15. **TTP/RT50 contra una grabación rápida** (sección 9): nunca se compararon con un video del mismo gel
-     a 200–300 fps. Necesita que el equipo grabe uno; también serviría para medir el efecto del motion blur.
+      a 200–300 fps. Necesita que el equipo grabe uno; también serviría para medir el efecto del motion blur.
 - **Visor en vivo mientras se graba** (no es el análisis completo): que el equipo vea si la franja se
   mueve, si hubo un golpe/sacudida o si se olvidaron de conectar el estimulador. Hay una versión de una
   compañera (interfaz avanzada) que mide GROSOR, que es ciego a la traslación (hallazgo 1 de CLAUDE.md):
@@ -65,7 +65,7 @@ correspondiente:
   evidencia), sin llegar al código línea por línea. Mismas secciones y figuras para las dos lecturas.
   Peso en "por qué confiar": verificación (regresión, controles, MuscleMotion) y límites conocidos.
   **Estado (2026-12-15): (b) escrito completo, 13 secciones con recuadros** (`docs/tecnun/documento-tecnico.md`);
-  falta sumarle las mediciones 1, 4 y 2 de arriba. (a), el manual, sin empezar.
+  falta sumarle las mediciones 1, 2 y 3 de arriba. (a), el manual, sin empezar.
 - **Videos de Andrés:** pasos 2 y 4 rehechos el 2026-10-27, ya con la cinética de la respuesta forzada.
   Falta solo mirar en Windows cómo se ve en la ventana (Números y Comparar).
 

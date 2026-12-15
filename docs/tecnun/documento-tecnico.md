@@ -1,6 +1,6 @@
 # Medición automática de la contractilidad de geles 3D — documento técnico
 
-Para el PA de Tecnun. Borrador completo (2026-12-15); falta sumar las mediciones 1, 4 y 2 de pendientes.
+Para el PA de Tecnun. Borrador completo (2026-12-15); falta sumar las mediciones 1, 2 y 3 de pendientes.
 
 **Cómo leer este documento.** Cada sección empieza con un recuadro **En corto**, que dice qué hace ese
 paso en pocas líneas. Leyendo solo los recuadros se recorre el método completo. El texto que sigue a cada
@@ -1110,7 +1110,7 @@ mediana informada ÷ ruido):
 
 **De dónde salen 10 y 15.** De una **observación** sobre los 20 videos (2026-11-15): por debajo de ~10 veces
 el ruido no se logra un conteo y desde ~15 sí, salvo con sacudidas. **No de una prueba de exactitud de la
-amplitud en función del ruido**, que no existe (mediciones 1 y 2 de pendientes). "Con reserva" significa
+amplitud en función del ruido**, que no existe (mediciones 1 y 3 de pendientes). "Con reserva" significa
 eso: no hay videos de prueba en esa franja que confirmen la amplitud.
 
 **En los videos de referencia:**
@@ -1211,21 +1211,25 @@ Cada punto es una medición anotada en `docs/pendientes.md` ("¿El método es me
 creemos?"), con su número:
 
 - **Sensibilidad** (1): desde qué tamaño se detecta una contracción y cuántas se pierden.
-- **Exactitud por debajo de 1 px** (2): solo medida en 063 y 466; 491, 063 y 268 tienen contracciones de
+- **Un video sin contracciones** (2) y **cambios de iluminación** (6): no hay un video de control real.
+- **Exactitud por debajo de 1 px** (3): solo medida en 063 y 466; 491, 063 y 268 tienen contracciones de
   1.0–1.6 px.
-- **Cambios de iluminación** (3) y **un video sin contracciones** (4): no hay un video de control real.
-- **Comparación pico a pico con MuscleMotion con la versión vigente** (5): la que hay es de septiembre.
-- **Conteo a mano a ciegas** (6): la validación más directa; no existe.
-- **Contracciones sobre un fotograma perdido** (7): no se marcan.
-- **Límite del 6 % de la zona** (8), **grado del polinomio** (9), **burbujas reales** (10), **contracciones
-  de más de 2 s** (11), **sentido con sacudidas** (12), **factor de la meseta** (13), **reglas de la
-  separación** (14) y **TTP/RT50 contra una grabación rápida** (15).
+- **Conteo a mano a ciegas** (4): la validación más directa; no existe.
+- **Contracciones sobre un fotograma perdido** (5): no se marcan.
+- **Sentido con sacudidas** (7).
+- **Comparación pico a pico con MuscleMotion con la versión vigente** (8): la que hay es de septiembre.
+- **Contracciones de más de 2 s** (9), **factor de la meseta** (10), **reglas de la separación** (11),
+  **grado del polinomio** (12), **límite del 6 % de la zona** (13), **burbujas reales** (14) y **TTP/RT50
+  contra una grabación rápida** (15).
+
+La lista está ordenada por importancia y costo: primero lo que dice si el método pierde o inventa
+contracciones, al final los parámetros finos y lo que depende de una grabación nueva.
 
 Además, desde antes: **el ruido medido solo en tramos quietos** (B2, en espera), **la detección de
 vibraciones con una referencia fija** (C2) y **reglas que salieron de pocos videos** (D4: piso de 40
 columnas, meseta de `k` más bajo, piso de 2 contracciones, cambio a ±30).
 
-**Antes de enviar este documento se miden la 1, la 4 y la 2** (decisión de Franco, 2026-12-14). El resto
+**Antes de enviar este documento se miden la 1, la 2 y la 3** (decisión de Franco, 2026-12-14). El resto
 queda como próximas validaciones.
 
 ### 12.3 Números con un error conocido

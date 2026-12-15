@@ -64,8 +64,8 @@ correspondiente:
   "en corto" (lectura rápida: qué hace el paso) y sigue con el detalle (por qué cada decisión, con
   evidencia), sin llegar al código línea por línea. Mismas secciones y figuras para las dos lecturas.
   Peso en "por qué confiar": verificación (regresión, controles, MuscleMotion) y límites conocidos.
-  Se escribe primero el detalle y después los recuadros. Base: `Analisis_Contractilidad_v4.ipynb`,
-  corrigiendo la sección 11 (adelgazamiento = solo diagnóstico).
+  **Estado (2026-12-15): (b) escrito completo, 13 secciones con recuadros** (`docs/tecnun/documento-tecnico.md`);
+  falta sumarle las mediciones 1, 4 y 2 de arriba. (a), el manual, sin empezar.
 - **Videos de Andrés:** pasos 2 y 4 rehechos el 2026-10-27, ya con la cinética de la respuesta forzada.
   Falta solo mirar en Windows cómo se ve en la ventana (Números y Comparar).
 

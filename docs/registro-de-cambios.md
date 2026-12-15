@@ -4,6 +4,9 @@ Una línea por paso, la más nueva arriba; el detalle está en `docs/historia/` 
 
 ## Historia (una línea por paso; detalle en `docs/historia/` y en los LEEME de mediciones)
 
+- **2026-12-15:** **documento técnico para Tecnun escrito completo** (`docs/tecnun/documento-tecnico.md`, 13
+  secciones con recuadro "En corto"); 15 mediciones de validación anotadas en pendientes (1, 4 y 2 antes de
+  enviar); −1 % de Andrés agregado a `limites-conocidos.md`. Sin cambio de números.
 - **2026-12-14:** limpieza de la sección 0 de `pendientes.md` (salen E4 y E8, ya hechos).
 - **2026-12-14:** **textura en 466, decidido dejarlo así** (Franco): la textura puede partir una
   contracción muy rápida; 466 se mide con bordes. Sale de pendientes y pasa a `limites-conocidos.md`.

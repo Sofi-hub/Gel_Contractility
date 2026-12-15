@@ -1,6 +1,6 @@
 # Medición automática de la contractilidad de geles 3D — documento técnico
 
-Para el PA de Tecnun. Borrador en construcción (2026-12-14).
+Para el PA de Tecnun. Borrador completo (2026-12-15); falta sumar las mediciones 1, 4 y 2 de pendientes.
 
 **Cómo leer este documento.** Cada sección empieza con un recuadro **En corto**, que dice qué hace ese
 paso en pocas líneas. Leyendo solo los recuadros se recorre el método completo. El texto que sigue a cada
@@ -33,7 +33,10 @@ gel). No se convierte a milímetros a propósito: los videos no se graban todos 
 
 ## 1. Qué mide y qué no mide
 
-> **En corto:** *(se escribe al final)*
+> **En corto:** El programa toma el video crudo y dice cuántas contracciones hubo, cuándo, cuáles
+> respondieron al estimulador, qué tan grandes fueron y, si la cámara alcanza, qué tan rápidas. Mide el
+> **desplazamiento de la franja** (la posición de su centro), no su grosor, y lo informa en % del grosor
+> en reposo y en px. No da milímetros ni fuerza, y cuando no puede dar un número, lo dice.
 
 ### 1.1 El montaje y la pregunta
 El gel, con las células, forma una franja tendida entre dos anclajes. Cuando las células se contraen, la
@@ -102,7 +105,11 @@ contracción idealizada: no reproduce la deformación real del gel.
 
 ## 2. Por qué confiar en los números
 
-> **En corto:** *(se escribe al final)*
+> **En corto:** Cada análisis se controla solo: busca "contracciones" también en la señal dada vuelta
+> (tienen que ser 0), exige que el conteo no cambie con el umbral ni con la limpieza de la señal, y deja
+> figuras para revisar. Una regresión sobre 20 videos impide que el método cambie sin que se note, lo que
+> **no** prueba que sea correcto. Frente a MuscleMotion da menos picos y avisa cuando no puede, pero no
+> hay todavía un conteo a mano independiente.
 
 La regla de fondo del proyecto: **ningún número se reporta sin una verificación que pueda fallar.** La
 primera versión del código estaba ajustada a un único video y daba resultados equivocados en los demás.
@@ -204,7 +211,10 @@ y `tests/test_regresion.py`; comparación en `docs/comparacion-musclemotion.md` 
 
 ## 3. Lectura del video y eje de tiempo
 
-> **En corto:** *(se escribe al final)*
+> **En corto:** El tiempo de cada fotograma sale de las marcas que guarda el propio video, no de
+> "fotograma / fps", porque los videos pierden entre 0.65 y 4.29 % de los fotogramas. Así la frecuencia
+> del estimulador da 10 s exactos en los videos de Tecnun. Un fotograma perdido no se inventa. En los
+> videos de Andrés el período sale ~1 % largo, probablemente por la cámara.
 
 ### 3.1 Qué se lee
 El programa lee el video crudo fotograma a fotograma con OpenCV. No lo convierte ni lo recorta antes, y
@@ -294,7 +304,10 @@ de fotogramas perdidos.
 
 ## 4. Zona útil del gel y giro automático
 
-> **En corto:** *(se escribe al final)*
+> **En corto:** Se mide solo en el tramo central y parejo del gel (la zona útil), elegido solo a partir
+> de un mapa de todo lo que se movió en el video, con 40 a 60 columnas. Ninguna regla depende del tamaño
+> del gel. Si el gel está vertical, se gira. El límite del 6 % de variación de grosor no está medido, y
+> con gel oscuro sobre fondo claro la zona no se encuentra.
 
 ### 4.1 Por qué no se mide en todo el gel
 El gel tiene forma de reloj de arena: angosto y de grosor parejo en el centro, ancho cerca de los
@@ -382,7 +395,10 @@ mismo gel sintético horizontal y vertical: da el mismo pulso (3.03 px) y la mis
 
 ## 5. Bordes con precisión subpíxel y ajuste robusto
 
-> **En corto:** *(se escribe al final)*
+> **En corto:** En cada columna se ubica el borde superior e inferior con decimales de píxel (error
+> < 0.1 px en sintéticos). Con todas las columnas se ajusta una curva suave que descarta las columnas
+> raras (burbujas, manchas) con un umbral que se adapta a cada fotograma. Si el borde se sale de la
+> ventana de búsqueda, el programa lo detecta y la agranda.
 
 ### 5.1 El borde en una columna
 Dentro de la zona útil se eligen entre 40 y 60 columnas (sección 4). En cada fotograma y en cada columna
@@ -511,7 +527,10 @@ figura de inliers/outliers de `src/qc_visualization.py`; `data/_mediciones_fases
 
 ## 6. La señal: posición del centro, deriva y ruido
 
-> **En corto:** *(se escribe al final)*
+> **En corto:** La serie que se analiza es la posición del centro de la franja. La deriva lenta se
+> quita restando una mediana móvil, con una ventana de al menos 3 veces la contracción más larga (mínimo
+> 2 s); nunca un filtro de frecuencias, que deforma las contracciones. El ruido se mide con la MAD, que
+> no se deja inflar por las contracciones. Un fotograma sin medida no se interpola.
 
 ### 6.1 La serie que se analiza
 De las cuatro series de la sección 5, la detección usa **la posición del centro de la franja**
@@ -606,7 +625,10 @@ grosor. Así un gel que se afina despacio a lo largo del video no cambia la esca
 
 ## 7. Detección de contracciones y elección del umbral
 
-> **En corto:** *(se escribe al final)*
+> **En corto:** Una contracción es un pico que sube y sobresale al menos `k` veces el ruido. `k` no se
+> elige a mano: se cuenta con 23 umbrales y se busca un tramo amplio donde el conteo no cambia y el
+> control invertido da 0 (la "meseta"); si no hay, el video es NO REPORTABLE. Hacen falta al menos 2
+> contracciones. Desde qué tamaño se detecta una contracción todavía no está medido.
 
 ### 7.1 Qué es una contracción
 Sobre la señal sin deriva (sección 6), una **contracción** es un pico que cumple dos cosas, con el mismo
@@ -715,7 +737,10 @@ figura de estabilidad del umbral; `data/_mediciones_fases/e6_piso_grilla/`, `h13
 
 ## 8. Estimuladas, espontáneas y basal
 
-> **En corto:** *(se escribe al final)*
+> **En corto:** Estimuladas son las que caen en el ritmo del estimulador; se buscan por el ritmo, no por
+> el tamaño, y un sorteo de 1000 repeticiones descarta que el tren sea casualidad. Las espontáneas se
+> describen por la mediana e IQR de sus intervalos, nunca con un solo número. La basal (primeros 10 s) da
+> cuántas contracciones hubo y una medida de actividad que no depende de ningún umbral.
 
 ### 8.1 El criterio: el ritmo del estimulador
 Una contracción **estimulada** es la que responde a un pulso del estimulador. Para separarlas no se usa
@@ -839,7 +864,10 @@ Valores de la referencia vigente (2026-12-14).
 
 ## 9. Cinética: TTP y RT50
 
-> **En corto:** *(se escribe al final)*
+> **En corto:** TTP (inicio a pico) y RT50 (pico a la mitad de la relajación) se miden en cada
+> contracción. A 30 fps, la mayoría de las contracciones sube en 1–2 fotogramas: ahí solo se da una cota
+> (`< 100 ms`). Se da un valor solo si la subida abarca 5 fotogramas o más (466, 583, 491), y aun así con
+> ±1 fotograma (~33 ms). Para medirlo bien harían falta 200–300 fps.
 
 ### 9.1 Qué se mide
 Para cada contracción ya detectada (sección 7), sobre la señal sin deriva:
@@ -932,7 +960,10 @@ del Excel; `docs/metricas-cinetica-TTP-RT50.md` (ojo: sus valores son anteriores
 
 ## 10. Métodos alternativos: textura, respuesta forzada y gel oscuro
 
-> **En corto:** *(se escribe al final)*
+> **En corto:** Tres opciones que se eligen a mano. **Textura**: mide el corrimiento de toda la franja
+> sin bordes (videos de Andrés); da 0.87–0.98 de lo que dan los bordes. **Respuesta forzada**: si el
+> conteo no es reportable pero se sabe cuándo dispara el estimulador, mide si la franja responde a esos
+> pulsos (no cuenta contracciones). **Gel oscuro**: invierte la imagen, con textura (videos de Zelie).
 
 El método por bordes de las secciones 4–9 es el de siempre. Hay tres opciones para los videos donde no
 alcanza. **Ninguna se activa sola**: se eligen a mano (en la ventana o con una opción de consola), y el
@@ -1044,7 +1075,10 @@ la consola lo avisa y sugiere la opción. Salta en los 17 de Zelie y en ninguno 
 
 ## 11. Avisos y veredictos
 
-> **En corto:** *(se escribe al final)*
+> **En corto:** Cada análisis da un resultado: conteo confiable, NO REPORTABLE (con el motivo) o sin
+> contracciones. Con conteo confiable se agrega un veredicto según cuántas veces el ruido mide la
+> contracción: sin reservas (≥ 15), con reserva (10–15) o amplitud no medible (< 10). Esos cortes salen de
+> observar los videos, no de una medición de exactitud. Los avisos dicen qué mirar; no cambian números.
 
 Cada análisis termina con un **resultado** y, si hace falta, con **avisos**. Todo queda en la consola, en
 `consola_<video>.txt` y en la hoja `resumen` del Excel (columnas `avisos` y `motivo_no_reportable`). Los
@@ -1143,7 +1177,10 @@ La lista completa, con el texto exacto de cada aviso y qué hacer, está en `doc
 
 ## 12. Límites conocidos
 
-> **En corto:** *(se escribe al final)*
+> **En corto:** El método no resuelve la actividad continua, la vibración que va hacia un solo lado,
+> los trenes rápidos ni la cinética de contracciones rápidas a 30 fps, y lo dice. Faltan probar 15 cosas,
+> anotadas una por una; las tres más importantes (sensibilidad, gel quieto, exactitud bajo 1 px) se miden
+> antes de enviar este documento. Reproducible no es lo mismo que correcto.
 
 Cada sección termina con sus límites. Esta los junta en un solo lugar, separados en tres grupos: lo que
 el método **no resuelve**, lo que **no está probado** y los números que tienen un **error conocido**.
@@ -1214,7 +1251,10 @@ de esas tres cosas existe, el documento lo dice.
 
 ## 13. Cómo revisar un resultado dudoso
 
-> **En corto:** *(se escribe al final)*
+> **En corto:** Ante un resultado dudoso: leer el resultado y los avisos, mirar las figuras (zona,
+> contracciones, estabilidad del umbral, ritmo, cinética), revisarlo en la ventana, usar los dos
+> diagnósticos independientes del método (`motion_check`, `signal_check`) y, al final, mirar el video. No
+> mover el umbral a mano hasta que dé lo esperado.
 
 Un resultado es **dudoso** si sale NO REPORTABLE, si trae avisos, si el veredicto es "con reserva" o "no
 medible", o simplemente si no coincide con lo que se ve en el microscopio. El programa no tiene la última

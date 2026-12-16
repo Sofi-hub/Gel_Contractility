@@ -908,9 +908,13 @@ Valores de la referencia vigente (2026-12-14).
   la regla.
 - **Una espontánea que cae justo en el lugar de un pulso**, con amplitud parecida, se cuenta como
   estimulada. Nada la distingue.
-- **Los valores de las reglas no se variaron:** el 75 % de pulsos con respuesta, el 0.5–2 veces de la
-  amplitud y el ±10 % de búsqueda se fijaron por criterio y se comprobaron en los videos de referencia,
-  sin medir qué pasa con otros valores.
+- **Los valores de las reglas se fijaron por criterio, y después se variaron** (medición 11, 2026-12-16):
+  con captura 0.6–0.9, amplitud de 0.33–3 a 0.8–1.25 y ±5 o ±20 % de búsqueda y de rescate, uno por vez,
+  los 20 videos de referencia dan exactamente la misma separación. En sintéticos cada cambio arregla un caso
+  y empeora otro: con 0.9 de captura un pulso que falla ya no se tolera; con amplitud estrecha se pierden
+  estimuladas con fatiga; con ±5 % de búsqueda los trenes falsos entre solo espontáneas pasan de 1 a 2 de
+  12 (y el tren se pierde si el estimulador está corrido más de 5 %). En los videos, ninguna regla se
+  acerca a actuar: todos los trenes tienen respuesta a cada pulso.
 - **Los 10 s de basal vienen del protocolo**, no de una medición. Una contracción de la basal a menos
   de media ventana del inicio queda marcada (`junto_al_borde`), porque su reposo se estima con pocos
   fotogramas.
@@ -1295,6 +1299,8 @@ una zona estable de los 20 videos; con un factor menor cambian conteos y con uno
 063 y 491 y la recta cambia amplitudes hasta 10 %.
 **Límite del 6 % de la zona** (medición 13, 2026-12-16, sección 4.5): con 5 % u 8 % ningún conteo cambia; con
 5 % las amplitudes cambian ≤ 2.4 %.
+**Reglas de la separación** (medición 11, 2026-12-16, sección 8.6): con otros valores de captura, amplitud,
+búsqueda y rescate los 20 videos dan la misma separación; en sintéticos la vigente es un punto medio.
 
 Cada punto es una medición anotada en `docs/pendientes.md` ("¿El método es mejor o peor de lo que
 creemos?"), con su número:
@@ -1304,8 +1310,7 @@ creemos?"), con su número:
 - **Conteo a mano a ciegas** (4): la validación más directa; el protocolo está listo (2026-12-15), falta
   que alguien cuente.
 - **Comparación pico a pico con MuscleMotion con la versión vigente** (8): la que hay es de septiembre.
-- **Reglas de la separación** (11),
-  **burbujas reales** (14) y **TTP/RT50 contra una grabación rápida** (15).
+- **Burbujas reales** (14) y **TTP/RT50 contra una grabación rápida** (15).
 
 La lista está ordenada por importancia y costo: primero lo que dice si el método pierde o inventa
 contracciones, al final los parámetros finos y lo que depende de una grabación nueva.

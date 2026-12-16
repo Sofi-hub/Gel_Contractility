@@ -4,6 +4,9 @@ Una línea por paso, la más nueva arriba; el detalle está en `docs/historia/` 
 
 ## Historia (una línea por paso; detalle en `docs/historia/` y en los LEEME de mediciones)
 
+- **2026-12-16:** medición 11 (reglas de la separación, `m11_reglas_separacion/`): 75 %, 0.5–2× y ±10 % variados
+  uno por vez; los 20 de referencia dan la misma separación con todos; en sintéticos cada cambio mejora un caso y
+  empeora otro. Documento técnico 8.6 y 12.2. Sin cambio de números.
 - **2026-12-16:** medición 13 (límite del 6 % de la zona, `m13_limite_zona/`): con 8 % los 11 idénticos; con 5 %
   7 pasan al rescate con casi la misma zona, ningún conteo cambia y las amplitudes cambian ≤ 2.4 %. Documento
   técnico 4.5 y 12.2. Sin cambio de números.

@@ -44,8 +44,8 @@ correspondiente:
   10. ~~Factor 1.25 de la meseta y paso 1.1 de la grilla~~ **hecha 2026-12-16**
       (`data/_mediciones_fases/m10_factor_meseta/`): zona estable; con ≤ 1.2 cambian conteos, con ≥ 1.4 se
       pierden. No hace falta cambiar nada.
-  11. **Reglas de la separación** (sección 8): 75 % de pulsos con respuesta, amplitud 0.5–2× y ±10 % de
-      búsqueda, fijados por criterio y sin variar. Sensibilidad en sintéticos y en los 7 con tren.
+  11. ~~Reglas de la separación~~ **hecha 2026-12-16** (`data/_mediciones_fases/m11_reglas_separacion/`):
+      en los 20 la separación no cambia con ningún valor probado; en sintéticos, la vigente es un punto medio.
   12. ~~Grado del polinomio del borde~~ **hecha 2026-12-16** (`data/_mediciones_fases/m12_grado_polinomio/`):
       grado 2 confirmado en los 11; grado 3 pierde 063 y 491, grado 1 cambia amplitudes hasta 10 %.
   13. ~~Límite del 6 % de la zona~~ **hecha 2026-12-16** (`data/_mediciones_fases/m13_limite_zona/`):

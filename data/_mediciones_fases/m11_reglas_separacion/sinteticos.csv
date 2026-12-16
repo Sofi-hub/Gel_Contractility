@@ -1,0 +1,1249 @@
+variante,escenario,semilla,busqueda,n_verdaderas,tren,n_estimuladas,n_dudosas,perdidas,esp_como_estimulada,esp_como_dudosa
+vigente,6 de 6,0,dirigida,6,True,6,0,0,0,0
+vigente,6 de 6,1,dirigida,6,True,6,0,0,0,0
+vigente,6 de 6,2,dirigida,6,True,6,0,0,0,0
+vigente,6 de 6,3,dirigida,6,True,6,0,0,0,0
+vigente,6 de 6,4,dirigida,6,True,6,0,0,0,0
+vigente,6 de 6,5,dirigida,6,True,6,0,0,0,0
+vigente,6 de 6,6,dirigida,6,True,7,0,0,1,0
+vigente,6 de 6,7,dirigida,6,True,6,0,0,0,0
+vigente,6 de 6,8,dirigida,6,True,6,0,0,0,0
+vigente,6 de 6,9,dirigida,6,True,6,0,0,0,0
+vigente,6 de 6,10,dirigida,6,True,6,0,0,0,0
+vigente,6 de 6,11,dirigida,6,True,6,0,0,0,0
+vigente,falla 1 del medio,0,dirigida,5,True,5,0,0,0,0
+vigente,falla 1 del medio,1,dirigida,5,True,5,0,0,0,0
+vigente,falla 1 del medio,2,dirigida,5,True,5,0,0,0,0
+vigente,falla 1 del medio,3,dirigida,5,True,5,0,0,0,0
+vigente,falla 1 del medio,4,dirigida,5,True,5,0,0,0,0
+vigente,falla 1 del medio,5,dirigida,5,True,5,0,0,0,0
+vigente,falla 1 del medio,6,dirigida,5,True,5,0,0,0,0
+vigente,falla 1 del medio,7,dirigida,5,True,5,0,0,0,0
+vigente,falla 1 del medio,8,dirigida,5,True,5,1,0,0,1
+vigente,falla 1 del medio,9,dirigida,5,True,5,0,0,0,0
+vigente,falla 1 del medio,10,dirigida,5,False,0,0,5,0,0
+vigente,falla 1 del medio,11,dirigida,5,True,5,0,0,0,0
+vigente,fallan 2 del medio,0,dirigida,4,False,0,0,4,0,0
+vigente,fallan 2 del medio,1,dirigida,4,False,0,0,4,0,0
+vigente,fallan 2 del medio,2,dirigida,4,False,0,0,4,0,0
+vigente,fallan 2 del medio,3,dirigida,4,False,0,0,4,0,0
+vigente,fallan 2 del medio,4,dirigida,4,False,0,0,4,0,0
+vigente,fallan 2 del medio,5,dirigida,4,False,0,0,4,0,0
+vigente,fallan 2 del medio,6,dirigida,4,False,0,0,4,0,0
+vigente,fallan 2 del medio,7,dirigida,4,False,0,0,4,0,0
+vigente,fallan 2 del medio,8,dirigida,4,False,0,0,4,0,0
+vigente,fallan 2 del medio,9,dirigida,4,False,0,0,4,0,0
+vigente,fallan 2 del medio,10,dirigida,4,False,0,0,4,0,0
+vigente,fallan 2 del medio,11,dirigida,4,False,0,0,4,0,0
+vigente,fatiga,0,dirigida,6,True,6,0,0,0,0
+vigente,fatiga,1,dirigida,6,True,7,0,0,1,0
+vigente,fatiga,2,dirigida,6,True,6,0,0,0,0
+vigente,fatiga,3,dirigida,6,True,5,0,1,0,0
+vigente,fatiga,4,dirigida,6,True,6,0,0,0,0
+vigente,fatiga,5,dirigida,6,True,6,0,0,0,0
+vigente,fatiga,6,dirigida,6,True,6,1,1,1,1
+vigente,fatiga,7,dirigida,6,True,5,0,1,0,0
+vigente,fatiga,8,dirigida,6,True,5,0,1,0,0
+vigente,fatiga,9,dirigida,6,True,6,0,0,0,0
+vigente,fatiga,10,dirigida,6,True,6,0,0,0,0
+vigente,fatiga,11,dirigida,6,True,6,0,0,0,0
+vigente,intrusa en el pulso que falla,0,dirigida,5,True,5,0,0,0,0
+vigente,intrusa en el pulso que falla,1,dirigida,5,True,5,0,0,0,0
+vigente,intrusa en el pulso que falla,2,dirigida,5,True,5,0,0,0,0
+vigente,intrusa en el pulso que falla,3,dirigida,5,True,5,0,0,0,0
+vigente,intrusa en el pulso que falla,4,dirigida,5,True,5,0,0,0,0
+vigente,intrusa en el pulso que falla,5,dirigida,5,True,5,1,0,0,1
+vigente,intrusa en el pulso que falla,6,dirigida,5,True,5,1,0,0,1
+vigente,intrusa en el pulso que falla,7,dirigida,5,True,5,0,0,0,0
+vigente,intrusa en el pulso que falla,8,dirigida,5,True,5,0,0,0,0
+vigente,intrusa en el pulso que falla,9,dirigida,5,False,0,0,5,0,0
+vigente,intrusa en el pulso que falla,10,dirigida,5,False,0,0,5,0,0
+vigente,intrusa en el pulso que falla,11,dirigida,5,True,5,0,0,0,0
+vigente,espontaneas densas,0,dirigida,6,True,6,0,0,0,0
+vigente,espontaneas densas,1,dirigida,6,True,7,0,0,1,0
+vigente,espontaneas densas,2,dirigida,6,True,7,0,0,1,0
+vigente,espontaneas densas,3,dirigida,6,True,6,0,0,0,0
+vigente,espontaneas densas,4,dirigida,6,True,6,0,0,0,0
+vigente,espontaneas densas,5,dirigida,6,True,6,0,0,0,0
+vigente,espontaneas densas,6,dirigida,6,True,7,0,0,1,0
+vigente,espontaneas densas,7,dirigida,6,False,0,0,6,0,0
+vigente,espontaneas densas,8,dirigida,6,True,6,0,0,0,0
+vigente,espontaneas densas,9,dirigida,6,True,6,0,0,0,0
+vigente,espontaneas densas,10,dirigida,6,False,0,0,6,0,0
+vigente,espontaneas densas,11,dirigida,6,False,0,0,6,0,0
+vigente,solo espontaneas,0,dirigida,0,False,0,0,0,0,0
+vigente,solo espontaneas,1,dirigida,0,False,0,0,0,0,0
+vigente,solo espontaneas,2,dirigida,0,False,0,0,0,0,0
+vigente,solo espontaneas,3,dirigida,0,False,0,0,0,0,0
+vigente,solo espontaneas,4,dirigida,0,False,0,0,0,0,0
+vigente,solo espontaneas,5,dirigida,0,False,0,0,0,0,0
+vigente,solo espontaneas,6,dirigida,0,False,0,0,0,0,0
+vigente,solo espontaneas,7,dirigida,0,True,4,0,0,4,0
+vigente,solo espontaneas,8,dirigida,0,False,0,0,0,0,0
+vigente,solo espontaneas,9,dirigida,0,False,0,0,0,0,0
+vigente,solo espontaneas,10,dirigida,0,False,0,0,0,0,0
+vigente,solo espontaneas,11,dirigida,0,False,0,0,0,0,0
+captura 0.6,6 de 6,0,dirigida,6,True,6,0,0,0,0
+captura 0.6,6 de 6,1,dirigida,6,True,6,0,0,0,0
+captura 0.6,6 de 6,2,dirigida,6,True,6,0,0,0,0
+captura 0.6,6 de 6,3,dirigida,6,True,6,0,0,0,0
+captura 0.6,6 de 6,4,dirigida,6,True,6,0,0,0,0
+captura 0.6,6 de 6,5,dirigida,6,True,6,0,0,0,0
+captura 0.6,6 de 6,6,dirigida,6,True,7,0,0,1,0
+captura 0.6,6 de 6,7,dirigida,6,True,6,0,0,0,0
+captura 0.6,6 de 6,8,dirigida,6,True,6,0,0,0,0
+captura 0.6,6 de 6,9,dirigida,6,True,6,0,0,0,0
+captura 0.6,6 de 6,10,dirigida,6,True,6,0,0,0,0
+captura 0.6,6 de 6,11,dirigida,6,True,6,0,0,0,0
+captura 0.6,falla 1 del medio,0,dirigida,5,True,5,0,0,0,0
+captura 0.6,falla 1 del medio,1,dirigida,5,True,5,0,0,0,0
+captura 0.6,falla 1 del medio,2,dirigida,5,True,5,0,0,0,0
+captura 0.6,falla 1 del medio,3,dirigida,5,True,5,0,0,0,0
+captura 0.6,falla 1 del medio,4,dirigida,5,True,5,0,0,0,0
+captura 0.6,falla 1 del medio,5,dirigida,5,True,5,0,0,0,0
+captura 0.6,falla 1 del medio,6,dirigida,5,True,5,0,0,0,0
+captura 0.6,falla 1 del medio,7,dirigida,5,True,5,0,0,0,0
+captura 0.6,falla 1 del medio,8,dirigida,5,True,5,1,0,0,1
+captura 0.6,falla 1 del medio,9,dirigida,5,True,5,0,0,0,0
+captura 0.6,falla 1 del medio,10,dirigida,5,False,0,0,5,0,0
+captura 0.6,falla 1 del medio,11,dirigida,5,True,5,0,0,0,0
+captura 0.6,fallan 2 del medio,0,dirigida,4,True,5,0,0,1,0
+captura 0.6,fallan 2 del medio,1,dirigida,4,False,0,0,4,0,0
+captura 0.6,fallan 2 del medio,2,dirigida,4,False,0,0,4,0,0
+captura 0.6,fallan 2 del medio,3,dirigida,4,False,0,0,4,0,0
+captura 0.6,fallan 2 del medio,4,dirigida,4,False,0,0,4,0,0
+captura 0.6,fallan 2 del medio,5,dirigida,4,False,0,0,4,0,0
+captura 0.6,fallan 2 del medio,6,dirigida,4,True,4,0,0,0,0
+captura 0.6,fallan 2 del medio,7,dirigida,4,False,0,0,4,0,0
+captura 0.6,fallan 2 del medio,8,dirigida,4,False,0,0,4,0,0
+captura 0.6,fallan 2 del medio,9,dirigida,4,False,0,0,4,0,0
+captura 0.6,fallan 2 del medio,10,dirigida,4,False,0,0,4,0,0
+captura 0.6,fallan 2 del medio,11,dirigida,4,False,0,0,4,0,0
+captura 0.6,fatiga,0,dirigida,6,True,6,0,0,0,0
+captura 0.6,fatiga,1,dirigida,6,True,7,0,0,1,0
+captura 0.6,fatiga,2,dirigida,6,True,6,0,0,0,0
+captura 0.6,fatiga,3,dirigida,6,True,5,0,1,0,0
+captura 0.6,fatiga,4,dirigida,6,True,6,0,0,0,0
+captura 0.6,fatiga,5,dirigida,6,True,6,0,0,0,0
+captura 0.6,fatiga,6,dirigida,6,True,6,1,1,1,1
+captura 0.6,fatiga,7,dirigida,6,True,5,0,1,0,0
+captura 0.6,fatiga,8,dirigida,6,True,5,0,1,0,0
+captura 0.6,fatiga,9,dirigida,6,True,6,0,0,0,0
+captura 0.6,fatiga,10,dirigida,6,True,6,0,0,0,0
+captura 0.6,fatiga,11,dirigida,6,True,6,0,0,0,0
+captura 0.6,intrusa en el pulso que falla,0,dirigida,5,True,5,0,0,0,0
+captura 0.6,intrusa en el pulso que falla,1,dirigida,5,True,5,0,0,0,0
+captura 0.6,intrusa en el pulso que falla,2,dirigida,5,True,5,0,0,0,0
+captura 0.6,intrusa en el pulso que falla,3,dirigida,5,True,5,0,0,0,0
+captura 0.6,intrusa en el pulso que falla,4,dirigida,5,True,5,0,0,0,0
+captura 0.6,intrusa en el pulso que falla,5,dirigida,5,True,5,1,0,0,1
+captura 0.6,intrusa en el pulso que falla,6,dirigida,5,True,5,1,0,0,1
+captura 0.6,intrusa en el pulso que falla,7,dirigida,5,True,5,0,0,0,0
+captura 0.6,intrusa en el pulso que falla,8,dirigida,5,True,5,0,0,0,0
+captura 0.6,intrusa en el pulso que falla,9,dirigida,5,False,0,0,5,0,0
+captura 0.6,intrusa en el pulso que falla,10,dirigida,5,False,0,0,5,0,0
+captura 0.6,intrusa en el pulso que falla,11,dirigida,5,True,5,0,0,0,0
+captura 0.6,espontaneas densas,0,dirigida,6,True,6,0,0,0,0
+captura 0.6,espontaneas densas,1,dirigida,6,True,7,0,0,1,0
+captura 0.6,espontaneas densas,2,dirigida,6,True,7,0,0,1,0
+captura 0.6,espontaneas densas,3,dirigida,6,True,6,0,0,0,0
+captura 0.6,espontaneas densas,4,dirigida,6,True,6,0,0,0,0
+captura 0.6,espontaneas densas,5,dirigida,6,True,6,0,0,0,0
+captura 0.6,espontaneas densas,6,dirigida,6,True,7,0,0,1,0
+captura 0.6,espontaneas densas,7,dirigida,6,False,0,0,6,0,0
+captura 0.6,espontaneas densas,8,dirigida,6,True,6,0,0,0,0
+captura 0.6,espontaneas densas,9,dirigida,6,True,6,0,0,0,0
+captura 0.6,espontaneas densas,10,dirigida,6,False,0,0,6,0,0
+captura 0.6,espontaneas densas,11,dirigida,6,False,0,0,6,0,0
+captura 0.6,solo espontaneas,0,dirigida,0,False,0,0,0,0,0
+captura 0.6,solo espontaneas,1,dirigida,0,False,0,0,0,0,0
+captura 0.6,solo espontaneas,2,dirigida,0,False,0,0,0,0,0
+captura 0.6,solo espontaneas,3,dirigida,0,False,0,0,0,0,0
+captura 0.6,solo espontaneas,4,dirigida,0,False,0,0,0,0,0
+captura 0.6,solo espontaneas,5,dirigida,0,False,0,0,0,0,0
+captura 0.6,solo espontaneas,6,dirigida,0,False,0,0,0,0,0
+captura 0.6,solo espontaneas,7,dirigida,0,True,4,0,0,4,0
+captura 0.6,solo espontaneas,8,dirigida,0,False,0,0,0,0,0
+captura 0.6,solo espontaneas,9,dirigida,0,False,0,0,0,0,0
+captura 0.6,solo espontaneas,10,dirigida,0,False,0,0,0,0,0
+captura 0.6,solo espontaneas,11,dirigida,0,False,0,0,0,0,0
+captura 0.67,6 de 6,0,dirigida,6,True,6,0,0,0,0
+captura 0.67,6 de 6,1,dirigida,6,True,6,0,0,0,0
+captura 0.67,6 de 6,2,dirigida,6,True,6,0,0,0,0
+captura 0.67,6 de 6,3,dirigida,6,True,6,0,0,0,0
+captura 0.67,6 de 6,4,dirigida,6,True,6,0,0,0,0
+captura 0.67,6 de 6,5,dirigida,6,True,6,0,0,0,0
+captura 0.67,6 de 6,6,dirigida,6,True,7,0,0,1,0
+captura 0.67,6 de 6,7,dirigida,6,True,6,0,0,0,0
+captura 0.67,6 de 6,8,dirigida,6,True,6,0,0,0,0
+captura 0.67,6 de 6,9,dirigida,6,True,6,0,0,0,0
+captura 0.67,6 de 6,10,dirigida,6,True,6,0,0,0,0
+captura 0.67,6 de 6,11,dirigida,6,True,6,0,0,0,0
+captura 0.67,falla 1 del medio,0,dirigida,5,True,5,0,0,0,0
+captura 0.67,falla 1 del medio,1,dirigida,5,True,5,0,0,0,0
+captura 0.67,falla 1 del medio,2,dirigida,5,True,5,0,0,0,0
+captura 0.67,falla 1 del medio,3,dirigida,5,True,5,0,0,0,0
+captura 0.67,falla 1 del medio,4,dirigida,5,True,5,0,0,0,0
+captura 0.67,falla 1 del medio,5,dirigida,5,True,5,0,0,0,0
+captura 0.67,falla 1 del medio,6,dirigida,5,True,5,0,0,0,0
+captura 0.67,falla 1 del medio,7,dirigida,5,True,5,0,0,0,0
+captura 0.67,falla 1 del medio,8,dirigida,5,True,5,1,0,0,1
+captura 0.67,falla 1 del medio,9,dirigida,5,True,5,0,0,0,0
+captura 0.67,falla 1 del medio,10,dirigida,5,False,0,0,5,0,0
+captura 0.67,falla 1 del medio,11,dirigida,5,True,5,0,0,0,0
+captura 0.67,fallan 2 del medio,0,dirigida,4,True,5,0,0,1,0
+captura 0.67,fallan 2 del medio,1,dirigida,4,False,0,0,4,0,0
+captura 0.67,fallan 2 del medio,2,dirigida,4,False,0,0,4,0,0
+captura 0.67,fallan 2 del medio,3,dirigida,4,False,0,0,4,0,0
+captura 0.67,fallan 2 del medio,4,dirigida,4,False,0,0,4,0,0
+captura 0.67,fallan 2 del medio,5,dirigida,4,False,0,0,4,0,0
+captura 0.67,fallan 2 del medio,6,dirigida,4,False,0,0,4,0,0
+captura 0.67,fallan 2 del medio,7,dirigida,4,False,0,0,4,0,0
+captura 0.67,fallan 2 del medio,8,dirigida,4,False,0,0,4,0,0
+captura 0.67,fallan 2 del medio,9,dirigida,4,False,0,0,4,0,0
+captura 0.67,fallan 2 del medio,10,dirigida,4,False,0,0,4,0,0
+captura 0.67,fallan 2 del medio,11,dirigida,4,False,0,0,4,0,0
+captura 0.67,fatiga,0,dirigida,6,True,6,0,0,0,0
+captura 0.67,fatiga,1,dirigida,6,True,7,0,0,1,0
+captura 0.67,fatiga,2,dirigida,6,True,6,0,0,0,0
+captura 0.67,fatiga,3,dirigida,6,True,5,0,1,0,0
+captura 0.67,fatiga,4,dirigida,6,True,6,0,0,0,0
+captura 0.67,fatiga,5,dirigida,6,True,6,0,0,0,0
+captura 0.67,fatiga,6,dirigida,6,True,6,1,1,1,1
+captura 0.67,fatiga,7,dirigida,6,True,5,0,1,0,0
+captura 0.67,fatiga,8,dirigida,6,True,5,0,1,0,0
+captura 0.67,fatiga,9,dirigida,6,True,6,0,0,0,0
+captura 0.67,fatiga,10,dirigida,6,True,6,0,0,0,0
+captura 0.67,fatiga,11,dirigida,6,True,6,0,0,0,0
+captura 0.67,intrusa en el pulso que falla,0,dirigida,5,True,5,0,0,0,0
+captura 0.67,intrusa en el pulso que falla,1,dirigida,5,True,5,0,0,0,0
+captura 0.67,intrusa en el pulso que falla,2,dirigida,5,True,5,0,0,0,0
+captura 0.67,intrusa en el pulso que falla,3,dirigida,5,True,5,0,0,0,0
+captura 0.67,intrusa en el pulso que falla,4,dirigida,5,True,5,0,0,0,0
+captura 0.67,intrusa en el pulso que falla,5,dirigida,5,True,5,1,0,0,1
+captura 0.67,intrusa en el pulso que falla,6,dirigida,5,True,5,1,0,0,1
+captura 0.67,intrusa en el pulso que falla,7,dirigida,5,True,5,0,0,0,0
+captura 0.67,intrusa en el pulso que falla,8,dirigida,5,True,5,0,0,0,0
+captura 0.67,intrusa en el pulso que falla,9,dirigida,5,False,0,0,5,0,0
+captura 0.67,intrusa en el pulso que falla,10,dirigida,5,False,0,0,5,0,0
+captura 0.67,intrusa en el pulso que falla,11,dirigida,5,True,5,0,0,0,0
+captura 0.67,espontaneas densas,0,dirigida,6,True,6,0,0,0,0
+captura 0.67,espontaneas densas,1,dirigida,6,True,7,0,0,1,0
+captura 0.67,espontaneas densas,2,dirigida,6,True,7,0,0,1,0
+captura 0.67,espontaneas densas,3,dirigida,6,True,6,0,0,0,0
+captura 0.67,espontaneas densas,4,dirigida,6,True,6,0,0,0,0
+captura 0.67,espontaneas densas,5,dirigida,6,True,6,0,0,0,0
+captura 0.67,espontaneas densas,6,dirigida,6,True,7,0,0,1,0
+captura 0.67,espontaneas densas,7,dirigida,6,False,0,0,6,0,0
+captura 0.67,espontaneas densas,8,dirigida,6,True,6,0,0,0,0
+captura 0.67,espontaneas densas,9,dirigida,6,True,6,0,0,0,0
+captura 0.67,espontaneas densas,10,dirigida,6,False,0,0,6,0,0
+captura 0.67,espontaneas densas,11,dirigida,6,False,0,0,6,0,0
+captura 0.67,solo espontaneas,0,dirigida,0,False,0,0,0,0,0
+captura 0.67,solo espontaneas,1,dirigida,0,False,0,0,0,0,0
+captura 0.67,solo espontaneas,2,dirigida,0,False,0,0,0,0,0
+captura 0.67,solo espontaneas,3,dirigida,0,False,0,0,0,0,0
+captura 0.67,solo espontaneas,4,dirigida,0,False,0,0,0,0,0
+captura 0.67,solo espontaneas,5,dirigida,0,False,0,0,0,0,0
+captura 0.67,solo espontaneas,6,dirigida,0,False,0,0,0,0,0
+captura 0.67,solo espontaneas,7,dirigida,0,True,4,0,0,4,0
+captura 0.67,solo espontaneas,8,dirigida,0,False,0,0,0,0,0
+captura 0.67,solo espontaneas,9,dirigida,0,False,0,0,0,0,0
+captura 0.67,solo espontaneas,10,dirigida,0,False,0,0,0,0,0
+captura 0.67,solo espontaneas,11,dirigida,0,False,0,0,0,0,0
+captura 0.8,6 de 6,0,dirigida,6,True,6,0,0,0,0
+captura 0.8,6 de 6,1,dirigida,6,True,6,0,0,0,0
+captura 0.8,6 de 6,2,dirigida,6,True,6,0,0,0,0
+captura 0.8,6 de 6,3,dirigida,6,True,6,0,0,0,0
+captura 0.8,6 de 6,4,dirigida,6,True,6,0,0,0,0
+captura 0.8,6 de 6,5,dirigida,6,True,6,0,0,0,0
+captura 0.8,6 de 6,6,dirigida,6,True,7,0,0,1,0
+captura 0.8,6 de 6,7,dirigida,6,True,6,0,0,0,0
+captura 0.8,6 de 6,8,dirigida,6,True,6,0,0,0,0
+captura 0.8,6 de 6,9,dirigida,6,True,6,0,0,0,0
+captura 0.8,6 de 6,10,dirigida,6,True,6,0,0,0,0
+captura 0.8,6 de 6,11,dirigida,6,True,6,0,0,0,0
+captura 0.8,falla 1 del medio,0,dirigida,5,True,5,0,0,0,0
+captura 0.8,falla 1 del medio,1,dirigida,5,True,5,0,0,0,0
+captura 0.8,falla 1 del medio,2,dirigida,5,True,5,0,0,0,0
+captura 0.8,falla 1 del medio,3,dirigida,5,True,5,0,0,0,0
+captura 0.8,falla 1 del medio,4,dirigida,5,True,5,0,0,0,0
+captura 0.8,falla 1 del medio,5,dirigida,5,True,5,0,0,0,0
+captura 0.8,falla 1 del medio,6,dirigida,5,True,5,0,0,0,0
+captura 0.8,falla 1 del medio,7,dirigida,5,True,5,0,0,0,0
+captura 0.8,falla 1 del medio,8,dirigida,5,True,5,1,0,0,1
+captura 0.8,falla 1 del medio,9,dirigida,5,True,5,0,0,0,0
+captura 0.8,falla 1 del medio,10,dirigida,5,False,0,0,5,0,0
+captura 0.8,falla 1 del medio,11,dirigida,5,True,5,0,0,0,0
+captura 0.8,fallan 2 del medio,0,dirigida,4,False,0,0,4,0,0
+captura 0.8,fallan 2 del medio,1,dirigida,4,False,0,0,4,0,0
+captura 0.8,fallan 2 del medio,2,dirigida,4,False,0,0,4,0,0
+captura 0.8,fallan 2 del medio,3,dirigida,4,False,0,0,4,0,0
+captura 0.8,fallan 2 del medio,4,dirigida,4,False,0,0,4,0,0
+captura 0.8,fallan 2 del medio,5,dirigida,4,False,0,0,4,0,0
+captura 0.8,fallan 2 del medio,6,dirigida,4,False,0,0,4,0,0
+captura 0.8,fallan 2 del medio,7,dirigida,4,False,0,0,4,0,0
+captura 0.8,fallan 2 del medio,8,dirigida,4,False,0,0,4,0,0
+captura 0.8,fallan 2 del medio,9,dirigida,4,False,0,0,4,0,0
+captura 0.8,fallan 2 del medio,10,dirigida,4,False,0,0,4,0,0
+captura 0.8,fallan 2 del medio,11,dirigida,4,False,0,0,4,0,0
+captura 0.8,fatiga,0,dirigida,6,True,6,0,0,0,0
+captura 0.8,fatiga,1,dirigida,6,True,7,0,0,1,0
+captura 0.8,fatiga,2,dirigida,6,True,6,0,0,0,0
+captura 0.8,fatiga,3,dirigida,6,True,5,0,1,0,0
+captura 0.8,fatiga,4,dirigida,6,True,6,0,0,0,0
+captura 0.8,fatiga,5,dirigida,6,True,6,0,0,0,0
+captura 0.8,fatiga,6,dirigida,6,True,6,1,1,1,1
+captura 0.8,fatiga,7,dirigida,6,True,5,0,1,0,0
+captura 0.8,fatiga,8,dirigida,6,True,5,0,1,0,0
+captura 0.8,fatiga,9,dirigida,6,True,6,0,0,0,0
+captura 0.8,fatiga,10,dirigida,6,True,6,0,0,0,0
+captura 0.8,fatiga,11,dirigida,6,True,6,0,0,0,0
+captura 0.8,intrusa en el pulso que falla,0,dirigida,5,True,5,0,0,0,0
+captura 0.8,intrusa en el pulso que falla,1,dirigida,5,True,5,0,0,0,0
+captura 0.8,intrusa en el pulso que falla,2,dirigida,5,True,5,0,0,0,0
+captura 0.8,intrusa en el pulso que falla,3,dirigida,5,True,5,0,0,0,0
+captura 0.8,intrusa en el pulso que falla,4,dirigida,5,True,5,0,0,0,0
+captura 0.8,intrusa en el pulso que falla,5,dirigida,5,True,5,1,0,0,1
+captura 0.8,intrusa en el pulso que falla,6,dirigida,5,True,5,1,0,0,1
+captura 0.8,intrusa en el pulso que falla,7,dirigida,5,True,5,0,0,0,0
+captura 0.8,intrusa en el pulso que falla,8,dirigida,5,True,5,0,0,0,0
+captura 0.8,intrusa en el pulso que falla,9,dirigida,5,False,0,0,5,0,0
+captura 0.8,intrusa en el pulso que falla,10,dirigida,5,False,0,0,5,0,0
+captura 0.8,intrusa en el pulso que falla,11,dirigida,5,True,5,0,0,0,0
+captura 0.8,espontaneas densas,0,dirigida,6,True,6,0,0,0,0
+captura 0.8,espontaneas densas,1,dirigida,6,True,7,0,0,1,0
+captura 0.8,espontaneas densas,2,dirigida,6,True,7,0,0,1,0
+captura 0.8,espontaneas densas,3,dirigida,6,True,6,0,0,0,0
+captura 0.8,espontaneas densas,4,dirigida,6,True,6,0,0,0,0
+captura 0.8,espontaneas densas,5,dirigida,6,True,6,0,0,0,0
+captura 0.8,espontaneas densas,6,dirigida,6,True,7,0,0,1,0
+captura 0.8,espontaneas densas,7,dirigida,6,False,0,0,6,0,0
+captura 0.8,espontaneas densas,8,dirigida,6,True,6,0,0,0,0
+captura 0.8,espontaneas densas,9,dirigida,6,True,6,0,0,0,0
+captura 0.8,espontaneas densas,10,dirigida,6,False,0,0,6,0,0
+captura 0.8,espontaneas densas,11,dirigida,6,False,0,0,6,0,0
+captura 0.8,solo espontaneas,0,dirigida,0,False,0,0,0,0,0
+captura 0.8,solo espontaneas,1,dirigida,0,False,0,0,0,0,0
+captura 0.8,solo espontaneas,2,dirigida,0,False,0,0,0,0,0
+captura 0.8,solo espontaneas,3,dirigida,0,False,0,0,0,0,0
+captura 0.8,solo espontaneas,4,dirigida,0,False,0,0,0,0,0
+captura 0.8,solo espontaneas,5,dirigida,0,False,0,0,0,0,0
+captura 0.8,solo espontaneas,6,dirigida,0,False,0,0,0,0,0
+captura 0.8,solo espontaneas,7,dirigida,0,True,4,0,0,4,0
+captura 0.8,solo espontaneas,8,dirigida,0,False,0,0,0,0,0
+captura 0.8,solo espontaneas,9,dirigida,0,False,0,0,0,0,0
+captura 0.8,solo espontaneas,10,dirigida,0,False,0,0,0,0,0
+captura 0.8,solo espontaneas,11,dirigida,0,False,0,0,0,0,0
+captura 0.9,6 de 6,0,dirigida,6,True,6,0,0,0,0
+captura 0.9,6 de 6,1,dirigida,6,True,6,0,0,0,0
+captura 0.9,6 de 6,2,dirigida,6,True,6,0,0,0,0
+captura 0.9,6 de 6,3,dirigida,6,True,6,0,0,0,0
+captura 0.9,6 de 6,4,dirigida,6,True,6,0,0,0,0
+captura 0.9,6 de 6,5,dirigida,6,True,6,0,0,0,0
+captura 0.9,6 de 6,6,dirigida,6,True,7,0,0,1,0
+captura 0.9,6 de 6,7,dirigida,6,True,6,0,0,0,0
+captura 0.9,6 de 6,8,dirigida,6,True,6,0,0,0,0
+captura 0.9,6 de 6,9,dirigida,6,True,6,0,0,0,0
+captura 0.9,6 de 6,10,dirigida,6,True,6,0,0,0,0
+captura 0.9,6 de 6,11,dirigida,6,True,6,0,0,0,0
+captura 0.9,falla 1 del medio,0,dirigida,5,False,0,0,5,0,0
+captura 0.9,falla 1 del medio,1,dirigida,5,True,4,0,2,1,0
+captura 0.9,falla 1 del medio,2,dirigida,5,False,0,0,5,0,0
+captura 0.9,falla 1 del medio,3,dirigida,5,False,0,0,5,0,0
+captura 0.9,falla 1 del medio,4,dirigida,5,False,0,0,5,0,0
+captura 0.9,falla 1 del medio,5,dirigida,5,False,0,0,5,0,0
+captura 0.9,falla 1 del medio,6,dirigida,5,False,0,0,5,0,0
+captura 0.9,falla 1 del medio,7,dirigida,5,False,0,0,5,0,0
+captura 0.9,falla 1 del medio,8,dirigida,5,False,0,0,5,0,0
+captura 0.9,falla 1 del medio,9,dirigida,5,False,0,0,5,0,0
+captura 0.9,falla 1 del medio,10,dirigida,5,False,0,0,5,0,0
+captura 0.9,falla 1 del medio,11,dirigida,5,False,0,0,5,0,0
+captura 0.9,fallan 2 del medio,0,dirigida,4,False,0,0,4,0,0
+captura 0.9,fallan 2 del medio,1,dirigida,4,False,0,0,4,0,0
+captura 0.9,fallan 2 del medio,2,dirigida,4,False,0,0,4,0,0
+captura 0.9,fallan 2 del medio,3,dirigida,4,False,0,0,4,0,0
+captura 0.9,fallan 2 del medio,4,dirigida,4,False,0,0,4,0,0
+captura 0.9,fallan 2 del medio,5,dirigida,4,False,0,0,4,0,0
+captura 0.9,fallan 2 del medio,6,dirigida,4,False,0,0,4,0,0
+captura 0.9,fallan 2 del medio,7,dirigida,4,False,0,0,4,0,0
+captura 0.9,fallan 2 del medio,8,dirigida,4,False,0,0,4,0,0
+captura 0.9,fallan 2 del medio,9,dirigida,4,False,0,0,4,0,0
+captura 0.9,fallan 2 del medio,10,dirigida,4,False,0,0,4,0,0
+captura 0.9,fallan 2 del medio,11,dirigida,4,False,0,0,4,0,0
+captura 0.9,fatiga,0,dirigida,6,True,6,0,0,0,0
+captura 0.9,fatiga,1,dirigida,6,True,7,0,0,1,0
+captura 0.9,fatiga,2,dirigida,6,True,6,0,0,0,0
+captura 0.9,fatiga,3,dirigida,6,True,5,0,1,0,0
+captura 0.9,fatiga,4,dirigida,6,True,6,0,0,0,0
+captura 0.9,fatiga,5,dirigida,6,True,6,0,0,0,0
+captura 0.9,fatiga,6,dirigida,6,True,6,1,1,1,1
+captura 0.9,fatiga,7,dirigida,6,True,5,0,1,0,0
+captura 0.9,fatiga,8,dirigida,6,True,5,0,1,0,0
+captura 0.9,fatiga,9,dirigida,6,True,6,0,0,0,0
+captura 0.9,fatiga,10,dirigida,6,True,6,0,0,0,0
+captura 0.9,fatiga,11,dirigida,6,True,6,0,0,0,0
+captura 0.9,intrusa en el pulso que falla,0,dirigida,5,False,0,0,5,0,0
+captura 0.9,intrusa en el pulso que falla,1,dirigida,5,False,0,0,5,0,0
+captura 0.9,intrusa en el pulso que falla,2,dirigida,5,False,0,0,5,0,0
+captura 0.9,intrusa en el pulso que falla,3,dirigida,5,False,0,0,5,0,0
+captura 0.9,intrusa en el pulso que falla,4,dirigida,5,False,0,0,5,0,0
+captura 0.9,intrusa en el pulso que falla,5,dirigida,5,False,0,0,5,0,0
+captura 0.9,intrusa en el pulso que falla,6,dirigida,5,False,0,0,5,0,0
+captura 0.9,intrusa en el pulso que falla,7,dirigida,5,True,4,0,1,0,0
+captura 0.9,intrusa en el pulso que falla,8,dirigida,5,False,0,0,5,0,0
+captura 0.9,intrusa en el pulso que falla,9,dirigida,5,True,4,0,1,0,0
+captura 0.9,intrusa en el pulso que falla,10,dirigida,5,False,0,0,5,0,0
+captura 0.9,intrusa en el pulso que falla,11,dirigida,5,False,0,0,5,0,0
+captura 0.9,espontaneas densas,0,dirigida,6,True,6,0,0,0,0
+captura 0.9,espontaneas densas,1,dirigida,6,True,7,0,0,1,0
+captura 0.9,espontaneas densas,2,dirigida,6,True,7,0,0,1,0
+captura 0.9,espontaneas densas,3,dirigida,6,True,6,0,0,0,0
+captura 0.9,espontaneas densas,4,dirigida,6,True,6,0,0,0,0
+captura 0.9,espontaneas densas,5,dirigida,6,True,6,0,0,0,0
+captura 0.9,espontaneas densas,6,dirigida,6,True,7,0,0,1,0
+captura 0.9,espontaneas densas,7,dirigida,6,False,0,0,6,0,0
+captura 0.9,espontaneas densas,8,dirigida,6,True,6,0,0,0,0
+captura 0.9,espontaneas densas,9,dirigida,6,True,6,0,0,0,0
+captura 0.9,espontaneas densas,10,dirigida,6,False,0,0,6,0,0
+captura 0.9,espontaneas densas,11,dirigida,6,False,0,0,6,0,0
+captura 0.9,solo espontaneas,0,dirigida,0,False,0,0,0,0,0
+captura 0.9,solo espontaneas,1,dirigida,0,False,0,0,0,0,0
+captura 0.9,solo espontaneas,2,dirigida,0,False,0,0,0,0,0
+captura 0.9,solo espontaneas,3,dirigida,0,False,0,0,0,0,0
+captura 0.9,solo espontaneas,4,dirigida,0,False,0,0,0,0,0
+captura 0.9,solo espontaneas,5,dirigida,0,False,0,0,0,0,0
+captura 0.9,solo espontaneas,6,dirigida,0,False,0,0,0,0,0
+captura 0.9,solo espontaneas,7,dirigida,0,True,4,0,0,4,0
+captura 0.9,solo espontaneas,8,dirigida,0,False,0,0,0,0,0
+captura 0.9,solo espontaneas,9,dirigida,0,False,0,0,0,0,0
+captura 0.9,solo espontaneas,10,dirigida,0,False,0,0,0,0,0
+captura 0.9,solo espontaneas,11,dirigida,0,False,0,0,0,0,0
+amplitud 0.33-3,6 de 6,0,dirigida,6,True,6,0,0,0,0
+amplitud 0.33-3,6 de 6,1,dirigida,6,True,6,0,0,0,0
+amplitud 0.33-3,6 de 6,2,dirigida,6,True,6,0,0,0,0
+amplitud 0.33-3,6 de 6,3,dirigida,6,True,6,0,0,0,0
+amplitud 0.33-3,6 de 6,4,dirigida,6,True,6,0,0,0,0
+amplitud 0.33-3,6 de 6,5,dirigida,6,True,6,0,0,0,0
+amplitud 0.33-3,6 de 6,6,dirigida,6,True,7,0,0,1,0
+amplitud 0.33-3,6 de 6,7,dirigida,6,True,6,0,0,0,0
+amplitud 0.33-3,6 de 6,8,dirigida,6,True,6,0,0,0,0
+amplitud 0.33-3,6 de 6,9,dirigida,6,True,6,0,0,0,0
+amplitud 0.33-3,6 de 6,10,dirigida,6,True,6,0,0,0,0
+amplitud 0.33-3,6 de 6,11,dirigida,6,True,6,0,0,0,0
+amplitud 0.33-3,falla 1 del medio,0,dirigida,5,True,5,0,0,0,0
+amplitud 0.33-3,falla 1 del medio,1,dirigida,5,True,5,0,0,0,0
+amplitud 0.33-3,falla 1 del medio,2,dirigida,5,True,5,0,0,0,0
+amplitud 0.33-3,falla 1 del medio,3,dirigida,5,True,5,1,0,0,1
+amplitud 0.33-3,falla 1 del medio,4,dirigida,5,True,5,0,0,0,0
+amplitud 0.33-3,falla 1 del medio,5,dirigida,5,True,5,0,0,0,0
+amplitud 0.33-3,falla 1 del medio,6,dirigida,5,True,5,0,0,0,0
+amplitud 0.33-3,falla 1 del medio,7,dirigida,5,True,5,0,0,0,0
+amplitud 0.33-3,falla 1 del medio,8,dirigida,5,True,5,1,0,0,1
+amplitud 0.33-3,falla 1 del medio,9,dirigida,5,True,5,0,0,0,0
+amplitud 0.33-3,falla 1 del medio,10,dirigida,5,False,0,0,5,0,0
+amplitud 0.33-3,falla 1 del medio,11,dirigida,5,True,5,0,0,0,0
+amplitud 0.33-3,fallan 2 del medio,0,dirigida,4,False,0,0,4,0,0
+amplitud 0.33-3,fallan 2 del medio,1,dirigida,4,False,0,0,4,0,0
+amplitud 0.33-3,fallan 2 del medio,2,dirigida,4,False,0,0,4,0,0
+amplitud 0.33-3,fallan 2 del medio,3,dirigida,4,False,0,0,4,0,0
+amplitud 0.33-3,fallan 2 del medio,4,dirigida,4,False,0,0,4,0,0
+amplitud 0.33-3,fallan 2 del medio,5,dirigida,4,False,0,0,4,0,0
+amplitud 0.33-3,fallan 2 del medio,6,dirigida,4,False,0,0,4,0,0
+amplitud 0.33-3,fallan 2 del medio,7,dirigida,4,False,0,0,4,0,0
+amplitud 0.33-3,fallan 2 del medio,8,dirigida,4,False,0,0,4,0,0
+amplitud 0.33-3,fallan 2 del medio,9,dirigida,4,False,0,0,4,0,0
+amplitud 0.33-3,fallan 2 del medio,10,dirigida,4,False,0,0,4,0,0
+amplitud 0.33-3,fallan 2 del medio,11,dirigida,4,False,0,0,4,0,0
+amplitud 0.33-3,fatiga,0,dirigida,6,True,6,0,0,0,0
+amplitud 0.33-3,fatiga,1,dirigida,6,True,7,0,0,1,0
+amplitud 0.33-3,fatiga,2,dirigida,6,True,6,0,0,0,0
+amplitud 0.33-3,fatiga,3,dirigida,6,True,6,0,0,0,0
+amplitud 0.33-3,fatiga,4,dirigida,6,True,6,0,0,0,0
+amplitud 0.33-3,fatiga,5,dirigida,6,True,6,0,0,0,0
+amplitud 0.33-3,fatiga,6,dirigida,6,True,6,1,1,1,1
+amplitud 0.33-3,fatiga,7,dirigida,6,True,6,0,0,0,0
+amplitud 0.33-3,fatiga,8,dirigida,6,True,6,0,0,0,0
+amplitud 0.33-3,fatiga,9,dirigida,6,True,6,0,0,0,0
+amplitud 0.33-3,fatiga,10,dirigida,6,True,6,0,0,0,0
+amplitud 0.33-3,fatiga,11,dirigida,6,True,6,0,0,0,0
+amplitud 0.33-3,intrusa en el pulso que falla,0,dirigida,5,True,5,1,0,0,1
+amplitud 0.33-3,intrusa en el pulso que falla,1,dirigida,5,True,5,0,0,0,0
+amplitud 0.33-3,intrusa en el pulso que falla,2,dirigida,5,True,5,1,0,0,1
+amplitud 0.33-3,intrusa en el pulso que falla,3,dirigida,5,True,5,0,0,0,0
+amplitud 0.33-3,intrusa en el pulso que falla,4,dirigida,5,True,5,1,0,0,1
+amplitud 0.33-3,intrusa en el pulso que falla,5,dirigida,5,True,5,1,0,0,1
+amplitud 0.33-3,intrusa en el pulso que falla,6,dirigida,5,True,5,1,0,0,1
+amplitud 0.33-3,intrusa en el pulso que falla,7,dirigida,5,True,5,1,0,0,1
+amplitud 0.33-3,intrusa en el pulso que falla,8,dirigida,5,True,5,0,0,0,0
+amplitud 0.33-3,intrusa en el pulso que falla,9,dirigida,5,False,0,0,5,0,0
+amplitud 0.33-3,intrusa en el pulso que falla,10,dirigida,5,False,0,0,5,0,0
+amplitud 0.33-3,intrusa en el pulso que falla,11,dirigida,5,True,5,0,0,0,0
+amplitud 0.33-3,espontaneas densas,0,dirigida,6,True,6,0,0,0,0
+amplitud 0.33-3,espontaneas densas,1,dirigida,6,True,7,0,0,1,0
+amplitud 0.33-3,espontaneas densas,2,dirigida,6,True,7,0,0,1,0
+amplitud 0.33-3,espontaneas densas,3,dirigida,6,True,6,0,0,0,0
+amplitud 0.33-3,espontaneas densas,4,dirigida,6,True,6,0,0,0,0
+amplitud 0.33-3,espontaneas densas,5,dirigida,6,True,6,0,0,0,0
+amplitud 0.33-3,espontaneas densas,6,dirigida,6,True,7,0,0,1,0
+amplitud 0.33-3,espontaneas densas,7,dirigida,6,False,0,0,6,0,0
+amplitud 0.33-3,espontaneas densas,8,dirigida,6,True,6,0,0,0,0
+amplitud 0.33-3,espontaneas densas,9,dirigida,6,True,6,0,0,0,0
+amplitud 0.33-3,espontaneas densas,10,dirigida,6,False,0,0,6,0,0
+amplitud 0.33-3,espontaneas densas,11,dirigida,6,False,0,0,6,0,0
+amplitud 0.33-3,solo espontaneas,0,dirigida,0,False,0,0,0,0,0
+amplitud 0.33-3,solo espontaneas,1,dirigida,0,False,0,0,0,0,0
+amplitud 0.33-3,solo espontaneas,2,dirigida,0,False,0,0,0,0,0
+amplitud 0.33-3,solo espontaneas,3,dirigida,0,False,0,0,0,0,0
+amplitud 0.33-3,solo espontaneas,4,dirigida,0,False,0,0,0,0,0
+amplitud 0.33-3,solo espontaneas,5,dirigida,0,False,0,0,0,0,0
+amplitud 0.33-3,solo espontaneas,6,dirigida,0,False,0,0,0,0,0
+amplitud 0.33-3,solo espontaneas,7,dirigida,0,True,4,0,0,4,0
+amplitud 0.33-3,solo espontaneas,8,dirigida,0,False,0,0,0,0,0
+amplitud 0.33-3,solo espontaneas,9,dirigida,0,False,0,0,0,0,0
+amplitud 0.33-3,solo espontaneas,10,dirigida,0,False,0,0,0,0,0
+amplitud 0.33-3,solo espontaneas,11,dirigida,0,False,0,0,0,0,0
+amplitud 0.67-1.5,6 de 6,0,dirigida,6,True,6,0,0,0,0
+amplitud 0.67-1.5,6 de 6,1,dirigida,6,True,6,0,0,0,0
+amplitud 0.67-1.5,6 de 6,2,dirigida,6,True,6,0,0,0,0
+amplitud 0.67-1.5,6 de 6,3,dirigida,6,True,6,0,0,0,0
+amplitud 0.67-1.5,6 de 6,4,dirigida,6,True,6,0,0,0,0
+amplitud 0.67-1.5,6 de 6,5,dirigida,6,True,6,0,0,0,0
+amplitud 0.67-1.5,6 de 6,6,dirigida,6,True,6,0,1,1,0
+amplitud 0.67-1.5,6 de 6,7,dirigida,6,True,6,0,0,0,0
+amplitud 0.67-1.5,6 de 6,8,dirigida,6,True,6,0,0,0,0
+amplitud 0.67-1.5,6 de 6,9,dirigida,6,True,6,0,0,0,0
+amplitud 0.67-1.5,6 de 6,10,dirigida,6,True,6,0,0,0,0
+amplitud 0.67-1.5,6 de 6,11,dirigida,6,True,6,0,0,0,0
+amplitud 0.67-1.5,falla 1 del medio,0,dirigida,5,True,5,0,0,0,0
+amplitud 0.67-1.5,falla 1 del medio,1,dirigida,5,True,5,0,0,0,0
+amplitud 0.67-1.5,falla 1 del medio,2,dirigida,5,True,5,0,0,0,0
+amplitud 0.67-1.5,falla 1 del medio,3,dirigida,5,True,5,0,0,0,0
+amplitud 0.67-1.5,falla 1 del medio,4,dirigida,5,True,5,0,0,0,0
+amplitud 0.67-1.5,falla 1 del medio,5,dirigida,5,True,5,0,0,0,0
+amplitud 0.67-1.5,falla 1 del medio,6,dirigida,5,True,4,0,1,0,0
+amplitud 0.67-1.5,falla 1 del medio,7,dirigida,5,True,5,0,0,0,0
+amplitud 0.67-1.5,falla 1 del medio,8,dirigida,5,True,5,1,0,0,1
+amplitud 0.67-1.5,falla 1 del medio,9,dirigida,5,True,5,0,0,0,0
+amplitud 0.67-1.5,falla 1 del medio,10,dirigida,5,False,0,0,5,0,0
+amplitud 0.67-1.5,falla 1 del medio,11,dirigida,5,True,5,0,0,0,0
+amplitud 0.67-1.5,fallan 2 del medio,0,dirigida,4,False,0,0,4,0,0
+amplitud 0.67-1.5,fallan 2 del medio,1,dirigida,4,False,0,0,4,0,0
+amplitud 0.67-1.5,fallan 2 del medio,2,dirigida,4,False,0,0,4,0,0
+amplitud 0.67-1.5,fallan 2 del medio,3,dirigida,4,False,0,0,4,0,0
+amplitud 0.67-1.5,fallan 2 del medio,4,dirigida,4,False,0,0,4,0,0
+amplitud 0.67-1.5,fallan 2 del medio,5,dirigida,4,False,0,0,4,0,0
+amplitud 0.67-1.5,fallan 2 del medio,6,dirigida,4,False,0,0,4,0,0
+amplitud 0.67-1.5,fallan 2 del medio,7,dirigida,4,False,0,0,4,0,0
+amplitud 0.67-1.5,fallan 2 del medio,8,dirigida,4,False,0,0,4,0,0
+amplitud 0.67-1.5,fallan 2 del medio,9,dirigida,4,False,0,0,4,0,0
+amplitud 0.67-1.5,fallan 2 del medio,10,dirigida,4,False,0,0,4,0,0
+amplitud 0.67-1.5,fallan 2 del medio,11,dirigida,4,False,0,0,4,0,0
+amplitud 0.67-1.5,fatiga,0,dirigida,6,True,6,0,0,0,0
+amplitud 0.67-1.5,fatiga,1,dirigida,6,True,6,0,0,0,0
+amplitud 0.67-1.5,fatiga,2,dirigida,6,True,6,0,0,0,0
+amplitud 0.67-1.5,fatiga,3,dirigida,6,True,5,0,1,0,0
+amplitud 0.67-1.5,fatiga,4,dirigida,6,True,6,0,0,0,0
+amplitud 0.67-1.5,fatiga,5,dirigida,6,True,4,0,2,0,0
+amplitud 0.67-1.5,fatiga,6,dirigida,6,True,5,0,1,0,0
+amplitud 0.67-1.5,fatiga,7,dirigida,6,True,5,0,1,0,0
+amplitud 0.67-1.5,fatiga,8,dirigida,6,True,5,0,1,0,0
+amplitud 0.67-1.5,fatiga,9,dirigida,6,True,6,0,0,0,0
+amplitud 0.67-1.5,fatiga,10,dirigida,6,True,5,0,1,0,0
+amplitud 0.67-1.5,fatiga,11,dirigida,6,True,4,0,2,0,0
+amplitud 0.67-1.5,intrusa en el pulso que falla,0,dirigida,5,True,5,0,0,0,0
+amplitud 0.67-1.5,intrusa en el pulso que falla,1,dirigida,5,True,5,0,0,0,0
+amplitud 0.67-1.5,intrusa en el pulso que falla,2,dirigida,5,True,5,0,0,0,0
+amplitud 0.67-1.5,intrusa en el pulso que falla,3,dirigida,5,True,5,0,0,0,0
+amplitud 0.67-1.5,intrusa en el pulso que falla,4,dirigida,5,True,5,0,0,0,0
+amplitud 0.67-1.5,intrusa en el pulso que falla,5,dirigida,5,True,5,1,0,0,1
+amplitud 0.67-1.5,intrusa en el pulso que falla,6,dirigida,5,True,5,1,0,0,1
+amplitud 0.67-1.5,intrusa en el pulso que falla,7,dirigida,5,True,5,0,0,0,0
+amplitud 0.67-1.5,intrusa en el pulso que falla,8,dirigida,5,True,4,0,1,0,0
+amplitud 0.67-1.5,intrusa en el pulso que falla,9,dirigida,5,False,0,0,5,0,0
+amplitud 0.67-1.5,intrusa en el pulso que falla,10,dirigida,5,False,0,0,5,0,0
+amplitud 0.67-1.5,intrusa en el pulso que falla,11,dirigida,5,True,4,0,1,0,0
+amplitud 0.67-1.5,espontaneas densas,0,dirigida,6,True,6,0,0,0,0
+amplitud 0.67-1.5,espontaneas densas,1,dirigida,6,True,6,0,0,0,0
+amplitud 0.67-1.5,espontaneas densas,2,dirigida,6,True,7,0,0,1,0
+amplitud 0.67-1.5,espontaneas densas,3,dirigida,6,True,6,0,0,0,0
+amplitud 0.67-1.5,espontaneas densas,4,dirigida,6,True,6,0,0,0,0
+amplitud 0.67-1.5,espontaneas densas,5,dirigida,6,True,6,0,0,0,0
+amplitud 0.67-1.5,espontaneas densas,6,dirigida,6,True,7,0,0,1,0
+amplitud 0.67-1.5,espontaneas densas,7,dirigida,6,False,0,0,6,0,0
+amplitud 0.67-1.5,espontaneas densas,8,dirigida,6,True,6,0,0,0,0
+amplitud 0.67-1.5,espontaneas densas,9,dirigida,6,True,6,0,0,0,0
+amplitud 0.67-1.5,espontaneas densas,10,dirigida,6,False,0,0,6,0,0
+amplitud 0.67-1.5,espontaneas densas,11,dirigida,6,False,0,0,6,0,0
+amplitud 0.67-1.5,solo espontaneas,0,dirigida,0,False,0,0,0,0,0
+amplitud 0.67-1.5,solo espontaneas,1,dirigida,0,False,0,0,0,0,0
+amplitud 0.67-1.5,solo espontaneas,2,dirigida,0,False,0,0,0,0,0
+amplitud 0.67-1.5,solo espontaneas,3,dirigida,0,False,0,0,0,0,0
+amplitud 0.67-1.5,solo espontaneas,4,dirigida,0,False,0,0,0,0,0
+amplitud 0.67-1.5,solo espontaneas,5,dirigida,0,False,0,0,0,0,0
+amplitud 0.67-1.5,solo espontaneas,6,dirigida,0,False,0,0,0,0,0
+amplitud 0.67-1.5,solo espontaneas,7,dirigida,0,True,4,0,0,4,0
+amplitud 0.67-1.5,solo espontaneas,8,dirigida,0,False,0,0,0,0,0
+amplitud 0.67-1.5,solo espontaneas,9,dirigida,0,False,0,0,0,0,0
+amplitud 0.67-1.5,solo espontaneas,10,dirigida,0,False,0,0,0,0,0
+amplitud 0.67-1.5,solo espontaneas,11,dirigida,0,False,0,0,0,0,0
+amplitud 0.8-1.25,6 de 6,0,dirigida,6,True,6,0,0,0,0
+amplitud 0.8-1.25,6 de 6,1,dirigida,6,True,6,0,0,0,0
+amplitud 0.8-1.25,6 de 6,2,dirigida,6,True,6,0,0,0,0
+amplitud 0.8-1.25,6 de 6,3,dirigida,6,True,5,0,1,0,0
+amplitud 0.8-1.25,6 de 6,4,dirigida,6,True,6,0,0,0,0
+amplitud 0.8-1.25,6 de 6,5,dirigida,6,True,5,0,1,0,0
+amplitud 0.8-1.25,6 de 6,6,dirigida,6,True,6,0,1,1,0
+amplitud 0.8-1.25,6 de 6,7,dirigida,6,True,5,0,1,0,0
+amplitud 0.8-1.25,6 de 6,8,dirigida,6,True,5,0,1,0,0
+amplitud 0.8-1.25,6 de 6,9,dirigida,6,True,6,0,0,0,0
+amplitud 0.8-1.25,6 de 6,10,dirigida,6,True,5,0,1,0,0
+amplitud 0.8-1.25,6 de 6,11,dirigida,6,True,5,0,1,0,0
+amplitud 0.8-1.25,falla 1 del medio,0,dirigida,5,True,5,0,0,0,0
+amplitud 0.8-1.25,falla 1 del medio,1,dirigida,5,True,5,0,0,0,0
+amplitud 0.8-1.25,falla 1 del medio,2,dirigida,5,True,5,0,0,0,0
+amplitud 0.8-1.25,falla 1 del medio,3,dirigida,5,True,5,0,0,0,0
+amplitud 0.8-1.25,falla 1 del medio,4,dirigida,5,True,5,0,0,0,0
+amplitud 0.8-1.25,falla 1 del medio,5,dirigida,5,True,5,0,0,0,0
+amplitud 0.8-1.25,falla 1 del medio,6,dirigida,5,True,4,0,1,0,0
+amplitud 0.8-1.25,falla 1 del medio,7,dirigida,5,True,5,0,0,0,0
+amplitud 0.8-1.25,falla 1 del medio,8,dirigida,5,True,4,1,1,0,1
+amplitud 0.8-1.25,falla 1 del medio,9,dirigida,5,True,5,0,0,0,0
+amplitud 0.8-1.25,falla 1 del medio,10,dirigida,5,False,0,0,5,0,0
+amplitud 0.8-1.25,falla 1 del medio,11,dirigida,5,True,4,0,1,0,0
+amplitud 0.8-1.25,fallan 2 del medio,0,dirigida,4,False,0,0,4,0,0
+amplitud 0.8-1.25,fallan 2 del medio,1,dirigida,4,False,0,0,4,0,0
+amplitud 0.8-1.25,fallan 2 del medio,2,dirigida,4,False,0,0,4,0,0
+amplitud 0.8-1.25,fallan 2 del medio,3,dirigida,4,False,0,0,4,0,0
+amplitud 0.8-1.25,fallan 2 del medio,4,dirigida,4,False,0,0,4,0,0
+amplitud 0.8-1.25,fallan 2 del medio,5,dirigida,4,False,0,0,4,0,0
+amplitud 0.8-1.25,fallan 2 del medio,6,dirigida,4,False,0,0,4,0,0
+amplitud 0.8-1.25,fallan 2 del medio,7,dirigida,4,False,0,0,4,0,0
+amplitud 0.8-1.25,fallan 2 del medio,8,dirigida,4,False,0,0,4,0,0
+amplitud 0.8-1.25,fallan 2 del medio,9,dirigida,4,False,0,0,4,0,0
+amplitud 0.8-1.25,fallan 2 del medio,10,dirigida,4,False,0,0,4,0,0
+amplitud 0.8-1.25,fallan 2 del medio,11,dirigida,4,False,0,0,4,0,0
+amplitud 0.8-1.25,fatiga,0,dirigida,6,True,6,0,0,0,0
+amplitud 0.8-1.25,fatiga,1,dirigida,6,True,6,0,0,0,0
+amplitud 0.8-1.25,fatiga,2,dirigida,6,True,6,0,0,0,0
+amplitud 0.8-1.25,fatiga,3,dirigida,6,True,5,0,1,0,0
+amplitud 0.8-1.25,fatiga,4,dirigida,6,True,6,0,0,0,0
+amplitud 0.8-1.25,fatiga,5,dirigida,6,True,4,0,2,0,0
+amplitud 0.8-1.25,fatiga,6,dirigida,6,True,5,0,1,0,0
+amplitud 0.8-1.25,fatiga,7,dirigida,6,True,5,0,1,0,0
+amplitud 0.8-1.25,fatiga,8,dirigida,6,True,5,0,1,0,0
+amplitud 0.8-1.25,fatiga,9,dirigida,6,True,6,0,0,0,0
+amplitud 0.8-1.25,fatiga,10,dirigida,6,True,5,0,1,0,0
+amplitud 0.8-1.25,fatiga,11,dirigida,6,True,4,0,2,0,0
+amplitud 0.8-1.25,intrusa en el pulso que falla,0,dirigida,5,True,5,0,0,0,0
+amplitud 0.8-1.25,intrusa en el pulso que falla,1,dirigida,5,True,4,0,1,0,0
+amplitud 0.8-1.25,intrusa en el pulso que falla,2,dirigida,5,True,4,0,1,0,0
+amplitud 0.8-1.25,intrusa en el pulso que falla,3,dirigida,5,True,4,0,1,0,0
+amplitud 0.8-1.25,intrusa en el pulso que falla,4,dirigida,5,True,5,0,0,0,0
+amplitud 0.8-1.25,intrusa en el pulso que falla,5,dirigida,5,True,4,1,1,0,1
+amplitud 0.8-1.25,intrusa en el pulso que falla,6,dirigida,5,True,5,0,0,0,0
+amplitud 0.8-1.25,intrusa en el pulso que falla,7,dirigida,5,True,5,0,0,0,0
+amplitud 0.8-1.25,intrusa en el pulso que falla,8,dirigida,5,True,4,0,1,0,0
+amplitud 0.8-1.25,intrusa en el pulso que falla,9,dirigida,5,False,0,0,5,0,0
+amplitud 0.8-1.25,intrusa en el pulso que falla,10,dirigida,5,False,0,0,5,0,0
+amplitud 0.8-1.25,intrusa en el pulso que falla,11,dirigida,5,True,4,0,1,0,0
+amplitud 0.8-1.25,espontaneas densas,0,dirigida,6,True,6,0,0,0,0
+amplitud 0.8-1.25,espontaneas densas,1,dirigida,6,True,6,0,0,0,0
+amplitud 0.8-1.25,espontaneas densas,2,dirigida,6,True,6,0,1,1,0
+amplitud 0.8-1.25,espontaneas densas,3,dirigida,6,True,5,0,1,0,0
+amplitud 0.8-1.25,espontaneas densas,4,dirigida,6,True,6,0,0,0,0
+amplitud 0.8-1.25,espontaneas densas,5,dirigida,6,True,5,1,1,0,1
+amplitud 0.8-1.25,espontaneas densas,6,dirigida,6,True,4,0,2,0,0
+amplitud 0.8-1.25,espontaneas densas,7,dirigida,6,False,0,0,6,0,0
+amplitud 0.8-1.25,espontaneas densas,8,dirigida,6,True,5,0,1,0,0
+amplitud 0.8-1.25,espontaneas densas,9,dirigida,6,True,6,0,0,0,0
+amplitud 0.8-1.25,espontaneas densas,10,dirigida,6,False,0,0,6,0,0
+amplitud 0.8-1.25,espontaneas densas,11,dirigida,6,False,0,0,6,0,0
+amplitud 0.8-1.25,solo espontaneas,0,dirigida,0,False,0,0,0,0,0
+amplitud 0.8-1.25,solo espontaneas,1,dirigida,0,False,0,0,0,0,0
+amplitud 0.8-1.25,solo espontaneas,2,dirigida,0,False,0,0,0,0,0
+amplitud 0.8-1.25,solo espontaneas,3,dirigida,0,False,0,0,0,0,0
+amplitud 0.8-1.25,solo espontaneas,4,dirigida,0,False,0,0,0,0,0
+amplitud 0.8-1.25,solo espontaneas,5,dirigida,0,False,0,0,0,0,0
+amplitud 0.8-1.25,solo espontaneas,6,dirigida,0,False,0,0,0,0,0
+amplitud 0.8-1.25,solo espontaneas,7,dirigida,0,True,4,0,0,4,0
+amplitud 0.8-1.25,solo espontaneas,8,dirigida,0,False,0,0,0,0,0
+amplitud 0.8-1.25,solo espontaneas,9,dirigida,0,False,0,0,0,0,0
+amplitud 0.8-1.25,solo espontaneas,10,dirigida,0,False,0,0,0,0,0
+amplitud 0.8-1.25,solo espontaneas,11,dirigida,0,False,0,0,0,0,0
+busqueda 0.05,6 de 6,0,dirigida,6,True,6,0,0,0,0
+busqueda 0.05,6 de 6,1,dirigida,6,True,6,0,0,0,0
+busqueda 0.05,6 de 6,2,dirigida,6,True,6,0,0,0,0
+busqueda 0.05,6 de 6,3,dirigida,6,True,6,0,0,0,0
+busqueda 0.05,6 de 6,4,dirigida,6,True,6,0,0,0,0
+busqueda 0.05,6 de 6,5,dirigida,6,True,6,0,0,0,0
+busqueda 0.05,6 de 6,6,dirigida,6,True,7,0,0,1,0
+busqueda 0.05,6 de 6,7,dirigida,6,True,6,0,0,0,0
+busqueda 0.05,6 de 6,8,dirigida,6,True,6,0,0,0,0
+busqueda 0.05,6 de 6,9,dirigida,6,True,6,0,0,0,0
+busqueda 0.05,6 de 6,10,dirigida,6,True,6,0,0,0,0
+busqueda 0.05,6 de 6,11,dirigida,6,True,6,0,0,0,0
+busqueda 0.05,falla 1 del medio,0,dirigida,5,True,5,0,0,0,0
+busqueda 0.05,falla 1 del medio,1,dirigida,5,True,5,0,0,0,0
+busqueda 0.05,falla 1 del medio,2,dirigida,5,True,5,0,0,0,0
+busqueda 0.05,falla 1 del medio,3,dirigida,5,True,5,0,0,0,0
+busqueda 0.05,falla 1 del medio,4,dirigida,5,True,5,0,0,0,0
+busqueda 0.05,falla 1 del medio,5,dirigida,5,True,5,0,0,0,0
+busqueda 0.05,falla 1 del medio,6,dirigida,5,True,5,0,0,0,0
+busqueda 0.05,falla 1 del medio,7,dirigida,5,True,5,0,0,0,0
+busqueda 0.05,falla 1 del medio,8,dirigida,5,True,5,1,0,0,1
+busqueda 0.05,falla 1 del medio,9,dirigida,5,True,5,0,0,0,0
+busqueda 0.05,falla 1 del medio,10,dirigida,5,True,5,0,0,0,0
+busqueda 0.05,falla 1 del medio,11,dirigida,5,True,5,0,0,0,0
+busqueda 0.05,fallan 2 del medio,0,dirigida,4,False,0,0,4,0,0
+busqueda 0.05,fallan 2 del medio,1,dirigida,4,False,0,0,4,0,0
+busqueda 0.05,fallan 2 del medio,2,dirigida,4,False,0,0,4,0,0
+busqueda 0.05,fallan 2 del medio,3,dirigida,4,False,0,0,4,0,0
+busqueda 0.05,fallan 2 del medio,4,dirigida,4,False,0,0,4,0,0
+busqueda 0.05,fallan 2 del medio,5,dirigida,4,False,0,0,4,0,0
+busqueda 0.05,fallan 2 del medio,6,dirigida,4,False,0,0,4,0,0
+busqueda 0.05,fallan 2 del medio,7,dirigida,4,False,0,0,4,0,0
+busqueda 0.05,fallan 2 del medio,8,dirigida,4,False,0,0,4,0,0
+busqueda 0.05,fallan 2 del medio,9,dirigida,4,False,0,0,4,0,0
+busqueda 0.05,fallan 2 del medio,10,dirigida,4,False,0,0,4,0,0
+busqueda 0.05,fallan 2 del medio,11,dirigida,4,False,0,0,4,0,0
+busqueda 0.05,fatiga,0,dirigida,6,True,6,0,0,0,0
+busqueda 0.05,fatiga,1,dirigida,6,True,7,0,0,1,0
+busqueda 0.05,fatiga,2,dirigida,6,True,6,0,0,0,0
+busqueda 0.05,fatiga,3,dirigida,6,True,5,0,1,0,0
+busqueda 0.05,fatiga,4,dirigida,6,True,6,0,0,0,0
+busqueda 0.05,fatiga,5,dirigida,6,True,6,0,0,0,0
+busqueda 0.05,fatiga,6,dirigida,6,True,6,1,1,1,1
+busqueda 0.05,fatiga,7,dirigida,6,True,5,0,1,0,0
+busqueda 0.05,fatiga,8,dirigida,6,True,5,0,1,0,0
+busqueda 0.05,fatiga,9,dirigida,6,True,6,0,0,0,0
+busqueda 0.05,fatiga,10,dirigida,6,True,6,0,0,0,0
+busqueda 0.05,fatiga,11,dirigida,6,True,6,0,0,0,0
+busqueda 0.05,intrusa en el pulso que falla,0,dirigida,5,True,5,0,0,0,0
+busqueda 0.05,intrusa en el pulso que falla,1,dirigida,5,True,5,0,0,0,0
+busqueda 0.05,intrusa en el pulso que falla,2,dirigida,5,True,5,0,0,0,0
+busqueda 0.05,intrusa en el pulso que falla,3,dirigida,5,True,5,0,0,0,0
+busqueda 0.05,intrusa en el pulso que falla,4,dirigida,5,True,5,0,0,0,0
+busqueda 0.05,intrusa en el pulso que falla,5,dirigida,5,True,5,1,0,0,1
+busqueda 0.05,intrusa en el pulso que falla,6,dirigida,5,True,5,1,0,0,1
+busqueda 0.05,intrusa en el pulso que falla,7,dirigida,5,True,5,0,0,0,0
+busqueda 0.05,intrusa en el pulso que falla,8,dirigida,5,True,5,0,0,0,0
+busqueda 0.05,intrusa en el pulso que falla,9,dirigida,5,True,5,0,0,0,0
+busqueda 0.05,intrusa en el pulso que falla,10,dirigida,5,True,5,0,0,0,0
+busqueda 0.05,intrusa en el pulso que falla,11,dirigida,5,True,5,0,0,0,0
+busqueda 0.05,espontaneas densas,0,dirigida,6,True,6,0,0,0,0
+busqueda 0.05,espontaneas densas,1,dirigida,6,True,7,0,0,1,0
+busqueda 0.05,espontaneas densas,2,dirigida,6,True,7,0,0,1,0
+busqueda 0.05,espontaneas densas,3,dirigida,6,True,6,0,0,0,0
+busqueda 0.05,espontaneas densas,4,dirigida,6,True,6,0,0,0,0
+busqueda 0.05,espontaneas densas,5,dirigida,6,True,6,0,0,0,0
+busqueda 0.05,espontaneas densas,6,dirigida,6,True,7,0,0,1,0
+busqueda 0.05,espontaneas densas,7,dirigida,6,False,0,0,6,0,0
+busqueda 0.05,espontaneas densas,8,dirigida,6,True,6,0,0,0,0
+busqueda 0.05,espontaneas densas,9,dirigida,6,True,6,0,0,0,0
+busqueda 0.05,espontaneas densas,10,dirigida,6,True,6,0,0,0,0
+busqueda 0.05,espontaneas densas,11,dirigida,6,True,6,0,0,0,0
+busqueda 0.05,solo espontaneas,0,dirigida,0,False,0,0,0,0,0
+busqueda 0.05,solo espontaneas,1,dirigida,0,False,0,0,0,0,0
+busqueda 0.05,solo espontaneas,2,dirigida,0,False,0,0,0,0,0
+busqueda 0.05,solo espontaneas,3,dirigida,0,False,0,0,0,0,0
+busqueda 0.05,solo espontaneas,4,dirigida,0,False,0,0,0,0,0
+busqueda 0.05,solo espontaneas,5,dirigida,0,False,0,0,0,0,0
+busqueda 0.05,solo espontaneas,6,dirigida,0,False,0,0,0,0,0
+busqueda 0.05,solo espontaneas,7,dirigida,0,True,4,0,0,4,0
+busqueda 0.05,solo espontaneas,8,dirigida,0,False,0,0,0,0,0
+busqueda 0.05,solo espontaneas,9,dirigida,0,True,4,0,0,4,0
+busqueda 0.05,solo espontaneas,10,dirigida,0,False,0,0,0,0,0
+busqueda 0.05,solo espontaneas,11,dirigida,0,False,0,0,0,0,0
+busqueda 0.2,6 de 6,0,dirigida,6,True,6,0,0,0,0
+busqueda 0.2,6 de 6,1,dirigida,6,True,6,0,0,0,0
+busqueda 0.2,6 de 6,2,dirigida,6,True,6,0,0,0,0
+busqueda 0.2,6 de 6,3,dirigida,6,True,6,0,0,0,0
+busqueda 0.2,6 de 6,4,dirigida,6,True,6,0,0,0,0
+busqueda 0.2,6 de 6,5,dirigida,6,True,6,0,0,0,0
+busqueda 0.2,6 de 6,6,dirigida,6,True,7,0,0,1,0
+busqueda 0.2,6 de 6,7,dirigida,6,True,6,0,0,0,0
+busqueda 0.2,6 de 6,8,dirigida,6,True,6,0,0,0,0
+busqueda 0.2,6 de 6,9,dirigida,6,True,6,0,0,0,0
+busqueda 0.2,6 de 6,10,dirigida,6,True,6,0,0,0,0
+busqueda 0.2,6 de 6,11,dirigida,6,True,6,0,0,0,0
+busqueda 0.2,falla 1 del medio,0,dirigida,5,True,5,0,0,0,0
+busqueda 0.2,falla 1 del medio,1,dirigida,5,True,5,0,0,0,0
+busqueda 0.2,falla 1 del medio,2,dirigida,5,True,5,0,0,0,0
+busqueda 0.2,falla 1 del medio,3,dirigida,5,False,0,0,5,0,0
+busqueda 0.2,falla 1 del medio,4,dirigida,5,True,5,0,0,0,0
+busqueda 0.2,falla 1 del medio,5,dirigida,5,True,5,0,0,0,0
+busqueda 0.2,falla 1 del medio,6,dirigida,5,True,5,0,0,0,0
+busqueda 0.2,falla 1 del medio,7,dirigida,5,False,0,0,5,0,0
+busqueda 0.2,falla 1 del medio,8,dirigida,5,True,5,1,0,0,1
+busqueda 0.2,falla 1 del medio,9,dirigida,5,False,0,0,5,0,0
+busqueda 0.2,falla 1 del medio,10,dirigida,5,False,0,0,5,0,0
+busqueda 0.2,falla 1 del medio,11,dirigida,5,True,5,0,0,0,0
+busqueda 0.2,fallan 2 del medio,0,dirigida,4,False,0,0,4,0,0
+busqueda 0.2,fallan 2 del medio,1,dirigida,4,False,0,0,4,0,0
+busqueda 0.2,fallan 2 del medio,2,dirigida,4,False,0,0,4,0,0
+busqueda 0.2,fallan 2 del medio,3,dirigida,4,False,0,0,4,0,0
+busqueda 0.2,fallan 2 del medio,4,dirigida,4,False,0,0,4,0,0
+busqueda 0.2,fallan 2 del medio,5,dirigida,4,False,0,0,4,0,0
+busqueda 0.2,fallan 2 del medio,6,dirigida,4,False,0,0,4,0,0
+busqueda 0.2,fallan 2 del medio,7,dirigida,4,False,0,0,4,0,0
+busqueda 0.2,fallan 2 del medio,8,dirigida,4,False,0,0,4,0,0
+busqueda 0.2,fallan 2 del medio,9,dirigida,4,False,0,0,4,0,0
+busqueda 0.2,fallan 2 del medio,10,dirigida,4,False,0,0,4,0,0
+busqueda 0.2,fallan 2 del medio,11,dirigida,4,False,0,0,4,0,0
+busqueda 0.2,fatiga,0,dirigida,6,True,6,0,0,0,0
+busqueda 0.2,fatiga,1,dirigida,6,True,7,0,0,1,0
+busqueda 0.2,fatiga,2,dirigida,6,True,6,0,0,0,0
+busqueda 0.2,fatiga,3,dirigida,6,True,5,0,1,0,0
+busqueda 0.2,fatiga,4,dirigida,6,True,6,0,0,0,0
+busqueda 0.2,fatiga,5,dirigida,6,True,6,0,0,0,0
+busqueda 0.2,fatiga,6,dirigida,6,True,6,1,1,1,1
+busqueda 0.2,fatiga,7,dirigida,6,True,5,0,1,0,0
+busqueda 0.2,fatiga,8,dirigida,6,True,5,0,1,0,0
+busqueda 0.2,fatiga,9,dirigida,6,True,6,0,0,0,0
+busqueda 0.2,fatiga,10,dirigida,6,True,6,0,0,0,0
+busqueda 0.2,fatiga,11,dirigida,6,True,6,0,0,0,0
+busqueda 0.2,intrusa en el pulso que falla,0,dirigida,5,True,5,0,0,0,0
+busqueda 0.2,intrusa en el pulso que falla,1,dirigida,5,True,5,0,0,0,0
+busqueda 0.2,intrusa en el pulso que falla,2,dirigida,5,True,5,0,0,0,0
+busqueda 0.2,intrusa en el pulso que falla,3,dirigida,5,True,5,0,0,0,0
+busqueda 0.2,intrusa en el pulso que falla,4,dirigida,5,True,5,0,0,0,0
+busqueda 0.2,intrusa en el pulso que falla,5,dirigida,5,True,5,1,0,0,1
+busqueda 0.2,intrusa en el pulso que falla,6,dirigida,5,False,0,0,5,0,0
+busqueda 0.2,intrusa en el pulso que falla,7,dirigida,5,False,0,0,5,0,0
+busqueda 0.2,intrusa en el pulso que falla,8,dirigida,5,False,0,0,5,0,0
+busqueda 0.2,intrusa en el pulso que falla,9,dirigida,5,False,0,0,5,0,0
+busqueda 0.2,intrusa en el pulso que falla,10,dirigida,5,False,0,0,5,0,0
+busqueda 0.2,intrusa en el pulso que falla,11,dirigida,5,True,5,0,0,0,0
+busqueda 0.2,espontaneas densas,0,dirigida,6,True,6,0,0,0,0
+busqueda 0.2,espontaneas densas,1,dirigida,6,True,7,0,0,1,0
+busqueda 0.2,espontaneas densas,2,dirigida,6,True,7,0,0,1,0
+busqueda 0.2,espontaneas densas,3,dirigida,6,False,0,0,6,0,0
+busqueda 0.2,espontaneas densas,4,dirigida,6,False,0,0,6,0,0
+busqueda 0.2,espontaneas densas,5,dirigida,6,True,6,0,0,0,0
+busqueda 0.2,espontaneas densas,6,dirigida,6,True,7,0,0,1,0
+busqueda 0.2,espontaneas densas,7,dirigida,6,False,0,0,6,0,0
+busqueda 0.2,espontaneas densas,8,dirigida,6,True,6,0,0,0,0
+busqueda 0.2,espontaneas densas,9,dirigida,6,True,6,0,0,0,0
+busqueda 0.2,espontaneas densas,10,dirigida,6,False,0,0,6,0,0
+busqueda 0.2,espontaneas densas,11,dirigida,6,False,0,0,6,0,0
+busqueda 0.2,solo espontaneas,0,dirigida,0,False,0,0,0,0,0
+busqueda 0.2,solo espontaneas,1,dirigida,0,False,0,0,0,0,0
+busqueda 0.2,solo espontaneas,2,dirigida,0,False,0,0,0,0,0
+busqueda 0.2,solo espontaneas,3,dirigida,0,False,0,0,0,0,0
+busqueda 0.2,solo espontaneas,4,dirigida,0,False,0,0,0,0,0
+busqueda 0.2,solo espontaneas,5,dirigida,0,False,0,0,0,0,0
+busqueda 0.2,solo espontaneas,6,dirigida,0,False,0,0,0,0,0
+busqueda 0.2,solo espontaneas,7,dirigida,0,False,0,0,0,0,0
+busqueda 0.2,solo espontaneas,8,dirigida,0,False,0,0,0,0,0
+busqueda 0.2,solo espontaneas,9,dirigida,0,False,0,0,0,0,0
+busqueda 0.2,solo espontaneas,10,dirigida,0,False,0,0,0,0,0
+busqueda 0.2,solo espontaneas,11,dirigida,0,False,0,0,0,0,0
+rescate 0.05,6 de 6,0,dirigida,6,True,6,0,0,0,0
+rescate 0.05,6 de 6,1,dirigida,6,True,6,0,0,0,0
+rescate 0.05,6 de 6,2,dirigida,6,True,6,0,0,0,0
+rescate 0.05,6 de 6,3,dirigida,6,True,6,0,0,0,0
+rescate 0.05,6 de 6,4,dirigida,6,True,6,0,0,0,0
+rescate 0.05,6 de 6,5,dirigida,6,True,6,0,0,0,0
+rescate 0.05,6 de 6,6,dirigida,6,True,7,0,0,1,0
+rescate 0.05,6 de 6,7,dirigida,6,True,6,0,0,0,0
+rescate 0.05,6 de 6,8,dirigida,6,True,6,0,0,0,0
+rescate 0.05,6 de 6,9,dirigida,6,True,6,0,0,0,0
+rescate 0.05,6 de 6,10,dirigida,6,True,6,0,0,0,0
+rescate 0.05,6 de 6,11,dirigida,6,True,6,0,0,0,0
+rescate 0.05,falla 1 del medio,0,dirigida,5,True,5,0,0,0,0
+rescate 0.05,falla 1 del medio,1,dirigida,5,True,5,0,0,0,0
+rescate 0.05,falla 1 del medio,2,dirigida,5,True,5,0,0,0,0
+rescate 0.05,falla 1 del medio,3,dirigida,5,True,5,0,0,0,0
+rescate 0.05,falla 1 del medio,4,dirigida,5,True,5,0,0,0,0
+rescate 0.05,falla 1 del medio,5,dirigida,5,True,5,0,0,0,0
+rescate 0.05,falla 1 del medio,6,dirigida,5,True,5,0,0,0,0
+rescate 0.05,falla 1 del medio,7,dirigida,5,True,5,0,0,0,0
+rescate 0.05,falla 1 del medio,8,dirigida,5,True,5,0,0,0,0
+rescate 0.05,falla 1 del medio,9,dirigida,5,True,5,0,0,0,0
+rescate 0.05,falla 1 del medio,10,dirigida,5,False,0,0,5,0,0
+rescate 0.05,falla 1 del medio,11,dirigida,5,True,5,0,0,0,0
+rescate 0.05,fallan 2 del medio,0,dirigida,4,False,0,0,4,0,0
+rescate 0.05,fallan 2 del medio,1,dirigida,4,False,0,0,4,0,0
+rescate 0.05,fallan 2 del medio,2,dirigida,4,False,0,0,4,0,0
+rescate 0.05,fallan 2 del medio,3,dirigida,4,False,0,0,4,0,0
+rescate 0.05,fallan 2 del medio,4,dirigida,4,False,0,0,4,0,0
+rescate 0.05,fallan 2 del medio,5,dirigida,4,False,0,0,4,0,0
+rescate 0.05,fallan 2 del medio,6,dirigida,4,False,0,0,4,0,0
+rescate 0.05,fallan 2 del medio,7,dirigida,4,False,0,0,4,0,0
+rescate 0.05,fallan 2 del medio,8,dirigida,4,False,0,0,4,0,0
+rescate 0.05,fallan 2 del medio,9,dirigida,4,False,0,0,4,0,0
+rescate 0.05,fallan 2 del medio,10,dirigida,4,False,0,0,4,0,0
+rescate 0.05,fallan 2 del medio,11,dirigida,4,False,0,0,4,0,0
+rescate 0.05,fatiga,0,dirigida,6,True,6,0,0,0,0
+rescate 0.05,fatiga,1,dirigida,6,True,7,0,0,1,0
+rescate 0.05,fatiga,2,dirigida,6,True,6,0,0,0,0
+rescate 0.05,fatiga,3,dirigida,6,True,5,0,1,0,0
+rescate 0.05,fatiga,4,dirigida,6,True,6,0,0,0,0
+rescate 0.05,fatiga,5,dirigida,6,True,6,0,0,0,0
+rescate 0.05,fatiga,6,dirigida,6,True,6,1,1,1,1
+rescate 0.05,fatiga,7,dirigida,6,True,5,0,1,0,0
+rescate 0.05,fatiga,8,dirigida,6,True,5,0,1,0,0
+rescate 0.05,fatiga,9,dirigida,6,True,6,0,0,0,0
+rescate 0.05,fatiga,10,dirigida,6,True,6,0,0,0,0
+rescate 0.05,fatiga,11,dirigida,6,True,6,0,0,0,0
+rescate 0.05,intrusa en el pulso que falla,0,dirigida,5,True,5,0,0,0,0
+rescate 0.05,intrusa en el pulso que falla,1,dirigida,5,True,5,0,0,0,0
+rescate 0.05,intrusa en el pulso que falla,2,dirigida,5,True,5,0,0,0,0
+rescate 0.05,intrusa en el pulso que falla,3,dirigida,5,True,5,0,0,0,0
+rescate 0.05,intrusa en el pulso que falla,4,dirigida,5,True,5,0,0,0,0
+rescate 0.05,intrusa en el pulso que falla,5,dirigida,5,True,5,0,0,0,0
+rescate 0.05,intrusa en el pulso que falla,6,dirigida,5,True,5,0,0,0,0
+rescate 0.05,intrusa en el pulso que falla,7,dirigida,5,True,5,0,0,0,0
+rescate 0.05,intrusa en el pulso que falla,8,dirigida,5,True,5,0,0,0,0
+rescate 0.05,intrusa en el pulso que falla,9,dirigida,5,False,0,0,5,0,0
+rescate 0.05,intrusa en el pulso que falla,10,dirigida,5,False,0,0,5,0,0
+rescate 0.05,intrusa en el pulso que falla,11,dirigida,5,True,5,0,0,0,0
+rescate 0.05,espontaneas densas,0,dirigida,6,True,6,0,0,0,0
+rescate 0.05,espontaneas densas,1,dirigida,6,True,7,0,0,1,0
+rescate 0.05,espontaneas densas,2,dirigida,6,True,7,0,0,1,0
+rescate 0.05,espontaneas densas,3,dirigida,6,True,6,0,0,0,0
+rescate 0.05,espontaneas densas,4,dirigida,6,True,6,0,0,0,0
+rescate 0.05,espontaneas densas,5,dirigida,6,True,6,0,0,0,0
+rescate 0.05,espontaneas densas,6,dirigida,6,True,7,0,0,1,0
+rescate 0.05,espontaneas densas,7,dirigida,6,False,0,0,6,0,0
+rescate 0.05,espontaneas densas,8,dirigida,6,True,6,0,0,0,0
+rescate 0.05,espontaneas densas,9,dirigida,6,True,6,0,0,0,0
+rescate 0.05,espontaneas densas,10,dirigida,6,False,0,0,6,0,0
+rescate 0.05,espontaneas densas,11,dirigida,6,False,0,0,6,0,0
+rescate 0.05,solo espontaneas,0,dirigida,0,False,0,0,0,0,0
+rescate 0.05,solo espontaneas,1,dirigida,0,False,0,0,0,0,0
+rescate 0.05,solo espontaneas,2,dirigida,0,False,0,0,0,0,0
+rescate 0.05,solo espontaneas,3,dirigida,0,False,0,0,0,0,0
+rescate 0.05,solo espontaneas,4,dirigida,0,False,0,0,0,0,0
+rescate 0.05,solo espontaneas,5,dirigida,0,False,0,0,0,0,0
+rescate 0.05,solo espontaneas,6,dirigida,0,False,0,0,0,0,0
+rescate 0.05,solo espontaneas,7,dirigida,0,True,4,0,0,4,0
+rescate 0.05,solo espontaneas,8,dirigida,0,False,0,0,0,0,0
+rescate 0.05,solo espontaneas,9,dirigida,0,False,0,0,0,0,0
+rescate 0.05,solo espontaneas,10,dirigida,0,False,0,0,0,0,0
+rescate 0.05,solo espontaneas,11,dirigida,0,False,0,0,0,0,0
+rescate 0.2,6 de 6,0,dirigida,6,True,6,0,0,0,0
+rescate 0.2,6 de 6,1,dirigida,6,True,6,0,0,0,0
+rescate 0.2,6 de 6,2,dirigida,6,True,6,0,0,0,0
+rescate 0.2,6 de 6,3,dirigida,6,True,6,0,0,0,0
+rescate 0.2,6 de 6,4,dirigida,6,True,6,0,0,0,0
+rescate 0.2,6 de 6,5,dirigida,6,True,6,0,0,0,0
+rescate 0.2,6 de 6,6,dirigida,6,True,7,0,0,1,0
+rescate 0.2,6 de 6,7,dirigida,6,True,6,0,0,0,0
+rescate 0.2,6 de 6,8,dirigida,6,True,6,0,0,0,0
+rescate 0.2,6 de 6,9,dirigida,6,True,6,0,0,0,0
+rescate 0.2,6 de 6,10,dirigida,6,True,6,0,0,0,0
+rescate 0.2,6 de 6,11,dirigida,6,True,6,0,0,0,0
+rescate 0.2,falla 1 del medio,0,dirigida,5,True,5,0,0,0,0
+rescate 0.2,falla 1 del medio,1,dirigida,5,True,5,0,0,0,0
+rescate 0.2,falla 1 del medio,2,dirigida,5,True,5,0,0,0,0
+rescate 0.2,falla 1 del medio,3,dirigida,5,True,5,0,0,0,0
+rescate 0.2,falla 1 del medio,4,dirigida,5,True,5,0,0,0,0
+rescate 0.2,falla 1 del medio,5,dirigida,5,True,5,0,0,0,0
+rescate 0.2,falla 1 del medio,6,dirigida,5,True,5,0,0,0,0
+rescate 0.2,falla 1 del medio,7,dirigida,5,True,5,1,0,0,1
+rescate 0.2,falla 1 del medio,8,dirigida,5,True,5,1,0,0,1
+rescate 0.2,falla 1 del medio,9,dirigida,5,True,5,1,0,0,1
+rescate 0.2,falla 1 del medio,10,dirigida,5,False,0,0,5,0,0
+rescate 0.2,falla 1 del medio,11,dirigida,5,True,5,1,0,0,1
+rescate 0.2,fallan 2 del medio,0,dirigida,4,False,0,0,4,0,0
+rescate 0.2,fallan 2 del medio,1,dirigida,4,False,0,0,4,0,0
+rescate 0.2,fallan 2 del medio,2,dirigida,4,False,0,0,4,0,0
+rescate 0.2,fallan 2 del medio,3,dirigida,4,False,0,0,4,0,0
+rescate 0.2,fallan 2 del medio,4,dirigida,4,False,0,0,4,0,0
+rescate 0.2,fallan 2 del medio,5,dirigida,4,False,0,0,4,0,0
+rescate 0.2,fallan 2 del medio,6,dirigida,4,False,0,0,4,0,0
+rescate 0.2,fallan 2 del medio,7,dirigida,4,False,0,0,4,0,0
+rescate 0.2,fallan 2 del medio,8,dirigida,4,False,0,0,4,0,0
+rescate 0.2,fallan 2 del medio,9,dirigida,4,False,0,0,4,0,0
+rescate 0.2,fallan 2 del medio,10,dirigida,4,False,0,0,4,0,0
+rescate 0.2,fallan 2 del medio,11,dirigida,4,False,0,0,4,0,0
+rescate 0.2,fatiga,0,dirigida,6,True,6,0,0,0,0
+rescate 0.2,fatiga,1,dirigida,6,True,7,0,0,1,0
+rescate 0.2,fatiga,2,dirigida,6,True,6,0,0,0,0
+rescate 0.2,fatiga,3,dirigida,6,True,5,0,1,0,0
+rescate 0.2,fatiga,4,dirigida,6,True,6,0,0,0,0
+rescate 0.2,fatiga,5,dirigida,6,True,6,0,0,0,0
+rescate 0.2,fatiga,6,dirigida,6,True,6,1,1,1,1
+rescate 0.2,fatiga,7,dirigida,6,True,5,1,1,0,1
+rescate 0.2,fatiga,8,dirigida,6,True,5,0,1,0,0
+rescate 0.2,fatiga,9,dirigida,6,True,6,0,0,0,0
+rescate 0.2,fatiga,10,dirigida,6,True,6,0,0,0,0
+rescate 0.2,fatiga,11,dirigida,6,True,6,0,0,0,0
+rescate 0.2,intrusa en el pulso que falla,0,dirigida,5,True,5,0,0,0,0
+rescate 0.2,intrusa en el pulso que falla,1,dirigida,5,True,5,0,0,0,0
+rescate 0.2,intrusa en el pulso que falla,2,dirigida,5,True,5,0,0,0,0
+rescate 0.2,intrusa en el pulso que falla,3,dirigida,5,True,5,0,0,0,0
+rescate 0.2,intrusa en el pulso que falla,4,dirigida,5,True,5,0,0,0,0
+rescate 0.2,intrusa en el pulso que falla,5,dirigida,5,True,5,1,0,0,1
+rescate 0.2,intrusa en el pulso que falla,6,dirigida,5,True,5,1,0,0,1
+rescate 0.2,intrusa en el pulso que falla,7,dirigida,5,True,5,0,0,0,0
+rescate 0.2,intrusa en el pulso que falla,8,dirigida,5,True,5,0,0,0,0
+rescate 0.2,intrusa en el pulso que falla,9,dirigida,5,False,0,0,5,0,0
+rescate 0.2,intrusa en el pulso que falla,10,dirigida,5,False,0,0,5,0,0
+rescate 0.2,intrusa en el pulso que falla,11,dirigida,5,True,5,1,0,0,1
+rescate 0.2,espontaneas densas,0,dirigida,6,True,6,0,0,0,0
+rescate 0.2,espontaneas densas,1,dirigida,6,True,7,0,0,1,0
+rescate 0.2,espontaneas densas,2,dirigida,6,True,7,0,0,1,0
+rescate 0.2,espontaneas densas,3,dirigida,6,True,6,0,0,0,0
+rescate 0.2,espontaneas densas,4,dirigida,6,True,6,0,0,0,0
+rescate 0.2,espontaneas densas,5,dirigida,6,True,6,0,0,0,0
+rescate 0.2,espontaneas densas,6,dirigida,6,True,7,0,0,1,0
+rescate 0.2,espontaneas densas,7,dirigida,6,False,0,0,6,0,0
+rescate 0.2,espontaneas densas,8,dirigida,6,True,6,0,0,0,0
+rescate 0.2,espontaneas densas,9,dirigida,6,True,6,0,0,0,0
+rescate 0.2,espontaneas densas,10,dirigida,6,False,0,0,6,0,0
+rescate 0.2,espontaneas densas,11,dirigida,6,False,0,0,6,0,0
+rescate 0.2,solo espontaneas,0,dirigida,0,False,0,0,0,0,0
+rescate 0.2,solo espontaneas,1,dirigida,0,False,0,0,0,0,0
+rescate 0.2,solo espontaneas,2,dirigida,0,False,0,0,0,0,0
+rescate 0.2,solo espontaneas,3,dirigida,0,False,0,0,0,0,0
+rescate 0.2,solo espontaneas,4,dirigida,0,False,0,0,0,0,0
+rescate 0.2,solo espontaneas,5,dirigida,0,False,0,0,0,0,0
+rescate 0.2,solo espontaneas,6,dirigida,0,False,0,0,0,0,0
+rescate 0.2,solo espontaneas,7,dirigida,0,True,4,0,0,4,0
+rescate 0.2,solo espontaneas,8,dirigida,0,False,0,0,0,0,0
+rescate 0.2,solo espontaneas,9,dirigida,0,False,0,0,0,0,0
+rescate 0.2,solo espontaneas,10,dirigida,0,False,0,0,0,0,0
+rescate 0.2,solo espontaneas,11,dirigida,0,False,0,0,0,0,0
+vigente,6 de 6,0,libre,6,True,6,0,0,0,0
+vigente,6 de 6,1,libre,6,True,6,0,0,0,0
+vigente,6 de 6,2,libre,6,True,6,0,0,0,0
+vigente,6 de 6,3,libre,6,True,6,0,0,0,0
+vigente,6 de 6,4,libre,6,True,6,0,0,0,0
+vigente,6 de 6,5,libre,6,True,6,0,0,0,0
+vigente,6 de 6,6,libre,6,True,7,0,0,1,0
+vigente,6 de 6,7,libre,6,True,6,0,0,0,0
+vigente,6 de 6,8,libre,6,True,6,0,0,0,0
+vigente,6 de 6,9,libre,6,True,6,0,0,0,0
+vigente,6 de 6,10,libre,6,True,6,0,0,0,0
+vigente,6 de 6,11,libre,6,True,6,0,0,0,0
+vigente,solo espontaneas,0,libre,0,True,4,0,0,4,0
+vigente,solo espontaneas,1,libre,0,False,0,0,0,0,0
+vigente,solo espontaneas,2,libre,0,False,0,0,0,0,0
+vigente,solo espontaneas,3,libre,0,False,0,0,0,0,0
+vigente,solo espontaneas,4,libre,0,False,0,0,0,0,0
+vigente,solo espontaneas,5,libre,0,False,0,0,0,0,0
+vigente,solo espontaneas,6,libre,0,False,0,0,0,0,0
+vigente,solo espontaneas,7,libre,0,False,0,0,0,0,0
+vigente,solo espontaneas,8,libre,0,False,0,0,0,0,0
+vigente,solo espontaneas,9,libre,0,False,0,0,0,0,0
+vigente,solo espontaneas,10,libre,0,False,0,0,0,0,0
+vigente,solo espontaneas,11,libre,0,False,0,0,0,0,0
+captura 0.6,6 de 6,0,libre,6,True,6,0,0,0,0
+captura 0.6,6 de 6,1,libre,6,True,6,0,0,0,0
+captura 0.6,6 de 6,2,libre,6,True,6,0,0,0,0
+captura 0.6,6 de 6,3,libre,6,True,6,0,0,0,0
+captura 0.6,6 de 6,4,libre,6,True,6,0,0,0,0
+captura 0.6,6 de 6,5,libre,6,True,6,0,0,0,0
+captura 0.6,6 de 6,6,libre,6,True,7,0,0,1,0
+captura 0.6,6 de 6,7,libre,6,True,6,0,0,0,0
+captura 0.6,6 de 6,8,libre,6,True,6,0,0,0,0
+captura 0.6,6 de 6,9,libre,6,True,6,0,0,0,0
+captura 0.6,6 de 6,10,libre,6,True,6,0,0,0,0
+captura 0.6,6 de 6,11,libre,6,True,6,0,0,0,0
+captura 0.6,solo espontaneas,0,libre,0,True,4,0,0,4,0
+captura 0.6,solo espontaneas,1,libre,0,False,0,0,0,0,0
+captura 0.6,solo espontaneas,2,libre,0,False,0,0,0,0,0
+captura 0.6,solo espontaneas,3,libre,0,False,0,0,0,0,0
+captura 0.6,solo espontaneas,4,libre,0,False,0,0,0,0,0
+captura 0.6,solo espontaneas,5,libre,0,False,0,0,0,0,0
+captura 0.6,solo espontaneas,6,libre,0,False,0,0,0,0,0
+captura 0.6,solo espontaneas,7,libre,0,False,0,0,0,0,0
+captura 0.6,solo espontaneas,8,libre,0,False,0,0,0,0,0
+captura 0.6,solo espontaneas,9,libre,0,False,0,0,0,0,0
+captura 0.6,solo espontaneas,10,libre,0,False,0,0,0,0,0
+captura 0.6,solo espontaneas,11,libre,0,False,0,0,0,0,0
+captura 0.67,6 de 6,0,libre,6,True,6,0,0,0,0
+captura 0.67,6 de 6,1,libre,6,True,6,0,0,0,0
+captura 0.67,6 de 6,2,libre,6,True,6,0,0,0,0
+captura 0.67,6 de 6,3,libre,6,True,6,0,0,0,0
+captura 0.67,6 de 6,4,libre,6,True,6,0,0,0,0
+captura 0.67,6 de 6,5,libre,6,True,6,0,0,0,0
+captura 0.67,6 de 6,6,libre,6,True,7,0,0,1,0
+captura 0.67,6 de 6,7,libre,6,True,6,0,0,0,0
+captura 0.67,6 de 6,8,libre,6,True,6,0,0,0,0
+captura 0.67,6 de 6,9,libre,6,True,6,0,0,0,0
+captura 0.67,6 de 6,10,libre,6,True,6,0,0,0,0
+captura 0.67,6 de 6,11,libre,6,True,6,0,0,0,0
+captura 0.67,solo espontaneas,0,libre,0,True,4,0,0,4,0
+captura 0.67,solo espontaneas,1,libre,0,False,0,0,0,0,0
+captura 0.67,solo espontaneas,2,libre,0,False,0,0,0,0,0
+captura 0.67,solo espontaneas,3,libre,0,False,0,0,0,0,0
+captura 0.67,solo espontaneas,4,libre,0,False,0,0,0,0,0
+captura 0.67,solo espontaneas,5,libre,0,False,0,0,0,0,0
+captura 0.67,solo espontaneas,6,libre,0,False,0,0,0,0,0
+captura 0.67,solo espontaneas,7,libre,0,False,0,0,0,0,0
+captura 0.67,solo espontaneas,8,libre,0,False,0,0,0,0,0
+captura 0.67,solo espontaneas,9,libre,0,False,0,0,0,0,0
+captura 0.67,solo espontaneas,10,libre,0,False,0,0,0,0,0
+captura 0.67,solo espontaneas,11,libre,0,False,0,0,0,0,0
+captura 0.8,6 de 6,0,libre,6,True,6,0,0,0,0
+captura 0.8,6 de 6,1,libre,6,True,6,0,0,0,0
+captura 0.8,6 de 6,2,libre,6,True,6,0,0,0,0
+captura 0.8,6 de 6,3,libre,6,True,6,0,0,0,0
+captura 0.8,6 de 6,4,libre,6,True,6,0,0,0,0
+captura 0.8,6 de 6,5,libre,6,True,6,0,0,0,0
+captura 0.8,6 de 6,6,libre,6,True,7,0,0,1,0
+captura 0.8,6 de 6,7,libre,6,True,6,0,0,0,0
+captura 0.8,6 de 6,8,libre,6,True,6,0,0,0,0
+captura 0.8,6 de 6,9,libre,6,True,6,0,0,0,0
+captura 0.8,6 de 6,10,libre,6,True,6,0,0,0,0
+captura 0.8,6 de 6,11,libre,6,True,6,0,0,0,0
+captura 0.8,solo espontaneas,0,libre,0,True,4,0,0,4,0
+captura 0.8,solo espontaneas,1,libre,0,False,0,0,0,0,0
+captura 0.8,solo espontaneas,2,libre,0,False,0,0,0,0,0
+captura 0.8,solo espontaneas,3,libre,0,False,0,0,0,0,0
+captura 0.8,solo espontaneas,4,libre,0,False,0,0,0,0,0
+captura 0.8,solo espontaneas,5,libre,0,False,0,0,0,0,0
+captura 0.8,solo espontaneas,6,libre,0,False,0,0,0,0,0
+captura 0.8,solo espontaneas,7,libre,0,False,0,0,0,0,0
+captura 0.8,solo espontaneas,8,libre,0,False,0,0,0,0,0
+captura 0.8,solo espontaneas,9,libre,0,False,0,0,0,0,0
+captura 0.8,solo espontaneas,10,libre,0,False,0,0,0,0,0
+captura 0.8,solo espontaneas,11,libre,0,False,0,0,0,0,0
+captura 0.9,6 de 6,0,libre,6,True,6,0,0,0,0
+captura 0.9,6 de 6,1,libre,6,True,6,0,0,0,0
+captura 0.9,6 de 6,2,libre,6,True,6,0,0,0,0
+captura 0.9,6 de 6,3,libre,6,True,6,0,0,0,0
+captura 0.9,6 de 6,4,libre,6,True,6,0,0,0,0
+captura 0.9,6 de 6,5,libre,6,True,6,0,0,0,0
+captura 0.9,6 de 6,6,libre,6,True,7,0,0,1,0
+captura 0.9,6 de 6,7,libre,6,True,6,0,0,0,0
+captura 0.9,6 de 6,8,libre,6,True,6,0,0,0,0
+captura 0.9,6 de 6,9,libre,6,True,6,0,0,0,0
+captura 0.9,6 de 6,10,libre,6,True,6,0,0,0,0
+captura 0.9,6 de 6,11,libre,6,True,6,0,0,0,0
+captura 0.9,solo espontaneas,0,libre,0,True,4,0,0,4,0
+captura 0.9,solo espontaneas,1,libre,0,False,0,0,0,0,0
+captura 0.9,solo espontaneas,2,libre,0,False,0,0,0,0,0
+captura 0.9,solo espontaneas,3,libre,0,False,0,0,0,0,0
+captura 0.9,solo espontaneas,4,libre,0,False,0,0,0,0,0
+captura 0.9,solo espontaneas,5,libre,0,False,0,0,0,0,0
+captura 0.9,solo espontaneas,6,libre,0,False,0,0,0,0,0
+captura 0.9,solo espontaneas,7,libre,0,False,0,0,0,0,0
+captura 0.9,solo espontaneas,8,libre,0,False,0,0,0,0,0
+captura 0.9,solo espontaneas,9,libre,0,False,0,0,0,0,0
+captura 0.9,solo espontaneas,10,libre,0,False,0,0,0,0,0
+captura 0.9,solo espontaneas,11,libre,0,False,0,0,0,0,0
+amplitud 0.33-3,6 de 6,0,libre,6,True,6,0,0,0,0
+amplitud 0.33-3,6 de 6,1,libre,6,True,6,0,0,0,0
+amplitud 0.33-3,6 de 6,2,libre,6,True,6,0,0,0,0
+amplitud 0.33-3,6 de 6,3,libre,6,True,6,0,0,0,0
+amplitud 0.33-3,6 de 6,4,libre,6,True,6,0,0,0,0
+amplitud 0.33-3,6 de 6,5,libre,6,True,6,0,0,0,0
+amplitud 0.33-3,6 de 6,6,libre,6,True,7,0,0,1,0
+amplitud 0.33-3,6 de 6,7,libre,6,True,6,0,0,0,0
+amplitud 0.33-3,6 de 6,8,libre,6,True,6,0,0,0,0
+amplitud 0.33-3,6 de 6,9,libre,6,True,6,0,0,0,0
+amplitud 0.33-3,6 de 6,10,libre,6,True,6,0,0,0,0
+amplitud 0.33-3,6 de 6,11,libre,6,True,6,0,0,0,0
+amplitud 0.33-3,solo espontaneas,0,libre,0,True,4,0,0,4,0
+amplitud 0.33-3,solo espontaneas,1,libre,0,False,0,0,0,0,0
+amplitud 0.33-3,solo espontaneas,2,libre,0,False,0,0,0,0,0
+amplitud 0.33-3,solo espontaneas,3,libre,0,False,0,0,0,0,0
+amplitud 0.33-3,solo espontaneas,4,libre,0,False,0,0,0,0,0
+amplitud 0.33-3,solo espontaneas,5,libre,0,False,0,0,0,0,0
+amplitud 0.33-3,solo espontaneas,6,libre,0,False,0,0,0,0,0
+amplitud 0.33-3,solo espontaneas,7,libre,0,False,0,0,0,0,0
+amplitud 0.33-3,solo espontaneas,8,libre,0,False,0,0,0,0,0
+amplitud 0.33-3,solo espontaneas,9,libre,0,False,0,0,0,0,0
+amplitud 0.33-3,solo espontaneas,10,libre,0,False,0,0,0,0,0
+amplitud 0.33-3,solo espontaneas,11,libre,0,False,0,0,0,0,0
+amplitud 0.67-1.5,6 de 6,0,libre,6,True,6,0,0,0,0
+amplitud 0.67-1.5,6 de 6,1,libre,6,True,6,0,0,0,0
+amplitud 0.67-1.5,6 de 6,2,libre,6,True,6,0,0,0,0
+amplitud 0.67-1.5,6 de 6,3,libre,6,True,6,0,0,0,0
+amplitud 0.67-1.5,6 de 6,4,libre,6,True,6,0,0,0,0
+amplitud 0.67-1.5,6 de 6,5,libre,6,True,6,0,0,0,0
+amplitud 0.67-1.5,6 de 6,6,libre,6,True,6,0,1,1,0
+amplitud 0.67-1.5,6 de 6,7,libre,6,True,6,0,0,0,0
+amplitud 0.67-1.5,6 de 6,8,libre,6,True,6,0,0,0,0
+amplitud 0.67-1.5,6 de 6,9,libre,6,True,6,0,0,0,0
+amplitud 0.67-1.5,6 de 6,10,libre,6,True,6,0,0,0,0
+amplitud 0.67-1.5,6 de 6,11,libre,6,True,6,0,0,0,0
+amplitud 0.67-1.5,solo espontaneas,0,libre,0,True,4,0,0,4,0
+amplitud 0.67-1.5,solo espontaneas,1,libre,0,False,0,0,0,0,0
+amplitud 0.67-1.5,solo espontaneas,2,libre,0,False,0,0,0,0,0
+amplitud 0.67-1.5,solo espontaneas,3,libre,0,False,0,0,0,0,0
+amplitud 0.67-1.5,solo espontaneas,4,libre,0,False,0,0,0,0,0
+amplitud 0.67-1.5,solo espontaneas,5,libre,0,False,0,0,0,0,0
+amplitud 0.67-1.5,solo espontaneas,6,libre,0,False,0,0,0,0,0
+amplitud 0.67-1.5,solo espontaneas,7,libre,0,False,0,0,0,0,0
+amplitud 0.67-1.5,solo espontaneas,8,libre,0,False,0,0,0,0,0
+amplitud 0.67-1.5,solo espontaneas,9,libre,0,False,0,0,0,0,0
+amplitud 0.67-1.5,solo espontaneas,10,libre,0,False,0,0,0,0,0
+amplitud 0.67-1.5,solo espontaneas,11,libre,0,False,0,0,0,0,0
+amplitud 0.8-1.25,6 de 6,0,libre,6,True,6,0,0,0,0
+amplitud 0.8-1.25,6 de 6,1,libre,6,True,6,0,0,0,0
+amplitud 0.8-1.25,6 de 6,2,libre,6,True,6,0,0,0,0
+amplitud 0.8-1.25,6 de 6,3,libre,6,True,5,0,1,0,0
+amplitud 0.8-1.25,6 de 6,4,libre,6,True,6,0,0,0,0
+amplitud 0.8-1.25,6 de 6,5,libre,6,True,5,0,1,0,0
+amplitud 0.8-1.25,6 de 6,6,libre,6,True,6,0,1,1,0
+amplitud 0.8-1.25,6 de 6,7,libre,6,True,5,0,1,0,0
+amplitud 0.8-1.25,6 de 6,8,libre,6,True,5,0,1,0,0
+amplitud 0.8-1.25,6 de 6,9,libre,6,True,6,0,0,0,0
+amplitud 0.8-1.25,6 de 6,10,libre,6,True,5,0,1,0,0
+amplitud 0.8-1.25,6 de 6,11,libre,6,True,5,0,1,0,0
+amplitud 0.8-1.25,solo espontaneas,0,libre,0,True,4,0,0,4,0
+amplitud 0.8-1.25,solo espontaneas,1,libre,0,False,0,0,0,0,0
+amplitud 0.8-1.25,solo espontaneas,2,libre,0,False,0,0,0,0,0
+amplitud 0.8-1.25,solo espontaneas,3,libre,0,False,0,0,0,0,0
+amplitud 0.8-1.25,solo espontaneas,4,libre,0,False,0,0,0,0,0
+amplitud 0.8-1.25,solo espontaneas,5,libre,0,False,0,0,0,0,0
+amplitud 0.8-1.25,solo espontaneas,6,libre,0,False,0,0,0,0,0
+amplitud 0.8-1.25,solo espontaneas,7,libre,0,False,0,0,0,0,0
+amplitud 0.8-1.25,solo espontaneas,8,libre,0,False,0,0,0,0,0
+amplitud 0.8-1.25,solo espontaneas,9,libre,0,False,0,0,0,0,0
+amplitud 0.8-1.25,solo espontaneas,10,libre,0,False,0,0,0,0,0
+amplitud 0.8-1.25,solo espontaneas,11,libre,0,False,0,0,0,0,0
+rescate 0.05,6 de 6,0,libre,6,True,6,0,0,0,0
+rescate 0.05,6 de 6,1,libre,6,True,6,0,0,0,0
+rescate 0.05,6 de 6,2,libre,6,True,6,0,0,0,0
+rescate 0.05,6 de 6,3,libre,6,True,6,0,0,0,0
+rescate 0.05,6 de 6,4,libre,6,True,6,0,0,0,0
+rescate 0.05,6 de 6,5,libre,6,True,6,0,0,0,0
+rescate 0.05,6 de 6,6,libre,6,True,7,0,0,1,0
+rescate 0.05,6 de 6,7,libre,6,True,6,0,0,0,0
+rescate 0.05,6 de 6,8,libre,6,True,6,0,0,0,0
+rescate 0.05,6 de 6,9,libre,6,True,6,0,0,0,0
+rescate 0.05,6 de 6,10,libre,6,True,6,0,0,0,0
+rescate 0.05,6 de 6,11,libre,6,True,6,0,0,0,0
+rescate 0.05,solo espontaneas,0,libre,0,True,4,0,0,4,0
+rescate 0.05,solo espontaneas,1,libre,0,False,0,0,0,0,0
+rescate 0.05,solo espontaneas,2,libre,0,False,0,0,0,0,0
+rescate 0.05,solo espontaneas,3,libre,0,False,0,0,0,0,0
+rescate 0.05,solo espontaneas,4,libre,0,False,0,0,0,0,0
+rescate 0.05,solo espontaneas,5,libre,0,False,0,0,0,0,0
+rescate 0.05,solo espontaneas,6,libre,0,False,0,0,0,0,0
+rescate 0.05,solo espontaneas,7,libre,0,False,0,0,0,0,0
+rescate 0.05,solo espontaneas,8,libre,0,False,0,0,0,0,0
+rescate 0.05,solo espontaneas,9,libre,0,False,0,0,0,0,0
+rescate 0.05,solo espontaneas,10,libre,0,False,0,0,0,0,0
+rescate 0.05,solo espontaneas,11,libre,0,False,0,0,0,0,0
+rescate 0.2,6 de 6,0,libre,6,True,6,0,0,0,0
+rescate 0.2,6 de 6,1,libre,6,True,6,0,0,0,0
+rescate 0.2,6 de 6,2,libre,6,True,6,0,0,0,0
+rescate 0.2,6 de 6,3,libre,6,True,6,0,0,0,0
+rescate 0.2,6 de 6,4,libre,6,True,6,0,0,0,0
+rescate 0.2,6 de 6,5,libre,6,True,6,0,0,0,0
+rescate 0.2,6 de 6,6,libre,6,True,7,0,0,1,0
+rescate 0.2,6 de 6,7,libre,6,True,6,0,0,0,0
+rescate 0.2,6 de 6,8,libre,6,True,6,0,0,0,0
+rescate 0.2,6 de 6,9,libre,6,True,6,0,0,0,0
+rescate 0.2,6 de 6,10,libre,6,True,6,0,0,0,0
+rescate 0.2,6 de 6,11,libre,6,True,6,0,0,0,0
+rescate 0.2,solo espontaneas,0,libre,0,True,4,0,0,4,0
+rescate 0.2,solo espontaneas,1,libre,0,False,0,0,0,0,0
+rescate 0.2,solo espontaneas,2,libre,0,False,0,0,0,0,0
+rescate 0.2,solo espontaneas,3,libre,0,False,0,0,0,0,0
+rescate 0.2,solo espontaneas,4,libre,0,False,0,0,0,0,0
+rescate 0.2,solo espontaneas,5,libre,0,False,0,0,0,0,0
+rescate 0.2,solo espontaneas,6,libre,0,False,0,0,0,0,0
+rescate 0.2,solo espontaneas,7,libre,0,False,0,0,0,0,0
+rescate 0.2,solo espontaneas,8,libre,0,False,0,0,0,0,0
+rescate 0.2,solo espontaneas,9,libre,0,False,0,0,0,0,0
+rescate 0.2,solo espontaneas,10,libre,0,False,0,0,0,0,0
+rescate 0.2,solo espontaneas,11,libre,0,False,0,0,0,0,0

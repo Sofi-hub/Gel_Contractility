@@ -1,0 +1,22 @@
+sinteticos: 1248 corridas (1978 s)
+Video_prueba: listo
+Video_063_CTRL1_5V: listo
+Video_268_EXP3_FAPS2_40V: listo
+Video_466_EXP5_FAPS4_40V: listo
+Video_583_EXP6_CTRL4_40V: listo
+Video_491_EXP5_CTRL1_36HZ: listo
+Video_476: listo
+Video_613: listo
+Video_068_hw30: listo
+Video_304: listo
+Video_341: listo
+10V_1: listo
+10V_2: listo
+10V_3: listo
+20V_1: listo
+20V_2: listo
+20V_3: listo
+40V_1: listo
+40V_2: listo
+40V_3: listo
+FIN (2528 s)

@@ -37,8 +37,9 @@ correspondiente:
      falla del lado seguro salvo con sacudidas más grandes que las contracciones (las cuenta sin aviso);
      no hay un aviso simple que lo atrape.
   8. **MuscleMotion pico a pico con la versión vigente** (la comparación es de septiembre).
-  9. **Contracciones largas (> 2 s)** (sección 6): la prueba sintética de la deriva llegó a 2 s, y la
-     ventana provisoria de 10 s ya se come eventos de ~3 s. Sintéticos de 3, 4 y 6 s.
+  9. ~~Contracciones largas (> 2 s)~~ **hecha 2026-12-16** (`data/_mediciones_fases/m09_contracciones_largas/`):
+     nunca un conteo equivocado; las débiles de 3–6 s salen NO REPORTABLE. **Propuesta a decidir** (no
+     urgente: hoy no cambia ningún número): alargar la escalera de ventanas hasta 18 s (tabla en su LEEME).
   10. **Factor 1.25 de la meseta y paso 1.1 de la grilla** (sección 7): nunca se variaron. ¿Cambian
       conteos con 1.2 o 1.5? Hay casos cerca: el 7.º candidato de 583 (×1.21) y la meseta de 40V_3 (×1.32).
   11. **Reglas de la separación** (sección 8): 75 % de pulsos con respuesta, amplitud 0.5–2× y ±10 % de

@@ -1,0 +1,5 @@
+  D=3.0 listo
+  D=4.0 listo
+  D=6.0 listo
+  solo ruido listo
+FIN

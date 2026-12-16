@@ -594,6 +594,8 @@ con las lentas: con contracciones de 2 s a 10 veces el ruido, 0 de 3 bien contad
 todos los casos quedan en 2 o 3 de 3. En 10 señales de
 solo ruido no apareció ningún conteo confiable. En los 25 videos reales probados (los 20 de referencia y
 5 de Zelie) no cambió nada.
+Con contracciones de 3 a 6 s (medición 9, 2026-12-16) la regla no da conteos equivocados, pero no
+alcanza para las débiles ni para las de 6 s sostenidos, que salen NO REPORTABLE (6.5).
 
 **La ventana cuenta fotogramas, no segundos.** Con fotogramas perdidos, una ventana cubre algo más de
 tiempo que el nominal. Se probó medirla en segundos (2026-10-10, 11 videos): mismos eventos, instantes y
@@ -634,9 +636,14 @@ grosor. Así un gel que se afina despacio a lo largo del video no cambia la esca
   corridas en 491 y 476, cuyas contracciones más chicas miden ~14 veces el ruido. Un aviso por "meseta
   hacia los dos lados" no atrapa ninguno de esos casos. Detalle en
   `data/_mediciones_fases/m07_sentido_sacudidas/`.
-- **Contracciones de más de ~3 s no están probadas.** La duración se mide con una ventana provisoria de
-  10 s, que ya empieza a comerse eventos de ~3 s, y la escalera llega hasta 6 s. La prueba sintética
-  llegó a contracciones de 2 s.
+- **Contracciones largas (medido el 2026-12-16, medición 9).** En 288 series sintéticas con 6
+  contracciones de 0.5 a 6 s (dos formas, 10 a 40 veces el ruido, con y sin deriva lenta), **ningún conteo
+  reportable salió equivocado**. Las de 3 y 4 s se cuentan bien desde 25 veces el ruido. Se pierden, con
+  aviso (NO REPORTABLE), las débiles (10–15 veces el ruido) de 3 a 6 s y **todas** las de 6 s que se quedan
+  contraídas (forma de meseta): la ventana provisoria de 10 s se las come y la escalera termina en 6 s. En
+  las lentas y débiles de 4–6 s la amplitud sale hasta ~40 % baja. Alargar la escalera hasta 18 s
+  recuperaría la mayoría de las débiles sin cambiar ningún video de referencia (propuesta, no aplicada). Los
+  videos actuales tienen contracciones de ≤ ~1.2 s. Detalle en `data/_mediciones_fases/m09_contracciones_largas/`.
 - **La deriva rápida no se quita.** Lo que cambia en menos tiempo que la ventana (una sacudida, un golpe
   de foco) queda en la señal y llega a la detección. Ahí lo tienen que frenar el control con la señal
   invertida y la meseta del umbral (secciones 7 y 11).
@@ -1266,6 +1273,8 @@ franja como mucho un tercio del umbral en los 11 videos; no genera contracciones
 **Sentido con sacudidas** (medición 7, 2026-12-16, secciones 6.5 y 7.6): con sacudidas hacia el lado
 contrario el sentido se da vuelta fácil, pero el resultado sale NO REPORTABLE; solo si las sacudidas son más
 grandes que las contracciones se cuentan las sacudidas, sin aviso.
+**Contracciones largas** (medición 9, 2026-12-16, sección 6.5): de 0.5 a 6 s, ningún conteo equivocado; las de
+3–4 s se cuentan desde 25 veces el ruido y las débiles o de 6 s sostenidos salen NO REPORTABLE.
 
 Cada punto es una medición anotada en `docs/pendientes.md` ("¿El método es mejor o peor de lo que
 creemos?"), con su número:
@@ -1275,7 +1284,7 @@ creemos?"), con su número:
 - **Conteo a mano a ciegas** (4): la validación más directa; el protocolo está listo (2026-12-15), falta
   que alguien cuente.
 - **Comparación pico a pico con MuscleMotion con la versión vigente** (8): la que hay es de septiembre.
-- **Contracciones de más de 2 s** (9), **factor de la meseta** (10), **reglas de la separación** (11),
+- **Factor de la meseta** (10), **reglas de la separación** (11),
   **grado del polinomio** (12), **límite del 6 % de la zona** (13), **burbujas reales** (14) y **TTP/RT50
   contra una grabación rápida** (15).
 

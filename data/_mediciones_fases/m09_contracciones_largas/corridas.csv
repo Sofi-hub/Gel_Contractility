@@ -1,0 +1,289 @@
+duracion_s,forma,A_ruido,deriva,semilla,ventana_s,ventana_origen,duracion_medida_s,signo_ok,eventos,reportable,k_usado,detectadas,dobles,extra,amp_medida_sobre_real,motivo
+0.5,meseta,10,False,0,2.0,duracion,,True,6,True,5.846,6,0,0,1.012300956694233,meseta de 6 eventos en k=4.392..8.559 (x1.95) con 0 falsos de control
+0.5,meseta,10,False,1,2.0,duracion,,True,6,True,4.832,6,0,0,1.0340504273339803,meseta de 6 eventos en k=3.3..7.781 (x2.36) con 0 falsos de control
+0.5,meseta,10,False,2,2.0,duracion,,True,6,True,4.832,6,0,0,0.9884286620180092,meseta de 6 eventos en k=3..8.559 (x2.85) con 0 falsos de control
+0.5,meseta,10,True,0,2.0,duracion,,True,6,True,5.846,6,0,0,0.9924411673824238,meseta de 6 eventos en k=4.392..8.559 (x1.95) con 0 falsos de control
+0.5,meseta,10,True,1,2.0,escalera,,True,6,True,4.832,6,0,0,1.0086439569921026,meseta de 6 eventos en k=3.3..7.781 (x2.36) con 0 falsos de control
+0.5,meseta,10,True,2,2.0,escalera,,True,6,True,4.832,6,0,0,0.9912351828158137,meseta de 6 eventos en k=3..8.559 (x2.85) con 0 falsos de control
+0.5,meseta,15,False,0,2.0,duracion,,True,6,True,7.074,6,0,0,0.9956572180084132,meseta de 6 eventos en k=4.392..12.532 (x2.85) con 0 falsos de control
+0.5,meseta,15,False,1,2.0,duracion,,True,6,True,6.431,6,0,0,1.0046360412682227,meseta de 6 eventos en k=3.3..12.532 (x3.80) con 0 falsos de control
+0.5,meseta,15,False,2,2.0,duracion,,True,6,True,6.431,6,0,0,0.9819216651192448,meseta de 6 eventos en k=3..12.532 (x4.18) con 0 falsos de control
+0.5,meseta,15,True,0,2.0,duracion,,True,6,True,7.074,6,0,0,0.9835407925571928,meseta de 6 eventos en k=4.392..12.532 (x2.85) con 0 falsos de control
+0.5,meseta,15,True,1,2.0,duracion,,True,6,True,5.846,6,0,0,0.9939219123611736,meseta de 6 eventos en k=3.3..11.392 (x3.45) con 0 falsos de control
+0.5,meseta,15,True,2,2.0,duracion,,True,6,True,6.431,6,0,0,0.982149865000044,meseta de 6 eventos en k=3..12.532 (x4.18) con 0 falsos de control
+0.5,meseta,25,False,0,2.2,duracion,,True,6,True,9.415,6,0,0,0.9887126503740944,meseta de 6 eventos en k=4.392..20.182 (x4.60) con 0 falsos de control
+0.5,meseta,25,False,1,2.1,duracion,,True,6,True,8.559,6,0,0,0.9925837126351156,meseta de 6 eventos en k=3.3..20.182 (x6.12) con 0 falsos de control
+0.5,meseta,25,False,2,2.2,duracion,,True,6,True,7.781,6,0,0,0.9851120998308602,meseta de 6 eventos en k=3..20.182 (x6.73) con 0 falsos de control
+0.5,meseta,25,True,0,2.0,duracion,,True,6,True,9.415,6,0,0,0.9768528855069007,meseta de 6 eventos en k=4.392..20.182 (x4.60) con 0 falsos de control
+0.5,meseta,25,True,1,2.0,duracion,,True,6,True,8.559,6,0,0,0.980890016097004,meseta de 6 eventos en k=3.3..20.182 (x6.12) con 0 falsos de control
+0.5,meseta,25,True,2,2.1,duracion,,True,6,True,7.781,6,0,0,0.9757547678807612,meseta de 6 eventos en k=3..20.182 (x6.73) con 0 falsos de control
+0.5,meseta,40,False,0,2.2,duracion,,True,6,True,10.357,6,0,0,0.9795870726874121,meseta de 6 eventos en k=4.392..24.421 (x5.56) con 0 falsos de control
+0.5,meseta,40,False,1,2.2,duracion,,True,6,True,9.415,6,0,0,0.9872982109667561,meseta de 6 eventos en k=3.3..24.421 (x7.40) con 0 falsos de control
+0.5,meseta,40,False,2,2.2,duracion,,True,6,True,8.559,6,0,0,0.9809471226467146,meseta de 6 eventos en k=3..24.421 (x8.14) con 0 falsos de control
+0.5,meseta,40,True,0,2.2,duracion,,True,6,True,10.357,6,0,0,0.9789523403314284,meseta de 6 eventos en k=4.392..24.421 (x5.56) con 0 falsos de control
+0.5,meseta,40,True,1,2.2,duracion,,True,6,True,9.415,6,0,0,0.9801992128626686,meseta de 6 eventos en k=3.3..24.421 (x7.40) con 0 falsos de control
+0.5,meseta,40,True,2,2.2,duracion,,True,6,True,8.559,6,0,0,0.9735029174948124,meseta de 6 eventos en k=3..24.421 (x8.14) con 0 falsos de control
+0.5,lenta,10,False,0,2.0,duracion,,True,6,True,5.846,6,0,0,0.9804880436858525,meseta de 6 eventos en k=4.392..7.781 (x1.77) con 0 falsos de control
+0.5,lenta,10,False,1,2.0,duracion,,True,6,True,4.832,6,0,0,0.9129986956116909,meseta de 6 eventos en k=3.3..6.431 (x1.95) con 0 falsos de control
+0.5,lenta,10,False,2,2.0,duracion,,True,6,True,4.832,6,0,0,0.9613394105264206,meseta de 6 eventos en k=3.3..7.074 (x2.14) con 0 falsos de control
+0.5,lenta,10,True,0,2.0,escalera,,True,6,True,5.846,6,0,0,0.9786099854221675,meseta de 6 eventos en k=4.392..7.781 (x1.77) con 0 falsos de control
+0.5,lenta,10,True,1,2.0,escalera,,True,6,True,4.832,6,0,0,0.9123860769318242,meseta de 6 eventos en k=3.3..6.431 (x1.95) con 0 falsos de control
+0.5,lenta,10,True,2,2.0,escalera,,True,6,True,4.832,6,0,0,0.9582028386105179,meseta de 6 eventos en k=3.3..7.074 (x2.14) con 0 falsos de control
+0.5,lenta,15,False,0,2.0,duracion,,True,6,True,7.074,6,0,0,0.9711190132508893,meseta de 6 eventos en k=4.392..12.532 (x2.85) con 0 falsos de control
+0.5,lenta,15,False,1,2.0,duracion,,True,6,True,5.846,6,0,0,0.9127555578375848,meseta de 6 eventos en k=3.3..10.357 (x3.14) con 0 falsos de control
+0.5,lenta,15,False,2,2.0,duracion,,True,6,True,5.846,6,0,0,0.9412883765292198,meseta de 6 eventos en k=3.3..11.392 (x3.45) con 0 falsos de control
+0.5,lenta,15,True,0,2.0,duracion,,True,6,True,7.074,6,0,0,0.9698669744084327,meseta de 6 eventos en k=4.392..11.392 (x2.59) con 0 falsos de control
+0.5,lenta,15,True,1,2.0,duracion,,True,6,True,5.846,6,0,0,0.9118224204729302,meseta de 6 eventos en k=3.3..10.357 (x3.14) con 0 falsos de control
+0.5,lenta,15,True,2,2.0,duracion,,True,6,True,5.846,6,0,0,0.9327510681273072,meseta de 6 eventos en k=3.3..11.392 (x3.45) con 0 falsos de control
+0.5,lenta,25,False,0,2.0,duracion,,True,6,True,9.415,6,0,0,0.963006299018707,meseta de 6 eventos en k=4.392..20.182 (x4.60) con 0 falsos de control
+0.5,lenta,25,False,1,2.0,duracion,,True,6,True,7.781,6,0,0,0.9285190480711094,meseta de 6 eventos en k=3.3..18.348 (x5.56) con 0 falsos de control
+0.5,lenta,25,False,2,2.0,duracion,,True,6,True,7.781,6,0,0,0.9238357080045205,meseta de 6 eventos en k=3..20.182 (x6.73) con 0 falsos de control
+0.5,lenta,25,True,0,2.0,duracion,,True,6,True,9.415,6,0,0,0.9622138007437571,meseta de 6 eventos en k=4.392..20.182 (x4.60) con 0 falsos de control
+0.5,lenta,25,True,1,2.0,duracion,,True,6,True,7.781,6,0,0,0.9256367999745521,meseta de 6 eventos en k=3.3..18.348 (x5.56) con 0 falsos de control
+0.5,lenta,25,True,2,2.0,duracion,,True,6,True,8.559,6,0,0,0.9182297364336535,meseta de 6 eventos en k=3.3..20.182 (x6.12) con 0 falsos de control
+0.5,lenta,40,False,0,2.0,duracion,,True,6,True,10.357,6,0,0,0.959021794029546,meseta de 6 eventos en k=4.392..24.421 (x5.56) con 0 falsos de control
+0.5,lenta,40,False,1,2.0,duracion,,True,6,True,9.415,6,0,0,0.937467262187301,meseta de 6 eventos en k=3.3..24.421 (x7.40) con 0 falsos de control
+0.5,lenta,40,False,2,2.0,duracion,,True,6,True,9.415,6,0,0,0.9345401746456794,meseta de 6 eventos en k=3.3..24.421 (x7.40) con 0 falsos de control
+0.5,lenta,40,True,0,2.0,duracion,,True,6,True,10.357,6,0,0,0.9585264826077022,meseta de 6 eventos en k=4.392..24.421 (x5.56) con 0 falsos de control
+0.5,lenta,40,True,1,2.0,duracion,,True,6,True,9.415,6,0,0,0.9356658571269527,meseta de 6 eventos en k=3.3..24.421 (x7.40) con 0 falsos de control
+0.5,lenta,40,True,2,2.0,duracion,,True,6,True,9.415,6,0,0,0.9310364424138875,meseta de 6 eventos en k=3.3..24.421 (x7.40) con 0 falsos de control
+1.0,meseta,10,False,0,3.3,duracion,,True,6,True,5.315,6,0,0,1.0920138601336191,meseta de 6 eventos en k=3.63..8.559 (x2.36) con 0 falsos de control
+1.0,meseta,10,False,1,3.2,duracion,,True,6,True,5.315,6,0,0,1.0844500675280102,meseta de 6 eventos en k=3.3..8.559 (x2.59) con 0 falsos de control
+1.0,meseta,10,False,2,3.2,duracion,,True,6,True,5.315,6,0,0,1.0813097193885994,meseta de 6 eventos en k=3.63..7.781 (x2.14) con 0 falsos de control
+1.0,meseta,10,True,0,3.0,escalera,,True,6,True,5.846,6,0,0,1.0885550602826157,meseta de 6 eventos en k=3.993..8.559 (x2.14) con 0 falsos de control
+1.0,meseta,10,True,1,3.0,escalera,,True,6,True,5.315,6,0,0,1.052066501203555,meseta de 6 eventos en k=3.63..7.781 (x2.14) con 0 falsos de control
+1.0,meseta,10,True,2,3.0,escalera,,True,6,True,4.832,6,0,0,1.0486848708929415,meseta de 6 eventos en k=3.3..7.781 (x2.36) con 0 falsos de control
+1.0,meseta,15,False,0,3.4,duracion,,True,6,True,6.431,6,0,0,1.062839351307654,meseta de 6 eventos en k=3.63..12.532 (x3.45) con 0 falsos de control
+1.0,meseta,15,False,1,3.5,duracion,,True,6,True,6.431,6,0,0,1.066468023598541,meseta de 6 eventos en k=3.3..12.532 (x3.80) con 0 falsos de control
+1.0,meseta,15,False,2,3.4,duracion,,True,6,True,6.431,6,0,0,1.0508956232860478,meseta de 6 eventos en k=3.3..12.532 (x3.80) con 0 falsos de control
+1.0,meseta,15,True,0,3.3,duracion,,True,6,True,6.431,6,0,0,1.0508320342303155,meseta de 6 eventos en k=3.63..12.532 (x3.45) con 0 falsos de control
+1.0,meseta,15,True,1,3.3,duracion,,True,6,True,5.846,6,0,0,1.0429999169520272,meseta de 6 eventos en k=3.3..11.392 (x3.45) con 0 falsos de control
+1.0,meseta,15,True,2,3.3,duracion,,True,6,True,5.846,6,0,0,1.0228749414643044,meseta de 6 eventos en k=3.3..11.392 (x3.45) con 0 falsos de control
+1.0,meseta,25,False,0,3.6,duracion,,True,6,True,8.559,6,0,0,1.0413884103319504,meseta de 6 eventos en k=3.3..20.182 (x6.12) con 0 falsos de control
+1.0,meseta,25,False,1,3.6,duracion,,True,6,True,8.559,6,0,0,1.0439066953241025,meseta de 6 eventos en k=3.3..20.182 (x6.12) con 0 falsos de control
+1.0,meseta,25,False,2,3.6,duracion,,True,6,True,8.559,6,0,0,1.0262587395394291,meseta de 6 eventos en k=3.3..20.182 (x6.12) con 0 falsos de control
+1.0,meseta,25,True,0,3.5,duracion,,True,6,True,8.559,6,0,0,1.0252309560174013,meseta de 6 eventos en k=3.63..20.182 (x5.56) con 0 falsos de control
+1.0,meseta,25,True,1,3.5,duracion,,True,6,True,8.559,6,0,0,1.025397452930548,meseta de 6 eventos en k=3.3..20.182 (x6.12) con 0 falsos de control
+1.0,meseta,25,True,2,3.5,duracion,,True,6,True,7.781,6,0,0,1.0105708143870458,meseta de 6 eventos en k=3..18.348 (x6.12) con 0 falsos de control
+1.0,meseta,40,False,0,3.7,duracion,,True,6,True,9.415,6,0,0,1.0250219806433662,meseta de 6 eventos en k=3.3..24.421 (x7.40) con 0 falsos de control
+1.0,meseta,40,False,1,3.8,duracion,,True,6,True,9.415,6,0,0,1.0274872782861024,meseta de 6 eventos en k=3.3..24.421 (x7.40) con 0 falsos de control
+1.0,meseta,40,False,2,3.7,duracion,,True,6,True,9.415,6,0,0,1.0150909715884708,meseta de 6 eventos en k=3.3..24.421 (x7.40) con 0 falsos de control
+1.0,meseta,40,True,0,3.7,duracion,,True,6,True,9.415,6,0,0,1.018172407499602,meseta de 6 eventos en k=3.63..24.421 (x6.73) con 0 falsos de control
+1.0,meseta,40,True,1,3.8,duracion,,True,6,True,9.415,6,0,0,1.0188296821765022,meseta de 6 eventos en k=3.3..24.421 (x7.40) con 0 falsos de control
+1.0,meseta,40,True,2,3.7,duracion,,True,6,True,8.559,6,0,0,1.0080470942417108,meseta de 6 eventos en k=3..24.421 (x8.14) con 0 falsos de control
+1.0,lenta,10,False,0,2.0,escalera,,True,6,True,5.315,6,0,0,0.9412472200084352,meseta de 6 eventos en k=3.993..7.781 (x1.95) con 0 falsos de control
+1.0,lenta,10,False,1,2.0,duracion,,True,6,True,4.832,6,0,0,0.9573379407863456,meseta de 6 eventos en k=3.3..7.781 (x2.36) con 0 falsos de control
+1.0,lenta,10,False,2,2.0,escalera,,True,6,True,4.832,6,0,0,0.8880949988795237,meseta de 6 eventos en k=3.3..7.074 (x2.14) con 0 falsos de control
+1.0,lenta,10,True,0,2.0,escalera,,True,6,True,5.315,6,0,0,0.9381338133367336,meseta de 6 eventos en k=3.993..7.074 (x1.77) con 0 falsos de control
+1.0,lenta,10,True,1,2.0,escalera,,True,6,True,5.315,6,0,0,0.9385692332969597,meseta de 6 eventos en k=3.63..7.781 (x2.14) con 0 falsos de control
+1.0,lenta,10,True,2,2.0,escalera,,True,6,True,4.832,6,0,0,0.8882453320661199,meseta de 6 eventos en k=3.3..7.074 (x2.14) con 0 falsos de control
+1.0,lenta,15,False,0,2.4,duracion,,True,6,True,5.846,6,0,0,0.9690248664807843,meseta de 6 eventos en k=3.3..11.392 (x3.45) con 0 falsos de control
+1.0,lenta,15,False,1,2.3,duracion,,True,6,True,5.846,6,0,0,0.9727003579927119,meseta de 6 eventos en k=3.3..11.392 (x3.45) con 0 falsos de control
+1.0,lenta,15,False,2,2.3,duracion,,True,6,True,5.846,6,0,0,0.9359320548363428,meseta de 6 eventos en k=3..11.392 (x3.80) con 0 falsos de control
+1.0,lenta,15,True,0,2.4,duracion,,True,6,True,6.431,6,0,0,0.9694150192986228,meseta de 6 eventos en k=3.63..11.392 (x3.14) con 0 falsos de control
+1.0,lenta,15,True,1,2.1,duracion,,True,6,True,6.431,6,0,0,0.9446726285028149,meseta de 6 eventos en k=3.63..11.392 (x3.14) con 0 falsos de control
+1.0,lenta,15,True,2,2.3,duracion,,True,6,True,5.846,6,0,0,0.9303954811737281,meseta de 6 eventos en k=3.3..11.392 (x3.45) con 0 falsos de control
+1.0,lenta,25,False,0,2.6,duracion,,True,6,True,7.781,6,0,0,0.9769089295833112,meseta de 6 eventos en k=3.3..18.348 (x5.56) con 0 falsos de control
+1.0,lenta,25,False,1,2.6,duracion,,True,6,True,8.559,6,0,0,0.9837063116733133,meseta de 6 eventos en k=3.3..20.182 (x6.12) con 0 falsos de control
+1.0,lenta,25,False,2,2.7,duracion,,True,6,True,7.781,6,0,0,0.9729263893332587,meseta de 6 eventos en k=3..20.182 (x6.73) con 0 falsos de control
+1.0,lenta,25,True,0,2.6,duracion,,True,6,True,8.559,6,0,0,0.9784677862606259,meseta de 6 eventos en k=3.63..18.348 (x5.05) con 0 falsos de control
+1.0,lenta,25,True,1,2.5,duracion,,True,6,True,8.559,6,0,0,0.9719031592043337,meseta de 6 eventos en k=3.63..20.182 (x5.56) con 0 falsos de control
+1.0,lenta,25,True,2,2.7,duracion,,True,6,True,7.781,6,0,0,0.973978972650309,meseta de 6 eventos en k=3.3..18.348 (x5.56) con 0 falsos de control
+1.0,lenta,40,False,0,2.7,duracion,,True,6,True,9.415,6,0,0,0.9862356403955417,meseta de 6 eventos en k=3.3..24.421 (x7.40) con 0 falsos de control
+1.0,lenta,40,False,1,2.7,duracion,,True,6,True,9.415,6,0,0,0.9906513798167573,meseta de 6 eventos en k=3.3..24.421 (x7.40) con 0 falsos de control
+1.0,lenta,40,False,2,2.7,duracion,,True,6,True,8.559,6,0,0,0.9820955757439229,meseta de 6 eventos en k=3..24.421 (x8.14) con 0 falsos de control
+1.0,lenta,40,True,0,2.7,duracion,,True,6,True,9.415,6,0,0,0.9863246707914968,meseta de 6 eventos en k=3.63..24.421 (x6.73) con 0 falsos de control
+1.0,lenta,40,True,1,2.8,duracion,,True,6,True,9.415,6,0,0,0.9873434083526469,meseta de 6 eventos en k=3.63..24.421 (x6.73) con 0 falsos de control
+1.0,lenta,40,True,2,2.7,duracion,,True,6,True,9.415,6,0,0,0.9823335504302122,meseta de 6 eventos en k=3.3..24.421 (x7.40) con 0 falsos de control
+2.0,meseta,10,False,0,6.0,escalera,,True,6,True,5.315,6,0,0,1.1108396127021507,meseta de 6 eventos en k=3.63..7.781 (x2.14) con 0 falsos de control
+2.0,meseta,10,False,1,6.0,escalera,,True,6,True,5.315,6,0,0,1.146648161544718,meseta de 6 eventos en k=3.63..7.781 (x2.14) con 0 falsos de control
+2.0,meseta,10,False,2,6.0,escalera,,True,6,True,5.315,6,0,0,1.1192715869558612,meseta de 6 eventos en k=3.63..7.781 (x2.14) con 0 falsos de control
+2.0,meseta,10,True,0,6.0,escalera,,True,6,True,4.392,6,0,0,1.0652626575102033,meseta de 6 eventos en k=3.3..5.846 (x1.77) con 0 falsos de control
+2.0,meseta,10,True,1,6.0,escalera,,True,6,True,4.832,6,0,0,1.106053566564384,meseta de 6 eventos en k=3.3..6.431 (x1.95) con 0 falsos de control
+2.0,meseta,10,True,2,6.0,escalera,,True,6,True,4.832,6,0,0,1.0447727083933955,meseta de 6 eventos en k=3.3..6.431 (x1.95) con 0 falsos de control
+2.0,meseta,15,False,0,6.3,duracion,,True,6,True,6.431,6,0,0,1.0742897956713762,meseta de 6 eventos en k=3.63..11.392 (x3.14) con 0 falsos de control
+2.0,meseta,15,False,1,6.4,duracion,,True,6,True,6.431,6,0,0,1.099761806119441,meseta de 6 eventos en k=3.63..11.392 (x3.14) con 0 falsos de control
+2.0,meseta,15,False,2,6.3,duracion,,True,6,True,6.431,6,0,0,1.0825188500884715,meseta de 6 eventos en k=3.63..11.392 (x3.14) con 0 falsos de control
+2.0,meseta,15,True,0,6.3,duracion,,True,6,True,5.315,6,0,0,1.0404531680469895,meseta de 6 eventos en k=3.3..8.559 (x2.59) con 0 falsos de control
+2.0,meseta,15,True,1,6.3,duracion,,True,6,True,5.315,6,0,0,1.066053932480353,meseta de 6 eventos en k=3.3..9.415 (x2.85) con 0 falsos de control
+2.0,meseta,15,True,2,6.3,duracion,,True,6,True,5.315,6,0,0,1.0260265374747348,meseta de 6 eventos en k=3.3..9.415 (x2.85) con 0 falsos de control
+2.0,meseta,25,False,0,6.6,duracion,,True,6,True,8.559,6,0,0,1.044301418025509,meseta de 6 eventos en k=3.63..18.348 (x5.05) con 0 falsos de control
+2.0,meseta,25,False,1,6.6,duracion,,True,6,True,8.559,6,0,0,1.0596851106276461,meseta de 6 eventos en k=3.63..18.348 (x5.05) con 0 falsos de control
+2.0,meseta,25,False,2,6.6,duracion,,True,6,True,7.781,6,0,0,1.0510179536104545,meseta de 6 eventos en k=3.3..18.348 (x5.56) con 0 falsos de control
+2.0,meseta,25,True,0,6.5,duracion,,True,6,True,7.074,6,0,0,1.0215096847746452,meseta de 6 eventos en k=3.3..15.163 (x4.59) con 0 falsos de control
+2.0,meseta,25,True,1,6.5,duracion,,True,6,True,7.074,6,0,0,1.0315862643324067,meseta de 6 eventos en k=3.3..15.163 (x4.59) con 0 falsos de control
+2.0,meseta,25,True,2,6.4,duracion,,True,6,True,7.074,6,0,0,1.0110278630260154,meseta de 6 eventos en k=3.3..15.163 (x4.59) con 0 falsos de control
+2.0,meseta,40,False,0,6.7,duracion,,True,6,True,9.415,6,0,0,1.0286535135965025,meseta de 6 eventos en k=3.63..24.421 (x6.73) con 0 falsos de control
+2.0,meseta,40,False,1,6.7,duracion,,True,6,True,9.415,6,0,0,1.0369276102372744,meseta de 6 eventos en k=3.63..24.421 (x6.73) con 0 falsos de control
+2.0,meseta,40,False,2,6.8,duracion,,True,6,True,9.415,6,0,0,1.0314170165208552,meseta de 6 eventos en k=3.3..24.421 (x7.40) con 0 falsos de control
+2.0,meseta,40,True,0,6.6,duracion,,True,6,True,9.415,6,0,0,1.013056816174199,meseta de 6 eventos en k=3.3..24.421 (x7.40) con 0 falsos de control
+2.0,meseta,40,True,1,6.7,duracion,,True,6,True,9.415,6,0,0,1.0181342591520384,meseta de 6 eventos en k=3.3..24.421 (x7.40) con 0 falsos de control
+2.0,meseta,40,True,2,6.7,duracion,,True,6,True,8.559,6,0,0,1.0061797763546458,meseta de 6 eventos en k=3..24.421 (x8.14) con 0 falsos de control
+2.0,lenta,10,False,0,3.0,escalera,,True,6,True,4.832,6,0,0,0.918330189378139,meseta de 6 eventos en k=3.63..7.074 (x1.95) con 0 falsos de control
+2.0,lenta,10,False,1,3.0,escalera,,True,6,True,4.832,6,0,0,0.8380603130406428,meseta de 6 eventos en k=3.3..6.431 (x1.95) con 0 falsos de control
+2.0,lenta,10,False,2,3.0,escalera,,True,6,True,4.832,6,0,0,0.794673750078303,meseta de 6 eventos en k=3.63..6.431 (x1.77) con 0 falsos de control
+2.0,lenta,10,True,0,3.0,escalera,,True,6,True,4.832,6,0,0,0.8897798153141565,meseta de 6 eventos en k=3.63..6.431 (x1.77) con 0 falsos de control
+2.0,lenta,10,True,1,3.0,escalera,,True,6,True,4.392,6,0,0,0.8334540798810082,meseta de 6 eventos en k=3.3..5.846 (x1.77) con 0 falsos de control
+2.0,lenta,10,True,2,3.0,escalera,,True,6,True,4.392,6,0,0,0.8018051308070682,meseta de 6 eventos en k=3.3..5.315 (x1.61) con 0 falsos de control
+2.0,lenta,15,False,0,4.3,duracion,,True,6,True,6.431,6,0,0,1.0148685543855152,meseta de 6 eventos en k=3.63..10.357 (x2.85) con 0 falsos de control
+2.0,lenta,15,False,1,4.5,duracion,,True,6,True,5.846,6,0,0,0.9795648529016223,meseta de 6 eventos en k=3.3..10.357 (x3.14) con 0 falsos de control
+2.0,lenta,15,False,2,4.6,duracion,,True,6,True,5.846,6,0,0,0.9276203248982047,meseta de 6 eventos en k=3.3..10.357 (x3.14) con 0 falsos de control
+2.0,lenta,15,True,0,4.1,duracion,,True,6,True,6.431,6,0,0,0.9844670756997591,meseta de 6 eventos en k=3.993..10.357 (x2.59) con 0 falsos de control
+2.0,lenta,15,True,1,3.7,duracion,,True,6,True,5.315,6,0,0,0.9305843077176992,meseta de 6 eventos en k=3..10.357 (x3.45) con 0 falsos de control
+2.0,lenta,15,True,2,4.1,duracion,,True,6,True,5.315,6,0,0,0.8994584209695138,meseta de 6 eventos en k=3.3..9.415 (x2.85) con 0 falsos de control
+2.0,lenta,25,False,0,5.0,duracion,,True,6,True,8.559,6,0,0,1.0075368423736506,meseta de 6 eventos en k=3.63..18.348 (x5.05) con 0 falsos de control
+2.0,lenta,25,False,1,5.1,duracion,,True,6,True,7.781,6,0,0,0.9687699683669564,meseta de 6 eventos en k=3.3..18.348 (x5.56) con 0 falsos de control
+2.0,lenta,25,False,2,5.1,duracion,,True,6,True,7.781,6,0,0,0.9581880481026075,meseta de 6 eventos en k=3.3..18.348 (x5.56) con 0 falsos de control
+2.0,lenta,25,True,0,5.0,duracion,,True,6,True,7.781,6,0,0,0.9942471498114629,meseta de 6 eventos en k=3.63..16.68 (x4.60) con 0 falsos de control
+2.0,lenta,25,True,1,5.0,duracion,,True,6,True,7.074,6,0,0,0.955835836931658,meseta de 6 eventos en k=3..16.68 (x5.56) con 0 falsos de control
+2.0,lenta,25,True,2,4.9,duracion,,True,6,True,7.074,6,0,0,0.9432083331436445,meseta de 6 eventos en k=3.3..15.163 (x4.59) con 0 falsos de control
+2.0,lenta,40,False,0,5.4,duracion,,True,6,True,9.415,6,0,0,1.0011899229414638,meseta de 6 eventos en k=3.63..24.421 (x6.73) con 0 falsos de control
+2.0,lenta,40,False,1,5.4,duracion,,True,6,True,8.559,6,0,0,0.9791632999227424,meseta de 6 eventos en k=3..24.421 (x8.14) con 0 falsos de control
+2.0,lenta,40,False,2,5.5,duracion,,True,6,True,9.415,6,0,0,0.9759660692386802,meseta de 6 eventos en k=3.3..24.421 (x7.40) con 0 falsos de control
+2.0,lenta,40,True,0,5.4,duracion,,True,6,True,9.415,6,0,0,0.9838398453216932,meseta de 6 eventos en k=3.63..24.421 (x6.73) con 0 falsos de control
+2.0,lenta,40,True,1,5.4,duracion,,True,6,True,8.559,6,0,0,0.9628151270660439,meseta de 6 eventos en k=3..24.421 (x8.14) con 0 falsos de control
+2.0,lenta,40,True,2,5.3,duracion,,True,6,True,8.559,6,0,0,0.965649288655321,meseta de 6 eventos en k=3..24.421 (x8.14) con 0 falsos de control
+3.0,meseta,10,False,0,2.0,minimo,,True,0,False,8.559,0,0,0,,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+3.0,meseta,10,False,1,2.0,minimo,,False,0,False,8.559,0,0,0,,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+3.0,meseta,10,False,2,2.0,minimo,,False,0,False,8.559,0,0,0,,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+3.0,meseta,10,True,0,2.0,minimo,,True,0,False,8.559,0,0,0,,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+3.0,meseta,10,True,1,2.0,minimo,,False,0,False,8.559,0,0,0,,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+3.0,meseta,10,True,2,2.0,minimo,,True,0,False,8.559,0,0,0,,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+3.0,meseta,15,False,0,9.3,duracion,,True,6,True,5.315,6,0,0,1.1069755584680934,meseta de 6 eventos en k=3..10.357 (x3.45) con 0 falsos de control
+3.0,meseta,15,False,1,9.2,duracion,,True,6,True,5.846,6,0,0,1.1368265046995893,meseta de 6 eventos en k=3.3..10.357 (x3.14) con 0 falsos de control
+3.0,meseta,15,False,2,9.3,duracion,,True,6,True,5.315,6,0,0,1.1285726193825951,meseta de 6 eventos en k=3..10.357 (x3.45) con 0 falsos de control
+3.0,meseta,15,True,0,2.0,minimo,,True,0,False,8.559,0,0,0,,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+3.0,meseta,15,True,1,2.0,minimo,,False,0,False,8.559,0,0,0,,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+3.0,meseta,15,True,2,2.0,minimo,,True,0,False,8.559,0,0,0,,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+3.0,meseta,25,False,0,9.5,duracion,,True,6,True,7.074,6,0,0,1.0646834950374284,meseta de 6 eventos en k=3..16.68 (x5.56) con 0 falsos de control
+3.0,meseta,25,False,1,9.5,duracion,,True,6,True,7.781,6,0,0,1.0819222330719414,meseta de 6 eventos en k=3.3..16.68 (x5.05) con 0 falsos de control
+3.0,meseta,25,False,2,9.5,duracion,,True,6,True,7.074,6,0,0,1.0777298061345788,meseta de 6 eventos en k=3..16.68 (x5.56) con 0 falsos de control
+3.0,meseta,25,True,0,9.3,duracion,,True,6,True,6.431,6,0,0,1.0120814627409402,meseta de 6 eventos en k=3..12.532 (x4.18) con 0 falsos de control
+3.0,meseta,25,True,1,9.3,duracion,,True,6,True,6.431,6,0,0,1.0186012690227244,meseta de 6 eventos en k=3.3..12.532 (x3.80) con 0 falsos de control
+3.0,meseta,25,True,2,9.4,duracion,,True,6,True,6.431,6,0,0,1.0235864948759796,meseta de 6 eventos en k=3.3..12.532 (x3.80) con 0 falsos de control
+3.0,meseta,40,False,0,9.6,duracion,,True,6,True,8.559,6,0,0,1.0400701168942597,meseta de 6 eventos en k=3..24.421 (x8.14) con 0 falsos de control
+3.0,meseta,40,False,1,9.7,duracion,,True,6,True,9.415,6,0,0,1.0504029485350443,meseta de 6 eventos en k=3.3..24.421 (x7.40) con 0 falsos de control
+3.0,meseta,40,False,2,9.6,duracion,,True,6,True,8.559,6,0,0,1.0479369171096415,meseta de 6 eventos en k=3..24.421 (x8.14) con 0 falsos de control
+3.0,meseta,40,True,0,9.5,duracion,,True,6,True,7.781,6,0,0,1.0075509138128353,meseta de 6 eventos en k=3..20.182 (x6.73) con 0 falsos de control
+3.0,meseta,40,True,1,9.6,duracion,,True,6,True,8.559,6,0,0,1.011449467797803,meseta de 6 eventos en k=3.3..20.182 (x6.12) con 0 falsos de control
+3.0,meseta,40,True,2,9.5,duracion,,True,6,True,8.559,6,0,0,1.0137382146871303,meseta de 6 eventos en k=3.3..20.182 (x6.12) con 0 falsos de control
+3.0,lenta,10,False,0,4.0,escalera,,True,6,True,4.392,6,0,0,0.7856074495080065,meseta de 6 eventos en k=3.3..5.846 (x1.77) con 0 falsos de control
+3.0,lenta,10,False,1,6.0,escalera,,True,6,True,4.832,6,0,0,1.0050798988927312,meseta de 6 eventos en k=3.63..7.074 (x1.95) con 0 falsos de control
+3.0,lenta,10,False,2,6.0,escalera,,True,6,True,4.392,6,0,0,0.9664802432850479,meseta de 6 eventos en k=3.3..5.846 (x1.77) con 0 falsos de control
+3.0,lenta,10,True,0,6.0,escalera,,True,6,True,4.832,6,0,0,0.9219903720163529,meseta de 6 eventos en k=3.63..6.431 (x1.77) con 0 falsos de control
+3.0,lenta,10,True,1,6.0,escalera,,True,6,True,4.392,6,0,0,0.9438901238739561,meseta de 6 eventos en k=3.63..5.846 (x1.61) con 0 falsos de control
+3.0,lenta,10,True,2,6.0,escalera,,True,6,True,4.392,6,0,0,0.8756331627867695,meseta de 6 eventos en k=3.63..5.315 (x1.46) con 0 falsos de control
+3.0,lenta,15,False,0,6.0,duracion,,True,6,True,5.315,6,0,0,0.9779697972952496,meseta de 6 eventos en k=3..10.357 (x3.45) con 0 falsos de control
+3.0,lenta,15,False,1,6.3,duracion,,True,6,True,6.431,6,0,0,1.004405803625275,meseta de 6 eventos en k=3.63..10.357 (x2.85) con 0 falsos de control
+3.0,lenta,15,False,2,6.4,duracion,,True,6,True,5.315,6,0,0,0.9725079532650984,meseta de 6 eventos en k=3.3..9.415 (x2.85) con 0 falsos de control
+3.0,lenta,15,True,0,3.0,escalera,,True,6,True,4.832,6,0,0,0.5635041882098619,meseta de 6 eventos en k=3.63..7.074 (x1.95) con 0 falsos de control
+3.0,lenta,15,True,1,4.5,duracion,,True,6,True,5.846,6,0,0,0.8257326528981821,meseta de 6 eventos en k=4.392..8.559 (x1.95) con 0 falsos de control
+3.0,lenta,15,True,2,4.0,escalera,,True,6,True,4.832,6,0,0,0.6866200409970512,meseta de 6 eventos en k=3.63..7.074 (x1.95) con 0 falsos de control
+3.0,lenta,25,False,0,7.5,duracion,,True,6,True,7.074,6,0,0,0.9983683497536902,meseta de 6 eventos en k=3..16.68 (x5.56) con 0 falsos de control
+3.0,lenta,25,False,1,7.3,duracion,,True,6,True,7.781,6,0,0,0.9964435465077998,meseta de 6 eventos en k=3.3..16.68 (x5.05) con 0 falsos de control
+3.0,lenta,25,False,2,7.6,duracion,,True,6,True,7.074,6,0,0,0.983632637181006,meseta de 6 eventos en k=3..16.68 (x5.56) con 0 falsos de control
+3.0,lenta,25,True,0,6.7,duracion,,True,6,True,6.431,6,0,0,0.9407124289896103,meseta de 6 eventos en k=3..15.163 (x5.05) con 0 falsos de control
+3.0,lenta,25,True,1,6.8,duracion,,True,6,True,7.074,6,0,0,0.949585583902126,meseta de 6 eventos en k=3.63..13.785 (x3.80) con 0 falsos de control
+3.0,lenta,25,True,2,6.7,duracion,,True,6,True,7.074,6,0,0,0.9303075829123202,meseta de 6 eventos en k=3.63..13.785 (x3.80) con 0 falsos de control
+3.0,lenta,40,False,0,8.1,duracion,,True,6,True,8.559,6,0,0,0.9953724487664033,meseta de 6 eventos en k=3..24.421 (x8.14) con 0 falsos de control
+3.0,lenta,40,False,1,8.2,duracion,,True,6,True,8.559,6,0,0,0.9925009022454638,meseta de 6 eventos en k=3..24.421 (x8.14) con 0 falsos de control
+3.0,lenta,40,False,2,8.0,duracion,,True,6,True,8.559,6,0,0,0.9835366178341012,meseta de 6 eventos en k=3..24.421 (x8.14) con 0 falsos de control
+3.0,lenta,40,True,0,7.7,duracion,,True,6,True,8.559,6,0,0,0.9558818600414689,meseta de 6 eventos en k=3..22.201 (x7.40) con 0 falsos de control
+3.0,lenta,40,True,1,7.6,duracion,,True,6,True,9.415,6,0,0,0.9614589075733448,meseta de 6 eventos en k=3.63..22.201 (x6.12) con 0 falsos de control
+3.0,lenta,40,True,2,7.6,duracion,,True,6,True,8.559,6,0,0,0.9470252147753158,meseta de 6 eventos en k=3.3..22.201 (x6.73) con 0 falsos de control
+4.0,meseta,10,False,0,2.0,minimo,,True,0,False,8.559,0,0,0,,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+4.0,meseta,10,False,1,2.0,minimo,,False,0,False,8.559,0,0,0,,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+4.0,meseta,10,False,2,2.0,minimo,,False,0,False,8.559,0,0,0,,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+4.0,meseta,10,True,0,2.0,minimo,,True,0,False,8.559,0,0,0,,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+4.0,meseta,10,True,1,2.0,minimo,,False,0,False,8.559,0,0,0,,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+4.0,meseta,10,True,2,2.0,minimo,,False,0,False,8.559,0,0,0,,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+4.0,meseta,15,False,0,12.3,duracion,,True,6,True,6.431,6,0,0,1.1269070878941059,meseta de 6 eventos en k=3.63..10.357 (x2.85) con 0 falsos de control
+4.0,meseta,15,False,1,12.3,duracion,,True,6,True,5.315,6,0,0,1.1138983408703118,meseta de 6 eventos en k=3..9.415 (x3.14) con 0 falsos de control
+4.0,meseta,15,False,2,12.2,duracion,,True,6,True,5.315,6,0,0,1.1232185225086273,meseta de 6 eventos en k=3..10.357 (x3.45) con 0 falsos de control
+4.0,meseta,15,True,0,2.0,minimo,,True,0,False,8.559,0,0,0,,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+4.0,meseta,15,True,1,2.0,minimo,,False,0,False,8.559,0,0,0,,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+4.0,meseta,15,True,2,2.0,minimo,,False,0,False,8.559,0,0,0,,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+4.0,meseta,25,False,0,12.4,duracion,,True,6,True,7.781,6,0,0,1.0758020685942256,meseta de 6 eventos en k=3.63..16.68 (x4.60) con 0 falsos de control
+4.0,meseta,25,False,1,12.4,duracion,,True,6,True,6.431,6,0,0,1.0684163223695122,meseta de 6 eventos en k=3..15.163 (x5.05) con 0 falsos de control
+4.0,meseta,25,False,2,12.5,duracion,,True,6,True,6.431,6,0,0,1.0740721130267104,meseta de 6 eventos en k=3..15.163 (x5.05) con 0 falsos de control
+4.0,meseta,25,True,0,12.3,duracion,,True,6,True,5.315,6,0,0,0.9927572571947223,meseta de 6 eventos en k=3..10.357 (x3.45) con 0 falsos de control
+4.0,meseta,25,True,1,12.3,duracion,,True,6,True,5.315,6,0,0,0.9903549845491568,meseta de 6 eventos en k=3..10.357 (x3.45) con 0 falsos de control
+4.0,meseta,25,True,2,12.3,duracion,,True,6,True,5.315,6,0,0,1.0066102235115353,meseta de 6 eventos en k=3..9.415 (x3.14) con 0 falsos de control
+4.0,meseta,40,False,0,12.6,duracion,,True,6,True,9.415,6,0,0,1.04732179194027,meseta de 6 eventos en k=3.63..24.421 (x6.73) con 0 falsos de control
+4.0,meseta,40,False,1,12.6,duracion,,True,6,True,8.559,6,0,0,1.0429840476114443,meseta de 6 eventos en k=3..24.421 (x8.14) con 0 falsos de control
+4.0,meseta,40,False,2,12.7,duracion,,True,6,True,8.559,6,0,0,1.0466214815494972,meseta de 6 eventos en k=3..24.421 (x8.14) con 0 falsos de control
+4.0,meseta,40,True,0,12.5,duracion,,True,6,True,6.431,6,0,0,0.9950430563986892,meseta de 6 eventos en k=3..15.163 (x5.05) con 0 falsos de control
+4.0,meseta,40,True,1,12.5,duracion,,True,6,True,7.074,6,0,0,0.9928154115839476,meseta de 6 eventos en k=3..16.68 (x5.56) con 0 falsos de control
+4.0,meseta,40,True,2,12.5,duracion,,True,6,True,6.431,6,0,0,1.0036887332272642,meseta de 6 eventos en k=3..15.163 (x5.05) con 0 falsos de control
+4.0,lenta,10,False,0,6.0,escalera,,True,6,True,4.832,6,0,0,0.8834465724688272,meseta de 6 eventos en k=3.3..6.431 (x1.95) con 0 falsos de control
+4.0,lenta,10,False,1,6.0,escalera,,True,6,True,4.832,6,0,0,0.8823533567994133,meseta de 6 eventos en k=3.63..6.431 (x1.77) con 0 falsos de control
+4.0,lenta,10,False,2,6.0,escalera,,True,6,True,4.832,6,0,0,0.9055544881674535,meseta de 6 eventos en k=3.993..6.431 (x1.61) con 0 falsos de control
+4.0,lenta,10,True,0,6.0,escalera,,True,6,True,4.392,6,0,0,0.8567726977190233,meseta de 6 eventos en k=3.63..5.846 (x1.61) con 0 falsos de control
+4.0,lenta,10,True,1,2.0,minimo,,True,0,False,8.559,0,0,0,,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+4.0,lenta,10,True,2,6.0,escalera,,True,6,True,4.392,6,0,0,0.8743260573046143,meseta de 6 eventos en k=3.63..5.846 (x1.61) con 0 falsos de control
+4.0,lenta,15,False,0,7.8,duracion,,True,6,True,5.315,6,0,0,0.9843964062347652,meseta de 6 eventos en k=3.3..9.415 (x2.85) con 0 falsos de control
+4.0,lenta,15,False,1,7.8,duracion,,True,6,True,5.315,6,0,0,0.9706264232374526,meseta de 6 eventos en k=3..9.415 (x3.14) con 0 falsos de control
+4.0,lenta,15,False,2,7.9,duracion,,True,6,True,5.846,6,0,0,1.0103614721784975,meseta de 6 eventos en k=3.63..9.415 (x2.59) con 0 falsos de control
+4.0,lenta,15,True,0,4.0,escalera,,True,6,True,4.832,6,0,0,0.6083898607933994,meseta de 6 eventos en k=3.63..6.431 (x1.77) con 0 falsos de control
+4.0,lenta,15,True,1,4.0,escalera,,True,6,True,4.832,6,0,0,0.5706529257560362,meseta de 6 eventos en k=3.993..6.431 (x1.61) con 0 falsos de control
+4.0,lenta,15,True,2,4.0,escalera,,True,6,True,4.832,6,0,0,0.5901630610343412,meseta de 6 eventos en k=3.63..6.431 (x1.77) con 0 falsos de control
+4.0,lenta,25,False,0,9.5,duracion,,True,6,True,7.074,6,0,0,0.9955180102579448,meseta de 6 eventos en k=3.3..15.163 (x4.59) con 0 falsos de control
+4.0,lenta,25,False,1,9.5,duracion,,True,6,True,7.074,6,0,0,0.9764671155194037,meseta de 6 eventos en k=3..16.68 (x5.56) con 0 falsos de control
+4.0,lenta,25,False,2,9.6,duracion,,True,6,True,7.074,6,0,0,1.0158377091764237,meseta de 6 eventos en k=3.3..15.163 (x4.59) con 0 falsos de control
+4.0,lenta,25,True,0,8.9,duracion,,True,6,True,6.431,6,0,0,0.9443271453676914,meseta de 6 eventos en k=3.3..12.532 (x3.80) con 0 falsos de control
+4.0,lenta,25,True,1,8.6,duracion,,True,6,True,6.431,6,0,0,0.9175458257563549,meseta de 6 eventos en k=3.63..12.532 (x3.45) con 0 falsos de control
+4.0,lenta,25,True,2,9.0,duracion,,True,6,True,6.431,6,0,0,0.93879190080022,meseta de 6 eventos en k=3.63..12.532 (x3.45) con 0 falsos de control
+4.0,lenta,40,False,0,10.4,duracion,,True,6,True,9.415,6,0,0,0.9961928999550977,meseta de 6 eventos en k=3.3..24.421 (x7.40) con 0 falsos de control
+4.0,lenta,40,False,1,10.5,duracion,,True,6,True,8.559,6,0,0,0.9795781243925461,meseta de 6 eventos en k=3..24.421 (x8.14) con 0 falsos de control
+4.0,lenta,40,False,2,10.6,duracion,,True,6,True,8.559,6,0,0,1.001049193985569,meseta de 6 eventos en k=3..24.421 (x8.14) con 0 falsos de control
+4.0,lenta,40,True,0,10.1,duracion,,True,6,True,8.559,6,0,0,0.9589522770175272,meseta de 6 eventos en k=3.3..20.182 (x6.12) con 0 falsos de control
+4.0,lenta,40,True,1,9.7,duracion,,True,6,True,8.559,6,0,0,0.9382579476995687,meseta de 6 eventos en k=3.63..20.182 (x5.56) con 0 falsos de control
+4.0,lenta,40,True,2,10.0,duracion,,True,6,True,7.781,6,0,0,0.9501436045366951,meseta de 6 eventos en k=3.3..18.348 (x5.56) con 0 falsos de control
+6.0,meseta,10,False,0,2.0,minimo,,True,0,False,8.559,0,0,0,,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+6.0,meseta,10,False,1,2.0,minimo,,True,0,False,8.559,0,0,0,,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+6.0,meseta,10,False,2,2.0,minimo,,True,0,False,8.559,0,0,0,,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+6.0,meseta,10,True,0,2.0,minimo,,True,0,False,8.559,0,0,0,,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+6.0,meseta,10,True,1,2.0,minimo,,True,0,False,8.559,0,0,0,,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+6.0,meseta,10,True,2,2.0,minimo,,True,0,False,8.559,0,0,0,,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+6.0,meseta,15,False,0,2.0,minimo,,True,0,False,8.559,0,0,0,,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+6.0,meseta,15,False,1,2.0,minimo,,True,0,False,8.559,0,0,0,,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+6.0,meseta,15,False,2,2.0,minimo,,True,0,False,8.559,0,0,0,,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+6.0,meseta,15,True,0,2.0,minimo,,True,0,False,8.559,0,0,0,,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+6.0,meseta,15,True,1,2.0,minimo,,True,0,False,8.559,0,0,0,,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+6.0,meseta,15,True,2,2.0,minimo,,True,0,False,8.559,0,0,0,,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+6.0,meseta,25,False,0,2.0,minimo,,False,0,False,8.559,0,0,0,,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+6.0,meseta,25,False,1,2.0,minimo,,True,0,False,8.559,0,0,0,,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+6.0,meseta,25,False,2,2.0,minimo,,True,0,False,8.559,0,0,0,,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+6.0,meseta,25,True,0,2.0,minimo,,True,0,False,8.559,0,0,0,,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+6.0,meseta,25,True,1,2.0,minimo,,True,0,False,8.559,0,0,0,,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+6.0,meseta,25,True,2,2.0,minimo,,True,0,False,8.559,0,0,0,,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+6.0,meseta,40,False,0,2.0,minimo,,False,0,False,8.559,0,0,0,,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+6.0,meseta,40,False,1,2.0,minimo,,True,0,False,8.559,0,0,0,,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+6.0,meseta,40,False,2,2.0,minimo,,False,0,False,8.559,0,0,0,,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+6.0,meseta,40,True,0,2.0,minimo,,True,0,False,8.559,0,0,0,,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+6.0,meseta,40,True,1,2.0,minimo,,True,0,False,8.559,0,0,0,,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+6.0,meseta,40,True,2,2.0,minimo,,True,0,False,8.559,0,0,0,,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+6.0,lenta,10,False,0,2.0,minimo,,True,0,False,8.559,0,0,0,,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+6.0,lenta,10,False,1,2.0,minimo,,True,0,False,8.559,0,0,0,,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+6.0,lenta,10,False,2,2.0,minimo,,True,0,False,8.559,0,0,0,,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+6.0,lenta,10,True,0,2.0,minimo,,True,0,False,8.559,0,0,0,,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+6.0,lenta,10,True,1,2.0,minimo,,True,0,False,8.559,0,0,0,,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+6.0,lenta,10,True,2,2.0,minimo,,True,0,False,8.559,0,0,0,,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+6.0,lenta,15,False,0,9.5,duracion,,True,6,True,5.315,6,0,0,0.8953182948043927,meseta de 6 eventos en k=3.3..8.559 (x2.59) con 0 falsos de control
+6.0,lenta,15,False,1,8.4,duracion,,True,6,True,5.846,6,0,0,0.8176844460701318,meseta de 6 eventos en k=4.392..7.781 (x1.77) con 0 falsos de control
+6.0,lenta,15,False,2,6.0,escalera,,True,6,True,4.832,6,0,0,0.59895524823051,meseta de 6 eventos en k=3.63..6.431 (x1.77) con 0 falsos de control
+6.0,lenta,15,True,0,6.0,escalera,,True,6,True,4.832,6,0,0,0.5633025074328846,meseta de 6 eventos en k=3.993..6.431 (x1.61) con 0 falsos de control
+6.0,lenta,15,True,1,6.0,escalera,,True,6,True,4.832,6,0,0,0.5896428349038654,meseta de 6 eventos en k=3.63..6.431 (x1.77) con 0 falsos de control
+6.0,lenta,15,True,2,2.0,minimo,,True,0,False,8.559,0,0,0,,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+6.0,lenta,25,False,0,11.7,duracion,,True,6,True,6.431,6,0,0,0.9720985544053462,meseta de 6 eventos en k=3..13.785 (x4.59) con 0 falsos de control
+6.0,lenta,25,False,1,11.8,duracion,,True,6,True,7.074,6,0,0,0.9973492246927946,meseta de 6 eventos en k=3.63..15.163 (x4.18) con 0 falsos de control
+6.0,lenta,25,False,2,11.5,duracion,,True,6,True,6.431,6,0,0,0.9702409674793047,meseta de 6 eventos en k=3..13.785 (x4.59) con 0 falsos de control
+6.0,lenta,25,True,0,11.6,duracion,,True,6,True,6.431,6,0,0,0.8954615837349138,meseta de 6 eventos en k=3.993..11.392 (x2.85) con 0 falsos de control
+6.0,lenta,25,True,1,11.3,duracion,,True,6,True,5.846,6,0,0,0.8984911088050638,meseta de 6 eventos en k=3.3..11.392 (x3.45) con 0 falsos de control
+6.0,lenta,25,True,2,11.4,duracion,,True,6,True,6.431,6,0,0,0.9089938636307751,meseta de 6 eventos en k=3.63..10.357 (x2.85) con 0 falsos de control
+6.0,lenta,40,False,0,13.1,duracion,,True,6,True,8.559,6,0,0,0.9882275223165742,meseta de 6 eventos en k=3.3..22.201 (x6.73) con 0 falsos de control
+6.0,lenta,40,False,1,12.8,duracion,,True,6,True,9.415,6,0,0,0.9976561914977964,meseta de 6 eventos en k=4.392..22.201 (x5.05) con 0 falsos de control
+6.0,lenta,40,False,2,13.3,duracion,,True,6,True,9.415,6,0,0,0.9972237275577456,meseta de 6 eventos en k=3.993..22.201 (x5.56) con 0 falsos de control
+6.0,lenta,40,True,0,13.0,duracion,,True,6,True,8.559,6,0,0,0.9351171392264206,meseta de 6 eventos en k=4.392..16.68 (x3.80) con 0 falsos de control
+6.0,lenta,40,True,1,12.7,duracion,,True,6,True,8.559,6,0,0,0.9300895629955335,meseta de 6 eventos en k=3.993..16.68 (x4.18) con 0 falsos de control
+6.0,lenta,40,True,2,12.8,duracion,,True,6,True,7.781,6,0,0,0.9417466440263134,meseta de 6 eventos en k=4.392..15.163 (x3.45) con 0 falsos de control

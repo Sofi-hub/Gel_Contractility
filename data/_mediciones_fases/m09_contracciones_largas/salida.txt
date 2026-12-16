@@ -1,0 +1,13 @@
+  D=0.5 meseta listo (2 s)
+  D=0.5 lenta listo (4 s)
+  D=1.0 meseta listo (6 s)
+  D=1.0 lenta listo (7 s)
+  D=2.0 meseta listo (10 s)
+  D=2.0 lenta listo (13 s)
+  D=3.0 meseta listo (17 s)
+  D=3.0 lenta listo (20 s)
+  D=4.0 meseta listo (23 s)
+  D=4.0 lenta listo (26 s)
+  D=6.0 meseta listo (31 s)
+  D=6.0 lenta listo (35 s)
+FIN

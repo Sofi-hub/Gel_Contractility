@@ -4,6 +4,9 @@ Una línea por paso, la más nueva arriba; el detalle está en `docs/historia/` 
 
 ## Historia (una línea por paso; detalle en `docs/historia/` y en los LEEME de mediciones)
 
+- **2026-12-16:** medición 9 (contracciones largas, `m09_contracciones_largas/`): 0 conteos equivocados en 288
+  sintéticos de 0.5–6 s; las de 3–4 s se cuentan desde 25 × ruido, las débiles y las de meseta de 6 s salen NO REPORTABLE.
+  Propuesta (escalera hasta 18 s) medida y sin implementar. Documento técnico 6.2, 6.5 y 12.2. Sin cambio de números.
 - **2026-12-16:** medición 7 (sentido con sacudidas, `m07_sentido_sacudidas/`): con sacudidas hacia el otro lado
   el sentido se da vuelta fácil, pero falla del lado seguro (NO REPORTABLE) salvo con sacudidas más grandes que las
   contracciones, donde cuenta las sacudidas sin aviso. Documento técnico 6.5, 7.6 y 12.2. Sin cambio de números.

@@ -662,7 +662,7 @@ grosor. Así un gel que se afina despacio a lo largo del video no cambia la esca
 > **En corto:** Una contracción es un pico que sube y sobresale al menos `k` veces el ruido. `k` no se
 > elige a mano: se cuenta con 23 umbrales y se busca un tramo amplio donde el conteo no cambia y el
 > control invertido da 0 (la "meseta"); si no hay, el video es NO REPORTABLE. Hacen falta al menos 2
-> contracciones. Desde qué tamaño se detecta una contracción todavía no está medido.
+> contracciones. Desde unas 10–24 veces el ruido se detectan todas (medición 1, sección 7.6).
 
 ### 7.1 Qué es una contracción
 Sobre la señal sin deriva (sección 6), una **contracción** es un pico que cumple dos cosas, con el mismo

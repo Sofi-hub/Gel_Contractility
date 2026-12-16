@@ -38,8 +38,9 @@ correspondiente:
      no hay un aviso simple que lo atrape.
   8. **MuscleMotion pico a pico con la versión vigente** (la comparación es de septiembre).
   9. ~~Contracciones largas (> 2 s)~~ **hecha 2026-12-16** (`data/_mediciones_fases/m09_contracciones_largas/`):
-     nunca un conteo equivocado; las débiles de 3–6 s salen NO REPORTABLE. **Propuesta a decidir** (no
-     urgente: hoy no cambia ningún número): alargar la escalera de ventanas hasta 18 s (tabla en su LEEME).
+     nunca un conteo equivocado; las débiles de 3–6 s salen NO REPORTABLE. **Propuesta anotada, sin
+     implementar** (Franco, 2026-12-16; hoy no cambia ningún número): alargar la escalera de ventanas hasta
+     18 s (tabla en su LEEME). Volver si aparecen contracciones de más de ~2 s.
   10. ~~Factor 1.25 de la meseta y paso 1.1 de la grilla~~ **hecha 2026-12-16**
       (`data/_mediciones_fases/m10_factor_meseta/`): zona estable; con ≤ 1.2 cambian conteos, con ≥ 1.4 se
       pierden. No hace falta cambiar nada.

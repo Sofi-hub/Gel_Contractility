@@ -48,8 +48,8 @@ correspondiente:
       búsqueda, fijados por criterio y sin variar. Sensibilidad en sintéticos y en los 7 con tren.
   12. ~~Grado del polinomio del borde~~ **hecha 2026-12-16** (`data/_mediciones_fases/m12_grado_polinomio/`):
       grado 2 confirmado en los 11; grado 3 pierde 063 y 491, grado 1 cambia amplitudes hasta 10 %.
-  13. **Límite del 6 % de la zona** (sección 4): fijado en el protocolo inicial, sin medición. 8 de los 11
-      quedan entre 4.85 y 5.93 %. ¿Cambian conteos o amplitudes con 5 % u 8 %?
+  13. ~~Límite del 6 % de la zona~~ **hecha 2026-12-16** (`data/_mediciones_fases/m13_limite_zona/`):
+      ningún conteo cambia; con 8 % todo igual, con 5 % amplitudes ≤ 2.4 %.
   14. **Burbuja real o simulada** (sección 5): ¿RANSAC descarta una burbuja que corre el borde 1–3 px en
       unas columnas? Hoy solo hay una prueba sintética de septiembre con la versión vieja.
   15. **TTP/RT50 contra una grabación rápida** (sección 9): nunca se compararon con un video del mismo gel

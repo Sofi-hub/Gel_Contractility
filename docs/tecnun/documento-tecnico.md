@@ -326,8 +326,8 @@ de fotogramas perdidos.
 
 > **En corto:** Se mide solo en el tramo central y parejo del gel (la zona útil), elegido solo a partir
 > de un mapa de todo lo que se movió en el video, con 40 a 60 columnas. Ninguna regla depende del tamaño
-> del gel. Si el gel está vertical, se gira. El límite del 6 % de variación de grosor no está medido, y
-> con gel oscuro sobre fondo claro la zona no se encuentra.
+> del gel. Si el gel está vertical, se gira. Con 5 % u 8 % de límite de variación de grosor en vez de
+> 6 %, ningún conteo cambia. Con gel oscuro sobre fondo claro la zona no se encuentra.
 
 ### 4.1 Por qué no se mide en todo el gel
 El gel tiene forma de reloj de arena: angosto y de grosor parejo en el centro, ancho cerca de los
@@ -394,9 +394,10 @@ se avisa que la orientación es dudosa, con la indicación para girarlo a mano (
 mismo gel sintético horizontal y vertical: da el mismo pulso (3.03 px) y la misma forma.
 
 ### 4.5 Límites de este paso
-- **El 6 % no está medido.** Viene del protocolo de análisis del inicio del proyecto. No hay una medición
-  de qué cambia con un límite de 5 % u 8 %. Importa, porque 8 de los 11 videos quedan entre 4.85 y 5.93 %,
-  cerca del borde.
+- **El 6 % viene del protocolo inicial, pero ya se midió qué pasa con otro valor** (medición 13,
+  2026-12-16): con 8 % los 11 videos dan exactamente lo mismo; con 5 %, los 7 que quedan entre 5.05 y
+  5.93 % pasan al rescate y encuentran casi la misma zona, recortada unas columnas. Ningún conteo cambia;
+  las amplitudes cambian ≤ 2.4 % y el TTP de 491 baja 160 ms. Límites más exigentes (3–4 %) no se probaron.
 - **La regla del giro salió de un solo tipo de fondo.** Antes giraba si el cociente era < 1, y con fondo
   claro giraba por error los geles horizontales de Zelie. Se corrigió con una zona de duda (0.4–2), pero
   el umbral de 0.4 sale de los 37 videos que tenemos.
@@ -1292,6 +1293,8 @@ grandes que las contracciones se cuentan las sacudidas, sin aviso.
 una zona estable de los 20 videos; con un factor menor cambian conteos y con uno mayor se pierden.
 **Grado del polinomio** (medición 12, 2026-12-16, sección 5.2): grado 2 confirmado en los 11; grado 3 pierde
 063 y 491 y la recta cambia amplitudes hasta 10 %.
+**Límite del 6 % de la zona** (medición 13, 2026-12-16, sección 4.5): con 5 % u 8 % ningún conteo cambia; con
+5 % las amplitudes cambian ≤ 2.4 %.
 
 Cada punto es una medición anotada en `docs/pendientes.md` ("¿El método es mejor o peor de lo que
 creemos?"), con su número:
@@ -1301,7 +1304,7 @@ creemos?"), con su número:
 - **Conteo a mano a ciegas** (4): la validación más directa; el protocolo está listo (2026-12-15), falta
   que alguien cuente.
 - **Comparación pico a pico con MuscleMotion con la versión vigente** (8): la que hay es de septiembre.
-- **Reglas de la separación** (11), **límite del 6 % de la zona** (13),
+- **Reglas de la separación** (11),
   **burbujas reales** (14) y **TTP/RT50 contra una grabación rápida** (15).
 
 La lista está ordenada por importancia y costo: primero lo que dice si el método pierde o inventa

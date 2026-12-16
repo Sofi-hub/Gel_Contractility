@@ -4,6 +4,9 @@ Una línea por paso, la más nueva arriba; el detalle está en `docs/historia/` 
 
 ## Historia (una línea por paso; detalle en `docs/historia/` y en los LEEME de mediciones)
 
+- **2026-12-16:** medición 12 (grado del polinomio del borde, `m12_grado_polinomio/`): grado 2 confirmado en los 11;
+  grado 3 pierde 063 y 491 (NO REPORTABLE) sin bajar el error de modelo; grado 1 da los mismos conteos con amplitudes
+  hasta +10 % (583). Documento técnico 5.2, 5.4 y 12.2. Sin cambio de números.
 - **2026-12-16:** medición 10 (factor de la meseta y paso de la grilla, `m10_factor_meseta/`): la vigente
   (1.25 / 1.1 = 4 umbrales seguidos) está en una zona estable; bajar el factor a ≤ 1.2 cambia conteos reportables.
   Documento técnico 7.2, 7.6 y 12.2. Sin cambio de números.

@@ -46,8 +46,8 @@ correspondiente:
       pierden. No hace falta cambiar nada.
   11. **Reglas de la separación** (sección 8): 75 % de pulsos con respuesta, amplitud 0.5–2× y ±10 % de
       búsqueda, fijados por criterio y sin variar. Sensibilidad en sintéticos y en los 7 con tren.
-  12. **Grado del polinomio del borde** (sección 5): recta contra parábola se midió solo en 063
-      (septiembre); grado 3 nunca. Error de modelo y conteos con grado 1, 2 y 3 en los 11.
+  12. ~~Grado del polinomio del borde~~ **hecha 2026-12-16** (`data/_mediciones_fases/m12_grado_polinomio/`):
+      grado 2 confirmado en los 11; grado 3 pierde 063 y 491, grado 1 cambia amplitudes hasta 10 %.
   13. **Límite del 6 % de la zona** (sección 4): fijado en el protocolo inicial, sin medición. 8 de los 11
       quedan entre 4.85 y 5.93 %. ¿Cambian conteos o amplitudes con 5 % u 8 %?
   14. **Burbuja real o simulada** (sección 5): ¿RANSAC descarta una burbuja que corre el borde 1–3 px en

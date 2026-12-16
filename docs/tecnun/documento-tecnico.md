@@ -477,6 +477,10 @@ Por qué así, con evidencia:
   se quedó.
 - **Cantidad de intentos:** 1000 en vez de 200 da resultados idénticos en los 11; el algoritmo se detiene
   solo antes de llegar a 200.
+- **Grado 1, 2 y 3 en los 11** (medición 12, 2026-12-16, reprocesados desde el video): solo el grado 2
+  da los 7 conteos reportables "sin reservas". El grado 3 casi no baja el error de modelo (−0.03 puntos
+  del grosor en promedio), sube el ruido en 063, 268 y 491, y 063 y 491 salen NO REPORTABLE. La recta da
+  los mismos conteos, pero su error de modelo es mayor en los 11 y la amplitud cambia de −5 % a +10 % (583).
 - **Se probaron otras formas de ubicar el borde** (ajustar una curva en S en vez de la parábola, y
   quitar ruido a la imagen antes): mismos conteos, 2 a 35 veces más lentas, y la curva en S cambiaba la
   amplitud de 063 en +4 %. Se descartaron.
@@ -518,8 +522,8 @@ límite es lo que detecta esos casos.
 ### 5.4 Límites de este paso
 - **El grado 2 y el umbral de 3 × dispersión salieron de un solo video.** La comparación con la recta se
   midió en septiembre de 2026 solo en Video_063. Después se confirmaron en los 11 contra otras opciones
-  de umbral (2 y 4) y contra no usar RANSAC, pero **un polinomio de grado 3 nunca se midió** en videos
-  reales.
+  de umbral (2 y 4) y contra no usar RANSAC, y el grado contra 1 y 3 (medición 12, 5.2). El umbral de
+  3 × dispersión no se varió junto con el grado.
 - **Que RANSAC descarte bien una burbuja no está probado en un video real.** Solo hay una prueba con
   burbujas sintéticas, de septiembre, con una versión anterior. Una burbuja que corre el borde ~2 px
   podría quedar dentro del umbral y no descartarse; no hay un caso real medido.
@@ -1286,6 +1290,8 @@ grandes que las contracciones se cuentan las sacudidas, sin aviso.
 3–4 s se cuentan desde 25 veces el ruido y las débiles o de 6 s sostenidos salen NO REPORTABLE.
 **Factor de la meseta y paso de la grilla** (medición 10, 2026-12-16, sección 7.6): la regla vigente está en
 una zona estable de los 20 videos; con un factor menor cambian conteos y con uno mayor se pierden.
+**Grado del polinomio** (medición 12, 2026-12-16, sección 5.2): grado 2 confirmado en los 11; grado 3 pierde
+063 y 491 y la recta cambia amplitudes hasta 10 %.
 
 Cada punto es una medición anotada en `docs/pendientes.md` ("¿El método es mejor o peor de lo que
 creemos?"), con su número:
@@ -1295,7 +1301,7 @@ creemos?"), con su número:
 - **Conteo a mano a ciegas** (4): la validación más directa; el protocolo está listo (2026-12-15), falta
   que alguien cuente.
 - **Comparación pico a pico con MuscleMotion con la versión vigente** (8): la que hay es de septiembre.
-- **Reglas de la separación** (11), **grado del polinomio** (12), **límite del 6 % de la zona** (13),
+- **Reglas de la separación** (11), **límite del 6 % de la zona** (13),
   **burbujas reales** (14) y **TTP/RT50 contra una grabación rápida** (15).
 
 La lista está ordenada por importancia y costo: primero lo que dice si el método pierde o inventa

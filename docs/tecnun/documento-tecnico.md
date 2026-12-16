@@ -689,6 +689,7 @@ según el control) y, peor, sin avisar, impedía encontrar el tren del estimulad
    una meseta válida en vez de ninguna.
 3. Entre los que quedan, una **meseta** es un tramo de umbrales seguidos con el mismo conteo, que abarca
    **al menos un factor 1.25 en `k`** (de 8 a 10, por ejemplo) y tiene **al menos 2 contracciones**.
+   Con el paso de 1.1, eso quiere decir **4 umbrales seguidos** (×1.33): 3 umbrales abarcan solo ×1.21.
 4. Si hay varias mesetas, **gana la de `k` más bajo**: al subir el umbral se pierden contracciones reales,
    así que la primera meseta sin falsos es la que ya dejó afuera el ruido y todavía no empezó a perder
    señal. Dentro de ella se usa el `k` del centro. El reporte lista **todas** las mesetas, para que un
@@ -769,10 +770,18 @@ Valores de la referencia de regresión vigente (2026-12-14). Cada Excel los trae
   contracciones, el sentido sale al revés y se cuentan las sacudidas (medición 7, 6.5). Muchas sacudidas
   medianas hacia el lado contrario también pueden subir el `k` y hacer perder contracciones reales sin
   aviso: en Video_prueba, con 48 sacudidas de 20 veces el ruido, quedaron 6 de 29 (2 corridas).
-- **El factor 1.25 y el paso 1.1 de la grilla no se variaron.** Se fijaron en la Fase 2.2 y se
-  comprobó que dan los mismos conteos que la regla anterior, pero no se midió qué pasa con 1.2 o 1.5. Hay
-  casos cerca del límite: en Video_583 un séptimo candidato queda afuera con una meseta de factor 1.21, y
-  en 40V_3 (Andrés) la meseta es de 1.32.
+- **El factor 1.25 y el paso 1.1 de la grilla (medido el 2026-12-16, medición 10).** En los 20 videos de
+  referencia, con factor 1.15 a 1.5 y paso 1.05 a 1.2:
+  - **La regla vigente está en una zona estable.** Factor 1.3, o paso 1.15, dan los 20 idénticos: ningún
+    conteo informado depende de haber elegido justo 1.25 y 1.1.
+  - **Bajar la exigencia es lo peligroso.** Con factor 1.15–1.2 gana, debajo de la meseta, un tramo de 3
+    umbrales (×1.21) que hoy se descarta: en Video_583 (7 en vez de 6), 10V_1 (7 en vez de 6) y 40V_1 (6
+    en vez de 5). Con paso 1.1 el control de la ventana los marca NO REPORTABLE, pero con otros pasos
+    algunos salen como conteo reportable, y 10V_2 (hoy NO REPORTABLE) pasa a "2, reportable".
+  - **Subirla solo pierde conteos.** Con factor 1.4–1.5 o paso 1.2, 063, 40V_3 y a veces 491 salen NO
+    REPORTABLE. 40V_3 está justo en el mínimo: su meseta es de 4 umbrales.
+  - La grilla extendida hasta 40 no cambia ningún conteo. Detalle en
+    `data/_mediciones_fases/m10_factor_meseta/`.
 - **La grilla termina en 24.4.** Ninguna meseta de los 20 videos cambia de conteo por eso, pero un video
   con contracciones de más de ~25 veces el ruido sin otra meseta más abajo podría quedar cortado.
 - **El conteo de 063 (6) depende de un evento local al inicio del video** (7.2).
@@ -1275,6 +1284,8 @@ contrario el sentido se da vuelta fácil, pero el resultado sale NO REPORTABLE; 
 grandes que las contracciones se cuentan las sacudidas, sin aviso.
 **Contracciones largas** (medición 9, 2026-12-16, sección 6.5): de 0.5 a 6 s, ningún conteo equivocado; las de
 3–4 s se cuentan desde 25 veces el ruido y las débiles o de 6 s sostenidos salen NO REPORTABLE.
+**Factor de la meseta y paso de la grilla** (medición 10, 2026-12-16, sección 7.6): la regla vigente está en
+una zona estable de los 20 videos; con un factor menor cambian conteos y con uno mayor se pierden.
 
 Cada punto es una medición anotada en `docs/pendientes.md` ("¿El método es mejor o peor de lo que
 creemos?"), con su número:
@@ -1284,9 +1295,8 @@ creemos?"), con su número:
 - **Conteo a mano a ciegas** (4): la validación más directa; el protocolo está listo (2026-12-15), falta
   que alguien cuente.
 - **Comparación pico a pico con MuscleMotion con la versión vigente** (8): la que hay es de septiembre.
-- **Factor de la meseta** (10), **reglas de la separación** (11),
-  **grado del polinomio** (12), **límite del 6 % de la zona** (13), **burbujas reales** (14) y **TTP/RT50
-  contra una grabación rápida** (15).
+- **Reglas de la separación** (11), **grado del polinomio** (12), **límite del 6 % de la zona** (13),
+  **burbujas reales** (14) y **TTP/RT50 contra una grabación rápida** (15).
 
 La lista está ordenada por importancia y costo: primero lo que dice si el método pierde o inventa
 contracciones, al final los parámetros finos y lo que depende de una grabación nueva.

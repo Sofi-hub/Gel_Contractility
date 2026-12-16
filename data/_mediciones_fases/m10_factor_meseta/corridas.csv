@@ -1,0 +1,501 @@
+video,factor,paso,k_max,n_k,eventos,reportable,k_usado,meseta,ventana_s,motivo
+Video_prueba,1.15,1.05,23.285,43,29,True,9.215,5.388-15.01,2.0,meseta de 29 eventos en k=5.388..15.01 (x2.79) con 0 falsos de control; OTRAS MESETAS: 28 ev en k=15.76..19.156
+Video_prueba,1.15,1.1,24.421,23,29,True,9.415,5.315-15.163,2.0,meseta de 29 eventos en k=5.315..15.163 (x2.85) con 0 falsos de control
+Video_prueba,1.15,1.15,24.411,16,29,True,7.98,5.247-13.957,2.0,meseta de 29 eventos en k=5.247..13.957 (x2.66) con 0 falsos de control
+Video_prueba,1.15,1.2,22.29,12,29,True,7.465,5.184-12.899,2.0,meseta de 29 eventos en k=5.184..12.899 (x2.49) con 0 falsos de control; OTRAS MESETAS: 28 ev en k=15.479..18.575
+Video_prueba,1.2,1.05,23.285,43,29,True,9.215,5.388-15.01,2.0,meseta de 29 eventos en k=5.388..15.01 (x2.79) con 0 falsos de control; OTRAS MESETAS: 28 ev en k=15.76..19.156
+Video_prueba,1.2,1.1,24.421,23,29,True,9.415,5.315-15.163,2.0,meseta de 29 eventos en k=5.315..15.163 (x2.85) con 0 falsos de control
+Video_prueba,1.2,1.15,24.411,16,29,True,7.98,5.247-13.957,2.0,meseta de 29 eventos en k=5.247..13.957 (x2.66) con 0 falsos de control
+Video_prueba,1.2,1.2,22.29,12,29,True,7.465,5.184-12.899,2.0,meseta de 29 eventos en k=5.184..12.899 (x2.49) con 0 falsos de control; OTRAS MESETAS: 28 ev en k=15.479..18.575
+Video_prueba,1.25,1.05,23.285,43,29,True,9.215,5.388-15.01,2.0,meseta de 29 eventos en k=5.388..15.01 (x2.79) con 0 falsos de control
+Video_prueba,1.25,1.1,24.421,23,29,True,9.415,5.315-15.163,2.0,meseta de 29 eventos en k=5.315..15.163 (x2.85) con 0 falsos de control
+Video_prueba,1.25,1.15,24.411,16,29,True,7.98,5.247-13.957,2.0,meseta de 29 eventos en k=5.247..13.957 (x2.66) con 0 falsos de control
+Video_prueba,1.25,1.2,22.29,12,29,True,7.465,5.184-12.899,2.0,meseta de 29 eventos en k=5.184..12.899 (x2.49) con 0 falsos de control
+Video_prueba,1.3,1.05,23.285,43,29,True,9.215,5.388-15.01,2.0,meseta de 29 eventos en k=5.388..15.01 (x2.79) con 0 falsos de control
+Video_prueba,1.3,1.1,24.421,23,29,True,9.415,5.315-15.163,2.0,meseta de 29 eventos en k=5.315..15.163 (x2.85) con 0 falsos de control
+Video_prueba,1.3,1.15,24.411,16,29,True,7.98,5.247-13.957,2.0,meseta de 29 eventos en k=5.247..13.957 (x2.66) con 0 falsos de control
+Video_prueba,1.3,1.2,22.29,12,29,True,7.465,5.184-12.899,2.0,meseta de 29 eventos en k=5.184..12.899 (x2.49) con 0 falsos de control
+Video_prueba,1.4,1.05,23.285,43,29,True,9.215,5.388-15.01,2.0,meseta de 29 eventos en k=5.388..15.01 (x2.79) con 0 falsos de control
+Video_prueba,1.4,1.1,24.421,23,29,True,9.415,5.315-15.163,2.0,meseta de 29 eventos en k=5.315..15.163 (x2.85) con 0 falsos de control
+Video_prueba,1.4,1.15,24.411,16,29,True,7.98,5.247-13.957,2.0,meseta de 29 eventos en k=5.247..13.957 (x2.66) con 0 falsos de control
+Video_prueba,1.4,1.2,22.29,12,29,True,7.465,5.184-12.899,2.0,meseta de 29 eventos en k=5.184..12.899 (x2.49) con 0 falsos de control
+Video_prueba,1.5,1.05,23.285,43,29,True,9.215,5.388-15.01,2.0,meseta de 29 eventos en k=5.388..15.01 (x2.79) con 0 falsos de control
+Video_prueba,1.5,1.1,24.421,23,29,True,9.415,5.315-15.163,2.0,meseta de 29 eventos en k=5.315..15.163 (x2.85) con 0 falsos de control
+Video_prueba,1.5,1.15,24.411,16,29,True,7.98,5.247-13.957,2.0,meseta de 29 eventos en k=5.247..13.957 (x2.66) con 0 falsos de control
+Video_prueba,1.5,1.2,22.29,12,29,True,7.465,5.184-12.899,2.0,meseta de 29 eventos en k=5.184..12.899 (x2.49) con 0 falsos de control
+Video_prueba,1.25,1.1,39.33,28,29,True,9.415,5.315-15.163,2.0,meseta de 29 eventos en k=5.315..15.163 (x2.85) con 0 falsos de control; OTRAS MESETAS: 6 ev en k=29.549..39.33
+Video_063_CTRL1_5V,1.15,1.05,23.285,43,6,True,12.966,10.159-15.76,2.0,meseta de 6 eventos en k=10.159..15.76 (x1.55) con 0 falsos de control; OTRAS MESETAS: 5 ev en k=16.548..23.285
+Video_063_CTRL1_5V,1.15,1.1,24.421,23,6,True,12.532,10.357-15.163,2.0,meseta de 6 eventos en k=10.357..15.163 (x1.46) con 0 falsos de control; OTRAS MESETAS: 5 ev en k=16.68..24.421
+Video_063_CTRL1_5V,1.15,1.15,24.411,16,6,True,12.137,10.554-13.957,2.0,meseta de 6 eventos en k=10.554..13.957 (x1.32) con 0 falsos de control; OTRAS MESETAS: 5 ev en k=16.051..24.411
+Video_063_CTRL1_5V,1.15,1.2,22.29,12,6,True,12.899,10.75-15.479,2.0,meseta de 6 eventos en k=10.75..15.479 (x1.44) con 0 falsos de control; OTRAS MESETAS: 5 ev en k=18.575..22.29
+Video_063_CTRL1_5V,1.2,1.05,23.285,43,6,True,12.966,10.159-15.76,2.0,meseta de 6 eventos en k=10.159..15.76 (x1.55) con 0 falsos de control; OTRAS MESETAS: 5 ev en k=16.548..23.285
+Video_063_CTRL1_5V,1.2,1.1,24.421,23,6,True,12.532,10.357-15.163,2.0,meseta de 6 eventos en k=10.357..15.163 (x1.46) con 0 falsos de control; OTRAS MESETAS: 5 ev en k=16.68..24.421
+Video_063_CTRL1_5V,1.2,1.15,24.411,16,6,True,12.137,10.554-13.957,2.0,meseta de 6 eventos en k=10.554..13.957 (x1.32) con 0 falsos de control; OTRAS MESETAS: 5 ev en k=16.051..24.411
+Video_063_CTRL1_5V,1.2,1.2,22.29,12,6,False,12.899,10.75-15.479,2.0,meseta de 6 eventos en k=10.75..15.479 (x1.44) con 0 falsos de control; OTRAS MESETAS: 5 ev en k=18.575..22.29
+Video_063_CTRL1_5V,1.25,1.05,23.285,43,6,True,12.966,10.159-15.76,2.0,meseta de 6 eventos en k=10.159..15.76 (x1.55) con 0 falsos de control; OTRAS MESETAS: 5 ev en k=16.548..23.285
+Video_063_CTRL1_5V,1.25,1.1,24.421,23,6,True,12.532,10.357-15.163,2.0,meseta de 6 eventos en k=10.357..15.163 (x1.46) con 0 falsos de control; OTRAS MESETAS: 5 ev en k=16.68..24.421
+Video_063_CTRL1_5V,1.25,1.15,24.411,16,6,True,12.137,10.554-13.957,2.0,meseta de 6 eventos en k=10.554..13.957 (x1.32) con 0 falsos de control; OTRAS MESETAS: 5 ev en k=16.051..24.411
+Video_063_CTRL1_5V,1.25,1.2,22.29,12,6,False,12.899,10.75-15.479,2.0,meseta de 6 eventos en k=10.75..15.479 (x1.44) con 0 falsos de control
+Video_063_CTRL1_5V,1.3,1.05,23.285,43,6,True,12.966,10.159-15.76,2.0,meseta de 6 eventos en k=10.159..15.76 (x1.55) con 0 falsos de control; OTRAS MESETAS: 5 ev en k=16.548..23.285
+Video_063_CTRL1_5V,1.3,1.1,24.421,23,6,True,12.532,10.357-15.163,2.0,meseta de 6 eventos en k=10.357..15.163 (x1.46) con 0 falsos de control; OTRAS MESETAS: 5 ev en k=16.68..24.421
+Video_063_CTRL1_5V,1.3,1.15,24.411,16,6,True,12.137,10.554-13.957,2.0,meseta de 6 eventos en k=10.554..13.957 (x1.32) con 0 falsos de control; OTRAS MESETAS: 5 ev en k=16.051..24.411
+Video_063_CTRL1_5V,1.3,1.2,22.29,12,6,False,12.899,10.75-15.479,2.0,meseta de 6 eventos en k=10.75..15.479 (x1.44) con 0 falsos de control
+Video_063_CTRL1_5V,1.4,1.05,23.285,43,6,True,12.966,10.159-15.76,2.0,meseta de 6 eventos en k=10.159..15.76 (x1.55) con 0 falsos de control; OTRAS MESETAS: 5 ev en k=16.548..23.285
+Video_063_CTRL1_5V,1.4,1.1,24.421,23,6,False,12.532,10.357-15.163,2.0,meseta de 6 eventos en k=10.357..15.163 (x1.46) con 0 falsos de control; OTRAS MESETAS: 5 ev en k=16.68..24.421
+Video_063_CTRL1_5V,1.4,1.15,24.411,16,5,False,21.227,16.051-24.411,2.0,meseta de 5 eventos en k=16.051..24.411 (x1.52) con 0 falsos de control
+Video_063_CTRL1_5V,1.4,1.2,22.29,12,6,False,12.899,10.75-15.479,2.0,meseta de 6 eventos en k=10.75..15.479 (x1.44) con 0 falsos de control
+Video_063_CTRL1_5V,1.5,1.05,23.285,43,6,False,12.966,10.159-15.76,2.0,meseta de 6 eventos en k=10.159..15.76 (x1.55) con 0 falsos de control
+Video_063_CTRL1_5V,1.5,1.1,24.421,23,6,False,8.559,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+Video_063_CTRL1_5V,1.5,1.15,24.411,16,5,False,21.227,16.051-24.411,2.0,meseta de 5 eventos en k=16.051..24.411 (x1.52) con 0 falsos de control
+Video_063_CTRL1_5V,1.5,1.2,22.29,12,6,False,8.958,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+Video_063_CTRL1_5V,1.25,1.1,39.33,28,6,True,12.532,10.357-15.163,2.0,meseta de 6 eventos en k=10.357..15.163 (x1.46) con 0 falsos de control; OTRAS MESETAS: 5 ev en k=16.68..39.33
+Video_268_EXP3_FAPS2_40V,1.15,1.05,23.285,43,6,True,11.76,5.657-23.285,2.0,meseta de 6 eventos en k=5.657..23.285 (x4.12) con 0 falsos de control
+Video_268_EXP3_FAPS2_40V,1.15,1.1,24.421,23,6,True,12.532,5.846-24.421,2.0,meseta de 6 eventos en k=5.846..24.421 (x4.18) con 0 falsos de control
+Video_268_EXP3_FAPS2_40V,1.15,1.15,24.411,16,6,True,12.137,6.034-24.411,2.0,meseta de 6 eventos en k=6.034..24.411 (x4.05) con 0 falsos de control
+Video_268_EXP3_FAPS2_40V,1.15,1.2,22.29,12,6,True,12.899,6.221-22.29,2.0,meseta de 6 eventos en k=6.221..22.29 (x3.58) con 0 falsos de control
+Video_268_EXP3_FAPS2_40V,1.2,1.05,23.285,43,6,True,11.76,5.657-23.285,2.0,meseta de 6 eventos en k=5.657..23.285 (x4.12) con 0 falsos de control
+Video_268_EXP3_FAPS2_40V,1.2,1.1,24.421,23,6,True,12.532,5.846-24.421,2.0,meseta de 6 eventos en k=5.846..24.421 (x4.18) con 0 falsos de control
+Video_268_EXP3_FAPS2_40V,1.2,1.15,24.411,16,6,True,12.137,6.034-24.411,2.0,meseta de 6 eventos en k=6.034..24.411 (x4.05) con 0 falsos de control
+Video_268_EXP3_FAPS2_40V,1.2,1.2,22.29,12,6,True,12.899,6.221-22.29,2.0,meseta de 6 eventos en k=6.221..22.29 (x3.58) con 0 falsos de control
+Video_268_EXP3_FAPS2_40V,1.25,1.05,23.285,43,6,True,11.76,5.657-23.285,2.0,meseta de 6 eventos en k=5.657..23.285 (x4.12) con 0 falsos de control
+Video_268_EXP3_FAPS2_40V,1.25,1.1,24.421,23,6,True,12.532,5.846-24.421,2.0,meseta de 6 eventos en k=5.846..24.421 (x4.18) con 0 falsos de control
+Video_268_EXP3_FAPS2_40V,1.25,1.15,24.411,16,6,True,12.137,6.034-24.411,2.0,meseta de 6 eventos en k=6.034..24.411 (x4.05) con 0 falsos de control
+Video_268_EXP3_FAPS2_40V,1.25,1.2,22.29,12,6,True,12.899,6.221-22.29,2.0,meseta de 6 eventos en k=6.221..22.29 (x3.58) con 0 falsos de control
+Video_268_EXP3_FAPS2_40V,1.3,1.05,23.285,43,6,True,11.76,5.657-23.285,2.0,meseta de 6 eventos en k=5.657..23.285 (x4.12) con 0 falsos de control
+Video_268_EXP3_FAPS2_40V,1.3,1.1,24.421,23,6,True,12.532,5.846-24.421,2.0,meseta de 6 eventos en k=5.846..24.421 (x4.18) con 0 falsos de control
+Video_268_EXP3_FAPS2_40V,1.3,1.15,24.411,16,6,True,12.137,6.034-24.411,2.0,meseta de 6 eventos en k=6.034..24.411 (x4.05) con 0 falsos de control
+Video_268_EXP3_FAPS2_40V,1.3,1.2,22.29,12,6,True,12.899,6.221-22.29,2.0,meseta de 6 eventos en k=6.221..22.29 (x3.58) con 0 falsos de control
+Video_268_EXP3_FAPS2_40V,1.4,1.05,23.285,43,6,True,11.76,5.657-23.285,2.0,meseta de 6 eventos en k=5.657..23.285 (x4.12) con 0 falsos de control
+Video_268_EXP3_FAPS2_40V,1.4,1.1,24.421,23,6,True,12.532,5.846-24.421,2.0,meseta de 6 eventos en k=5.846..24.421 (x4.18) con 0 falsos de control
+Video_268_EXP3_FAPS2_40V,1.4,1.15,24.411,16,6,True,12.137,6.034-24.411,2.0,meseta de 6 eventos en k=6.034..24.411 (x4.05) con 0 falsos de control
+Video_268_EXP3_FAPS2_40V,1.4,1.2,22.29,12,6,True,12.899,6.221-22.29,2.0,meseta de 6 eventos en k=6.221..22.29 (x3.58) con 0 falsos de control
+Video_268_EXP3_FAPS2_40V,1.5,1.05,23.285,43,6,True,11.76,5.657-23.285,2.0,meseta de 6 eventos en k=5.657..23.285 (x4.12) con 0 falsos de control
+Video_268_EXP3_FAPS2_40V,1.5,1.1,24.421,23,6,True,12.532,5.846-24.421,2.0,meseta de 6 eventos en k=5.846..24.421 (x4.18) con 0 falsos de control
+Video_268_EXP3_FAPS2_40V,1.5,1.15,24.411,16,6,True,12.137,6.034-24.411,2.0,meseta de 6 eventos en k=6.034..24.411 (x4.05) con 0 falsos de control
+Video_268_EXP3_FAPS2_40V,1.5,1.2,22.29,12,6,True,12.899,6.221-22.29,2.0,meseta de 6 eventos en k=6.221..22.29 (x3.58) con 0 falsos de control
+Video_268_EXP3_FAPS2_40V,1.25,1.1,39.33,28,6,True,12.532,5.846-26.863,2.0,meseta de 6 eventos en k=5.846..26.863 (x4.60) con 0 falsos de control
+Video_466_EXP5_FAPS4_40V,1.15,1.05,23.285,43,5,True,10.159,5.388-19.156,2.0,meseta de 5 eventos en k=5.388..19.156 (x3.56) con 0 falsos de control
+Video_466_EXP5_FAPS4_40V,1.15,1.1,24.421,23,5,True,10.357,5.846-18.348,2.0,meseta de 5 eventos en k=5.846..18.348 (x3.14) con 0 falsos de control
+Video_466_EXP5_FAPS4_40V,1.15,1.15,24.411,16,5,True,10.554,6.034-18.458,2.0,meseta de 5 eventos en k=6.034..18.458 (x3.06) con 0 falsos de control
+Video_466_EXP5_FAPS4_40V,1.15,1.2,22.29,12,5,True,10.75,6.221-18.575,2.0,meseta de 5 eventos en k=6.221..18.575 (x2.99) con 0 falsos de control
+Video_466_EXP5_FAPS4_40V,1.2,1.05,23.285,43,5,True,10.159,5.388-19.156,2.0,meseta de 5 eventos en k=5.388..19.156 (x3.56) con 0 falsos de control
+Video_466_EXP5_FAPS4_40V,1.2,1.1,24.421,23,5,True,10.357,5.846-18.348,2.0,meseta de 5 eventos en k=5.846..18.348 (x3.14) con 0 falsos de control
+Video_466_EXP5_FAPS4_40V,1.2,1.15,24.411,16,5,True,10.554,6.034-18.458,2.0,meseta de 5 eventos en k=6.034..18.458 (x3.06) con 0 falsos de control
+Video_466_EXP5_FAPS4_40V,1.2,1.2,22.29,12,5,True,10.75,6.221-18.575,2.0,meseta de 5 eventos en k=6.221..18.575 (x2.99) con 0 falsos de control
+Video_466_EXP5_FAPS4_40V,1.25,1.05,23.285,43,5,True,10.159,5.388-19.156,2.0,meseta de 5 eventos en k=5.388..19.156 (x3.56) con 0 falsos de control
+Video_466_EXP5_FAPS4_40V,1.25,1.1,24.421,23,5,True,10.357,5.846-18.348,2.0,meseta de 5 eventos en k=5.846..18.348 (x3.14) con 0 falsos de control
+Video_466_EXP5_FAPS4_40V,1.25,1.15,24.411,16,5,True,10.554,6.034-18.458,2.0,meseta de 5 eventos en k=6.034..18.458 (x3.06) con 0 falsos de control
+Video_466_EXP5_FAPS4_40V,1.25,1.2,22.29,12,5,True,10.75,6.221-18.575,2.0,meseta de 5 eventos en k=6.221..18.575 (x2.99) con 0 falsos de control
+Video_466_EXP5_FAPS4_40V,1.3,1.05,23.285,43,5,True,10.159,5.388-19.156,2.0,meseta de 5 eventos en k=5.388..19.156 (x3.56) con 0 falsos de control
+Video_466_EXP5_FAPS4_40V,1.3,1.1,24.421,23,5,True,10.357,5.846-18.348,2.0,meseta de 5 eventos en k=5.846..18.348 (x3.14) con 0 falsos de control
+Video_466_EXP5_FAPS4_40V,1.3,1.15,24.411,16,5,True,10.554,6.034-18.458,2.0,meseta de 5 eventos en k=6.034..18.458 (x3.06) con 0 falsos de control
+Video_466_EXP5_FAPS4_40V,1.3,1.2,22.29,12,5,True,10.75,6.221-18.575,2.0,meseta de 5 eventos en k=6.221..18.575 (x2.99) con 0 falsos de control
+Video_466_EXP5_FAPS4_40V,1.4,1.05,23.285,43,5,True,10.159,5.388-19.156,2.0,meseta de 5 eventos en k=5.388..19.156 (x3.56) con 0 falsos de control
+Video_466_EXP5_FAPS4_40V,1.4,1.1,24.421,23,5,True,10.357,5.846-18.348,2.0,meseta de 5 eventos en k=5.846..18.348 (x3.14) con 0 falsos de control
+Video_466_EXP5_FAPS4_40V,1.4,1.15,24.411,16,5,True,10.554,6.034-18.458,2.0,meseta de 5 eventos en k=6.034..18.458 (x3.06) con 0 falsos de control
+Video_466_EXP5_FAPS4_40V,1.4,1.2,22.29,12,5,True,10.75,6.221-18.575,2.0,meseta de 5 eventos en k=6.221..18.575 (x2.99) con 0 falsos de control
+Video_466_EXP5_FAPS4_40V,1.5,1.05,23.285,43,5,True,10.159,5.388-19.156,2.0,meseta de 5 eventos en k=5.388..19.156 (x3.56) con 0 falsos de control
+Video_466_EXP5_FAPS4_40V,1.5,1.1,24.421,23,5,True,10.357,5.846-18.348,2.0,meseta de 5 eventos en k=5.846..18.348 (x3.14) con 0 falsos de control
+Video_466_EXP5_FAPS4_40V,1.5,1.15,24.411,16,5,True,10.554,6.034-18.458,2.0,meseta de 5 eventos en k=6.034..18.458 (x3.06) con 0 falsos de control
+Video_466_EXP5_FAPS4_40V,1.5,1.2,22.29,12,5,True,10.75,6.221-18.575,2.0,meseta de 5 eventos en k=6.221..18.575 (x2.99) con 0 falsos de control
+Video_466_EXP5_FAPS4_40V,1.25,1.1,39.33,28,5,True,10.357,5.846-18.348,2.0,meseta de 5 eventos en k=5.846..18.348 (x3.14) con 0 falsos de control
+Video_583_EXP6_CTRL4_40V,1.15,1.05,23.285,43,7,True,10.159,9.675-11.2,2.0,meseta de 7 eventos en k=9.675..11.2 (x1.16) con 0 falsos de control; OTRAS MESETAS: 6 ev en k=11.76..23.285
+Video_583_EXP6_CTRL4_40V,1.15,1.1,24.421,23,7,False,10.357,9.415-11.392,2.0,meseta de 7 eventos en k=9.415..11.392 (x1.21) con 0 falsos de control; OTRAS MESETAS: 6 ev en k=12.532..24.421
+Video_583_EXP6_CTRL4_40V,1.15,1.15,24.411,16,6,True,18.458,12.137-24.411,2.0,meseta de 6 eventos en k=12.137..24.411 (x2.01) con 0 falsos de control
+Video_583_EXP6_CTRL4_40V,1.15,1.2,22.29,12,6,True,15.479,12.899-22.29,2.0,meseta de 6 eventos en k=12.899..22.29 (x1.73) con 0 falsos de control
+Video_583_EXP6_CTRL4_40V,1.2,1.05,23.285,43,6,False,16.548,11.76-23.285,2.0,meseta de 6 eventos en k=11.76..23.285 (x1.98) con 0 falsos de control
+Video_583_EXP6_CTRL4_40V,1.2,1.1,24.421,23,7,False,10.357,9.415-11.392,2.0,meseta de 7 eventos en k=9.415..11.392 (x1.21) con 0 falsos de control; OTRAS MESETAS: 6 ev en k=12.532..24.421
+Video_583_EXP6_CTRL4_40V,1.2,1.15,24.411,16,6,True,18.458,12.137-24.411,2.0,meseta de 6 eventos en k=12.137..24.411 (x2.01) con 0 falsos de control
+Video_583_EXP6_CTRL4_40V,1.2,1.2,22.29,12,6,True,15.479,12.899-22.29,2.0,meseta de 6 eventos en k=12.899..22.29 (x1.73) con 0 falsos de control
+Video_583_EXP6_CTRL4_40V,1.25,1.05,23.285,43,6,True,16.548,11.76-23.285,2.0,meseta de 6 eventos en k=11.76..23.285 (x1.98) con 0 falsos de control
+Video_583_EXP6_CTRL4_40V,1.25,1.1,24.421,23,6,True,16.68,12.532-24.421,2.0,meseta de 6 eventos en k=12.532..24.421 (x1.95) con 0 falsos de control
+Video_583_EXP6_CTRL4_40V,1.25,1.15,24.411,16,6,True,18.458,12.137-24.411,2.0,meseta de 6 eventos en k=12.137..24.411 (x2.01) con 0 falsos de control
+Video_583_EXP6_CTRL4_40V,1.25,1.2,22.29,12,6,True,15.479,12.899-22.29,2.0,meseta de 6 eventos en k=12.899..22.29 (x1.73) con 0 falsos de control
+Video_583_EXP6_CTRL4_40V,1.3,1.05,23.285,43,6,True,16.548,11.76-23.285,2.0,meseta de 6 eventos en k=11.76..23.285 (x1.98) con 0 falsos de control
+Video_583_EXP6_CTRL4_40V,1.3,1.1,24.421,23,6,True,16.68,12.532-24.421,2.0,meseta de 6 eventos en k=12.532..24.421 (x1.95) con 0 falsos de control
+Video_583_EXP6_CTRL4_40V,1.3,1.15,24.411,16,6,True,18.458,12.137-24.411,2.0,meseta de 6 eventos en k=12.137..24.411 (x2.01) con 0 falsos de control
+Video_583_EXP6_CTRL4_40V,1.3,1.2,22.29,12,6,True,15.479,12.899-22.29,2.0,meseta de 6 eventos en k=12.899..22.29 (x1.73) con 0 falsos de control
+Video_583_EXP6_CTRL4_40V,1.4,1.05,23.285,43,6,True,16.548,11.76-23.285,2.0,meseta de 6 eventos en k=11.76..23.285 (x1.98) con 0 falsos de control
+Video_583_EXP6_CTRL4_40V,1.4,1.1,24.421,23,6,True,16.68,12.532-24.421,2.0,meseta de 6 eventos en k=12.532..24.421 (x1.95) con 0 falsos de control
+Video_583_EXP6_CTRL4_40V,1.4,1.15,24.411,16,6,True,18.458,12.137-24.411,2.0,meseta de 6 eventos en k=12.137..24.411 (x2.01) con 0 falsos de control
+Video_583_EXP6_CTRL4_40V,1.4,1.2,22.29,12,6,True,15.479,12.899-22.29,2.0,meseta de 6 eventos en k=12.899..22.29 (x1.73) con 0 falsos de control
+Video_583_EXP6_CTRL4_40V,1.5,1.05,23.285,43,6,True,16.548,11.76-23.285,2.0,meseta de 6 eventos en k=11.76..23.285 (x1.98) con 0 falsos de control
+Video_583_EXP6_CTRL4_40V,1.5,1.1,24.421,23,6,True,16.68,12.532-24.421,2.0,meseta de 6 eventos en k=12.532..24.421 (x1.95) con 0 falsos de control
+Video_583_EXP6_CTRL4_40V,1.5,1.15,24.411,16,6,True,18.458,12.137-24.411,2.0,meseta de 6 eventos en k=12.137..24.411 (x2.01) con 0 falsos de control
+Video_583_EXP6_CTRL4_40V,1.5,1.2,22.29,12,6,True,15.479,12.899-22.29,2.0,meseta de 6 eventos en k=12.899..22.29 (x1.73) con 0 falsos de control
+Video_583_EXP6_CTRL4_40V,1.25,1.1,39.33,28,6,True,22.201,12.532-39.33,2.0,meseta de 6 eventos en k=12.532..39.33 (x3.14) con 0 falsos de control
+Video_491_EXP5_CTRL1_36HZ,1.15,1.05,23.285,43,2,True,11.2,8.358-14.295,3.1,meseta de 2 eventos en k=8.358..14.295 (x1.71) con 0 falsos de control
+Video_491_EXP5_CTRL1_36HZ,1.15,1.1,24.421,23,2,True,10.357,8.559-13.785,3.1,meseta de 2 eventos en k=8.559..13.785 (x1.61) con 0 falsos de control
+Video_491_EXP5_CTRL1_36HZ,1.15,1.15,24.411,16,2,True,10.554,9.177-13.957,3.1,meseta de 2 eventos en k=9.177..13.957 (x1.52) con 0 falsos de control
+Video_491_EXP5_CTRL1_36HZ,1.15,1.2,22.29,12,2,True,10.75,8.958-12.899,3.1,meseta de 2 eventos en k=8.958..12.899 (x1.44) con 0 falsos de control
+Video_491_EXP5_CTRL1_36HZ,1.2,1.05,23.285,43,2,True,11.2,8.358-14.295,3.1,meseta de 2 eventos en k=8.358..14.295 (x1.71) con 0 falsos de control
+Video_491_EXP5_CTRL1_36HZ,1.2,1.1,24.421,23,2,True,10.357,8.559-13.785,3.1,meseta de 2 eventos en k=8.559..13.785 (x1.61) con 0 falsos de control
+Video_491_EXP5_CTRL1_36HZ,1.2,1.15,24.411,16,2,True,10.554,9.177-13.957,3.1,meseta de 2 eventos en k=9.177..13.957 (x1.52) con 0 falsos de control
+Video_491_EXP5_CTRL1_36HZ,1.2,1.2,22.29,12,2,False,10.75,8.958-12.899,3.1,meseta de 2 eventos en k=8.958..12.899 (x1.44) con 0 falsos de control
+Video_491_EXP5_CTRL1_36HZ,1.25,1.05,23.285,43,2,True,11.2,8.358-14.295,3.1,meseta de 2 eventos en k=8.358..14.295 (x1.71) con 0 falsos de control
+Video_491_EXP5_CTRL1_36HZ,1.25,1.1,24.421,23,2,True,10.357,8.559-13.785,3.1,meseta de 2 eventos en k=8.559..13.785 (x1.61) con 0 falsos de control
+Video_491_EXP5_CTRL1_36HZ,1.25,1.15,24.411,16,2,True,10.554,9.177-13.957,3.1,meseta de 2 eventos en k=9.177..13.957 (x1.52) con 0 falsos de control
+Video_491_EXP5_CTRL1_36HZ,1.25,1.2,22.29,12,2,False,10.75,8.958-12.899,3.1,meseta de 2 eventos en k=8.958..12.899 (x1.44) con 0 falsos de control
+Video_491_EXP5_CTRL1_36HZ,1.3,1.05,23.285,43,2,True,11.2,8.358-14.295,3.1,meseta de 2 eventos en k=8.358..14.295 (x1.71) con 0 falsos de control
+Video_491_EXP5_CTRL1_36HZ,1.3,1.1,24.421,23,2,True,10.357,8.559-13.785,3.1,meseta de 2 eventos en k=8.559..13.785 (x1.61) con 0 falsos de control
+Video_491_EXP5_CTRL1_36HZ,1.3,1.15,24.411,16,2,True,10.554,9.177-13.957,3.1,meseta de 2 eventos en k=9.177..13.957 (x1.52) con 0 falsos de control
+Video_491_EXP5_CTRL1_36HZ,1.3,1.2,22.29,12,2,False,10.75,8.958-12.899,3.1,meseta de 2 eventos en k=8.958..12.899 (x1.44) con 0 falsos de control
+Video_491_EXP5_CTRL1_36HZ,1.4,1.05,23.285,43,2,True,11.2,8.358-14.295,3.1,meseta de 2 eventos en k=8.358..14.295 (x1.71) con 0 falsos de control
+Video_491_EXP5_CTRL1_36HZ,1.4,1.1,24.421,23,2,True,10.357,8.559-13.785,3.1,meseta de 2 eventos en k=8.559..13.785 (x1.61) con 0 falsos de control
+Video_491_EXP5_CTRL1_36HZ,1.4,1.15,24.411,16,2,True,10.554,9.177-13.957,3.1,meseta de 2 eventos en k=9.177..13.957 (x1.52) con 0 falsos de control
+Video_491_EXP5_CTRL1_36HZ,1.4,1.2,22.29,12,2,False,10.75,8.958-12.899,3.1,meseta de 2 eventos en k=8.958..12.899 (x1.44) con 0 falsos de control
+Video_491_EXP5_CTRL1_36HZ,1.5,1.05,23.285,43,2,True,11.2,8.358-14.295,3.1,meseta de 2 eventos en k=8.358..14.295 (x1.71) con 0 falsos de control
+Video_491_EXP5_CTRL1_36HZ,1.5,1.1,24.421,23,2,False,10.357,8.559-13.785,3.1,meseta de 2 eventos en k=8.559..13.785 (x1.61) con 0 falsos de control
+Video_491_EXP5_CTRL1_36HZ,1.5,1.15,24.411,16,2,True,10.554,9.177-13.957,3.1,meseta de 2 eventos en k=9.177..13.957 (x1.52) con 0 falsos de control
+Video_491_EXP5_CTRL1_36HZ,1.5,1.2,22.29,12,2,False,8.958,,3.1,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+Video_491_EXP5_CTRL1_36HZ,1.25,1.1,39.33,28,2,True,10.357,8.559-13.785,3.1,meseta de 2 eventos en k=8.559..13.785 (x1.61) con 0 falsos de control
+Video_476,1.15,1.05,23.285,43,8,False,5.94,5.388-6.237,2.0,meseta de 8 eventos en k=5.388..6.237 (x1.16) con 0 falsos de control; OTRAS MESETAS: 6 ev en k=7.22..13.614
+Video_476,1.15,1.1,24.421,23,6,True,9.415,7.074-12.532,2.0,meseta de 6 eventos en k=7.074..12.532 (x1.77) con 0 falsos de control
+Video_476,1.15,1.15,24.411,16,6,True,9.177,7.98-12.137,2.0,meseta de 6 eventos en k=7.98..12.137 (x1.52) con 0 falsos de control
+Video_476,1.15,1.2,22.29,12,6,True,8.958,7.465-12.899,2.0,meseta de 6 eventos en k=7.465..12.899 (x1.73) con 0 falsos de control
+Video_476,1.2,1.05,23.285,43,6,True,10.159,7.22-13.614,2.0,meseta de 6 eventos en k=7.22..13.614 (x1.89) con 0 falsos de control
+Video_476,1.2,1.1,24.421,23,6,True,9.415,7.074-12.532,2.0,meseta de 6 eventos en k=7.074..12.532 (x1.77) con 0 falsos de control
+Video_476,1.2,1.15,24.411,16,6,True,9.177,7.98-12.137,2.0,meseta de 6 eventos en k=7.98..12.137 (x1.52) con 0 falsos de control
+Video_476,1.2,1.2,22.29,12,6,True,8.958,7.465-12.899,2.0,meseta de 6 eventos en k=7.465..12.899 (x1.73) con 0 falsos de control
+Video_476,1.25,1.05,23.285,43,6,True,10.159,7.22-13.614,2.0,meseta de 6 eventos en k=7.22..13.614 (x1.89) con 0 falsos de control
+Video_476,1.25,1.1,24.421,23,6,True,9.415,7.074-12.532,2.0,meseta de 6 eventos en k=7.074..12.532 (x1.77) con 0 falsos de control
+Video_476,1.25,1.15,24.411,16,6,True,9.177,7.98-12.137,2.0,meseta de 6 eventos en k=7.98..12.137 (x1.52) con 0 falsos de control
+Video_476,1.25,1.2,22.29,12,6,True,8.958,7.465-12.899,2.0,meseta de 6 eventos en k=7.465..12.899 (x1.73) con 0 falsos de control
+Video_476,1.3,1.05,23.285,43,6,True,10.159,7.22-13.614,2.0,meseta de 6 eventos en k=7.22..13.614 (x1.89) con 0 falsos de control
+Video_476,1.3,1.1,24.421,23,6,True,9.415,7.074-12.532,2.0,meseta de 6 eventos en k=7.074..12.532 (x1.77) con 0 falsos de control
+Video_476,1.3,1.15,24.411,16,6,True,9.177,7.98-12.137,2.0,meseta de 6 eventos en k=7.98..12.137 (x1.52) con 0 falsos de control
+Video_476,1.3,1.2,22.29,12,6,True,8.958,7.465-12.899,2.0,meseta de 6 eventos en k=7.465..12.899 (x1.73) con 0 falsos de control
+Video_476,1.4,1.05,23.285,43,6,True,10.159,7.22-13.614,2.0,meseta de 6 eventos en k=7.22..13.614 (x1.89) con 0 falsos de control
+Video_476,1.4,1.1,24.421,23,6,True,9.415,7.074-12.532,2.0,meseta de 6 eventos en k=7.074..12.532 (x1.77) con 0 falsos de control
+Video_476,1.4,1.15,24.411,16,6,True,9.177,7.98-12.137,2.0,meseta de 6 eventos en k=7.98..12.137 (x1.52) con 0 falsos de control
+Video_476,1.4,1.2,22.29,12,6,True,8.958,7.465-12.899,2.0,meseta de 6 eventos en k=7.465..12.899 (x1.73) con 0 falsos de control
+Video_476,1.5,1.05,23.285,43,6,True,10.159,7.22-13.614,2.0,meseta de 6 eventos en k=7.22..13.614 (x1.89) con 0 falsos de control
+Video_476,1.5,1.1,24.421,23,6,True,9.415,7.074-12.532,2.0,meseta de 6 eventos en k=7.074..12.532 (x1.77) con 0 falsos de control
+Video_476,1.5,1.15,24.411,16,6,True,9.177,7.98-12.137,2.0,meseta de 6 eventos en k=7.98..12.137 (x1.52) con 0 falsos de control
+Video_476,1.5,1.2,22.29,12,6,True,8.958,7.465-12.899,2.0,meseta de 6 eventos en k=7.465..12.899 (x1.73) con 0 falsos de control
+Video_476,1.25,1.1,39.33,28,6,True,9.415,7.074-12.532,2.0,meseta de 6 eventos en k=7.074..12.532 (x1.77) con 0 falsos de control
+Video_613,1.15,1.05,23.285,43,26,False,8.358,,2.0,ningun umbral da 0 falsos sobre la senal invertida
+Video_613,1.15,1.1,24.421,23,24,False,8.559,,2.0,ningun umbral da 0 falsos sobre la senal invertida
+Video_613,1.15,1.15,24.411,16,21,False,9.177,,2.0,ningun umbral da 0 falsos sobre la senal invertida
+Video_613,1.15,1.2,22.29,12,22,False,8.958,,2.0,ningun umbral da 0 falsos sobre la senal invertida
+Video_613,1.2,1.05,23.285,43,26,False,8.358,,2.0,ningun umbral da 0 falsos sobre la senal invertida
+Video_613,1.2,1.1,24.421,23,24,False,8.559,,2.0,ningun umbral da 0 falsos sobre la senal invertida
+Video_613,1.2,1.15,24.411,16,21,False,9.177,,2.0,ningun umbral da 0 falsos sobre la senal invertida
+Video_613,1.2,1.2,22.29,12,22,False,8.958,,2.0,ningun umbral da 0 falsos sobre la senal invertida
+Video_613,1.25,1.05,23.285,43,26,False,8.358,,2.0,ningun umbral da 0 falsos sobre la senal invertida
+Video_613,1.25,1.1,24.421,23,24,False,8.559,,2.0,ningun umbral da 0 falsos sobre la senal invertida
+Video_613,1.25,1.15,24.411,16,21,False,9.177,,2.0,ningun umbral da 0 falsos sobre la senal invertida
+Video_613,1.25,1.2,22.29,12,22,False,8.958,,2.0,ningun umbral da 0 falsos sobre la senal invertida
+Video_613,1.3,1.05,23.285,43,26,False,8.358,,2.0,ningun umbral da 0 falsos sobre la senal invertida
+Video_613,1.3,1.1,24.421,23,24,False,8.559,,2.0,ningun umbral da 0 falsos sobre la senal invertida
+Video_613,1.3,1.15,24.411,16,21,False,9.177,,2.0,ningun umbral da 0 falsos sobre la senal invertida
+Video_613,1.3,1.2,22.29,12,22,False,8.958,,2.0,ningun umbral da 0 falsos sobre la senal invertida
+Video_613,1.4,1.05,23.285,43,26,False,8.358,,2.0,ningun umbral da 0 falsos sobre la senal invertida
+Video_613,1.4,1.1,24.421,23,24,False,8.559,,2.0,ningun umbral da 0 falsos sobre la senal invertida
+Video_613,1.4,1.15,24.411,16,21,False,9.177,,2.0,ningun umbral da 0 falsos sobre la senal invertida
+Video_613,1.4,1.2,22.29,12,22,False,8.958,,2.0,ningun umbral da 0 falsos sobre la senal invertida
+Video_613,1.5,1.05,23.285,43,26,False,8.358,,2.0,ningun umbral da 0 falsos sobre la senal invertida
+Video_613,1.5,1.1,24.421,23,24,False,8.559,,2.0,ningun umbral da 0 falsos sobre la senal invertida
+Video_613,1.5,1.15,24.411,16,21,False,9.177,,2.0,ningun umbral da 0 falsos sobre la senal invertida
+Video_613,1.5,1.2,22.29,12,22,False,8.958,,2.0,ningun umbral da 0 falsos sobre la senal invertida
+Video_613,1.25,1.1,39.33,28,10,False,11.392,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+Video_068_hw30,1.15,1.05,23.285,43,0,False,8.358,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+Video_068_hw30,1.15,1.1,24.421,23,0,False,8.559,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+Video_068_hw30,1.15,1.15,24.411,16,0,False,9.177,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+Video_068_hw30,1.15,1.2,22.29,12,0,False,8.958,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+Video_068_hw30,1.2,1.05,23.285,43,0,False,8.358,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+Video_068_hw30,1.2,1.1,24.421,23,0,False,8.559,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+Video_068_hw30,1.2,1.15,24.411,16,0,False,9.177,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+Video_068_hw30,1.2,1.2,22.29,12,0,False,8.958,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+Video_068_hw30,1.25,1.05,23.285,43,0,False,8.358,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+Video_068_hw30,1.25,1.1,24.421,23,0,False,8.559,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+Video_068_hw30,1.25,1.15,24.411,16,0,False,9.177,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+Video_068_hw30,1.25,1.2,22.29,12,0,False,8.958,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+Video_068_hw30,1.3,1.05,23.285,43,0,False,8.358,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+Video_068_hw30,1.3,1.1,24.421,23,0,False,8.559,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+Video_068_hw30,1.3,1.15,24.411,16,0,False,9.177,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+Video_068_hw30,1.3,1.2,22.29,12,0,False,8.958,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+Video_068_hw30,1.4,1.05,23.285,43,0,False,8.358,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+Video_068_hw30,1.4,1.1,24.421,23,0,False,8.559,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+Video_068_hw30,1.4,1.15,24.411,16,0,False,9.177,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+Video_068_hw30,1.4,1.2,22.29,12,0,False,8.958,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+Video_068_hw30,1.5,1.05,23.285,43,0,False,8.358,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+Video_068_hw30,1.5,1.1,24.421,23,0,False,8.559,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+Video_068_hw30,1.5,1.15,24.411,16,0,False,9.177,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+Video_068_hw30,1.5,1.2,22.29,12,0,False,8.958,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+Video_068_hw30,1.25,1.1,39.33,28,0,False,11.392,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+Video_304,1.15,1.05,23.285,43,0,False,8.358,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+Video_304,1.15,1.1,24.421,23,0,False,8.559,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+Video_304,1.15,1.15,24.411,16,0,False,9.177,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+Video_304,1.15,1.2,22.29,12,0,False,8.958,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+Video_304,1.2,1.05,23.285,43,0,False,8.358,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+Video_304,1.2,1.1,24.421,23,0,False,8.559,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+Video_304,1.2,1.15,24.411,16,0,False,9.177,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+Video_304,1.2,1.2,22.29,12,0,False,8.958,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+Video_304,1.25,1.05,23.285,43,0,False,8.358,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+Video_304,1.25,1.1,24.421,23,0,False,8.559,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+Video_304,1.25,1.15,24.411,16,0,False,9.177,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+Video_304,1.25,1.2,22.29,12,0,False,8.958,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+Video_304,1.3,1.05,23.285,43,0,False,8.358,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+Video_304,1.3,1.1,24.421,23,0,False,8.559,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+Video_304,1.3,1.15,24.411,16,0,False,9.177,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+Video_304,1.3,1.2,22.29,12,0,False,8.958,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+Video_304,1.4,1.05,23.285,43,0,False,8.358,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+Video_304,1.4,1.1,24.421,23,0,False,8.559,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+Video_304,1.4,1.15,24.411,16,0,False,9.177,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+Video_304,1.4,1.2,22.29,12,0,False,8.958,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+Video_304,1.5,1.05,23.285,43,0,False,8.358,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+Video_304,1.5,1.1,24.421,23,0,False,8.559,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+Video_304,1.5,1.15,24.411,16,0,False,9.177,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+Video_304,1.5,1.2,22.29,12,0,False,8.958,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+Video_304,1.25,1.1,39.33,28,0,False,11.392,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+Video_341,1.15,1.05,23.285,43,28,False,8.358,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+Video_341,1.15,1.1,24.421,23,22,False,8.559,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+Video_341,1.15,1.15,24.411,16,16,False,9.177,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+Video_341,1.15,1.2,22.29,12,17,False,8.958,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+Video_341,1.2,1.05,23.285,43,28,False,8.358,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+Video_341,1.2,1.1,24.421,23,22,False,8.559,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+Video_341,1.2,1.15,24.411,16,16,False,9.177,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+Video_341,1.2,1.2,22.29,12,17,False,8.958,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+Video_341,1.25,1.05,23.285,43,28,False,8.358,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+Video_341,1.25,1.1,24.421,23,22,False,8.559,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+Video_341,1.25,1.15,24.411,16,16,False,9.177,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+Video_341,1.25,1.2,22.29,12,17,False,8.958,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+Video_341,1.3,1.05,23.285,43,28,False,8.358,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+Video_341,1.3,1.1,24.421,23,22,False,8.559,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+Video_341,1.3,1.15,24.411,16,16,False,9.177,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+Video_341,1.3,1.2,22.29,12,17,False,8.958,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+Video_341,1.4,1.05,23.285,43,28,False,8.358,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+Video_341,1.4,1.1,24.421,23,22,False,8.559,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+Video_341,1.4,1.15,24.411,16,16,False,9.177,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+Video_341,1.4,1.2,22.29,12,17,False,8.958,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+Video_341,1.5,1.05,23.285,43,28,False,8.358,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+Video_341,1.5,1.1,24.421,23,22,False,8.559,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+Video_341,1.5,1.15,24.411,16,16,False,9.177,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+Video_341,1.5,1.2,22.29,12,17,False,8.958,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+Video_341,1.25,1.1,39.33,28,1,False,11.392,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+10V_1,1.15,1.05,23.285,43,8,False,4.654,4.432-5.131,2.0,"meseta de 8 eventos en k=4.432..5.131 (x1.16) con 0 falsos de control; OTRAS MESETAS: 7 ev en k=5.388..6.549, 6 ev en k=6.876..16.548"
+10V_1,1.15,1.1,24.421,23,7,False,5.846,5.315-6.431,2.0,meseta de 7 eventos en k=5.315..6.431 (x1.21) con 0 falsos de control; OTRAS MESETAS: 6 ev en k=7.074..16.68
+10V_1,1.15,1.15,24.411,16,6,True,10.554,6.939-16.051,2.0,meseta de 6 eventos en k=6.939..16.051 (x2.31) con 0 falsos de control
+10V_1,1.15,1.2,22.29,12,7,False,5.184,5.184-6.221,2.0,meseta de 7 eventos en k=5.184..6.221 (x1.20) con 0 falsos de control; OTRAS MESETAS: 6 ev en k=7.465..15.479
+10V_1,1.2,1.05,23.285,43,7,True,5.94,5.388-6.549,2.0,meseta de 7 eventos en k=5.388..6.549 (x1.22) con 0 falsos de control; OTRAS MESETAS: 6 ev en k=6.876..16.548
+10V_1,1.2,1.1,24.421,23,7,False,5.846,5.315-6.431,2.0,meseta de 7 eventos en k=5.315..6.431 (x1.21) con 0 falsos de control; OTRAS MESETAS: 6 ev en k=7.074..16.68
+10V_1,1.2,1.15,24.411,16,6,True,10.554,6.939-16.051,2.0,meseta de 6 eventos en k=6.939..16.051 (x2.31) con 0 falsos de control
+10V_1,1.2,1.2,22.29,12,7,False,5.184,5.184-6.221,2.0,meseta de 7 eventos en k=5.184..6.221 (x1.20) con 0 falsos de control; OTRAS MESETAS: 6 ev en k=7.465..15.479
+10V_1,1.25,1.05,23.285,43,6,False,10.667,6.876-16.548,2.0,meseta de 6 eventos en k=6.876..16.548 (x2.41) con 0 falsos de control
+10V_1,1.25,1.1,24.421,23,6,True,11.392,7.074-16.68,2.0,meseta de 6 eventos en k=7.074..16.68 (x2.36) con 0 falsos de control
+10V_1,1.25,1.15,24.411,16,6,True,10.554,6.939-16.051,2.0,meseta de 6 eventos en k=6.939..16.051 (x2.31) con 0 falsos de control
+10V_1,1.25,1.2,22.29,12,6,True,10.75,7.465-15.479,2.0,meseta de 6 eventos en k=7.465..15.479 (x2.07) con 0 falsos de control
+10V_1,1.3,1.05,23.285,43,6,True,10.667,6.876-16.548,2.0,meseta de 6 eventos en k=6.876..16.548 (x2.41) con 0 falsos de control
+10V_1,1.3,1.1,24.421,23,6,True,11.392,7.074-16.68,2.0,meseta de 6 eventos en k=7.074..16.68 (x2.36) con 0 falsos de control
+10V_1,1.3,1.15,24.411,16,6,True,10.554,6.939-16.051,2.0,meseta de 6 eventos en k=6.939..16.051 (x2.31) con 0 falsos de control
+10V_1,1.3,1.2,22.29,12,6,True,10.75,7.465-15.479,2.0,meseta de 6 eventos en k=7.465..15.479 (x2.07) con 0 falsos de control
+10V_1,1.4,1.05,23.285,43,6,True,10.667,6.876-16.548,2.0,meseta de 6 eventos en k=6.876..16.548 (x2.41) con 0 falsos de control
+10V_1,1.4,1.1,24.421,23,6,True,11.392,7.074-16.68,2.0,meseta de 6 eventos en k=7.074..16.68 (x2.36) con 0 falsos de control
+10V_1,1.4,1.15,24.411,16,6,True,10.554,6.939-16.051,2.0,meseta de 6 eventos en k=6.939..16.051 (x2.31) con 0 falsos de control
+10V_1,1.4,1.2,22.29,12,6,True,10.75,7.465-15.479,2.0,meseta de 6 eventos en k=7.465..15.479 (x2.07) con 0 falsos de control
+10V_1,1.5,1.05,23.285,43,6,True,10.667,6.876-16.548,2.0,meseta de 6 eventos en k=6.876..16.548 (x2.41) con 0 falsos de control
+10V_1,1.5,1.1,24.421,23,6,True,11.392,7.074-16.68,2.0,meseta de 6 eventos en k=7.074..16.68 (x2.36) con 0 falsos de control
+10V_1,1.5,1.15,24.411,16,6,True,10.554,6.939-16.051,2.0,meseta de 6 eventos en k=6.939..16.051 (x2.31) con 0 falsos de control
+10V_1,1.5,1.2,22.29,12,6,True,10.75,7.465-15.479,2.0,meseta de 6 eventos en k=7.465..15.479 (x2.07) con 0 falsos de control
+10V_1,1.25,1.1,39.33,28,6,True,11.392,7.074-16.68,2.0,meseta de 6 eventos en k=7.074..16.68 (x2.36) con 0 falsos de control
+10V_2,1.15,1.05,23.285,43,2,True,5.657,4.887-6.237,2.0,meseta de 2 eventos en k=4.887..6.237 (x1.28) con 0 falsos de control
+10V_2,1.15,1.1,24.421,23,0,False,8.559,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+10V_2,1.15,1.15,24.411,16,0,False,9.177,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+10V_2,1.15,1.2,22.29,12,2,True,5.184,5.184-6.221,2.0,meseta de 2 eventos en k=5.184..6.221 (x1.20) con 0 falsos de control
+10V_2,1.2,1.05,23.285,43,2,True,5.657,4.887-6.237,2.0,meseta de 2 eventos en k=4.887..6.237 (x1.28) con 0 falsos de control
+10V_2,1.2,1.1,24.421,23,0,False,8.559,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+10V_2,1.2,1.15,24.411,16,0,False,9.177,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+10V_2,1.2,1.2,22.29,12,2,True,5.184,5.184-6.221,2.0,meseta de 2 eventos en k=5.184..6.221 (x1.20) con 0 falsos de control
+10V_2,1.25,1.05,23.285,43,2,False,5.657,4.887-6.237,2.0,meseta de 2 eventos en k=4.887..6.237 (x1.28) con 0 falsos de control
+10V_2,1.25,1.1,24.421,23,0,False,8.559,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+10V_2,1.25,1.15,24.411,16,0,False,9.177,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+10V_2,1.25,1.2,22.29,12,0,False,8.958,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+10V_2,1.3,1.05,23.285,43,0,False,8.358,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+10V_2,1.3,1.1,24.421,23,0,False,8.559,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+10V_2,1.3,1.15,24.411,16,0,False,9.177,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+10V_2,1.3,1.2,22.29,12,0,False,8.958,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+10V_2,1.4,1.05,23.285,43,0,False,8.358,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+10V_2,1.4,1.1,24.421,23,0,False,8.559,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+10V_2,1.4,1.15,24.411,16,0,False,9.177,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+10V_2,1.4,1.2,22.29,12,0,False,8.958,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+10V_2,1.5,1.05,23.285,43,0,False,8.358,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+10V_2,1.5,1.1,24.421,23,0,False,8.559,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+10V_2,1.5,1.15,24.411,16,0,False,9.177,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+10V_2,1.5,1.2,22.29,12,0,False,8.958,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+10V_2,1.25,1.1,39.33,28,0,False,11.392,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+10V_3,1.15,1.05,23.285,43,6,False,11.76,10.667-12.348,2.0,meseta de 6 eventos en k=10.667..12.348 (x1.16) con 0 falsos de control
+10V_3,1.15,1.1,24.421,23,8,False,8.559,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+10V_3,1.15,1.15,24.411,16,8,False,9.177,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+10V_3,1.15,1.2,22.29,12,8,False,8.958,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+10V_3,1.2,1.05,23.285,43,8,False,8.358,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+10V_3,1.2,1.1,24.421,23,8,False,8.559,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+10V_3,1.2,1.15,24.411,16,8,False,9.177,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+10V_3,1.2,1.2,22.29,12,8,False,8.958,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+10V_3,1.25,1.05,23.285,43,8,False,8.358,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+10V_3,1.25,1.1,24.421,23,8,False,8.559,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+10V_3,1.25,1.15,24.411,16,8,False,9.177,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+10V_3,1.25,1.2,22.29,12,8,False,8.958,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+10V_3,1.3,1.05,23.285,43,8,False,8.358,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+10V_3,1.3,1.1,24.421,23,8,False,8.559,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+10V_3,1.3,1.15,24.411,16,8,False,9.177,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+10V_3,1.3,1.2,22.29,12,8,False,8.958,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+10V_3,1.4,1.05,23.285,43,8,False,8.358,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+10V_3,1.4,1.1,24.421,23,8,False,8.559,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+10V_3,1.4,1.15,24.411,16,8,False,9.177,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+10V_3,1.4,1.2,22.29,12,8,False,8.958,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+10V_3,1.5,1.05,23.285,43,8,False,8.358,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+10V_3,1.5,1.1,24.421,23,8,False,8.559,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+10V_3,1.5,1.15,24.411,16,8,False,9.177,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+10V_3,1.5,1.2,22.29,12,8,False,8.958,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+10V_3,1.25,1.1,39.33,28,6,False,11.392,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+20V_1,1.15,1.05,23.285,43,0,False,8.358,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+20V_1,1.15,1.1,24.421,23,0,False,8.559,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+20V_1,1.15,1.15,24.411,16,0,False,9.177,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+20V_1,1.15,1.2,22.29,12,0,False,8.958,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+20V_1,1.2,1.05,23.285,43,0,False,8.358,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+20V_1,1.2,1.1,24.421,23,0,False,8.559,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+20V_1,1.2,1.15,24.411,16,0,False,9.177,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+20V_1,1.2,1.2,22.29,12,0,False,8.958,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+20V_1,1.25,1.05,23.285,43,0,False,8.358,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+20V_1,1.25,1.1,24.421,23,0,False,8.559,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+20V_1,1.25,1.15,24.411,16,0,False,9.177,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+20V_1,1.25,1.2,22.29,12,0,False,8.958,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+20V_1,1.3,1.05,23.285,43,0,False,8.358,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+20V_1,1.3,1.1,24.421,23,0,False,8.559,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+20V_1,1.3,1.15,24.411,16,0,False,9.177,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+20V_1,1.3,1.2,22.29,12,0,False,8.958,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+20V_1,1.4,1.05,23.285,43,0,False,8.358,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+20V_1,1.4,1.1,24.421,23,0,False,8.559,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+20V_1,1.4,1.15,24.411,16,0,False,9.177,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+20V_1,1.4,1.2,22.29,12,0,False,8.958,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+20V_1,1.5,1.05,23.285,43,0,False,8.358,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+20V_1,1.5,1.1,24.421,23,0,False,8.559,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+20V_1,1.5,1.15,24.411,16,0,False,9.177,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+20V_1,1.5,1.2,22.29,12,0,False,8.958,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+20V_1,1.25,1.1,39.33,28,0,False,11.392,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+20V_2,1.15,1.05,23.285,43,0,False,8.358,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+20V_2,1.15,1.1,24.421,23,0,False,8.559,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+20V_2,1.15,1.15,24.411,16,0,False,9.177,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+20V_2,1.15,1.2,22.29,12,0,False,8.958,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+20V_2,1.2,1.05,23.285,43,0,False,8.358,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+20V_2,1.2,1.1,24.421,23,0,False,8.559,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+20V_2,1.2,1.15,24.411,16,0,False,9.177,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+20V_2,1.2,1.2,22.29,12,0,False,8.958,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+20V_2,1.25,1.05,23.285,43,0,False,8.358,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+20V_2,1.25,1.1,24.421,23,0,False,8.559,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+20V_2,1.25,1.15,24.411,16,0,False,9.177,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+20V_2,1.25,1.2,22.29,12,0,False,8.958,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+20V_2,1.3,1.05,23.285,43,0,False,8.358,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+20V_2,1.3,1.1,24.421,23,0,False,8.559,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+20V_2,1.3,1.15,24.411,16,0,False,9.177,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+20V_2,1.3,1.2,22.29,12,0,False,8.958,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+20V_2,1.4,1.05,23.285,43,0,False,8.358,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+20V_2,1.4,1.1,24.421,23,0,False,8.559,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+20V_2,1.4,1.15,24.411,16,0,False,9.177,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+20V_2,1.4,1.2,22.29,12,0,False,8.958,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+20V_2,1.5,1.05,23.285,43,0,False,8.358,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+20V_2,1.5,1.1,24.421,23,0,False,8.559,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+20V_2,1.5,1.15,24.411,16,0,False,9.177,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+20V_2,1.5,1.2,22.29,12,0,False,8.958,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+20V_2,1.25,1.1,39.33,28,0,False,11.392,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+20V_3,1.15,1.05,23.285,43,6,True,17.375,12.348-23.285,2.0,meseta de 6 eventos en k=12.348..23.285 (x1.89) con 0 falsos de control
+20V_3,1.15,1.1,24.421,23,6,True,16.68,12.532-24.421,2.0,meseta de 6 eventos en k=12.532..24.421 (x1.95) con 0 falsos de control
+20V_3,1.15,1.15,24.411,16,6,True,18.458,12.137-24.411,2.0,meseta de 6 eventos en k=12.137..24.411 (x2.01) con 0 falsos de control
+20V_3,1.15,1.2,22.29,12,6,True,15.479,12.899-22.29,2.0,meseta de 6 eventos en k=12.899..22.29 (x1.73) con 0 falsos de control
+20V_3,1.2,1.05,23.285,43,6,True,17.375,12.348-23.285,2.0,meseta de 6 eventos en k=12.348..23.285 (x1.89) con 0 falsos de control
+20V_3,1.2,1.1,24.421,23,6,True,16.68,12.532-24.421,2.0,meseta de 6 eventos en k=12.532..24.421 (x1.95) con 0 falsos de control
+20V_3,1.2,1.15,24.411,16,6,True,18.458,12.137-24.411,2.0,meseta de 6 eventos en k=12.137..24.411 (x2.01) con 0 falsos de control
+20V_3,1.2,1.2,22.29,12,6,True,15.479,12.899-22.29,2.0,meseta de 6 eventos en k=12.899..22.29 (x1.73) con 0 falsos de control
+20V_3,1.25,1.05,23.285,43,6,True,17.375,12.348-23.285,2.0,meseta de 6 eventos en k=12.348..23.285 (x1.89) con 0 falsos de control
+20V_3,1.25,1.1,24.421,23,6,True,16.68,12.532-24.421,2.0,meseta de 6 eventos en k=12.532..24.421 (x1.95) con 0 falsos de control
+20V_3,1.25,1.15,24.411,16,6,True,18.458,12.137-24.411,2.0,meseta de 6 eventos en k=12.137..24.411 (x2.01) con 0 falsos de control
+20V_3,1.25,1.2,22.29,12,6,True,15.479,12.899-22.29,2.0,meseta de 6 eventos en k=12.899..22.29 (x1.73) con 0 falsos de control
+20V_3,1.3,1.05,23.285,43,6,True,17.375,12.348-23.285,2.0,meseta de 6 eventos en k=12.348..23.285 (x1.89) con 0 falsos de control
+20V_3,1.3,1.1,24.421,23,6,True,16.68,12.532-24.421,2.0,meseta de 6 eventos en k=12.532..24.421 (x1.95) con 0 falsos de control
+20V_3,1.3,1.15,24.411,16,6,True,18.458,12.137-24.411,2.0,meseta de 6 eventos en k=12.137..24.411 (x2.01) con 0 falsos de control
+20V_3,1.3,1.2,22.29,12,6,True,15.479,12.899-22.29,2.0,meseta de 6 eventos en k=12.899..22.29 (x1.73) con 0 falsos de control
+20V_3,1.4,1.05,23.285,43,6,True,17.375,12.348-23.285,2.0,meseta de 6 eventos en k=12.348..23.285 (x1.89) con 0 falsos de control
+20V_3,1.4,1.1,24.421,23,6,True,16.68,12.532-24.421,2.0,meseta de 6 eventos en k=12.532..24.421 (x1.95) con 0 falsos de control
+20V_3,1.4,1.15,24.411,16,6,True,18.458,12.137-24.411,2.0,meseta de 6 eventos en k=12.137..24.411 (x2.01) con 0 falsos de control
+20V_3,1.4,1.2,22.29,12,6,True,15.479,12.899-22.29,2.0,meseta de 6 eventos en k=12.899..22.29 (x1.73) con 0 falsos de control
+20V_3,1.5,1.05,23.285,43,6,True,17.375,12.348-23.285,2.0,meseta de 6 eventos en k=12.348..23.285 (x1.89) con 0 falsos de control
+20V_3,1.5,1.1,24.421,23,6,True,16.68,12.532-24.421,2.0,meseta de 6 eventos en k=12.532..24.421 (x1.95) con 0 falsos de control
+20V_3,1.5,1.15,24.411,16,6,True,18.458,12.137-24.411,2.0,meseta de 6 eventos en k=12.137..24.411 (x2.01) con 0 falsos de control
+20V_3,1.5,1.2,22.29,12,6,True,15.479,12.899-22.29,2.0,meseta de 6 eventos en k=12.899..22.29 (x1.73) con 0 falsos de control
+20V_3,1.25,1.1,39.33,28,6,True,18.348,12.532-26.863,2.0,meseta de 6 eventos en k=12.532..26.863 (x2.14) con 0 falsos de control
+40V_1,1.15,1.05,23.285,43,6,True,8.358,7.581-9.675,2.0,meseta de 6 eventos en k=7.581..9.675 (x1.28) con 0 falsos de control; OTRAS MESETAS: 5 ev en k=10.159..23.285
+40V_1,1.15,1.1,24.421,23,6,False,8.559,7.781-9.415,2.0,meseta de 6 eventos en k=7.781..9.415 (x1.21) con 0 falsos de control; OTRAS MESETAS: 5 ev en k=10.357..24.421
+40V_1,1.15,1.15,24.411,16,6,True,9.177,7.98-9.177,2.0,meseta de 6 eventos en k=7.98..9.177 (x1.15) con 0 falsos de control; OTRAS MESETAS: 5 ev en k=10.554..24.411
+40V_1,1.15,1.2,22.29,12,5,False,15.479,10.75-22.29,2.0,meseta de 5 eventos en k=10.75..22.29 (x2.07) con 0 falsos de control
+40V_1,1.2,1.05,23.285,43,6,True,8.358,7.581-9.675,2.0,meseta de 6 eventos en k=7.581..9.675 (x1.28) con 0 falsos de control; OTRAS MESETAS: 5 ev en k=10.159..23.285
+40V_1,1.2,1.1,24.421,23,6,False,8.559,7.781-9.415,2.0,meseta de 6 eventos en k=7.781..9.415 (x1.21) con 0 falsos de control; OTRAS MESETAS: 5 ev en k=10.357..24.421
+40V_1,1.2,1.15,24.411,16,5,True,16.051,10.554-24.411,2.0,meseta de 5 eventos en k=10.554..24.411 (x2.31) con 0 falsos de control
+40V_1,1.2,1.2,22.29,12,5,False,15.479,10.75-22.29,2.0,meseta de 5 eventos en k=10.75..22.29 (x2.07) con 0 falsos de control
+40V_1,1.25,1.05,23.285,43,6,True,8.358,7.581-9.675,2.0,meseta de 6 eventos en k=7.581..9.675 (x1.28) con 0 falsos de control; OTRAS MESETAS: 5 ev en k=10.159..23.285
+40V_1,1.25,1.1,24.421,23,5,True,16.68,10.357-24.421,2.0,meseta de 5 eventos en k=10.357..24.421 (x2.36) con 0 falsos de control
+40V_1,1.25,1.15,24.411,16,5,True,16.051,10.554-24.411,2.0,meseta de 5 eventos en k=10.554..24.411 (x2.31) con 0 falsos de control
+40V_1,1.25,1.2,22.29,12,5,True,15.479,10.75-22.29,2.0,meseta de 5 eventos en k=10.75..22.29 (x2.07) con 0 falsos de control
+40V_1,1.3,1.05,23.285,43,5,True,15.01,10.159-23.285,2.0,meseta de 5 eventos en k=10.159..23.285 (x2.29) con 0 falsos de control
+40V_1,1.3,1.1,24.421,23,5,True,16.68,10.357-24.421,2.0,meseta de 5 eventos en k=10.357..24.421 (x2.36) con 0 falsos de control
+40V_1,1.3,1.15,24.411,16,5,True,16.051,10.554-24.411,2.0,meseta de 5 eventos en k=10.554..24.411 (x2.31) con 0 falsos de control
+40V_1,1.3,1.2,22.29,12,5,True,15.479,10.75-22.29,2.0,meseta de 5 eventos en k=10.75..22.29 (x2.07) con 0 falsos de control
+40V_1,1.4,1.05,23.285,43,5,True,15.01,10.159-23.285,2.0,meseta de 5 eventos en k=10.159..23.285 (x2.29) con 0 falsos de control
+40V_1,1.4,1.1,24.421,23,5,True,16.68,10.357-24.421,2.0,meseta de 5 eventos en k=10.357..24.421 (x2.36) con 0 falsos de control
+40V_1,1.4,1.15,24.411,16,5,True,16.051,10.554-24.411,2.0,meseta de 5 eventos en k=10.554..24.411 (x2.31) con 0 falsos de control
+40V_1,1.4,1.2,22.29,12,5,True,15.479,10.75-22.29,2.0,meseta de 5 eventos en k=10.75..22.29 (x2.07) con 0 falsos de control
+40V_1,1.5,1.05,23.285,43,5,True,15.01,10.159-23.285,2.0,meseta de 5 eventos en k=10.159..23.285 (x2.29) con 0 falsos de control
+40V_1,1.5,1.1,24.421,23,5,True,16.68,10.357-24.421,2.0,meseta de 5 eventos en k=10.357..24.421 (x2.36) con 0 falsos de control
+40V_1,1.5,1.15,24.411,16,5,True,16.051,10.554-24.411,2.0,meseta de 5 eventos en k=10.554..24.411 (x2.31) con 0 falsos de control
+40V_1,1.5,1.2,22.29,12,5,True,15.479,10.75-22.29,2.0,meseta de 5 eventos en k=10.75..22.29 (x2.07) con 0 falsos de control
+40V_1,1.25,1.1,39.33,28,5,True,16.68,10.357-29.549,2.0,meseta de 5 eventos en k=10.357..29.549 (x2.85) con 0 falsos de control
+40V_2,1.15,1.05,23.285,43,1,False,8.358,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta (un evento solo no alcanza: hacen falta 2 para que el conteo sea confiable)
+40V_2,1.15,1.1,24.421,23,1,False,8.559,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta (un evento solo no alcanza: hacen falta 2 para que el conteo sea confiable)
+40V_2,1.15,1.15,24.411,16,0,False,9.177,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+40V_2,1.15,1.2,22.29,12,0,False,8.958,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+40V_2,1.2,1.05,23.285,43,1,False,8.358,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta (un evento solo no alcanza: hacen falta 2 para que el conteo sea confiable)
+40V_2,1.2,1.1,24.421,23,1,False,8.559,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta (un evento solo no alcanza: hacen falta 2 para que el conteo sea confiable)
+40V_2,1.2,1.15,24.411,16,0,False,9.177,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+40V_2,1.2,1.2,22.29,12,0,False,8.958,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+40V_2,1.25,1.05,23.285,43,1,False,8.358,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+40V_2,1.25,1.1,24.421,23,1,False,8.559,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+40V_2,1.25,1.15,24.411,16,0,False,9.177,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+40V_2,1.25,1.2,22.29,12,0,False,8.958,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+40V_2,1.3,1.05,23.285,43,1,False,8.358,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+40V_2,1.3,1.1,24.421,23,1,False,8.559,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+40V_2,1.3,1.15,24.411,16,0,False,9.177,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+40V_2,1.3,1.2,22.29,12,0,False,8.958,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+40V_2,1.4,1.05,23.285,43,1,False,8.358,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+40V_2,1.4,1.1,24.421,23,1,False,8.559,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+40V_2,1.4,1.15,24.411,16,0,False,9.177,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+40V_2,1.4,1.2,22.29,12,0,False,8.958,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+40V_2,1.5,1.05,23.285,43,1,False,8.358,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+40V_2,1.5,1.1,24.421,23,1,False,8.559,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+40V_2,1.5,1.15,24.411,16,0,False,9.177,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+40V_2,1.5,1.2,22.29,12,0,False,8.958,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+40V_2,1.25,1.1,39.33,28,0,False,11.392,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+40V_3,1.15,1.05,23.285,43,6,True,4.887,4.221-5.94,2.0,meseta de 6 eventos en k=4.221..5.94 (x1.41) con 0 falsos de control; OTRAS MESETAS: 5 ev en k=6.237..8.358
+40V_3,1.15,1.1,24.421,23,6,True,4.832,4.392-5.846,2.0,meseta de 6 eventos en k=4.392..5.846 (x1.33) con 0 falsos de control; OTRAS MESETAS: 5 ev en k=6.431..7.781
+40V_3,1.15,1.15,24.411,16,6,True,5.247,4.563-6.034,2.0,meseta de 6 eventos en k=4.563..6.034 (x1.32) con 0 falsos de control; OTRAS MESETAS: 5 ev en k=6.939..7.98
+40V_3,1.15,1.2,22.29,12,6,True,5.184,4.32-5.184,2.0,meseta de 6 eventos en k=4.32..5.184 (x1.20) con 0 falsos de control; OTRAS MESETAS: 5 ev en k=6.221..7.465
+40V_3,1.2,1.05,23.285,43,6,True,4.887,4.221-5.94,2.0,meseta de 6 eventos en k=4.221..5.94 (x1.41) con 0 falsos de control; OTRAS MESETAS: 5 ev en k=6.237..8.358
+40V_3,1.2,1.1,24.421,23,6,True,4.832,4.392-5.846,2.0,meseta de 6 eventos en k=4.392..5.846 (x1.33) con 0 falsos de control; OTRAS MESETAS: 5 ev en k=6.431..7.781
+40V_3,1.2,1.15,24.411,16,6,True,5.247,4.563-6.034,2.0,meseta de 6 eventos en k=4.563..6.034 (x1.32) con 0 falsos de control
+40V_3,1.2,1.2,22.29,12,6,True,5.184,4.32-5.184,2.0,meseta de 6 eventos en k=4.32..5.184 (x1.20) con 0 falsos de control
+40V_3,1.25,1.05,23.285,43,6,True,4.887,4.221-5.94,2.0,meseta de 6 eventos en k=4.221..5.94 (x1.41) con 0 falsos de control; OTRAS MESETAS: 5 ev en k=6.237..8.358
+40V_3,1.25,1.1,24.421,23,6,True,4.832,4.392-5.846,2.0,meseta de 6 eventos en k=4.392..5.846 (x1.33) con 0 falsos de control
+40V_3,1.25,1.15,24.411,16,6,True,5.247,4.563-6.034,2.0,meseta de 6 eventos en k=4.563..6.034 (x1.32) con 0 falsos de control
+40V_3,1.25,1.2,22.29,12,4,False,8.958,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+40V_3,1.3,1.05,23.285,43,6,True,4.887,4.221-5.94,2.0,meseta de 6 eventos en k=4.221..5.94 (x1.41) con 0 falsos de control; OTRAS MESETAS: 5 ev en k=6.237..8.358
+40V_3,1.3,1.1,24.421,23,6,True,4.832,4.392-5.846,2.0,meseta de 6 eventos en k=4.392..5.846 (x1.33) con 0 falsos de control
+40V_3,1.3,1.15,24.411,16,6,True,5.247,4.563-6.034,2.0,meseta de 6 eventos en k=4.563..6.034 (x1.32) con 0 falsos de control
+40V_3,1.3,1.2,22.29,12,4,False,8.958,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+40V_3,1.4,1.05,23.285,43,6,True,4.887,4.221-5.94,2.0,meseta de 6 eventos en k=4.221..5.94 (x1.41) con 0 falsos de control
+40V_3,1.4,1.1,24.421,23,4,False,8.559,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+40V_3,1.4,1.15,24.411,16,3,False,9.177,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+40V_3,1.4,1.2,22.29,12,4,False,8.958,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+40V_3,1.5,1.05,23.285,43,5,False,8.358,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+40V_3,1.5,1.1,24.421,23,4,False,8.559,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+40V_3,1.5,1.15,24.411,16,3,False,9.177,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+40V_3,1.5,1.2,22.29,12,4,False,8.958,,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+40V_3,1.25,1.1,39.33,28,6,True,4.832,4.392-5.846,2.0,meseta de 6 eventos en k=4.392..5.846 (x1.33) con 0 falsos de control

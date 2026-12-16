@@ -1,0 +1,313 @@
+parte,forma_contr,A_contr,forma_sac,M_sac,S_sac,semilla,signo_ok,eventos,meseta_opuesta,eventos_opuesta,reportable,k_usado,contr_detectadas,sac_contadas,fot_lado_contr,fot_lado_sac,motivo
+A,rapida,15,corta,0,0,0,True,6,False,,True,7.074,6,0,43,0,meseta de 6 eventos en k=3.993..12.532 (x3.14) con 0 falsos de control
+A,rapida,15,corta,0,0,1,True,6,False,,True,6.431,6,0,42,0,meseta de 6 eventos en k=3.63..12.532 (x3.45) con 0 falsos de control
+A,rapida,15,corta,0,0,2,True,6,False,,True,6.431,6,0,38,0,meseta de 6 eventos en k=3.63..12.532 (x3.45) con 0 falsos de control
+A,rapida,15,corta,6,10,0,True,6,False,,False,8.559,6,0,40,11,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,rapida,15,corta,6,10,1,True,6,False,,False,8.559,6,0,43,10,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,rapida,15,corta,6,10,2,True,6,False,,True,11.392,6,0,43,10,meseta de 6 eventos en k=9.415..12.532 (x1.33) con 0 falsos de control
+A,rapida,15,corta,6,20,0,True,6,False,,False,8.559,6,0,38,14,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,rapida,15,corta,6,20,1,True,6,False,,False,8.559,6,0,40,15,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,rapida,15,corta,6,20,2,True,6,False,,False,8.559,6,0,43,13,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,rapida,15,corta,6,40,0,True,6,True,6.0,False,8.559,6,0,42,21,ningun umbral da 0 falsos sobre la senal invertida
+A,rapida,15,corta,6,40,1,True,6,True,6.0,False,8.559,6,0,39,21,ningun umbral da 0 falsos sobre la senal invertida
+A,rapida,15,corta,6,40,2,True,6,True,6.0,False,8.559,6,0,40,21,ningun umbral da 0 falsos sobre la senal invertida
+A,rapida,15,corta,12,10,0,True,6,False,,False,8.559,6,0,42,20,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,rapida,15,corta,12,10,1,True,6,False,,False,8.559,6,0,41,17,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,rapida,15,corta,12,10,2,True,6,False,,False,8.559,6,0,39,21,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,rapida,15,corta,12,20,0,True,6,False,,False,8.559,6,0,42,29,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,rapida,15,corta,12,20,1,True,6,False,,False,8.559,6,0,44,29,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,rapida,15,corta,12,20,2,True,6,False,,False,8.559,6,0,42,31,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,rapida,15,corta,12,40,0,True,6,True,12.0,False,8.559,6,0,40,40,ningun umbral da 0 falsos sobre la senal invertida
+A,rapida,15,corta,12,40,1,False,12,False,,True,18.348,0,12,38,40,meseta de 12 eventos en k=15.163..24.421 (x1.61) con 0 falsos de control
+A,rapida,15,corta,12,40,2,False,12,False,,False,18.348,0,12,39,40,meseta de 12 eventos en k=15.163..24.421 (x1.61) con 0 falsos de control
+A,rapida,15,corta,24,10,0,False,8,False,,False,8.559,0,8,41,43,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,rapida,15,corta,24,10,1,True,6,False,,False,8.559,6,0,42,32,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,rapida,15,corta,24,10,2,True,6,False,,False,8.559,6,0,36,33,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,rapida,15,corta,24,20,0,False,24,False,,False,8.559,0,24,38,55,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,rapida,15,corta,24,20,1,False,24,False,,False,8.559,0,24,40,57,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,rapida,15,corta,24,20,2,False,24,False,,False,8.559,0,24,42,54,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,rapida,15,corta,24,40,0,False,24,False,,True,18.348,0,24,36,78,meseta de 24 eventos en k=15.163..24.421 (x1.61) con 0 falsos de control
+A,rapida,15,corta,24,40,1,False,24,False,,True,18.348,0,24,44,76,meseta de 24 eventos en k=15.163..24.421 (x1.61) con 0 falsos de control
+A,rapida,15,corta,24,40,2,False,24,False,,True,18.348,0,24,38,78,meseta de 24 eventos en k=13.785..24.421 (x1.77) con 0 falsos de control
+A,rapida,15,corta,48,10,0,False,28,False,,False,8.559,0,28,41,70,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,rapida,15,corta,48,10,1,False,20,False,,False,8.559,0,20,37,62,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,rapida,15,corta,48,10,2,False,18,False,,False,8.559,0,18,43,64,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,rapida,15,corta,48,20,0,False,48,False,,False,8.559,0,48,38,106,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,rapida,15,corta,48,20,1,False,48,False,,False,8.559,0,48,37,101,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,rapida,15,corta,48,20,2,False,48,False,,False,8.559,0,48,39,102,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,rapida,15,corta,48,40,0,False,48,False,,True,18.348,0,48,39,149,meseta de 48 eventos en k=13.785..24.421 (x1.77) con 0 falsos de control
+A,rapida,15,corta,48,40,1,False,48,False,,True,18.348,0,48,41,149,meseta de 48 eventos en k=13.785..24.421 (x1.77) con 0 falsos de control
+A,rapida,15,corta,48,40,2,False,48,False,,True,18.348,0,48,40,149,meseta de 48 eventos en k=15.163..24.421 (x1.61) con 0 falsos de control
+A,rapida,15,media,0,0,0,True,6,False,,True,7.074,6,0,43,0,meseta de 6 eventos en k=3.993..12.532 (x3.14) con 0 falsos de control
+A,rapida,15,media,0,0,1,True,6,False,,True,6.431,6,0,42,0,meseta de 6 eventos en k=3.63..12.532 (x3.45) con 0 falsos de control
+A,rapida,15,media,0,0,2,True,6,False,,True,6.431,6,0,38,0,meseta de 6 eventos en k=3.63..12.532 (x3.45) con 0 falsos de control
+A,rapida,15,media,6,10,0,False,3,False,,False,8.559,0,3,37,43,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,rapida,15,media,6,10,1,False,3,False,,False,8.559,0,3,42,43,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,rapida,15,media,6,10,2,False,4,False,,False,8.559,0,4,42,45,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,rapida,15,media,6,20,0,False,6,False,,False,8.559,0,6,39,78,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,rapida,15,media,6,20,1,False,6,False,,False,8.559,0,6,39,77,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,rapida,15,media,6,20,2,False,6,False,,False,8.559,0,6,41,76,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,rapida,15,media,6,40,0,False,6,False,,True,18.348,0,6,49,111,meseta de 6 eventos en k=13.785..24.421 (x1.77) con 0 falsos de control
+A,rapida,15,media,6,40,1,False,6,False,,True,18.348,0,6,42,124,meseta de 6 eventos en k=15.163..24.421 (x1.61) con 0 falsos de control
+A,rapida,15,media,6,40,2,False,6,False,,True,18.348,0,6,37,121,meseta de 6 eventos en k=15.163..24.421 (x1.61) con 0 falsos de control
+A,rapida,15,media,12,10,0,False,4,False,,False,8.559,0,4,40,81,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,rapida,15,media,12,10,1,False,2,False,,False,8.559,0,2,38,72,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,rapida,15,media,12,10,2,False,5,False,,False,8.559,0,5,39,79,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,rapida,15,media,12,20,0,False,12,False,,False,8.559,0,12,39,153,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,rapida,15,media,12,20,1,False,12,False,,False,8.559,0,12,39,154,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,rapida,15,media,12,20,2,False,12,False,,False,8.559,0,12,41,144,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,rapida,15,media,12,40,0,False,12,False,,True,18.348,0,12,40,213,meseta de 12 eventos en k=13.785..24.421 (x1.77) con 0 falsos de control
+A,rapida,15,media,12,40,1,False,12,False,,True,16.68,0,12,45,214,meseta de 12 eventos en k=12.532..24.421 (x1.95) con 0 falsos de control
+A,rapida,15,media,12,40,2,False,12,False,,True,18.348,0,12,38,213,meseta de 12 eventos en k=13.785..24.421 (x1.77) con 0 falsos de control
+A,rapida,15,media,24,10,0,False,2,False,,False,8.559,0,2,34,133,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,rapida,15,media,24,10,1,False,0,False,,False,8.559,0,0,37,115,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,rapida,15,media,24,10,2,False,0,False,,False,8.559,0,0,33,129,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,rapida,15,media,24,20,0,False,24,False,,False,8.559,0,24,38,233,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,rapida,15,media,24,20,1,False,24,False,,False,8.559,0,24,32,234,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,rapida,15,media,24,20,2,False,24,False,,False,8.559,0,24,33,248,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,rapida,15,media,24,40,0,False,24,False,,True,13.785,0,24,65,365,meseta de 24 eventos en k=10.357..18.348 (x1.77) con 0 falsos de control
+A,rapida,15,media,24,40,1,False,24,False,,True,15.163,0,24,66,350,meseta de 24 eventos en k=10.357..20.182 (x1.95) con 0 falsos de control
+A,rapida,15,media,24,40,2,False,24,False,,True,12.532,0,24,28,395,meseta de 24 eventos en k=9.415..18.348 (x1.95) con 0 falsos de control
+A,rapida,15,media,48,10,0,False,0,False,,False,8.559,0,0,23,100,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,rapida,15,media,48,10,1,False,0,False,,False,8.559,0,0,24,87,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,rapida,15,media,48,10,2,False,0,False,,False,8.559,0,0,23,87,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,rapida,15,media,48,20,0,False,0,False,,False,8.559,0,0,12,230,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,rapida,15,media,48,20,1,False,1,False,,False,8.559,0,1,13,269,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,rapida,15,media,48,20,2,False,3,False,,False,8.559,0,3,17,260,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,rapida,15,media,48,40,0,False,48,False,,True,7.781,0,48,43,430,meseta de 48 eventos en k=6.431..9.415 (x1.46) con 0 falsos de control
+A,rapida,15,media,48,40,1,False,48,False,,True,5.315,0,48,2,354,meseta de 48 eventos en k=4.392..7.074 (x1.61) con 0 falsos de control
+A,rapida,15,media,48,40,2,False,48,False,,True,5.315,0,48,3,362,meseta de 48 eventos en k=4.392..7.074 (x1.61) con 0 falsos de control
+A,rapida,25,corta,0,0,0,True,6,False,,True,9.415,6,0,51,0,meseta de 6 eventos en k=3.993..20.182 (x5.05) con 0 falsos de control
+A,rapida,25,corta,0,0,1,True,6,False,,True,8.559,6,0,56,0,meseta de 6 eventos en k=3.63..20.182 (x5.56) con 0 falsos de control
+A,rapida,25,corta,0,0,2,True,6,False,,True,8.559,6,0,53,0,meseta de 6 eventos en k=3.63..20.182 (x5.56) con 0 falsos de control
+A,rapida,25,corta,6,10,0,True,6,False,,True,15.163,6,0,51,11,meseta de 6 eventos en k=11.392..20.182 (x1.77) con 0 falsos de control
+A,rapida,25,corta,6,10,1,True,6,False,,True,15.163,6,0,55,10,meseta de 6 eventos en k=10.357..20.182 (x1.95) con 0 falsos de control
+A,rapida,25,corta,6,10,2,True,6,False,,True,13.785,6,0,53,10,meseta de 6 eventos en k=9.415..20.182 (x2.14) con 0 falsos de control
+A,rapida,25,corta,6,20,0,True,6,False,,False,8.559,6,0,54,14,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,rapida,25,corta,6,20,1,True,6,False,,False,8.559,6,0,54,15,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,rapida,25,corta,6,20,2,True,6,False,,False,8.559,6,0,54,13,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,rapida,25,corta,6,40,0,True,6,False,,False,8.559,6,0,55,21,ningun umbral da 0 falsos sobre la senal invertida
+A,rapida,25,corta,6,40,1,True,6,False,,False,8.559,6,0,56,21,ningun umbral da 0 falsos sobre la senal invertida
+A,rapida,25,corta,6,40,2,True,6,False,,False,8.559,6,0,57,21,ningun umbral da 0 falsos sobre la senal invertida
+A,rapida,25,corta,12,10,0,True,6,False,,True,15.163,6,0,53,20,meseta de 6 eventos en k=11.392..20.182 (x1.77) con 0 falsos de control
+A,rapida,25,corta,12,10,1,True,6,False,,True,15.163,6,0,54,17,meseta de 6 eventos en k=10.357..20.182 (x1.95) con 0 falsos de control
+A,rapida,25,corta,12,10,2,True,6,False,,True,15.163,6,0,51,20,meseta de 6 eventos en k=11.392..20.182 (x1.77) con 0 falsos de control
+A,rapida,25,corta,12,20,0,True,6,False,,False,8.559,6,0,53,29,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,rapida,25,corta,12,20,1,True,6,False,,False,8.559,6,0,55,29,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,rapida,25,corta,12,20,2,True,6,False,,False,8.559,6,0,55,31,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,rapida,25,corta,12,40,0,True,6,False,,False,8.559,6,0,53,40,ningun umbral da 0 falsos sobre la senal invertida
+A,rapida,25,corta,12,40,1,True,6,False,,False,8.559,6,0,51,40,ningun umbral da 0 falsos sobre la senal invertida
+A,rapida,25,corta,12,40,2,True,6,False,,False,8.559,6,0,53,39,ningun umbral da 0 falsos sobre la senal invertida
+A,rapida,25,corta,24,10,0,True,6,False,,True,15.163,6,0,52,43,meseta de 6 eventos en k=11.392..20.182 (x1.77) con 0 falsos de control
+A,rapida,25,corta,24,10,1,True,6,False,,True,13.785,6,0,53,32,meseta de 6 eventos en k=10.357..18.348 (x1.77) con 0 falsos de control
+A,rapida,25,corta,24,10,2,True,6,False,,True,15.163,6,0,54,33,meseta de 6 eventos en k=10.357..20.182 (x1.95) con 0 falsos de control
+A,rapida,25,corta,24,20,0,False,24,False,,False,8.559,0,24,53,55,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,rapida,25,corta,24,20,1,False,24,False,,False,8.559,0,24,53,57,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,rapida,25,corta,24,20,2,True,6,False,,False,8.559,6,0,54,54,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,rapida,25,corta,24,40,0,False,24,False,,False,8.559,0,24,52,78,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,rapida,25,corta,24,40,1,False,24,False,,False,8.559,0,24,55,76,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,rapida,25,corta,24,40,2,False,24,False,,False,8.559,0,24,52,78,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,rapida,25,corta,48,10,0,False,28,True,6.0,False,8.559,0,28,52,68,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,rapida,25,corta,48,10,1,False,16,True,6.0,False,8.559,0,16,50,60,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,rapida,25,corta,48,10,2,False,18,True,6.0,False,8.559,0,18,55,64,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,rapida,25,corta,48,20,0,False,48,False,,False,8.559,0,48,56,106,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,rapida,25,corta,48,20,1,False,48,False,,False,8.559,0,48,50,101,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,rapida,25,corta,48,20,2,False,48,False,,False,8.559,0,48,51,101,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,rapida,25,corta,48,40,0,False,48,False,,False,8.559,0,48,52,149,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,rapida,25,corta,48,40,1,False,48,False,,False,8.559,0,48,55,149,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,rapida,25,corta,48,40,2,False,48,False,,False,8.559,0,48,53,149,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,rapida,25,media,0,0,0,True,6,False,,True,9.415,6,0,51,0,meseta de 6 eventos en k=3.993..20.182 (x5.05) con 0 falsos de control
+A,rapida,25,media,0,0,1,True,6,False,,True,8.559,6,0,56,0,meseta de 6 eventos en k=3.63..20.182 (x5.56) con 0 falsos de control
+A,rapida,25,media,0,0,2,True,6,False,,True,8.559,6,0,53,0,meseta de 6 eventos en k=3.63..20.182 (x5.56) con 0 falsos de control
+A,rapida,25,media,6,10,0,True,6,False,,True,15.163,6,0,49,42,meseta de 6 eventos en k=10.357..20.182 (x1.95) con 0 falsos de control
+A,rapida,25,media,6,10,1,True,6,False,,True,15.163,6,0,51,43,meseta de 6 eventos en k=11.392..20.182 (x1.77) con 0 falsos de control
+A,rapida,25,media,6,10,2,True,6,False,,True,15.163,6,0,53,45,meseta de 6 eventos en k=10.357..20.182 (x1.95) con 0 falsos de control
+A,rapida,25,media,6,20,0,False,6,False,,False,8.559,0,6,56,78,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,rapida,25,media,6,20,1,False,6,False,,False,8.559,0,6,51,76,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,rapida,25,media,6,20,2,False,6,False,,False,8.559,0,6,53,75,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,rapida,25,media,6,40,0,False,6,False,,False,8.559,0,6,63,111,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,rapida,25,media,6,40,1,False,6,False,,False,8.559,0,6,59,125,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,rapida,25,media,6,40,2,False,6,False,,False,8.559,0,6,55,119,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,rapida,25,media,12,10,0,False,4,True,6.0,False,8.559,0,4,52,81,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,rapida,25,media,12,10,1,False,2,True,6.0,False,8.559,0,2,52,72,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,rapida,25,media,12,10,2,False,4,True,6.0,False,8.559,0,4,50,80,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,rapida,25,media,12,20,0,False,12,False,,False,8.559,0,12,50,152,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,rapida,25,media,12,20,1,False,12,False,,False,8.559,0,12,54,154,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,rapida,25,media,12,20,2,False,12,False,,False,8.559,0,12,55,144,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,rapida,25,media,12,40,0,False,12,False,,False,8.559,0,12,51,213,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,rapida,25,media,12,40,1,False,12,False,,False,8.559,0,12,59,214,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,rapida,25,media,12,40,2,False,12,False,,False,8.559,0,12,51,212,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,rapida,25,media,24,10,0,False,2,True,6.0,False,8.559,0,2,45,132,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,rapida,25,media,24,10,1,False,0,True,6.0,False,8.559,0,0,50,115,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,rapida,25,media,24,10,2,False,0,True,6.0,False,8.559,0,0,46,126,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,rapida,25,media,24,20,0,False,24,False,,False,8.559,0,24,50,233,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,rapida,25,media,24,20,1,False,24,False,,False,8.559,0,24,45,230,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,rapida,25,media,24,20,2,False,24,False,,False,8.559,0,24,44,247,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,rapida,25,media,24,40,0,False,24,False,,False,8.559,0,24,76,363,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,rapida,25,media,24,40,1,False,24,False,,False,8.559,0,24,81,349,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,rapida,25,media,24,40,2,False,24,False,,False,8.559,0,24,43,393,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,rapida,25,media,48,10,0,False,0,True,6.0,False,8.559,0,0,43,101,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,rapida,25,media,48,10,1,False,0,True,6.0,False,8.559,0,0,41,84,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,rapida,25,media,48,10,2,False,0,True,6.0,False,8.559,0,0,42,86,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,rapida,25,media,48,20,0,False,0,False,,False,8.559,0,0,31,228,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,rapida,25,media,48,20,1,False,1,False,,False,8.559,0,1,33,258,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,rapida,25,media,48,20,2,False,3,False,,False,8.559,0,3,35,258,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,rapida,25,media,48,40,0,False,48,False,,False,8.559,0,48,57,426,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,rapida,25,media,48,40,1,False,34,False,,False,8.559,0,34,17,347,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,rapida,25,media,48,40,2,False,35,False,,False,8.559,0,35,17,350,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,lenta,15,corta,0,0,0,True,6,False,,True,6.431,6,0,84,0,meseta de 6 eventos en k=3.63..11.392 (x3.14) con 0 falsos de control
+A,lenta,15,corta,0,0,1,True,6,False,,True,5.846,6,0,79,0,meseta de 6 eventos en k=3.3..11.392 (x3.45) con 0 falsos de control
+A,lenta,15,corta,0,0,2,True,6,False,,True,5.846,6,0,83,0,meseta de 6 eventos en k=3.3..10.357 (x3.14) con 0 falsos de control
+A,lenta,15,corta,6,10,0,True,6,False,,False,8.559,6,0,84,11,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,lenta,15,corta,6,10,1,True,6,False,,False,8.559,6,0,82,9,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,lenta,15,corta,6,10,2,True,6,False,,False,8.559,6,0,90,9,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,lenta,15,corta,6,20,0,True,6,False,,False,8.559,6,0,83,14,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,lenta,15,corta,6,20,1,True,6,False,,False,8.559,6,0,84,15,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,lenta,15,corta,6,20,2,True,6,False,,False,8.559,6,0,81,13,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,lenta,15,corta,6,40,0,True,6,True,6.0,False,8.559,6,0,81,21,ningun umbral da 0 falsos sobre la senal invertida
+A,lenta,15,corta,6,40,1,True,6,True,6.0,False,8.559,6,0,86,21,ningun umbral da 0 falsos sobre la senal invertida
+A,lenta,15,corta,6,40,2,True,6,True,6.0,False,8.559,6,0,86,21,ningun umbral da 0 falsos sobre la senal invertida
+A,lenta,15,corta,12,10,0,True,6,False,,False,8.559,6,0,84,20,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,lenta,15,corta,12,10,1,True,6,False,,False,8.559,6,0,83,17,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,lenta,15,corta,12,10,2,True,6,False,,False,8.559,6,0,81,20,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,lenta,15,corta,12,20,0,True,6,False,,False,8.559,6,0,82,28,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,lenta,15,corta,12,20,1,True,6,False,,False,8.559,6,0,82,29,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,lenta,15,corta,12,20,2,True,6,False,,False,8.559,6,0,76,28,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,lenta,15,corta,12,40,0,True,6,True,12.0,False,8.559,6,0,80,39,ningun umbral da 0 falsos sobre la senal invertida
+A,lenta,15,corta,12,40,1,True,6,True,12.0,False,8.559,6,0,80,39,ningun umbral da 0 falsos sobre la senal invertida
+A,lenta,15,corta,12,40,2,True,6,True,12.0,False,8.559,6,0,83,39,ningun umbral da 0 falsos sobre la senal invertida
+A,lenta,15,corta,24,10,0,True,6,False,,False,8.559,6,0,82,40,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,lenta,15,corta,24,10,1,True,6,False,,False,8.559,6,0,84,29,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,lenta,15,corta,24,10,2,True,6,False,,False,8.559,6,0,78,30,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,lenta,15,corta,24,20,0,True,6,False,,False,8.559,6,0,83,54,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,lenta,15,corta,24,20,1,True,6,False,,False,8.559,6,0,77,58,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,lenta,15,corta,24,20,2,True,6,False,,False,8.559,6,0,81,54,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,lenta,15,corta,24,40,0,True,6,True,24.0,False,8.559,6,0,81,76,ningun umbral da 0 falsos sobre la senal invertida
+A,lenta,15,corta,24,40,1,True,6,True,24.0,False,8.559,6,0,80,74,ningun umbral da 0 falsos sobre la senal invertida
+A,lenta,15,corta,24,40,2,True,6,True,24.0,False,8.559,6,0,83,77,ningun umbral da 0 falsos sobre la senal invertida
+A,lenta,15,corta,48,10,0,True,6,False,,False,8.559,6,0,77,65,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,lenta,15,corta,48,10,1,True,6,False,,False,8.559,6,0,82,57,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,lenta,15,corta,48,10,2,True,6,False,,False,8.559,6,0,77,61,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,lenta,15,corta,48,20,0,False,48,False,,False,8.559,0,48,80,104,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,lenta,15,corta,48,20,1,False,48,False,,False,8.559,0,48,72,102,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,lenta,15,corta,48,20,2,False,48,False,,False,8.559,0,48,78,100,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,lenta,15,corta,48,40,0,False,48,False,,True,18.348,0,48,79,149,meseta de 48 eventos en k=13.785..24.421 (x1.77) con 0 falsos de control
+A,lenta,15,corta,48,40,1,False,48,False,,True,16.68,0,48,76,148,meseta de 48 eventos en k=12.532..24.421 (x1.95) con 0 falsos de control
+A,lenta,15,corta,48,40,2,False,48,False,,True,16.68,0,48,82,149,meseta de 48 eventos en k=12.532..24.421 (x1.95) con 0 falsos de control
+A,lenta,15,media,0,0,0,True,6,False,,True,6.431,6,0,84,0,meseta de 6 eventos en k=3.63..11.392 (x3.14) con 0 falsos de control
+A,lenta,15,media,0,0,1,True,6,False,,True,5.846,6,0,79,0,meseta de 6 eventos en k=3.3..11.392 (x3.45) con 0 falsos de control
+A,lenta,15,media,0,0,2,True,6,False,,True,5.846,6,0,83,0,meseta de 6 eventos en k=3.3..10.357 (x3.14) con 0 falsos de control
+A,lenta,15,media,6,10,0,True,6,False,,False,8.559,6,0,81,40,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,lenta,15,media,6,10,1,True,6,False,,False,8.559,6,0,80,44,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,lenta,15,media,6,10,2,True,6,False,,False,8.559,6,0,84,43,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,lenta,15,media,6,20,0,True,6,False,,False,8.559,6,0,81,75,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,lenta,15,media,6,20,1,True,6,False,,False,8.559,6,0,79,76,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,lenta,15,media,6,20,2,True,6,False,,False,8.559,6,0,79,72,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,lenta,15,media,6,40,0,False,6,False,,True,16.68,0,6,87,107,meseta de 6 eventos en k=12.532..24.421 (x1.95) con 0 falsos de control
+A,lenta,15,media,6,40,1,False,6,False,,True,18.348,0,6,95,122,meseta de 6 eventos en k=13.785..24.421 (x1.77) con 0 falsos de control
+A,lenta,15,media,6,40,2,False,6,False,,True,18.348,0,6,87,118,meseta de 6 eventos en k=13.785..24.421 (x1.77) con 0 falsos de control
+A,lenta,15,media,12,10,0,True,6,False,,False,8.559,6,0,80,75,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,lenta,15,media,12,10,1,True,6,False,,False,8.559,6,0,80,69,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,lenta,15,media,12,10,2,True,6,False,,False,8.559,6,0,77,76,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,lenta,15,media,12,20,0,False,12,False,,False,8.559,0,12,75,149,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,lenta,15,media,12,20,1,False,12,False,,False,8.559,0,12,72,149,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,lenta,15,media,12,20,2,False,12,False,,False,8.559,0,12,70,139,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,lenta,15,media,12,40,0,False,12,False,,True,18.348,0,12,75,211,meseta de 12 eventos en k=13.785..24.421 (x1.77) con 0 falsos de control
+A,lenta,15,media,12,40,1,False,12,False,,True,16.68,0,12,84,211,meseta de 12 eventos en k=11.392..24.421 (x2.14) con 0 falsos de control
+A,lenta,15,media,12,40,2,False,12,False,,True,16.68,0,12,77,208,meseta de 12 eventos en k=11.392..24.421 (x2.14) con 0 falsos de control
+A,lenta,15,media,24,10,0,False,1,False,,False,8.559,0,1,71,129,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,lenta,15,media,24,10,1,False,0,False,,False,8.559,0,0,68,105,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,lenta,15,media,24,10,2,False,0,False,,False,8.559,0,0,71,117,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,lenta,15,media,24,20,0,False,24,False,,False,8.559,0,24,68,230,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,lenta,15,media,24,20,1,False,24,False,,False,8.559,0,24,59,220,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,lenta,15,media,24,20,2,False,24,False,,False,8.559,0,24,64,239,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,lenta,15,media,24,40,0,False,24,False,,True,12.532,0,24,91,350,meseta de 24 eventos en k=8.559..18.348 (x2.14) con 0 falsos de control
+A,lenta,15,media,24,40,1,False,24,False,,True,15.163,0,24,93,343,meseta de 24 eventos en k=10.357..20.182 (x1.95) con 0 falsos de control
+A,lenta,15,media,24,40,2,False,24,False,,True,12.532,0,24,63,378,meseta de 24 eventos en k=9.415..16.68 (x1.77) con 0 falsos de control
+A,lenta,15,media,48,10,0,False,0,False,,False,8.559,0,0,50,85,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,lenta,15,media,48,10,1,False,0,False,,False,8.559,0,0,51,70,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,lenta,15,media,48,10,2,False,0,False,,False,8.559,0,0,51,70,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,lenta,15,media,48,20,0,False,0,False,,False,8.559,0,0,19,213,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,lenta,15,media,48,20,1,False,0,False,,False,8.559,0,0,29,234,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,lenta,15,media,48,20,2,False,1,False,,False,8.559,0,1,30,241,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,lenta,15,media,48,40,0,False,48,False,,True,7.074,0,48,34,409,meseta de 48 eventos en k=5.846..8.559 (x1.46) con 0 falsos de control
+A,lenta,15,media,48,40,1,False,48,False,,True,4.832,0,48,0,321,meseta de 48 eventos en k=3.993..6.431 (x1.61) con 0 falsos de control
+A,lenta,15,media,48,40,2,False,48,False,,True,4.832,0,48,0,325,meseta de 48 eventos en k=3.993..6.431 (x1.61) con 0 falsos de control
+A,lenta,25,corta,0,0,0,True,6,False,,True,8.559,6,0,115,0,meseta de 6 eventos en k=3.993..18.348 (x4.60) con 0 falsos de control
+A,lenta,25,corta,0,0,1,True,6,False,,True,8.559,6,0,118,0,meseta de 6 eventos en k=3.3..20.182 (x6.12) con 0 falsos de control
+A,lenta,25,corta,0,0,2,True,6,False,,True,8.559,6,0,119,0,meseta de 6 eventos en k=3.3..20.182 (x6.12) con 0 falsos de control
+A,lenta,25,corta,6,10,0,True,6,False,,True,13.785,6,0,121,11,meseta de 6 eventos en k=10.357..18.348 (x1.77) con 0 falsos de control
+A,lenta,25,corta,6,10,1,True,6,False,,True,15.163,6,0,120,9,meseta de 6 eventos en k=10.357..20.182 (x1.95) con 0 falsos de control
+A,lenta,25,corta,6,10,2,True,6,False,,True,12.532,6,0,122,8,meseta de 6 eventos en k=9.415..18.348 (x1.95) con 0 falsos de control
+A,lenta,25,corta,6,20,0,True,6,False,,False,8.559,6,0,120,14,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,lenta,25,corta,6,20,1,True,6,False,,False,8.559,6,0,114,15,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,lenta,25,corta,6,20,2,True,6,False,,False,8.559,6,0,118,13,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,lenta,25,corta,6,40,0,True,6,False,,False,8.559,6,0,121,22,ningun umbral da 0 falsos sobre la senal invertida
+A,lenta,25,corta,6,40,1,True,6,False,,False,8.559,6,0,117,21,ningun umbral da 0 falsos sobre la senal invertida
+A,lenta,25,corta,6,40,2,True,6,False,,False,8.559,6,0,122,21,ningun umbral da 0 falsos sobre la senal invertida
+A,lenta,25,corta,12,10,0,True,6,False,,True,13.785,6,0,116,19,meseta de 6 eventos en k=11.392..18.348 (x1.61) con 0 falsos de control
+A,lenta,25,corta,12,10,1,True,6,False,,True,13.785,6,0,121,16,meseta de 6 eventos en k=9.415..20.182 (x2.14) con 0 falsos de control
+A,lenta,25,corta,12,10,2,True,6,False,,True,13.785,6,0,118,20,meseta de 6 eventos en k=10.357..18.348 (x1.77) con 0 falsos de control
+A,lenta,25,corta,12,20,0,True,6,False,,False,8.559,6,0,120,27,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,lenta,25,corta,12,20,1,True,6,False,,False,8.559,6,0,121,29,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,lenta,25,corta,12,20,2,True,6,False,,False,8.559,6,0,115,28,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,lenta,25,corta,12,40,0,True,6,False,,False,8.559,6,0,120,39,ningun umbral da 0 falsos sobre la senal invertida
+A,lenta,25,corta,12,40,1,True,6,False,,False,8.559,6,0,114,39,ningun umbral da 0 falsos sobre la senal invertida
+A,lenta,25,corta,12,40,2,True,6,False,,False,8.559,6,0,113,39,ningun umbral da 0 falsos sobre la senal invertida
+A,lenta,25,corta,24,10,0,True,6,False,,True,13.785,6,0,113,40,meseta de 6 eventos en k=10.357..18.348 (x1.77) con 0 falsos de control
+A,lenta,25,corta,24,10,1,True,6,False,,True,12.532,6,0,120,29,meseta de 6 eventos en k=9.415..18.348 (x1.95) con 0 falsos de control
+A,lenta,25,corta,24,10,2,True,6,False,,True,15.163,6,0,121,31,meseta de 6 eventos en k=10.357..20.182 (x1.95) con 0 falsos de control
+A,lenta,25,corta,24,20,0,True,6,False,,False,8.559,6,0,113,54,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,lenta,25,corta,24,20,1,True,6,False,,False,8.559,6,0,119,57,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,lenta,25,corta,24,20,2,True,6,False,,False,8.559,6,0,115,52,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,lenta,25,corta,24,40,0,True,6,False,,False,8.559,6,0,117,76,ningun umbral da 0 falsos sobre la senal invertida
+A,lenta,25,corta,24,40,1,True,6,False,,False,8.559,6,0,115,75,ningun umbral da 0 falsos sobre la senal invertida
+A,lenta,25,corta,24,40,2,True,6,False,,False,8.559,6,0,114,78,ningun umbral da 0 falsos sobre la senal invertida
+A,lenta,25,corta,48,10,0,True,6,False,,True,13.785,6,0,116,63,meseta de 6 eventos en k=10.357..18.348 (x1.77) con 0 falsos de control
+A,lenta,25,corta,48,10,1,True,6,False,,True,13.785,6,0,113,58,meseta de 6 eventos en k=10.357..16.68 (x1.61) con 0 falsos de control
+A,lenta,25,corta,48,10,2,True,6,False,,True,13.785,6,0,120,60,meseta de 6 eventos en k=10.357..18.348 (x1.77) con 0 falsos de control
+A,lenta,25,corta,48,20,0,True,6,False,,False,8.559,6,0,122,104,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,lenta,25,corta,48,20,1,True,6,False,,False,8.559,6,0,117,100,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,lenta,25,corta,48,20,2,True,6,False,,False,8.559,6,0,113,100,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,lenta,25,corta,48,40,0,False,48,False,,False,8.559,0,48,103,149,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,lenta,25,corta,48,40,1,False,48,False,,False,8.559,0,48,105,148,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,lenta,25,corta,48,40,2,False,48,False,,False,8.559,0,48,110,149,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,lenta,25,media,0,0,0,True,6,False,,True,8.559,6,0,115,0,meseta de 6 eventos en k=3.993..18.348 (x4.60) con 0 falsos de control
+A,lenta,25,media,0,0,1,True,6,False,,True,8.559,6,0,118,0,meseta de 6 eventos en k=3.3..20.182 (x6.12) con 0 falsos de control
+A,lenta,25,media,0,0,2,True,6,False,,True,8.559,6,0,119,0,meseta de 6 eventos en k=3.3..20.182 (x6.12) con 0 falsos de control
+A,lenta,25,media,6,10,0,True,6,False,,True,12.532,6,0,118,41,meseta de 6 eventos en k=9.415..16.68 (x1.77) con 0 falsos de control
+A,lenta,25,media,6,10,1,True,6,False,,True,13.785,6,0,117,43,meseta de 6 eventos en k=11.392..18.348 (x1.61) con 0 falsos de control
+A,lenta,25,media,6,10,2,True,6,False,,True,12.532,6,0,119,42,meseta de 6 eventos en k=9.415..18.348 (x1.95) con 0 falsos de control
+A,lenta,25,media,6,20,0,True,6,False,,False,8.559,6,0,109,75,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,lenta,25,media,6,20,1,True,6,False,,False,8.559,6,0,111,77,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,lenta,25,media,6,20,2,True,6,False,,False,8.559,6,0,116,76,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,lenta,25,media,6,40,0,True,6,False,,False,8.559,6,0,114,109,ningun umbral da 0 falsos sobre la senal invertida
+A,lenta,25,media,6,40,1,True,6,False,,False,8.559,6,0,115,109,ningun umbral da 0 falsos sobre la senal invertida
+A,lenta,25,media,6,40,2,False,6,False,,False,8.559,0,6,120,122,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,lenta,25,media,12,10,0,True,6,False,,True,12.532,6,0,111,74,meseta de 6 eventos en k=9.415..16.68 (x1.77) con 0 falsos de control
+A,lenta,25,media,12,10,1,True,6,False,,True,12.532,6,0,114,67,meseta de 6 eventos en k=9.415..18.348 (x1.95) con 0 falsos de control
+A,lenta,25,media,12,10,2,True,6,False,,True,11.392,6,0,114,74,meseta de 6 eventos en k=8.559..16.68 (x1.95) con 0 falsos de control
+A,lenta,25,media,12,20,0,False,12,False,,False,8.559,0,12,102,149,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,lenta,25,media,12,20,1,False,12,False,,False,8.559,0,12,100,147,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,lenta,25,media,12,20,2,False,12,False,,False,8.559,0,12,103,136,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,lenta,25,media,12,40,0,False,12,False,,False,8.559,0,12,115,208,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,lenta,25,media,12,40,1,False,12,False,,False,8.559,0,12,112,211,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,lenta,25,media,12,40,2,False,12,False,,True,22.201,0,12,101,207,meseta de 12 eventos en k=18.348..24.421 (x1.33) con 0 falsos de control
+A,lenta,25,media,24,10,0,False,0,True,6.0,False,8.559,0,0,97,126,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,lenta,25,media,24,10,1,False,0,True,6.0,False,8.559,0,0,98,100,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,lenta,25,media,24,10,2,False,0,True,6.0,False,8.559,0,0,99,114,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,lenta,25,media,24,20,0,False,24,False,,False,8.559,0,24,101,229,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,lenta,25,media,24,20,1,False,23,False,,False,8.559,0,23,89,216,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,lenta,25,media,24,20,2,False,24,False,,False,8.559,0,24,91,238,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,lenta,25,media,24,40,0,False,24,False,,False,8.559,0,24,117,349,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,lenta,25,media,24,40,1,False,24,False,,False,8.559,0,24,116,341,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,lenta,25,media,24,40,2,False,24,False,,False,8.559,0,24,100,375,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,lenta,25,media,48,10,0,True,6,False,,False,8.559,6,0,87,70,meseta de 6 eventos en k=5.846..11.392 (x1.95) con 0 falsos de control
+A,lenta,25,media,48,10,1,True,6,False,,True,8.559,6,0,94,74,meseta de 6 eventos en k=6.431..11.392 (x1.77) con 0 falsos de control
+A,lenta,25,media,48,10,2,True,6,False,,True,8.559,6,0,78,62,meseta de 6 eventos en k=5.846..11.392 (x1.95) con 0 falsos de control
+A,lenta,25,media,48,20,0,False,0,False,,False,8.559,0,0,59,206,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,lenta,25,media,48,20,1,False,0,False,,False,8.559,0,0,63,231,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,lenta,25,media,48,20,2,False,0,False,,False,8.559,0,0,67,229,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,lenta,25,media,48,40,0,False,48,False,,False,8.559,0,48,70,393,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,lenta,25,media,48,40,1,False,9,False,,False,8.559,0,9,25,300,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+A,lenta,25,media,48,40,2,False,11,False,,False,8.559,0,11,23,310,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta

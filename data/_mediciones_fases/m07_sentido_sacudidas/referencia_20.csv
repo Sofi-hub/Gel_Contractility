@@ -1,0 +1,21 @@
+video,signo,eventos,reportable,meseta_opuesta,eventos_opuesta,motivo_opuesta
+Video_prueba,1,29,True,False,,ningun umbral da 0 falsos sobre la senal invertida
+Video_063_CTRL1_5V,1,6,True,False,,ningun umbral da 0 falsos sobre la senal invertida
+Video_268_EXP3_FAPS2_40V,1,6,True,False,,ningun umbral da 0 falsos sobre la senal invertida
+Video_466_EXP5_FAPS4_40V,1,5,True,False,,ningun umbral da 0 falsos sobre la senal invertida
+Video_583_EXP6_CTRL4_40V,1,6,True,False,,ningun umbral da 0 falsos sobre la senal invertida
+Video_491_EXP5_CTRL1_36HZ,-1,2,True,False,,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+Video_476,1,6,True,False,,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+Video_613,1,24,False,False,,ningun umbral da 0 falsos sobre la senal invertida
+Video_068_hw30,-1,0,False,False,,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+Video_304,1,0,False,False,,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+Video_341,-1,22,False,False,,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+10V_1,-1,6,True,False,,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+10V_2,1,0,False,False,,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+10V_3,-1,8,False,False,,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+20V_1,-1,0,False,False,,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+20V_2,-1,0,False,False,,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+20V_3,-1,6,True,False,,ningun umbral da 0 falsos sobre la senal invertida
+40V_1,-1,5,True,False,,ningun umbral da 0 falsos sobre la senal invertida
+40V_2,1,1,False,False,,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+40V_3,1,6,True,False,,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta

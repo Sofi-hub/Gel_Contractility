@@ -1,0 +1,176 @@
+parte,video,M_sac,S_sac,semilla,signo_base,eventos_base,signo_ok,eventos,reportable,k_usado,contr_detectadas,sac_contadas,fot_lado_contr,fot_lado_sac,meseta_opuesta,eventos_opuesta,motivo
+B,Video_prueba,0,0,-1,1,29,True,29,True,9.415,29,0,133,0,False,,
+B,Video_prueba,6,10,0,1,29,True,29,True,12.532,29,0,132,44,False,,meseta de 29 eventos en k=10.357..13.785 (x1.33) con 0 falsos de control
+B,Video_prueba,6,10,1,1,29,True,29,False,8.559,29,0,127,38,False,,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+B,Video_prueba,6,20,0,1,29,True,29,False,8.559,29,0,127,74,False,,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+B,Video_prueba,6,20,1,1,29,True,29,False,8.559,29,0,136,67,False,,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+B,Video_prueba,6,40,0,1,29,True,29,False,8.559,29,0,126,98,False,,ningun umbral da 0 falsos sobre la senal invertida
+B,Video_prueba,6,40,1,1,29,True,29,False,8.559,29,0,127,109,False,,ningun umbral da 0 falsos sobre la senal invertida
+B,Video_prueba,12,10,0,1,29,True,29,False,8.559,29,0,123,62,False,,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+B,Video_prueba,12,10,1,1,29,True,29,True,9.415,29,0,119,72,False,,meseta de 29 eventos en k=8.559..11.392 (x1.33) con 0 falsos de control
+B,Video_prueba,12,20,0,1,29,False,12,False,8.559,0,12,117,135,False,,ningun umbral da 0 falsos sobre la senal invertida
+B,Video_prueba,12,20,1,1,29,False,12,False,8.559,0,12,122,124,False,,ningun umbral da 0 falsos sobre la senal invertida
+B,Video_prueba,12,40,0,1,29,False,12,False,8.559,0,12,117,206,False,,ningun umbral da 0 falsos sobre la senal invertida
+B,Video_prueba,12,40,1,1,29,False,12,False,8.559,0,12,116,200,False,,ningun umbral da 0 falsos sobre la senal invertida
+B,Video_prueba,24,10,0,1,29,True,29,True,7.781,29,0,111,77,False,,meseta de 29 eventos en k=6.431..9.415 (x1.46) con 0 falsos de control
+B,Video_prueba,24,10,1,1,29,True,6,False,20.182,6,0,108,54,False,,meseta de 6 eventos en k=16.68..24.421 (x1.46) con 0 falsos de control
+B,Video_prueba,24,20,0,1,29,False,19,False,8.559,0,19,106,177,True,6.0,ningun umbral da 0 falsos sobre la senal invertida
+B,Video_prueba,24,20,1,1,29,False,18,False,8.559,0,18,103,175,True,6.0,ningun umbral da 0 falsos sobre la senal invertida
+B,Video_prueba,24,40,0,1,29,False,24,False,8.559,0,24,96,253,True,6.0,ningun umbral da 0 falsos sobre la senal invertida
+B,Video_prueba,24,40,1,1,29,False,24,False,8.559,0,24,104,272,True,6.0,ningun umbral da 0 falsos sobre la senal invertida
+B,Video_prueba,48,10,0,1,29,True,29,True,5.846,29,0,101,16,False,,meseta de 29 eventos en k=4.832..7.074 (x1.46) con 0 falsos de control; OTRAS MESETAS: 6 ev en k=15.163..24.421
+B,Video_prueba,48,10,1,1,29,True,29,True,5.846,29,0,101,11,False,,meseta de 29 eventos en k=4.832..6.431 (x1.33) con 0 falsos de control; OTRAS MESETAS: 6 ev en k=13.785..24.421
+B,Video_prueba,48,20,0,1,29,True,6,True,12.532,6,0,77,43,False,,meseta de 6 eventos en k=8.559..20.182 (x2.36) con 0 falsos de control
+B,Video_prueba,48,20,1,1,29,True,6,True,15.163,6,0,83,60,False,,meseta de 6 eventos en k=9.415..22.201 (x2.36) con 0 falsos de control
+B,Video_prueba,48,40,0,1,29,False,0,False,8.559,0,0,49,117,True,6.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+B,Video_prueba,48,40,1,1,29,False,0,False,8.559,0,0,37,98,True,6.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+B,Video_063_CTRL1_5V,0,0,-1,1,6,True,6,True,12.532,6,0,39,8,False,,
+B,Video_063_CTRL1_5V,6,10,0,1,6,False,3,False,8.559,0,2,35,36,True,6.0,ningun umbral da 0 falsos sobre la senal invertida
+B,Video_063_CTRL1_5V,6,10,1,1,6,False,2,False,8.559,0,2,33,51,True,5.0,ningun umbral da 0 falsos sobre la senal invertida
+B,Video_063_CTRL1_5V,6,20,0,1,6,False,6,False,8.559,0,6,35,82,True,5.0,ningun umbral da 0 falsos sobre la senal invertida
+B,Video_063_CTRL1_5V,6,20,1,1,6,False,6,False,8.559,0,6,32,79,True,5.0,ningun umbral da 0 falsos sobre la senal invertida
+B,Video_063_CTRL1_5V,6,40,0,1,6,False,6,False,8.559,0,6,30,121,False,,ningun umbral da 0 falsos sobre la senal invertida
+B,Video_063_CTRL1_5V,6,40,1,1,6,False,6,False,8.559,0,6,32,130,False,,ningun umbral da 0 falsos sobre la senal invertida
+B,Video_063_CTRL1_5V,12,10,0,1,6,False,0,False,8.559,0,0,32,73,True,6.0,ningun umbral da 0 falsos sobre la senal invertida
+B,Video_063_CTRL1_5V,12,10,1,1,6,False,0,False,8.559,0,0,28,62,True,5.0,ningun umbral da 0 falsos sobre la senal invertida
+B,Video_063_CTRL1_5V,12,20,0,1,6,False,12,False,8.559,0,12,41,140,True,5.0,ningun umbral da 0 falsos sobre la senal invertida
+B,Video_063_CTRL1_5V,12,20,1,1,6,False,12,False,8.559,0,12,27,115,True,5.0,ningun umbral da 0 falsos sobre la senal invertida
+B,Video_063_CTRL1_5V,12,40,0,1,6,False,12,False,8.559,0,12,37,184,False,,ningun umbral da 0 falsos sobre la senal invertida
+B,Video_063_CTRL1_5V,12,40,1,1,6,False,12,False,8.559,0,12,29,207,False,,ningun umbral da 0 falsos sobre la senal invertida
+B,Video_063_CTRL1_5V,24,10,0,1,6,False,0,False,8.559,0,0,37,99,True,5.0,ningun umbral da 0 falsos sobre la senal invertida
+B,Video_063_CTRL1_5V,24,10,1,1,6,False,1,False,8.559,0,1,27,74,True,5.0,ningun umbral da 0 falsos sobre la senal invertida
+B,Video_063_CTRL1_5V,24,20,0,1,6,False,14,False,8.559,0,14,23,171,True,5.0,ningun umbral da 0 falsos sobre la senal invertida
+B,Video_063_CTRL1_5V,24,20,1,1,6,False,21,False,8.559,0,21,27,195,True,5.0,ningun umbral da 0 falsos sobre la senal invertida
+B,Video_063_CTRL1_5V,24,40,0,1,6,False,24,False,8.559,0,24,34,240,True,5.0,ningun umbral da 0 falsos sobre la senal invertida
+B,Video_063_CTRL1_5V,24,40,1,1,6,False,24,False,8.559,0,24,35,254,True,5.0,ningun umbral da 0 falsos sobre la senal invertida
+B,Video_063_CTRL1_5V,48,10,0,1,6,False,0,False,8.559,0,0,24,48,True,5.0,ningun umbral da 0 falsos sobre la senal invertida
+B,Video_063_CTRL1_5V,48,10,1,1,6,True,6,False,6.431,6,0,21,19,False,,meseta de 6 eventos en k=5.315..7.074 (x1.33) con 0 falsos de control; OTRAS MESETAS: 5 ev en k=7.781..24.421
+B,Video_063_CTRL1_5V,48,20,0,1,6,False,0,False,8.559,0,0,16,45,True,5.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+B,Video_063_CTRL1_5V,48,20,1,1,6,False,0,False,8.559,0,0,17,72,True,5.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+B,Video_063_CTRL1_5V,48,40,0,1,6,False,0,False,8.559,0,0,10,80,True,5.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+B,Video_063_CTRL1_5V,48,40,1,1,6,False,0,False,8.559,0,0,10,44,True,5.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+B,Video_268_EXP3_FAPS2_40V,0,0,-1,1,6,True,6,True,12.532,6,0,45,2,False,,
+B,Video_268_EXP3_FAPS2_40V,6,10,0,1,6,False,4,False,8.559,0,4,42,46,True,6.0,ningun umbral da 0 falsos sobre la senal invertida
+B,Video_268_EXP3_FAPS2_40V,6,10,1,1,6,False,3,False,8.559,0,3,40,55,True,6.0,ningun umbral da 0 falsos sobre la senal invertida
+B,Video_268_EXP3_FAPS2_40V,6,20,0,1,6,False,6,False,8.559,0,6,47,78,True,6.0,ningun umbral da 0 falsos sobre la senal invertida
+B,Video_268_EXP3_FAPS2_40V,6,20,1,1,6,False,6,False,8.559,0,6,37,84,False,,ningun umbral da 0 falsos sobre la senal invertida
+B,Video_268_EXP3_FAPS2_40V,6,40,0,1,6,False,6,False,8.559,0,6,47,116,False,,ningun umbral da 0 falsos sobre la senal invertida
+B,Video_268_EXP3_FAPS2_40V,6,40,1,1,6,False,6,False,8.559,0,6,33,116,False,,ningun umbral da 0 falsos sobre la senal invertida
+B,Video_268_EXP3_FAPS2_40V,12,10,0,1,6,False,1,False,8.559,0,1,33,87,True,6.0,ningun umbral da 0 falsos sobre la senal invertida
+B,Video_268_EXP3_FAPS2_40V,12,10,1,1,6,False,2,False,8.559,0,2,36,81,True,6.0,ningun umbral da 0 falsos sobre la senal invertida
+B,Video_268_EXP3_FAPS2_40V,12,20,0,1,6,False,12,False,8.559,0,12,36,152,True,6.0,ningun umbral da 0 falsos sobre la senal invertida
+B,Video_268_EXP3_FAPS2_40V,12,20,1,1,6,False,12,False,8.559,0,12,37,149,True,6.0,ningun umbral da 0 falsos sobre la senal invertida
+B,Video_268_EXP3_FAPS2_40V,12,40,0,1,6,False,12,False,8.559,0,12,31,220,False,,ningun umbral da 0 falsos sobre la senal invertida
+B,Video_268_EXP3_FAPS2_40V,12,40,1,1,6,False,12,False,8.559,0,12,40,208,False,,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+B,Video_268_EXP3_FAPS2_40V,24,10,0,1,6,False,0,False,8.559,0,0,30,107,True,6.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+B,Video_268_EXP3_FAPS2_40V,24,10,1,1,6,False,1,False,8.559,0,1,32,142,True,6.0,ningun umbral da 0 falsos sobre la senal invertida
+B,Video_268_EXP3_FAPS2_40V,24,20,0,1,6,False,24,False,8.559,0,24,27,236,True,6.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+B,Video_268_EXP3_FAPS2_40V,24,20,1,1,6,False,23,False,8.559,0,23,23,215,True,6.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+B,Video_268_EXP3_FAPS2_40V,24,40,0,1,6,False,24,False,8.559,0,24,44,318,False,,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+B,Video_268_EXP3_FAPS2_40V,24,40,1,1,6,False,24,False,8.559,0,24,34,328,False,,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+B,Video_268_EXP3_FAPS2_40V,48,10,0,1,6,False,0,False,8.559,0,0,21,36,True,6.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+B,Video_268_EXP3_FAPS2_40V,48,10,1,1,6,False,0,False,8.559,0,0,21,29,True,6.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+B,Video_268_EXP3_FAPS2_40V,48,20,0,1,6,False,0,False,8.559,0,0,18,125,False,,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+B,Video_268_EXP3_FAPS2_40V,48,20,1,1,6,False,0,False,8.559,0,0,19,169,True,6.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+B,Video_268_EXP3_FAPS2_40V,48,40,0,1,6,False,0,False,8.559,0,0,12,228,False,,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+B,Video_268_EXP3_FAPS2_40V,48,40,1,1,6,False,0,False,8.559,0,0,12,205,False,,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+B,Video_466_EXP5_FAPS4_40V,0,0,-1,1,5,True,5,True,10.357,5,0,89,7,False,,
+B,Video_466_EXP5_FAPS4_40V,6,10,0,1,5,True,5,True,13.785,5,0,88,51,False,,meseta de 5 eventos en k=10.357..18.348 (x1.77) con 0 falsos de control
+B,Video_466_EXP5_FAPS4_40V,6,10,1,1,5,True,5,True,13.785,5,0,85,41,False,,meseta de 5 eventos en k=10.357..16.68 (x1.61) con 0 falsos de control
+B,Video_466_EXP5_FAPS4_40V,6,20,0,1,5,True,5,False,8.559,5,0,84,83,False,,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+B,Video_466_EXP5_FAPS4_40V,6,20,1,1,5,True,5,False,8.559,5,0,84,76,False,,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+B,Video_466_EXP5_FAPS4_40V,6,40,0,1,5,False,6,False,8.559,0,6,84,115,False,,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+B,Video_466_EXP5_FAPS4_40V,6,40,1,1,5,False,6,False,8.559,0,6,84,112,False,,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+B,Video_466_EXP5_FAPS4_40V,12,10,0,1,5,False,5,False,8.559,0,5,84,94,True,5.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+B,Video_466_EXP5_FAPS4_40V,12,10,1,1,5,True,5,True,12.532,5,0,85,57,False,,meseta de 5 eventos en k=9.415..16.68 (x1.77) con 0 falsos de control
+B,Video_466_EXP5_FAPS4_40V,12,20,0,1,5,False,12,False,8.559,0,12,91,139,False,,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+B,Video_466_EXP5_FAPS4_40V,12,20,1,1,5,False,12,False,8.559,0,12,83,141,False,,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+B,Video_466_EXP5_FAPS4_40V,12,40,0,1,5,False,12,False,8.559,0,12,84,195,False,,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+B,Video_466_EXP5_FAPS4_40V,12,40,1,1,5,False,12,False,22.201,0,12,79,210,False,,meseta de 12 eventos en k=18.348..24.421 (x1.33) con 0 falsos de control
+B,Video_466_EXP5_FAPS4_40V,24,10,0,1,5,False,1,False,8.559,0,1,76,109,True,5.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+B,Video_466_EXP5_FAPS4_40V,24,10,1,1,5,False,0,False,8.559,0,0,75,104,True,5.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+B,Video_466_EXP5_FAPS4_40V,24,20,0,1,5,False,23,False,8.559,0,23,78,195,False,,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+B,Video_466_EXP5_FAPS4_40V,24,20,1,1,5,False,23,False,8.559,0,23,76,224,False,,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+B,Video_466_EXP5_FAPS4_40V,24,40,0,1,5,False,24,False,8.559,0,24,93,303,False,,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+B,Video_466_EXP5_FAPS4_40V,24,40,1,1,5,False,24,False,8.559,0,24,88,299,False,,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+B,Video_466_EXP5_FAPS4_40V,48,10,0,1,5,False,0,False,8.559,0,0,71,76,True,5.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+B,Video_466_EXP5_FAPS4_40V,48,10,1,1,5,True,5,True,7.074,5,0,67,28,False,,meseta de 5 eventos en k=5.846..9.415 (x1.61) con 0 falsos de control
+B,Video_466_EXP5_FAPS4_40V,48,20,0,1,5,False,0,False,8.559,0,0,47,91,False,,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+B,Video_466_EXP5_FAPS4_40V,48,20,1,1,5,False,0,False,8.559,0,0,42,55,False,,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+B,Video_466_EXP5_FAPS4_40V,48,40,0,1,5,False,0,False,8.559,0,0,0,90,False,,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+B,Video_466_EXP5_FAPS4_40V,48,40,1,1,5,False,0,False,8.559,0,0,9,135,False,,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+B,Video_583_EXP6_CTRL4_40V,0,0,-1,1,6,True,6,True,16.68,6,0,117,17,False,,
+B,Video_583_EXP6_CTRL4_40V,6,10,0,1,6,True,6,True,16.68,6,0,117,48,False,,meseta de 6 eventos en k=11.392..24.421 (x2.14) con 0 falsos de control
+B,Video_583_EXP6_CTRL4_40V,6,10,1,1,6,True,6,True,18.348,6,0,115,64,False,,meseta de 6 eventos en k=13.785..24.421 (x1.77) con 0 falsos de control
+B,Video_583_EXP6_CTRL4_40V,6,20,0,1,6,True,7,False,8.559,6,0,122,100,False,,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+B,Video_583_EXP6_CTRL4_40V,6,20,1,1,6,True,8,False,8.559,6,0,118,101,False,,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+B,Video_583_EXP6_CTRL4_40V,6,40,0,1,6,False,6,False,8.559,0,6,112,131,False,,ningun umbral da 0 falsos sobre la senal invertida
+B,Video_583_EXP6_CTRL4_40V,6,40,1,1,6,False,6,False,8.559,0,6,111,122,False,,ningun umbral da 0 falsos sobre la senal invertida
+B,Video_583_EXP6_CTRL4_40V,12,10,0,1,6,True,6,True,16.68,6,0,117,104,False,,meseta de 6 eventos en k=11.392..24.421 (x2.14) con 0 falsos de control
+B,Video_583_EXP6_CTRL4_40V,12,10,1,1,6,True,6,True,16.68,6,0,113,91,False,,meseta de 6 eventos en k=12.532..24.421 (x1.95) con 0 falsos de control
+B,Video_583_EXP6_CTRL4_40V,12,20,0,1,6,False,12,False,8.559,0,12,118,140,True,6.0,ningun umbral da 0 falsos sobre la senal invertida
+B,Video_583_EXP6_CTRL4_40V,12,20,1,1,6,False,12,False,8.559,0,12,114,148,True,6.0,ningun umbral da 0 falsos sobre la senal invertida
+B,Video_583_EXP6_CTRL4_40V,12,40,0,1,6,False,12,False,8.559,0,12,117,208,False,,ningun umbral da 0 falsos sobre la senal invertida
+B,Video_583_EXP6_CTRL4_40V,12,40,1,1,6,False,13,False,8.559,0,12,104,206,False,,ningun umbral da 0 falsos sobre la senal invertida
+B,Video_583_EXP6_CTRL4_40V,24,10,0,1,6,False,0,False,8.559,0,0,110,125,True,6.0,ningun umbral da 0 falsos sobre la senal invertida
+B,Video_583_EXP6_CTRL4_40V,24,10,1,1,6,False,0,False,8.559,0,0,107,109,True,6.0,ningun umbral da 0 falsos sobre la senal invertida
+B,Video_583_EXP6_CTRL4_40V,24,20,0,1,6,False,23,False,8.559,0,22,100,217,True,6.0,ningun umbral da 0 falsos sobre la senal invertida
+B,Video_583_EXP6_CTRL4_40V,24,20,1,1,6,False,24,False,8.559,0,24,104,216,True,6.0,ningun umbral da 0 falsos sobre la senal invertida
+B,Video_583_EXP6_CTRL4_40V,24,40,0,1,6,False,24,False,8.559,0,24,105,318,False,,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+B,Video_583_EXP6_CTRL4_40V,24,40,1,1,6,False,23,False,8.559,0,23,138,320,False,,ningun umbral da 0 falsos sobre la senal invertida
+B,Video_583_EXP6_CTRL4_40V,48,10,0,1,6,True,6,True,12.532,6,0,104,56,False,,meseta de 6 eventos en k=8.559..20.182 (x2.36) con 0 falsos de control
+B,Video_583_EXP6_CTRL4_40V,48,10,1,1,6,True,6,True,12.532,6,0,100,29,False,,meseta de 6 eventos en k=7.781..18.348 (x2.36) con 0 falsos de control
+B,Video_583_EXP6_CTRL4_40V,48,20,0,1,6,False,0,False,8.559,0,0,92,147,True,6.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+B,Video_583_EXP6_CTRL4_40V,48,20,1,1,6,True,6,False,7.781,6,0,85,61,False,,meseta de 6 eventos en k=5.846..10.357 (x1.77) con 0 falsos de control
+B,Video_583_EXP6_CTRL4_40V,48,40,0,1,6,False,0,False,8.559,0,0,66,141,False,,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+B,Video_583_EXP6_CTRL4_40V,48,40,1,1,6,False,0,False,8.559,0,0,70,158,False,,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+B,Video_491_EXP5_CTRL1_36HZ,0,0,-1,-1,2,True,2,True,10.357,2,0,66,21,False,,
+B,Video_491_EXP5_CTRL1_36HZ,6,10,0,-1,2,True,2,False,11.392,2,0,65,62,False,,meseta de 2 eventos en k=9.415..12.532 (x1.33) con 0 falsos de control
+B,Video_491_EXP5_CTRL1_36HZ,6,10,1,-1,2,False,1,False,8.559,0,1,64,69,True,2.0,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+B,Video_491_EXP5_CTRL1_36HZ,6,20,0,-1,2,False,6,False,12.532,0,6,56,90,False,,meseta de 6 eventos en k=10.357..13.785 (x1.33) con 0 falsos de control
+B,Video_491_EXP5_CTRL1_36HZ,6,20,1,-1,2,False,6,False,13.785,0,6,57,96,False,,meseta de 6 eventos en k=10.357..16.68 (x1.61) con 0 falsos de control
+B,Video_491_EXP5_CTRL1_36HZ,6,40,0,-1,2,False,6,True,18.348,0,6,64,123,False,,meseta de 6 eventos en k=13.785..24.421 (x1.77) con 0 falsos de control
+B,Video_491_EXP5_CTRL1_36HZ,6,40,1,-1,2,False,6,False,18.348,0,6,60,130,False,,meseta de 6 eventos en k=13.785..24.421 (x1.77) con 0 falsos de control
+B,Video_491_EXP5_CTRL1_36HZ,12,10,0,-1,2,False,1,False,8.559,0,1,62,100,False,,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+B,Video_491_EXP5_CTRL1_36HZ,12,10,1,-1,2,False,2,False,8.559,0,2,62,91,False,,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+B,Video_491_EXP5_CTRL1_36HZ,12,20,0,-1,2,False,12,False,10.357,0,12,53,168,False,,meseta de 12 eventos en k=8.559..13.785 (x1.61) con 0 falsos de control
+B,Video_491_EXP5_CTRL1_36HZ,12,20,1,-1,2,False,12,False,8.559,0,12,48,149,False,,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+B,Video_491_EXP5_CTRL1_36HZ,12,40,0,-1,2,False,12,True,15.163,0,12,70,197,False,,meseta de 12 eventos en k=11.392..20.182 (x1.77) con 0 falsos de control
+B,Video_491_EXP5_CTRL1_36HZ,12,40,1,-1,2,False,12,True,15.163,0,12,69,209,False,,meseta de 12 eventos en k=10.357..20.182 (x1.95) con 0 falsos de control
+B,Video_491_EXP5_CTRL1_36HZ,24,10,0,-1,2,False,0,False,8.559,0,0,50,99,False,,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+B,Video_491_EXP5_CTRL1_36HZ,24,10,1,-1,2,False,0,False,8.559,0,0,46,106,False,,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+B,Video_491_EXP5_CTRL1_36HZ,24,20,0,-1,2,False,24,False,7.781,0,24,41,194,False,,meseta de 24 eventos en k=6.431..8.559 (x1.33) con 0 falsos de control
+B,Video_491_EXP5_CTRL1_36HZ,24,20,1,-1,2,False,24,False,6.431,0,24,30,178,False,,meseta de 24 eventos en k=5.315..7.074 (x1.33) con 0 falsos de control
+B,Video_491_EXP5_CTRL1_36HZ,24,40,0,-1,2,False,24,False,5.846,0,24,22,277,False,,meseta de 24 eventos en k=4.832..7.074 (x1.46) con 0 falsos de control; OTRAS MESETAS: 23 ev en k=7.781..11.392
+B,Video_491_EXP5_CTRL1_36HZ,24,40,1,-1,2,False,24,True,8.559,0,24,53,290,False,,meseta de 24 eventos en k=5.846..11.392 (x1.95) con 0 falsos de control
+B,Video_491_EXP5_CTRL1_36HZ,48,10,0,-1,2,True,2,True,5.315,2,0,54,1,False,,meseta de 2 eventos en k=4.392..6.431 (x1.46) con 0 falsos de control
+B,Video_491_EXP5_CTRL1_36HZ,48,10,1,-1,2,True,2,True,5.846,1,0,58,10,False,,meseta de 2 eventos en k=4.832..6.431 (x1.33) con 0 falsos de control
+B,Video_491_EXP5_CTRL1_36HZ,48,20,0,-1,2,False,0,False,8.559,0,0,0,14,False,,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+B,Video_491_EXP5_CTRL1_36HZ,48,20,1,-1,2,False,0,False,8.559,0,0,0,24,False,,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+B,Video_491_EXP5_CTRL1_36HZ,48,40,0,-1,2,False,0,False,8.559,0,0,0,54,False,,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+B,Video_491_EXP5_CTRL1_36HZ,48,40,1,-1,2,False,0,False,8.559,0,0,0,61,False,,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+B,Video_476,0,0,-1,1,6,True,6,True,9.415,6,0,49,15,False,,
+B,Video_476,6,10,0,1,6,True,6,False,11.392,6,0,47,40,False,,meseta de 6 eventos en k=9.415..12.532 (x1.33) con 0 falsos de control
+B,Video_476,6,10,1,1,6,False,4,False,8.559,0,4,45,46,False,,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+B,Video_476,6,20,0,1,6,False,6,False,8.559,0,6,47,83,False,,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+B,Video_476,6,20,1,1,6,False,6,False,8.559,0,6,38,85,False,,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+B,Video_476,6,40,0,1,6,False,6,True,18.348,0,6,34,112,False,,meseta de 6 eventos en k=13.785..24.421 (x1.77) con 0 falsos de control
+B,Video_476,6,40,1,1,6,False,6,True,18.348,0,6,36,110,False,,meseta de 6 eventos en k=13.785..24.421 (x1.77) con 0 falsos de control
+B,Video_476,12,10,0,1,6,False,0,False,8.559,0,0,35,66,False,,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+B,Video_476,12,10,1,1,6,False,1,False,8.559,0,1,35,63,False,,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+B,Video_476,12,20,0,1,6,False,12,False,8.559,0,12,31,130,False,,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+B,Video_476,12,20,1,1,6,False,12,False,8.559,0,12,30,127,False,,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+B,Video_476,12,40,0,1,6,False,12,True,15.163,0,12,41,193,False,,meseta de 12 eventos en k=11.392..22.201 (x1.95) con 0 falsos de control
+B,Video_476,12,40,1,1,6,False,12,True,16.68,0,12,35,206,False,,meseta de 12 eventos en k=11.392..24.421 (x2.14) con 0 falsos de control
+B,Video_476,24,10,0,1,6,False,0,False,8.559,0,0,31,85,False,,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+B,Video_476,24,10,1,1,6,False,0,False,8.559,0,0,30,65,False,,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+B,Video_476,24,20,0,1,6,False,21,False,8.559,0,21,27,205,False,,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+B,Video_476,24,20,1,1,6,False,20,False,8.559,0,20,25,196,False,,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+B,Video_476,24,40,0,1,6,False,24,True,11.392,0,24,55,300,False,,meseta de 24 eventos en k=9.415..12.532 (x1.33) con 0 falsos de control
+B,Video_476,24,40,1,1,6,False,24,True,11.392,0,24,59,301,False,,meseta de 24 eventos en k=9.415..12.532 (x1.33) con 0 falsos de control
+B,Video_476,48,10,0,1,6,False,0,False,8.559,0,0,20,23,False,,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+B,Video_476,48,10,1,1,6,False,0,False,8.559,0,0,20,27,False,,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+B,Video_476,48,20,0,1,6,False,0,False,8.559,0,0,16,97,False,,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+B,Video_476,48,20,1,1,6,False,0,False,8.559,0,0,17,88,False,,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta
+B,Video_476,48,40,0,1,6,False,48,True,3.63,0,48,0,154,False,,meseta de 48 eventos en k=3.3..4.392 (x1.33) con 0 falsos de control
+B,Video_476,48,40,1,1,6,False,0,False,8.559,0,0,0,182,False,,el conteo no se estabiliza en ningun tramo con 0 falsos: no hay meseta

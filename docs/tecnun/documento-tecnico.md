@@ -624,9 +624,16 @@ grosor. Así un gel que se afina despacio a lo largo del video no cambia la esca
 - **El ruido se mide con todo el video, contracciones incluidas.** Con muchas contracciones grandes la MAD
   sube algo y el umbral también. Se probó medirlo solo en los tramos quietos (B2, 2026-10-10): el ruido
   baja hasta 27 %, pero ningún conteo ni instante cambia hoy. Queda en espera de un video donde sí importe.
-- **El sentido se decide por mayoría de fotogramas.** Si hubiera más sacudidas hacia un lado que
-  contracciones hacia el otro, el sentido saldría al revés. El control con la señal invertida (sección 7)
-  debería delatarlo, pero no hay un caso real ni una prueba que lo mida.
+- **El sentido se decide por mayoría de fotogramas (medido el 2026-12-16, medición 7).** Se sumaron
+  sacudidas hacia el lado contrario, más frecuentes que las contracciones, a señales sintéticas (312
+  corridas) y a la señal real de los 7 reportables (168). El sentido se da vuelta con facilidad (en la mitad
+  o más de las corridas), pero **mientras las sacudidas no sean más grandes que las contracciones** el
+  control con la señal invertida lo frena: el resultado sale bien o NO REPORTABLE, nunca un conteo
+  equivocado. **Con sacudidas más grandes que las contracciones** (40 contra 15 veces el ruido), el programa
+  toma las sacudidas como contracciones y las cuenta, **sin aviso**: 35 de 312 sintéticos, y 11 de 168
+  corridas en 491 y 476, cuyas contracciones más chicas miden ~14 veces el ruido. Un aviso por "meseta
+  hacia los dos lados" no atrapa ninguno de esos casos. Detalle en
+  `data/_mediciones_fases/m07_sentido_sacudidas/`.
 - **Contracciones de más de ~3 s no están probadas.** La duración se mide con una ventana provisoria de
   10 s, que ya empieza a comerse eventos de ~3 s, y la escalera llega hasta 6 s. La prueba sintética
   llegó a contracciones de 2 s.
@@ -751,7 +758,10 @@ Valores de la referencia de regresión vigente (2026-12-14). Cada Excel los trae
   reales. La asimetría del ruido se guarda en el Excel como diagnóstico, sin umbral.
 - **La meseta no distingue una sacudida de una contracción.** Dos sacudidas iguales hacia el mismo lado
   pasan igual que dos contracciones. Lo tiene que ver el control invertido (si la sacudida va a los dos
-  lados) o la revisión de la imagen (sección 13).
+  lados) o la revisión de la imagen (sección 13). Con sacudidas hacia el lado contrario y más grandes que las
+  contracciones, el sentido sale al revés y se cuentan las sacudidas (medición 7, 6.5). Muchas sacudidas
+  medianas hacia el lado contrario también pueden subir el `k` y hacer perder contracciones reales sin
+  aviso: en Video_prueba, con 48 sacudidas de 20 veces el ruido, quedaron 6 de 29 (2 corridas).
 - **El factor 1.25 y el paso 1.1 de la grilla no se variaron.** Se fijaron en la Fase 2.2 y se
   comprobó que dan los mismos conteos que la regla anterior, pero no se midió qué pasa con 1.2 o 1.5. Hay
   casos cerca del límite: en Video_583 un séptimo candidato queda afuera con una meseta de factor 1.21, y
@@ -1253,6 +1263,9 @@ conocida, la mediana está a ≤ 2 % desde 1 px; 491, 063 y 268 (1.0–1.6 px) n
 informadas tiene un hueco en el pico o la subida; no se marcan porque hoy no pasa.
 **Iluminación simulada** (medición 6, 2026-12-15, sección 2.4): un cambio de luz sin movimiento corre la
 franja como mucho un tercio del umbral en los 11 videos; no genera contracciones.
+**Sentido con sacudidas** (medición 7, 2026-12-16, secciones 6.5 y 7.6): con sacudidas hacia el lado
+contrario el sentido se da vuelta fácil, pero el resultado sale NO REPORTABLE; solo si las sacudidas son más
+grandes que las contracciones se cuentan las sacudidas, sin aviso.
 
 Cada punto es una medición anotada en `docs/pendientes.md` ("¿El método es mejor o peor de lo que
 creemos?"), con su número:
@@ -1261,7 +1274,6 @@ creemos?"), con su número:
   aproximaciones (tramos quietos y luz simulada); no hay un video de control real.
 - **Conteo a mano a ciegas** (4): la validación más directa; el protocolo está listo (2026-12-15), falta
   que alguien cuente.
-- **Sentido con sacudidas** (7).
 - **Comparación pico a pico con MuscleMotion con la versión vigente** (8): la que hay es de septiembre.
 - **Contracciones de más de 2 s** (9), **factor de la meseta** (10), **reglas de la separación** (11),
   **grado del polinomio** (12), **límite del 6 % de la zona** (13), **burbujas reales** (14) y **TTP/RT50

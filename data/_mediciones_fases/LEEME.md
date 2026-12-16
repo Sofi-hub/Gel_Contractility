@@ -64,6 +64,7 @@ análisis: son scripts y tablas para decidir.
 | `m04_conteo_ciegas/` | 2026-12-15 | medición 4, conteo a mano a ciegas: **protocolo listo, falta el conteo**. 6 videos (268, 063, 583, 491, 476, 613) con nombres neutros al azar, planillas vacías sin conteos del programa, reglas de comparación fijadas antes (emparejamiento uno a uno, ±1.5 s) |
 | `m05_contraccion_sobre_hueco/` | 2026-12-15 | medición 5, contracciones sobre un fotograma perdido: en los 11 reportables, 0 de 83 contracciones con hueco en el pico o la subida; 2 con 1 fotograma faltante en la bajada (RT50 ya cota); ~3 esperadas por azar. Sin implementar (no hace falta) |
 | `m06_iluminacion/` | 2026-12-15 | medición 6, iluminación simulada sobre fotogramas reales en reposo de los 11 (ganancia, suma, gradientes, JPEG, parpadeo cada 5, rampa) → corrimiento típico 0.004–0.04 px; el peor fotograma 2–3 × ruido y ≤ 0.32 × umbral; ninguna contracción falsa. Sin implementar |
+| `m07_sentido_sacudidas/` | 2026-12-16 | medición 7, sentido con sacudidas hacia el otro lado (312 sintéticos + 168 sobre la serie real de los 7 reportables) → el sentido se da vuelta fácil, pero con sacudidas ≤ contracciones siempre sale bien o NO REPORTABLE; con sacudidas más grandes (40 contra 15 × ruido) cuenta las sacudidas sin aviso (35 sintéticos; 11 en 491 y 476). El aviso "meseta hacia los dos lados" no atrapa ninguno. Sin implementar |
 
 Nota: `b2_sensibilidad/`, `h30_ransac/` y `verificacion_limpieza_11/` tienen el mismo LEEME (uno solo que
 describe las tres mediciones de esa tarde).

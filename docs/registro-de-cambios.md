@@ -4,6 +4,9 @@ Una línea por paso, la más nueva arriba; el detalle está en `docs/historia/` 
 
 ## Historia (una línea por paso; detalle en `docs/historia/` y en los LEEME de mediciones)
 
+- **2026-12-16:** medición 7 (sentido con sacudidas, `m07_sentido_sacudidas/`): con sacudidas hacia el otro lado
+  el sentido se da vuelta fácil, pero falla del lado seguro (NO REPORTABLE) salvo con sacudidas más grandes que las
+  contracciones, donde cuenta las sacudidas sin aviso. Documento técnico 6.5, 7.6 y 12.2. Sin cambio de números.
 - **2026-12-15:** medición 6 (iluminación simulada, `m06_iluminacion/`): la luz sola corre la franja como mucho un
   tercio del umbral en los 11; no genera contracciones. Documento técnico 2.4 y 12.2. Sin cambio de números.
 - **2026-12-15:** medición 5 (contracciones sobre un fotograma perdido, `m05_contraccion_sobre_hueco/`): 0 de 83

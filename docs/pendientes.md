@@ -33,8 +33,9 @@ correspondiente:
      no hace falta marca nueva por ahora (volver si se miden videos con más pérdida, como los de Zelie).
   6. ~~Iluminación simulada~~ **hecha 2026-12-15** (`data/_mediciones_fases/m06_iluminacion/`): el peor
      fotograma llega a un tercio del umbral; no genera contracciones. Sigue faltando el video de control real.
-  7. **Sentido de la contracción** (sección 6): se elige por mayoría de fotogramas > 4 × ruido. ¿Qué pasa
-     con sacudidas hacia el lado contrario? Sintético con sacudidas más frecuentes que las contracciones.
+  7. ~~Sentido de la contracción~~ **hecha 2026-12-16** (`data/_mediciones_fases/m07_sentido_sacudidas/`):
+     falla del lado seguro salvo con sacudidas más grandes que las contracciones (las cuenta sin aviso);
+     no hay un aviso simple que lo atrape.
   8. **MuscleMotion pico a pico con la versión vigente** (la comparación es de septiembre).
   9. **Contracciones largas (> 2 s)** (sección 6): la prueba sintética de la deriva llegó a 2 s, y la
      ventana provisoria de 10 s ya se come eventos de ~3 s. Sintéticos de 3, 4 y 6 s.

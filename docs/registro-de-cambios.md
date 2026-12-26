@@ -4,6 +4,9 @@ Una línea por paso, la más nueva arriba; el detalle está en `docs/historia/` 
 
 ## Historia (una línea por paso; detalle en `docs/historia/` y en los LEEME de mediciones)
 
+- **2026-12-26:** medición 14 (burbuja simulada, `m14_burbuja/`): RANSAC no descarta una burbuja de un cuarto de la zona
+  o más; si aparece y desaparece puede contarse como contracción sin aviso (19 de 35 secuencias, peor caso). Propuesta de
+  un aviso, sin implementar. Documento técnico 5, 7.6, 12.1, 12.2 y 13.6. Sin cambio de números.
 - **2026-12-26:** medición 8 (MuscleMotion pico a pico, `m08_musclemotion/`): las 31 contracciones de 6 videos están
   entre los picos de MuscleMotion y son los más grandes; 173 picos solo suyos. Corregidos "5 de 6", el desfase de 466 y
   la cantidad de picos con aviso. Documento técnico 2.3 y 12.2. Sin cambio de números.

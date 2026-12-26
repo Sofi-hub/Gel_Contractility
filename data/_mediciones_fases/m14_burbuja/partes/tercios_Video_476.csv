@@ -1,0 +1,22 @@
+video,tipo,t_s,izq,medio,der,min_sobre_max
+Video_476,burbuja 25% 2 px uno,14.8567,0.0,1.0,0.0,0.0
+Video_476,burbuja 25% 3 px uno,14.8567,0.0,1.5,0.0,0.0
+Video_476,burbuja 50% 3 px uno,14.8567,0.0012,1.5012,0.0,0.0
+Video_476,burbuja 25% 3 px dos_mismo_lado,14.8567,0.0,2.9924,0.0,0.0
+Video_476,burbuja 50% 3 px dos_mismo_lado,14.8567,0.0052,3.0013,0.0032,0.0011
+Video_476,burbuja 25% 2 px uno,37.0567,0.0,1.0,0.0,0.0
+Video_476,burbuja 25% 3 px uno,37.0567,0.0,1.4976,0.0,0.0
+Video_476,burbuja 50% 3 px uno,37.0567,0.0024,1.5,0.0,0.0
+Video_476,burbuja 25% 3 px dos_mismo_lado,37.0567,0.0,2.9929,0.0,0.0
+Video_476,burbuja 50% 3 px dos_mismo_lado,37.0567,0.0043,2.9978,0.0,0.0
+Video_476,burbuja 25% 2 px uno,58.39,0.0,0.9958,0.0,0.0
+Video_476,burbuja 25% 3 px uno,58.39,0.0,1.4993,0.0,0.0
+Video_476,burbuja 50% 3 px uno,58.39,0.0,1.5,0.0,0.0
+Video_476,burbuja 25% 3 px dos_mismo_lado,58.39,0.0,2.9897,0.0,0.0
+Video_476,burbuja 50% 3 px dos_mismo_lado,58.39,0.0,2.9914,0.0,0.0
+Video_476,contraccion,11.3233,1.2706,1.0206,1.787,0.5711
+Video_476,contraccion,21.4017,1.6082,1.6746,1.4715,0.8787
+Video_476,contraccion,31.3567,1.352,1.2257,1.4224,0.8617
+Video_476,contraccion,41.39,1.1927,1.285,1.3124,0.9088
+Video_476,contraccion,51.3583,1.4946,1.5589,1.6767,0.8914
+Video_476,contraccion,61.3567,1.7179,1.9037,1.7421,0.9024

@@ -1,0 +1,166 @@
+video,tipo,t_s,izq,medio,der,min_sobre_max
+Video_063_CTRL1_5V,burbuja 25% 2 px uno,9.72,0.0,0.9966,0.0,0.0
+Video_063_CTRL1_5V,burbuja 25% 3 px uno,9.72,0.0,1.4954,0.0,0.0
+Video_063_CTRL1_5V,burbuja 50% 3 px uno,9.72,0.0022,1.4974,0.0,0.0
+Video_063_CTRL1_5V,burbuja 25% 3 px dos_mismo_lado,9.72,0.0,2.9965,0.0,0.0
+Video_063_CTRL1_5V,burbuja 50% 3 px dos_mismo_lado,9.72,0.0028,2.9992,0.0,0.0
+Video_063_CTRL1_5V,burbuja 25% 2 px uno,28.3767,0.0,0.9957,0.0,0.0
+Video_063_CTRL1_5V,burbuja 25% 3 px uno,28.3767,0.0,1.4946,0.0,0.0
+Video_063_CTRL1_5V,burbuja 50% 3 px uno,28.3767,0.0,1.4969,0.0,0.0
+Video_063_CTRL1_5V,burbuja 25% 3 px dos_mismo_lado,28.3767,0.0,2.9939,0.0,0.0
+Video_063_CTRL1_5V,burbuja 50% 3 px dos_mismo_lado,28.3767,-0.0017,2.9975,0.0008,-0.0006
+Video_063_CTRL1_5V,burbuja 25% 2 px uno,47.575,0.0,0.9974,0.0,0.0
+Video_063_CTRL1_5V,burbuja 25% 3 px uno,47.575,0.0,1.4966,0.0,0.0
+Video_063_CTRL1_5V,burbuja 50% 3 px uno,47.575,0.0,1.498,0.0,0.0
+Video_063_CTRL1_5V,burbuja 25% 3 px dos_mismo_lado,47.575,0.0,2.9969,0.0,0.0
+Video_063_CTRL1_5V,burbuja 50% 3 px dos_mismo_lado,47.575,0.0,3.0006,0.0007,0.0
+Video_063_CTRL1_5V,contraccion,0.3083,0.3176,0.2887,0.2662,0.8382
+Video_063_CTRL1_5V,contraccion,11.9117,0.9608,0.9814,0.9731,0.979
+Video_063_CTRL1_5V,contraccion,21.91,0.9775,1.0012,1.0446,0.9358
+Video_063_CTRL1_5V,contraccion,31.91,1.015,0.9802,1.0319,0.9499
+Video_063_CTRL1_5V,contraccion,41.9083,0.8948,0.9668,0.9353,0.9255
+Video_063_CTRL1_5V,contraccion,51.9083,0.9669,0.9608,1.0316,0.9313
+Video_268_EXP3_FAPS2_40V,burbuja 25% 2 px uno,15.7333,-0.0017,0.9975,0.0,-0.0017
+Video_268_EXP3_FAPS2_40V,burbuja 25% 3 px uno,15.7333,-0.0019,1.4975,0.0,-0.0013
+Video_268_EXP3_FAPS2_40V,burbuja 50% 3 px uno,15.7333,0.0004,1.4988,0.0041,0.0003
+Video_268_EXP3_FAPS2_40V,burbuja 25% 3 px dos_mismo_lado,15.7333,-0.0021,2.999,0.0,-0.0007
+Video_268_EXP3_FAPS2_40V,burbuja 50% 3 px dos_mismo_lado,15.7333,0.0023,3.0012,0.0022,0.0007
+Video_268_EXP3_FAPS2_40V,burbuja 25% 2 px uno,38.5467,0.0,0.9981,0.0,0.0
+Video_268_EXP3_FAPS2_40V,burbuja 25% 3 px uno,38.5467,0.0,1.4981,0.0,0.0
+Video_268_EXP3_FAPS2_40V,burbuja 50% 3 px uno,38.5467,0.0,1.4978,0.0,0.0
+Video_268_EXP3_FAPS2_40V,burbuja 25% 3 px dos_mismo_lado,38.5467,0.0,3.001,0.0,0.0
+Video_268_EXP3_FAPS2_40V,burbuja 50% 3 px dos_mismo_lado,38.5467,0.0,3.0023,0.0102,0.0
+Video_268_EXP3_FAPS2_40V,burbuja 25% 2 px uno,64.4,0.0,0.9994,0.0,0.0
+Video_268_EXP3_FAPS2_40V,burbuja 25% 3 px uno,64.4,0.0,1.4953,0.0,0.0
+Video_268_EXP3_FAPS2_40V,burbuja 50% 3 px uno,64.4,0.0029,1.5,0.0052,0.0019
+Video_268_EXP3_FAPS2_40V,burbuja 25% 3 px dos_mismo_lado,64.4,-0.0003,3.0009,0.0,-0.0001
+Video_268_EXP3_FAPS2_40V,burbuja 50% 3 px dos_mismo_lado,64.4,0.0032,3.0067,0.0095,0.0011
+Video_268_EXP3_FAPS2_40V,contraccion,12.6667,0.9545,1.0323,0.945,0.9155
+Video_268_EXP3_FAPS2_40V,contraccion,22.665,1.1388,1.1951,1.0791,0.9029
+Video_268_EXP3_FAPS2_40V,contraccion,32.665,0.9074,1.0244,0.9664,0.8858
+Video_268_EXP3_FAPS2_40V,contraccion,42.665,1.0461,1.1075,1.1002,0.9446
+Video_268_EXP3_FAPS2_40V,contraccion,52.6667,0.9993,1.0468,1.1442,0.8734
+Video_268_EXP3_FAPS2_40V,contraccion,62.665,0.9715,1.0966,0.9793,0.8859
+Video_466_EXP5_FAPS4_40V,burbuja 25% 2 px uno,12.3433,0.0,0.9887,0.0,0.0
+Video_466_EXP5_FAPS4_40V,burbuja 25% 3 px uno,12.3433,0.0,1.2527,0.0,0.0
+Video_466_EXP5_FAPS4_40V,burbuja 50% 3 px uno,12.3433,0.0,1.4972,0.0023,0.0
+Video_466_EXP5_FAPS4_40V,burbuja 25% 3 px dos_mismo_lado,12.3433,0.0,2.002,0.0032,0.0
+Video_466_EXP5_FAPS4_40V,burbuja 50% 3 px dos_mismo_lado,12.3433,0.0022,2.9922,0.0165,0.0007
+Video_466_EXP5_FAPS4_40V,burbuja 25% 2 px uno,36.9767,0.0,0.9978,0.0,0.0
+Video_466_EXP5_FAPS4_40V,burbuja 25% 3 px uno,36.9767,0.0,1.4945,0.0,0.0
+Video_466_EXP5_FAPS4_40V,burbuja 50% 3 px uno,36.9767,0.0,1.5,0.0,0.0
+Video_466_EXP5_FAPS4_40V,burbuja 25% 3 px dos_mismo_lado,36.9767,0.0,2.9815,-0.0017,-0.0006
+Video_466_EXP5_FAPS4_40V,burbuja 50% 3 px dos_mismo_lado,36.9767,0.0025,2.9923,0.0,0.0
+Video_466_EXP5_FAPS4_40V,burbuja 25% 2 px uno,59.955,0.0,0.9859,0.0004,0.0
+Video_466_EXP5_FAPS4_40V,burbuja 25% 3 px uno,59.955,0.0,1.4901,0.0004,0.0
+Video_466_EXP5_FAPS4_40V,burbuja 50% 3 px uno,59.955,0.0,1.4967,0.0,0.0
+Video_466_EXP5_FAPS4_40V,burbuja 25% 3 px dos_mismo_lado,59.955,0.0,2.587,0.0053,0.0
+Video_466_EXP5_FAPS4_40V,burbuja 50% 3 px dos_mismo_lado,59.955,0.0056,2.9978,0.0216,0.0019
+Video_466_EXP5_FAPS4_40V,contraccion,14.2433,3.7848,3.6431,3.5063,0.9264
+Video_466_EXP5_FAPS4_40V,contraccion,24.32,3.6891,3.9766,3.791,0.9277
+Video_466_EXP5_FAPS4_40V,contraccion,34.31,4.0699,4.0801,3.8749,0.9497
+Video_466_EXP5_FAPS4_40V,contraccion,44.2433,4.148,3.8492,3.5015,0.8441
+Video_466_EXP5_FAPS4_40V,contraccion,54.3217,4.3588,4.3027,4.6382,0.9277
+Video_476,burbuja 25% 2 px uno,14.8567,0.0,1.0,0.0,0.0
+Video_476,burbuja 25% 3 px uno,14.8567,0.0,1.5,0.0,0.0
+Video_476,burbuja 50% 3 px uno,14.8567,0.0012,1.5012,0.0,0.0
+Video_476,burbuja 25% 3 px dos_mismo_lado,14.8567,0.0,2.9924,0.0,0.0
+Video_476,burbuja 50% 3 px dos_mismo_lado,14.8567,0.0052,3.0013,0.0032,0.0011
+Video_476,burbuja 25% 2 px uno,37.0567,0.0,1.0,0.0,0.0
+Video_476,burbuja 25% 3 px uno,37.0567,0.0,1.4976,0.0,0.0
+Video_476,burbuja 50% 3 px uno,37.0567,0.0024,1.5,0.0,0.0
+Video_476,burbuja 25% 3 px dos_mismo_lado,37.0567,0.0,2.9929,0.0,0.0
+Video_476,burbuja 50% 3 px dos_mismo_lado,37.0567,0.0043,2.9978,0.0,0.0
+Video_476,burbuja 25% 2 px uno,58.39,0.0,0.9958,0.0,0.0
+Video_476,burbuja 25% 3 px uno,58.39,0.0,1.4993,0.0,0.0
+Video_476,burbuja 50% 3 px uno,58.39,0.0,1.5,0.0,0.0
+Video_476,burbuja 25% 3 px dos_mismo_lado,58.39,0.0,2.9897,0.0,0.0
+Video_476,burbuja 50% 3 px dos_mismo_lado,58.39,0.0,2.9914,0.0,0.0
+Video_476,contraccion,11.3233,1.2706,1.0206,1.787,0.5711
+Video_476,contraccion,21.4017,1.6082,1.6746,1.4715,0.8787
+Video_476,contraccion,31.3567,1.352,1.2257,1.4224,0.8617
+Video_476,contraccion,41.39,1.1927,1.285,1.3124,0.9088
+Video_476,contraccion,51.3583,1.4946,1.5589,1.6767,0.8914
+Video_476,contraccion,61.3567,1.7179,1.9037,1.7421,0.9024
+Video_491_EXP5_CTRL1_36HZ,burbuja 25% 2 px uno,15.7133,-0.0,1.0,-0.0,-0.0
+Video_491_EXP5_CTRL1_36HZ,burbuja 25% 3 px uno,15.7133,-0.0,1.4948,-0.0,-0.0
+Video_491_EXP5_CTRL1_36HZ,burbuja 50% 3 px uno,15.7133,-0.0,1.5003,-0.0,-0.0
+Video_491_EXP5_CTRL1_36HZ,burbuja 25% 3 px dos_mismo_lado,15.7133,-0.0,2.9824,-0.0,-0.0
+Video_491_EXP5_CTRL1_36HZ,burbuja 50% 3 px dos_mismo_lado,15.7133,0.0028,2.9975,-0.0017,-0.0006
+Video_491_EXP5_CTRL1_36HZ,burbuja 25% 2 px uno,32.1983,-0.0,1.0013,-0.0,-0.0
+Video_491_EXP5_CTRL1_36HZ,burbuja 25% 3 px uno,32.1983,-0.0,1.5066,-0.0,-0.0
+Video_491_EXP5_CTRL1_36HZ,burbuja 50% 3 px uno,32.1983,-0.0,1.5048,0.0031,-0.0
+Video_491_EXP5_CTRL1_36HZ,burbuja 25% 3 px dos_mismo_lado,32.1983,-0.0,2.994,-0.0,-0.0
+Video_491_EXP5_CTRL1_36HZ,burbuja 50% 3 px dos_mismo_lado,32.1983,0.0028,2.9939,0.0046,0.0009
+Video_491_EXP5_CTRL1_36HZ,burbuja 25% 2 px uno,50.5667,-0.0,0.9992,-0.0,-0.0
+Video_491_EXP5_CTRL1_36HZ,burbuja 25% 3 px uno,50.5667,-0.0,1.5006,-0.0,-0.0
+Video_491_EXP5_CTRL1_36HZ,burbuja 50% 3 px uno,50.5667,-0.0,1.5058,-0.0,-0.0
+Video_491_EXP5_CTRL1_36HZ,burbuja 25% 3 px dos_mismo_lado,50.5667,-0.0,2.9935,-0.0,-0.0
+Video_491_EXP5_CTRL1_36HZ,burbuja 50% 3 px dos_mismo_lado,50.5667,-0.0,2.9948,0.005,-0.0
+Video_491_EXP5_CTRL1_36HZ,contraccion,13.0133,1.0103,1.2231,0.8105,0.6627
+Video_491_EXP5_CTRL1_36HZ,contraccion,33.9633,0.972,1.3996,1.0855,0.6944
+Video_583_EXP6_CTRL4_40V,burbuja 25% 2 px uno,16.2533,0.0,0.9975,0.0,0.0
+Video_583_EXP6_CTRL4_40V,burbuja 25% 3 px uno,16.2533,-0.0007,1.4891,-0.0066,-0.0044
+Video_583_EXP6_CTRL4_40V,burbuja 50% 3 px uno,16.2533,0.0,1.4948,0.0019,0.0
+Video_583_EXP6_CTRL4_40V,burbuja 25% 3 px dos_mismo_lado,16.2533,-0.0008,2.9917,-0.003,-0.001
+Video_583_EXP6_CTRL4_40V,burbuja 50% 3 px dos_mismo_lado,16.2533,0.0,3.0001,0.0039,0.0
+Video_583_EXP6_CTRL4_40V,burbuja 25% 2 px uno,37.12,0.0,0.9931,0.0009,0.0
+Video_583_EXP6_CTRL4_40V,burbuja 25% 3 px uno,37.12,-0.0008,1.4972,0.0,-0.0005
+Video_583_EXP6_CTRL4_40V,burbuja 50% 3 px uno,37.12,-0.0027,1.4951,0.0009,-0.0018
+Video_583_EXP6_CTRL4_40V,burbuja 25% 3 px dos_mismo_lado,37.12,-0.0004,2.9992,0.0,-0.0001
+Video_583_EXP6_CTRL4_40V,burbuja 50% 3 px dos_mismo_lado,37.12,-0.005,3.0022,-0.0012,-0.0017
+Video_583_EXP6_CTRL4_40V,burbuja 25% 2 px uno,58.6967,0.0,0.9891,-0.0027,-0.0027
+Video_583_EXP6_CTRL4_40V,burbuja 25% 3 px uno,58.6967,0.0,1.5012,-0.0062,-0.0041
+Video_583_EXP6_CTRL4_40V,burbuja 50% 3 px uno,58.6967,-0.0061,1.5,0.0,-0.0041
+Video_583_EXP6_CTRL4_40V,burbuja 25% 3 px dos_mismo_lado,58.6967,0.0,3.0003,-0.0053,-0.0018
+Video_583_EXP6_CTRL4_40V,burbuja 50% 3 px dos_mismo_lado,58.6967,-0.006,3.0019,0.0056,-0.002
+Video_583_EXP6_CTRL4_40V,contraccion,11.22,3.0692,2.8526,3.1915,0.8938
+Video_583_EXP6_CTRL4_40V,contraccion,21.2867,3.1213,2.9804,3.1091,0.9549
+Video_583_EXP6_CTRL4_40V,contraccion,31.2883,3.1669,2.9702,3.0974,0.9379
+Video_583_EXP6_CTRL4_40V,contraccion,41.2533,3.114,2.9834,3.4353,0.8684
+Video_583_EXP6_CTRL4_40V,contraccion,51.2217,3.0772,2.8634,3.0668,0.9305
+Video_583_EXP6_CTRL4_40V,contraccion,61.2533,3.1375,2.8962,3.3501,0.8645
+Video_prueba,burbuja 25% 2 px uno,27.305,0.0,0.9814,0.0,0.0
+Video_prueba,burbuja 25% 3 px uno,27.305,0.0,1.4803,0.0,0.0
+Video_prueba,burbuja 50% 3 px uno,27.305,0.0,1.4837,0.0,0.0
+Video_prueba,burbuja 25% 3 px dos_mismo_lado,27.305,0.0,2.9789,0.0,0.0
+Video_prueba,burbuja 50% 3 px dos_mismo_lado,27.305,0.0001,2.9859,0.0034,0.0
+Video_prueba,burbuja 25% 2 px uno,40.4717,0.0,0.9894,0.0,0.0
+Video_prueba,burbuja 25% 3 px uno,40.4717,0.0,1.4724,0.0,0.0
+Video_prueba,burbuja 50% 3 px uno,40.4717,0.0008,1.4817,0.0,0.0
+Video_prueba,burbuja 25% 3 px dos_mismo_lado,40.4717,0.0,2.974,0.0,0.0
+Video_prueba,burbuja 50% 3 px dos_mismo_lado,40.4717,0.0019,2.9816,0.0,0.0
+Video_prueba,burbuja 25% 2 px uno,56.8717,0.0,0.9898,0.0,0.0
+Video_prueba,burbuja 25% 3 px uno,56.8717,0.0,1.4871,0.0,0.0
+Video_prueba,burbuja 50% 3 px uno,56.8717,0.0,1.488,0.0,0.0
+Video_prueba,burbuja 25% 3 px dos_mismo_lado,56.8717,0.0,2.9916,0.0,0.0
+Video_prueba,burbuja 50% 3 px dos_mismo_lado,56.8717,0.0015,2.9916,0.0061,0.0005
+Video_prueba,contraccion,0.3383,1.3065,1.8787,1.9343,0.6754
+Video_prueba,contraccion,0.91,1.0488,1.5155,1.7005,0.6168
+Video_prueba,contraccion,1.4717,1.0535,1.6209,1.7925,0.5877
+Video_prueba,contraccion,2.0383,1.3718,1.8326,1.9648,0.6982
+Video_prueba,contraccion,2.605,1.45,1.9378,2.0136,0.7201
+Video_prueba,contraccion,3.1717,1.1107,1.5487,1.6152,0.6877
+Video_prueba,contraccion,3.7367,1.1215,1.4767,1.6324,0.687
+Video_prueba,contraccion,4.305,1.0721,1.5832,1.6119,0.6651
+Video_prueba,contraccion,4.8717,1.0637,1.6216,1.832,0.5806
+Video_prueba,contraccion,5.4467,1.1811,1.7302,1.9191,0.6154
+Video_prueba,contraccion,5.9717,1.0197,1.3955,1.6955,0.6014
+Video_prueba,contraccion,6.5717,1.5845,2.0521,2.0535,0.7717
+Video_prueba,contraccion,7.28,0.5674,0.761,0.839,0.6763
+Video_prueba,contraccion,7.6717,1.2159,1.6956,1.8679,0.6509
+Video_prueba,contraccion,8.2833,1.3748,1.8699,1.9795,0.6945
+Video_prueba,contraccion,9.3383,1.1218,1.684,1.8007,0.623
+Video_prueba,contraccion,9.9383,1.1505,1.6554,1.8221,0.6314
+Video_prueba,contraccion,10.5383,1.6215,2.092,2.1411,0.7573
+Video_prueba,contraccion,11.6717,1.278,1.8052,1.8472,0.6919
+Video_prueba,contraccion,14.9383,7.332,6.4843,4.2167,0.5751
+Video_prueba,contraccion,15.2783,1.2586,1.6539,1.6221,0.761
+Video_prueba,contraccion,15.55,1.1235,1.5933,1.7849,0.6295
+Video_prueba,contraccion,15.8383,0.3328,0.736,1.0707,0.3108
+Video_prueba,contraccion,16.305,0.6305,0.8376,0.8539,0.7384
+Video_prueba,contraccion,24.9367,7.3007,6.3193,4.2233,0.5785
+Video_prueba,contraccion,34.9367,7.0609,6.2653,4.0566,0.5745
+Video_prueba,contraccion,44.9433,6.9867,6.0439,3.9438,0.5645
+Video_prueba,contraccion,54.9367,6.7478,5.949,3.9274,0.582
+Video_prueba,contraccion,64.94,6.8236,5.9172,3.9028,0.5719

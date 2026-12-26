@@ -68,8 +68,9 @@ los dos promediados (`bordes_media3_px`), el máximo es 0.30 y ninguna cambia de
   había fallado.
 - **Control real:** en 613 (65–72 s) y en la ráfaga de 583 (70–74 s) el fondo se mueve más que en reposo en varias zonas
   (613: 0.23 px contra 0.03 abajo a la derecha; 583: 1.0 contra 0.08 arriba a la izquierda), pero **no** al compás del
-  gel (correlación ≤ 0.27). O sea: la medida reacciona, pero ninguno de los dos es una sacudida rígida de toda la
-  imagen. Que el fondo la vería solo está probado con corrimientos simulados.
+  gel (correlación ≤ 0.27). En 583 estaba anotado "tiembla toda la imagen" (`docs/limites-conocidos.md`): o no es una
+  sacudida rígida, o esta medida no la sigue bien. No se sabe cuál. **Que el fondo delataría una sacudida real solo
+  está probado con corrimientos simulados**, y esa es la parte más débil de (b).
 
 **(c) Reloj: 33 de 34 estimuladas a favor.** Predichas sin usarlas, caen a ≤ 39 ms (466) y a ≤ 22 ms en los demás. Un
 reloj al azar acierta el 1–2 % de las veces. Por video, p ≤ 0.002 en los 6.

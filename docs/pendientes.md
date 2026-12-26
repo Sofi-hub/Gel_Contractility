@@ -52,8 +52,10 @@ correspondiente:
       grado 2 confirmado en los 11; grado 3 pierde 063 y 491, grado 1 cambia amplitudes hasta 10 %.
   13. ~~Límite del 6 % de la zona~~ **hecha 2026-12-16** (`data/_mediciones_fases/m13_limite_zona/`):
       ningún conteo cambia; con 8 % todo igual, con 5 % amplitudes ≤ 2.4 %.
-  14. **Burbuja real o simulada** (sección 5): ¿RANSAC descarta una burbuja que corre el borde 1–3 px en
-      unas columnas? Hoy solo hay una prueba sintética de septiembre con la versión vieja.
+  14. ~~Burbuja simulada~~ **hecha 2026-12-26** (`data/_mediciones_fases/m14_burbuja/`): RANSAC no descarta una burbuja
+      de un cuarto de la zona o más, y si aparece y desaparece puede contarse como contracción sin aviso (19 de 35
+      secuencias, peor caso). **Propuesta anotada, sin implementar; espera la decisión de Franco:** un aviso cuando un
+      tercio de la zona casi no se mueve (no cambia ningún número; tabla en su LEEME). Falta un caso real.
   15. **TTP/RT50 contra una grabación rápida** (sección 9): nunca se compararon con un video del mismo gel
       a 200–300 fps. Necesita que el equipo grabe uno; también serviría para medir el efecto del motion blur.
   16. ~~Respaldo de cada contracción sin depender de una persona~~ **hecha 2026-12-26**

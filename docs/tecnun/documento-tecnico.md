@@ -207,7 +207,8 @@ confirma por intensidad; el fondo de la imagen no se mueve en ese instante (desc
 reloj del estimulador, ajustado **sin** esa contracción. **33 tienen las tres a favor, 25 tienen dos, 2 tienen una y
 ninguna tiene cero.** Las espontáneas y las de 491 no tienen reloj con que compararse: su máximo es dos. Las dos con un
 solo respaldo son la de 0.31 s de 063 y la de 16.30 s de Video_prueba: son chicas y el fondo no se puede medir a ese
-tamaño. La prueba por intensidad usa los mismos píxeles que los bordes, y ninguna de las tres prueba el origen biológico.
+tamaño. La prueba por intensidad usa los mismos píxeles que los bordes. La del fondo solo está validada con corrimientos
+simulados, no con una sacudida real. Ninguna de las tres prueba el origen biológico.
 
 **Lo que la comparación con MuscleMotion no prueba.** Que este método dé menos picos y avise cuando no puede no demuestra
 que sus números sean los verdaderos. Demuestra que son **verificables** y que los de MuscleMotion, en
@@ -433,8 +434,8 @@ mismo gel sintético horizontal y vertical: da el mismo pulso (3.03 px) y la mis
 ## 5. Bordes con precisión subpíxel y ajuste robusto
 
 > **En corto:** En cada columna se ubica el borde superior e inferior con decimales de píxel (error
-> < 0.1 px en sintéticos). Con todas las columnas se ajusta una curva suave que descarta las columnas
-> raras (burbujas, manchas) con un umbral que se adapta a cada fotograma. Si el borde se sale de la
+> < 0.1 px en sintéticos). Con todas las columnas se ajusta una curva suave que descarta columnas raras
+> sueltas con un umbral que se adapta a cada fotograma; no descarta una burbuja ancha (5.4). Si el borde se sale de la
 > ventana de búsqueda, el programa lo detecta y la agranda.
 
 ### 5.1 El borde en una columna
@@ -541,9 +542,11 @@ límite es lo que detecta esos casos.
   midió en septiembre de 2026 solo en Video_063. Después se confirmaron en los 11 contra otras opciones
   de umbral (2 y 4) y contra no usar RANSAC, y el grado contra 1 y 3 (medición 12, 5.2). El umbral de
   3 × dispersión no se varió junto con el grado.
-- **Que RANSAC descarte bien una burbuja no está probado en un video real.** Solo hay una prueba con
-  burbujas sintéticas, de septiembre, con una versión anterior. Una burbuja que corre el borde ~2 px
-  podría quedar dentro del umbral y no descartarse; no hay un caso real medido.
+- **RANSAC no descarta una burbuja ancha** (medición 14, 2026-12-26, simulada sobre fotogramas reales de los 11
+  videos). Si corre el borde 1–3 px en un cuarto de la zona o más, se descarta el 2–4 % de sus columnas y el
+  centro se mueve lo mismo que sin RANSAC (por ejemplo, 0.4 px con un borde corrido 3 px en un cuarto de la zona). Si
+  ocupa el 10 %, se descarta a medias (hasta el 38 %), pero mueve poco el centro (mediana ≤ 0.16 px) y en los
+  reportables casi nunca llega al umbral (1 de 1008 fotogramas). Qué pasa con el conteo: 7.6. No hay un caso real medido.
 - **El gradiente mínimo de 5 no está medido**: se mide sobre la imagen ya mejorada con CLAHE y solo actúa
   en 068 (2.5 % de los bordes). En los otros 10 videos el gradiente más bajo es 9. Funciona como
   protección, no como un valor ajustado.
@@ -553,7 +556,7 @@ límite es lo que detecta esos casos.
   ningún video de referencia.
 - **La posición de cada borde incluye las columnas descartadas.** La mediana se toma sobre la curva
   ajustada (no sobre los bordes medidos) en todas las columnas, también en las que RANSAC descartó. Como
-  es la curva y no el borde medido, una burbuja no entra directamente, pero tomarla solo sobre las
+  es la curva y no el borde medido, una burbuja chica no entra directamente, pero tomarla solo sobre las
   columnas aceptadas es una alternativa que no se midió.
 - **±30 se decide para todo el video**, no por tramo. Si el borde se sale solo en un tramo, el resto del
   video también se mide con ±30.
@@ -793,6 +796,12 @@ Valores de la referencia de regresión vigente (2026-12-14). Cada Excel los trae
   contracciones, el sentido sale al revés y se cuentan las sacudidas (medición 7, 6.5). Muchas sacudidas
   medianas hacia el lado contrario también pueden subir el `k` y hacer perder contracciones reales sin
   aviso: en Video_prueba, con 48 sacudidas de 20 veces el ruido, quedaron 6 de 29 (2 corridas).
+- **Una burbuja que aparece y desaparece puede contarse como contracción, sin aviso** (medición 14, 2026-12-26).
+  Se simularon en los 7 reportables burbujas de 0.33 s, tres iguales y hacia el lado de la contracción (el peor caso),
+  que corren el borde 2–3 px en el 25 o 50 % de la zona. En 19 de 35 casos el programa las contó y el conteo salió
+  reportable; en otro, 063 perdió una contracción real. Los más expuestos son 063 y 268, los de menos ruido.
+  Las 60 contracciones informadas de esos videos no se parecen a eso: en todas se mueven los tres tercios de la zona. Hay
+  una propuesta de aviso, sin implementar (`data/_mediciones_fases/m14_burbuja/`).
 - **El factor 1.25 y el paso 1.1 de la grilla (medido el 2026-12-16, medición 10).** En los 20 videos de
   referencia, con factor 1.15 a 1.5 y paso 1.05 a 1.2:
   - **La regla vigente está en una zona estable.** Factor 1.3, o paso 1.15, dan los 20 idénticos: ningún
@@ -1268,19 +1277,20 @@ La lista completa, con el texto exacto de cada aviso y qué hacer, está en `doc
 ## 12. Límites conocidos
 
 > **En corto:** El método no resuelve la actividad continua, la vibración que va hacia un solo lado,
-> los trenes rápidos ni la cinética de contracciones rápidas a 30 fps, y lo dice. Faltan probar 15 cosas,
-> anotadas una por una; las tres más importantes (sensibilidad, gel quieto, exactitud bajo 1 px) ya están
-> medidas (2026-12-15). Reproducible no es lo mismo que correcto.
+> los trenes rápidos ni la cinética de contracciones rápidas a 30 fps, y lo dice. Una burbuja ancha que
+> aparece y desaparece puede contarse sin aviso. De las 16 mediciones anotadas falta una, que necesita una
+> grabación nueva; otras tres solo tienen una simulación o una aproximación. Reproducible no es lo mismo que correcto.
 
 Cada sección termina con sus límites. Esta los junta en un solo lugar, separados en tres grupos: lo que
 el método **no resuelve**, lo que **no está probado** y los números que tienen un **error conocido**.
 
-### 12.1 Lo que el método no resuelve (y lo dice)
+### 12.1 Lo que el método no resuelve (y casi siempre lo dice)
 
 | situación | qué hace el programa | videos | sección |
 |---|---|---|---|
 | **actividad continua** (el gel nunca está quieto) | la oscilación cuenta como ruido: NO REPORTABLE | 068, 304 | 7, 11 |
 | **vibración del montaje** | si va hacia los dos lados, el control la delata (NO REPORTABLE); si va hacia uno, no siempre | 613; 583 (ráfaga final, queda afuera por poco) | 7 |
+| **burbuja ancha que aparece y desaparece** (simulada) | **no siempre lo dice**: puede contarla como contracción | ninguno real conocido | 5.4, 7.6 |
 | **trenes rápidos** (5, 10, 36 Hz) | a 30 fps no se separan las contracciones del tren; 36 Hz da una sola contracción sostenida | 491, 341 | 8 |
 | **contracciones rápidas** | TTP y RT50 solo como cota (`< 100 ms`) | Video_prueba, 063, 268, 476 | 9 |
 | **gel con borde no nítido** | por bordes no se mide; hay que elegir `--metodo textura` | los 9 de Andrés | 10 |
@@ -1311,6 +1321,8 @@ informadas tiene un hueco en el pico o la subida; no se marcan porque hoy no pas
 que informa el programa; no vio 8 que el programa sí informa (063 y 491), donde otro método confirma movimiento.
 **MuscleMotion pico a pico** (medición 8, 2026-12-26, sección 2.3): las 31 contracciones de 6 videos están entre sus
 picos y son los más grandes; MuscleMotion marca 173 más.
+**Burbuja simulada** (medición 14, 2026-12-26, secciones 5.4 y 7.6): RANSAC no descarta una de un cuarto de la zona o
+más; si aparece y desaparece, en el peor caso se contó como contracción sin aviso en 19 de 35 secuencias.
 **Respaldo de cada contracción** (medición 16, 2026-12-26, sección 2.3): 58 de 60 tienen al menos dos pruebas a favor
 (intensidad, fondo quieto, reloj) y ninguna tiene cero; 0.31 s de 063 y 16.30 s de Video_prueba tienen una sola.
 **Iluminación simulada** (medición 6, 2026-12-15, sección 2.4): un cambio de luz sin movimiento corre la
@@ -1335,7 +1347,7 @@ creemos?"), con su número:
 - **Un video sin contracciones real** (2) y **cambios de iluminación** (6): medidas solo las
   aproximaciones (tramos quietos y luz simulada); no hay un video de control real.
 - **Un segundo conteo a mano a ciegas** (4): hay uno, de una sola persona.
-- **Burbujas reales** (14) y **TTP/RT50 contra una grabación rápida** (15).
+- **Una burbuja real** (14): medida solo la simulación; y **TTP/RT50 contra una grabación rápida** (15).
 
 La lista está ordenada por importancia y costo: primero lo que dice si el método pierde o inventa
 contracciones, al final los parámetros finos y lo que depende de una grabación nueva.
@@ -1429,7 +1441,8 @@ del método:
 ### 13.6 Mirar el video
 Si después de todo sigue la duda, la referencia es el video. Con el instante de cada contracción (en
 segundos, del Excel) se va a ese momento y se mira si la franja se corre. Es lento, pero es el único
-control que no depende del programa. El conteo a mano a ciegas (medición 4, sección 2.3) coincidió en
+control que no depende del programa. Conviene mirar si se corre toda la franja o solo una parte: una burbuja
+mueve una parte (7.6). El conteo a mano a ciegas (medición 4, sección 2.3) coincidió en
 18 de 18 contracciones vistas, pero no vio 8 que el programa informa.
 
 ### 13.7 Qué no hacer

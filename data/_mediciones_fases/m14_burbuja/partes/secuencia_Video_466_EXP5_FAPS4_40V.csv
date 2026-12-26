@@ -1,0 +1,6 @@
+video,ancho,corr_px,bordes,delta_mediano_px,delta_max_abs_px,delta_mediano_sobre_umbral,reportable_antes,conteo_antes,reportable_despues,conteo_despues,signo_igual,k_antes,k_despues,burbujas_contadas,reales_perdidas
+Video_466_EXP5_FAPS4_40V,0.25,2,uno,0.3326,0.4136,0.1624,True,5,True,5,True,10.357,10.357,0,0
+Video_466_EXP5_FAPS4_40V,0.25,3,uno,0.546,0.6893,0.2666,True,5,True,5,True,10.357,10.357,0,0
+Video_466_EXP5_FAPS4_40V,0.5,3,uno,0.8963,0.9797,0.4377,True,5,True,5,True,10.357,11.392,0,0
+Video_466_EXP5_FAPS4_40V,0.25,3,dos_mismo_lado,1.0121,1.4288,0.4943,True,5,True,5,True,10.357,12.532,0,0
+Video_466_EXP5_FAPS4_40V,0.5,3,dos_mismo_lado,1.8306,2.1368,0.894,True,5,True,8,True,10.357,7.074,3,0

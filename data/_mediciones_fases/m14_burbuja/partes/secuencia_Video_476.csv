@@ -1,0 +1,6 @@
+video,ancho,corr_px,bordes,delta_mediano_px,delta_max_abs_px,delta_mediano_sobre_umbral,reportable_antes,conteo_antes,reportable_despues,conteo_despues,signo_igual,k_antes,k_despues,burbujas_contadas,reales_perdidas
+Video_476,0.25,2,uno,0.2821,0.6957,0.2652,True,6,True,6,True,9.415,9.415,0,0
+Video_476,0.25,3,uno,0.4373,0.8984,0.4111,True,6,True,6,True,9.415,10.357,0,0
+Video_476,0.5,3,uno,0.7925,1.2392,0.7451,True,6,False,7,True,9.415,8.559,1,0
+Video_476,0.25,3,dos_mismo_lado,0.8935,1.433,0.8401,True,6,False,8,True,9.415,8.559,2,0
+Video_476,0.5,3,dos_mismo_lado,1.6109,2.1245,1.5145,True,6,True,9,True,9.415,9.415,3,0

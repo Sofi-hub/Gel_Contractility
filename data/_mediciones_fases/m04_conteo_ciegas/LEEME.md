@@ -160,7 +160,7 @@ sabe**: en 063 anotó que se ve mal; las de 491 son lentas (~1 s) y de ~1 px.
 
 ### Límites
 - Una sola persona: no se sabe cuánto difieren dos humanos entre sí.
-- No se comprobó si Sofi conocía de antes los videos o los resultados. `clave_NO_ABRIR.json` entró por error en
+- Sofi tenía acceso a los videos y pudo haber visto alguno antes, pero no trabajó con ellos (Franco, 2026-12-26). `clave_NO_ABRIR.json` entró por error en
   el commit del 2026-12-15 y se subió a GitHub el 2026-12-16.
 - `motion_check` prueba que la imagen del gel se mueve, no que sea una contracción en sentido biológico, y usa
   los mismos píxeles que la medida por bordes.

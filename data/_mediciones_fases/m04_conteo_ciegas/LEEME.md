@@ -1,4 +1,4 @@
-# Medición 4: conteo a mano a ciegas, el patrón oro (2026-12-15: protocolo listo, falta el conteo)
+# Medición 4: conteo a mano a ciegas, el patrón oro (protocolo 2026-12-15, conteo 2026-12-16, comparación 2026-12-26)
 
 Pregunta (`docs/pendientes.md`, medición 4; documento técnico 2.3 "no hay patrón oro" y 12.2): ¿una persona
 que mira el video, sin saber qué dijo el programa, cuenta las mismas contracciones y en los mismos
@@ -13,9 +13,10 @@ conteos del programa**, a propósito.
 
 ## Estado
 - [x] Protocolo, planillas y script para preparar los videos (2026-12-15).
-- [ ] Preparar los videos (`preparar_videos.py`) y dárselos a quien cuenta.
-- [ ] Conteo (devuelve 6 planillas + resumen).
-- [ ] Comparación con el programa (Claude, con las reglas de abajo, fijadas antes de ver el conteo).
+- [x] Preparar los videos (`preparar_videos.py`) y dárselos a quien cuenta.
+- [x] Conteo de una persona (Sofi, 2026-12-16; `planillas_sofi/`).
+- [x] Comparación con el programa (`comparar.py`, con las reglas de abajo, fijadas antes de ver el conteo).
+- [ ] Segunda persona a ciegas (opcional).
 
 ## Quién cuenta
 - **Mejor otra persona**, que no haya visto resultados del programa (alguien del laboratorio, o cualquiera
@@ -112,4 +113,56 @@ tal como salga, también si es malo.
 - `LEEME.md` (este), `instrucciones_para_quien_cuenta.md` (para quien cuenta).
 - `planilla_conteo.csv`, `planilla_resumen.csv` (plantillas vacías).
 - `preparar_videos.py` (copia con nombres neutros; escribe `clave_NO_ABRIR.json`).
-- Después: las planillas completas, `comparar.py` y la tabla del resultado.
+- `planillas_sofi/` (tal como las devolvió), `comparar.py`, `comparacion.csv`, `comparacion_detalle.csv`.
+
+## Resultado (2026-12-26)
+
+Una persona (Sofi) vio cada video 4 veces. Mismo resultado con tolerancia ±1, ±1.5 y ±2.5 s, y con seguras o
+seguras + dudosas (no anotó contracciones dudosas).
+
+| letra | video | programa | humano | coinciden | solo humano | solo programa |
+|---|---|---|---|---|---|---|
+| A | 583 | 6 | 6 | **6** | 0 | 0 |
+| C | 476 | 6 | 6 | **6** | 0 | 0 |
+| F | 268 | 6 | 6 | **6** | 0 | 0 |
+| B | 063 | 6 | 0 ("no hay movimiento", se ve mal) | 0 | 0 | **6** |
+| E | 491 | 2 | 0 ("no hay movimiento") | 0 | 0 | **2** |
+| | **total reportables** | **26** | **18** | **18** | **0** | **8** |
+| D | 613 | NO REPORTABLE | 0, y una sacudida a los 70 s | — | — | — |
+
+- **Todo lo que vio la persona lo informa el programa** (18 de 18), a menos de 0.9 s, y con el mismo sentido
+  (hacia abajo).
+- **613:** la persona tampoco ve contracciones, solo una sacudida, donde se juntan los candidatos del
+  programa (65–72 s). Es coherente con NO REPORTABLE.
+- **583:** anotó una sacudida dudosa a los 72 s. El programa no la contó como contracción.
+- **063 y 491: desacuerdo.** El programa informa 8 contracciones que la persona no vio.
+
+**¿Se mueve el gel en 063 y 491?** Comprobación hecha **después** de ver el conteo, fuera del protocolo:
+`scripts/motion_check.py`, que mide por intensidad y no usa los bordes. Corrimiento vertical por contracción,
+contra instantes lejos de toda contracción:
+
+| video | en las contracciones | en los controles (máximo) | comparado con los bordes |
+|---|---|---|---|
+| 063 | 1.42–1.66 px en cinco; 0.25 px en la de 0.25 s | 0.06 px (64) | CONFIRMA, 0.98 × |
+| 491 | 1.13 y 1.22 px | 0.24 px (97) | CONFIRMA, 0.90 × |
+| 268 (referencia, la persona sí las vio) | 1.36–1.49 px | 0.23 px (87) | CONFIRMA, 0.88 × |
+
+El movimiento está en la imagen. Además, cinco de las de 063 están cada 10 s, el ritmo del estimulador, y las
+dos de 491 caen en los trenes. Por qué la persona vio las de 268 y no las de 063, de tamaño parecido, **no se
+sabe**: en 063 anotó que se ve mal; las de 491 son lentas (~1 s) y de ~1 px.
+
+### Conclusión
+1. **Donde la persona vio contracciones, el programa contó las mismas:** 18 de 18, sin que le faltara ninguna.
+2. **El programa informa 8 que la persona no vio.** Otro método confirma que ahí el gel se mueve, así que lo más
+   probable es que sean reales y difíciles de ver a ojo. El conteo a mano **no las valida**. La más débil es la
+   primera de 063 (0.25 s, 0.37 px).
+3. **No sugiere cambiar el método.** Ningún número informado cambia.
+
+### Límites
+- Una sola persona: no se sabe cuánto difieren dos humanos entre sí.
+- No se comprobó si Sofi conocía de antes los videos o los resultados. `clave_NO_ABRIR.json` entró por error en
+  el commit del 2026-12-15 y se subió a GitHub el 2026-12-16.
+- `motion_check` prueba que la imagen del gel se mueve, no que sea una contracción en sentido biológico, y usa
+  los mismos píxeles que la medida por bordes.
+- En 268, 476 y 583 las contracciones van cada 10 s exactos: después de las primeras, la persona puede anticipar
+  las siguientes.

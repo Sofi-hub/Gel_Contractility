@@ -1,0 +1,8 @@
+n,tiempo_s,tipo,seguridad,hacia_donde,comentario
+1,11,contraccion ,segura,abajo,
+2,21,contraccion ,segura,abajo,
+3,31,contraccion ,segura,abajo,
+4,41,contraccion ,segura,abajo,
+5,51,contraccion ,segura,abajo,
+6,61,contraccion ,segura,abajo,
+7,72,sacudida,dudosa,,

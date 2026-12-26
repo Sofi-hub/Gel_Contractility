@@ -4,6 +4,9 @@ Una línea por paso, la más nueva arriba; el detalle está en `docs/historia/` 
 
 ## Historia (una línea por paso; detalle en `docs/historia/` y en los LEEME de mediciones)
 
+- **2026-12-26:** medición 4 (conteo a mano a ciegas, `m04_conteo_ciegas/`): 18 de 18 contracciones vistas coinciden;
+  8 del programa no vistas (063 y 491), con movimiento confirmado por intensidad. Documento técnico 2, 7.2, 12.2 y
+  13.6. Sin cambio de números.
 - **2026-12-16:** medición 11 (reglas de la separación, `m11_reglas_separacion/`): 75 %, 0.5–2× y ±10 % variados
   uno por vez; los 20 de referencia dan la misma separación con todos; en sintéticos cada cambio mejora un caso y
   empeora otro. Documento técnico 8.6 y 12.2. Sin cambio de números.

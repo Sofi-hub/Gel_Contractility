@@ -1,0 +1,13 @@
+letra,video,version,reportable,humano,programa,coinciden,solo_humano,solo_programa,coinciden_1.0s,coinciden_2.5s,dif_mediana_s,dif_max_abs_s
+A,Video_583_EXP6_CTRL4_40V,seguras,True,6,6,6,0,0,6,6,-0.5,0.5
+A,Video_583_EXP6_CTRL4_40V,seguras+dudosas,True,6,6,6,0,0,6,6,-0.5,0.5
+B,Video_063_CTRL1_5V,seguras,True,0,6,0,0,6,0,0,,
+B,Video_063_CTRL1_5V,seguras+dudosas,True,0,6,0,0,6,0,0,,
+C,Video_476,seguras,True,6,6,6,0,0,6,6,-0.22,0.23
+C,Video_476,seguras+dudosas,True,6,6,6,0,0,6,6,-0.22,0.23
+D,Video_613,seguras,False,0,24,0,0,24,0,0,,
+D,Video_613,seguras+dudosas,False,0,24,0,0,24,0,0,,
+E,Video_491_EXP5_CTRL1_36HZ,seguras,True,0,2,0,0,2,0,0,,
+E,Video_491_EXP5_CTRL1_36HZ,seguras+dudosas,True,0,2,0,0,2,0,0,,
+F,Video_268_EXP3_FAPS2_40V,seguras,True,6,6,6,0,0,6,6,-0.89,0.89
+F,Video_268_EXP3_FAPS2_40V,seguras+dudosas,True,6,6,6,0,0,6,6,-0.89,0.89

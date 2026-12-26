@@ -114,8 +114,8 @@ a medir desde septiembre (`data/_mediciones_fases/m03_exactitud_subpixel/`).
 > **En corto:** Cada análisis se controla solo: busca "contracciones" también en la señal dada vuelta
 > (tienen que ser 0), exige que el conteo no cambie con el umbral ni con la limpieza de la señal, y deja
 > figuras para revisar. Una regresión sobre 20 videos impide que el método cambie sin que se note, lo que
-> **no** prueba que sea correcto. Frente a MuscleMotion da menos picos y avisa cuando no puede, pero no
-> hay todavía un conteo a mano independiente.
+> **no** prueba que sea correcto. Frente a MuscleMotion da menos picos y avisa cuando no puede. Hay
+> un solo conteo a mano a ciegas: coincide en 3 videos y no vio las contracciones de otros 2 (2.3).
 
 La regla de fondo del proyecto: **ningún número se reporta sin una verificación que pueda fallar.** La
 primera versión del código estaba ajustada a un único video y daba resultados equivocados en los demás.
@@ -192,8 +192,14 @@ Lo que muestra la comparación:
   Video_466 el desfase con los instantes reales crece de 0.57 s en la primera contracción a 2.20 s en la
   quinta. Este método toma el tiempo de las marcas que guarda el propio video (sección 3).
 
-**Lo que la comparación no prueba.** No hay un "patrón oro": nadie contó a mano las contracciones de
-estos videos de forma independiente. Que este método dé menos picos y avise cuando no puede no demuestra
+**Conteo a mano a ciegas (medición 4, 2026-12-26).** Una persona contó 6 videos con nombres neutros, sin ver los
+resultados. En 268, 476 y 583 anotó 18 contracciones, y son las mismas 18 que informa el programa. En 613
+(NO REPORTABLE) tampoco vio contracciones. **En 063 y 491 no vio movimiento, y el programa informa 8** (6 y 2).
+En esas 8, una medida por intensidad que no usa los bordes confirma que el gel se corre (1.1–1.7 px; la primera
+de 063, solo 0.25 px). Lo más probable es que sean reales y difíciles de ver a ojo, pero el conteo a mano no las
+valida.
+
+**Lo que la comparación con MuscleMotion no prueba.** Que este método dé menos picos y avise cuando no puede no demuestra
 que sus números sean los verdaderos. Demuestra que son **verificables** y que los de MuscleMotion, en
 estos videos, no lo son.
 
@@ -213,8 +219,8 @@ estos videos, no lo son.
   dos cosas. Son tramos de geles vivos, no un gel sin células, y sin luz cambiante ni sacudidas. Y para un
   gel quieto el programa dice "no se puede contar", no "0 contracciones"
   (`data/_mediciones_fases/m02_gel_quieto/`).
-- **Un conteo independiente a mano.** Ver el párrafo anterior. Sería la validación más directa y
-  todavía no existe.
+- **Un conteo a mano de más de una persona.** Hay uno solo (medición 4, ver 2.3), y no vio las contracciones
+  de 063 y 491. Falta una segunda persona para saber cuánto difieren dos humanos entre sí.
 - **Amplitudes reales con deformación y *motion blur*.** La exactitud se midió con una traslación rígida
   de la imagen (1.3, medición 3): bien desde 1 px en los 11; la deformación real del gel no está probada.
 - **Reglas que salieron de pocos videos.** Algunas decisiones (por ejemplo, el mínimo de 40 columnas o el
@@ -708,7 +714,8 @@ dos mesetas están desde 2026-10). La más larga daría 5. La sexta es una contr
 0.31 s, chica, y es real en el sentido de que **no es ruido del borde**: medida en tramos a lo largo de
 todo el gel, no existe en el tercio izquierdo y crece hacia la derecha hasta 0.52 px. Es una contracción
 **local**. Pero está a 0.31 s del inicio del video, así que su reposo se estima con muy pocos fotogramas.
-Que el conteo correcto de 063 sea 6 y no 5 depende de aceptar ese evento; nadie lo contó a mano.
+Que el conteo correcto de 063 sea 6 y no 5 depende de aceptar ese evento. La persona que contó a
+ciegas no vio ninguna contracción en 063 (medición 4, sección 2.3).
 
 **Evidencia de la regla en conjunto:** en 300 señales sintéticas de conteo conocido (2026-10, con
 contracciones rápidas, lentas, en ráfaga, largas y de dos tamaños mezclados), "la meseta de `k` más bajo"
@@ -1286,6 +1293,8 @@ y 491, 73 s), ninguna contracción informada; los 4 dan NO REPORTABLE.
 conocida, la mediana está a ≤ 2 % desde 1 px; 491, 063 y 268 (1.0–1.6 px) no se subestiman.
 **Contracciones sobre un fotograma perdido** (medición 5, 2026-12-15, sección 3.5): ninguna de las 83
 informadas tiene un hueco en el pico o la subida; no se marcan porque hoy no pasa.
+**Conteo a mano a ciegas** (medición 4, 2026-12-26, sección 2.3): las 18 contracciones que vio la persona son las
+que informa el programa; no vio 8 que el programa sí informa (063 y 491), donde otro método confirma movimiento.
 **Iluminación simulada** (medición 6, 2026-12-15, sección 2.4): un cambio de luz sin movimiento corre la
 franja como mucho un tercio del umbral en los 11 videos; no genera contracciones.
 **Sentido con sacudidas** (medición 7, 2026-12-16, secciones 6.5 y 7.6): con sacudidas hacia el lado
@@ -1307,8 +1316,7 @@ creemos?"), con su número:
 
 - **Un video sin contracciones real** (2) y **cambios de iluminación** (6): medidas solo las
   aproximaciones (tramos quietos y luz simulada); no hay un video de control real.
-- **Conteo a mano a ciegas** (4): la validación más directa; el protocolo está listo (2026-12-15), falta
-  que alguien cuente.
+- **Un segundo conteo a mano a ciegas** (4): hay uno, de una sola persona.
 - **Comparación pico a pico con MuscleMotion con la versión vigente** (8): la que hay es de septiembre.
 - **Burbujas reales** (14) y **TTP/RT50 contra una grabación rápida** (15).
 
@@ -1403,8 +1411,8 @@ del método:
 ### 13.6 Mirar el video
 Si después de todo sigue la duda, la referencia es el video. Con el instante de cada contracción (en
 segundos, del Excel) se va a ese momento y se mira si la franja se corre. Es lento, pero es el único
-control que no depende del programa. Un conteo a mano a ciegas sobre 5–6 videos es justamente la
-validación que falta (medición 6 de pendientes).
+control que no depende del programa. El conteo a mano a ciegas (medición 4, sección 2.3) coincidió en
+18 de 18 contracciones vistas, pero no vio 8 que el programa informa.
 
 ### 13.7 Qué no hacer
 - **No bajar o subir `--k` a mano hasta que dé el número esperado.** Si el umbral cae fuera de la zona

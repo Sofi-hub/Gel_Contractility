@@ -1,0 +1,7 @@
+video,quien_cuenta,fecha,veces_que_lo_vio,minutos_aprox,contracciones_seguras,contracciones_dudosas,sacudidas,el_gel_se_mueve_todo_el_tiempo,se_ve_mal_o_desenfocado,comentario
+A,Sofi,16/12,4,,6,0,1,No,No,
+B,Sofi,16/12,4,,0,0,0,No,Si,No hay movimiento
+C,Sofi,16/12,4,,6,0,0,No,Si,
+D,Sofi,16/12,4,,0,0,1,No,No,"No hay movimiento en todo el video, solo una sacudida hacia el final"
+E,Sofi,16/12,4,,0,0,0,No,No,No hay movimiento
+F,Sofi,16/12,4,,6,0,0,No,No,

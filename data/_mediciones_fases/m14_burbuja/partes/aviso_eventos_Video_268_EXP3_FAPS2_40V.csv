@@ -1,0 +1,34 @@
+video,tipo,t_s,reparto,burbuja,lugar
+Video_268_EXP3_FAPS2_40V,contraccion,12.6667,0.828,,
+Video_268_EXP3_FAPS2_40V,contraccion,22.665,0.8904,,
+Video_268_EXP3_FAPS2_40V,contraccion,32.665,0.8574,,
+Video_268_EXP3_FAPS2_40V,contraccion,42.665,0.8379,,
+Video_268_EXP3_FAPS2_40V,contraccion,52.6667,0.8322,,
+Video_268_EXP3_FAPS2_40V,contraccion,62.665,0.9182,,
+Video_268_EXP3_FAPS2_40V,burbuja,9.7,0.0377,25% 2 px uno,medio
+Video_268_EXP3_FAPS2_40V,burbuja,38.6317,0.0358,25% 2 px uno,medio
+Video_268_EXP3_FAPS2_40V,burbuja,67.565,0.0303,25% 2 px uno,medio
+Video_268_EXP3_FAPS2_40V,burbuja,9.7,0.0245,25% 3 px uno,medio
+Video_268_EXP3_FAPS2_40V,burbuja,38.6317,0.0218,25% 3 px uno,medio
+Video_268_EXP3_FAPS2_40V,burbuja,67.565,0.0215,25% 3 px uno,medio
+Video_268_EXP3_FAPS2_40V,burbuja,9.7,-0.0184,25% 3 px uno,extremo
+Video_268_EXP3_FAPS2_40V,burbuja,38.6,-0.2475,25% 3 px uno,extremo
+Video_268_EXP3_FAPS2_40V,burbuja,67.565,-0.0101,25% 3 px uno,extremo
+Video_268_EXP3_FAPS2_40V,burbuja,9.7,0.1293,50% 3 px uno,medio
+Video_268_EXP3_FAPS2_40V,burbuja,38.6,0.3367,50% 3 px uno,medio
+Video_268_EXP3_FAPS2_40V,burbuja,67.545,0.2622,50% 3 px uno,medio
+Video_268_EXP3_FAPS2_40V,burbuja,9.6667,0.0067,50% 3 px uno,extremo
+Video_268_EXP3_FAPS2_40V,burbuja,38.7333,0.0237,50% 3 px uno,extremo
+Video_268_EXP3_FAPS2_40V,burbuja,67.565,0.041,50% 3 px uno,extremo
+Video_268_EXP3_FAPS2_40V,burbuja,9.7333,0.0173,25% 3 px dos_mismo_lado,medio
+Video_268_EXP3_FAPS2_40V,burbuja,38.8983,0.0201,25% 3 px dos_mismo_lado,medio
+Video_268_EXP3_FAPS2_40V,burbuja,67.545,0.011,25% 3 px dos_mismo_lado,medio
+Video_268_EXP3_FAPS2_40V,burbuja,9.7,-0.0085,25% 3 px dos_mismo_lado,extremo
+Video_268_EXP3_FAPS2_40V,burbuja,38.6,-0.0923,25% 3 px dos_mismo_lado,extremo
+Video_268_EXP3_FAPS2_40V,burbuja,67.565,-0.0051,25% 3 px dos_mismo_lado,extremo
+Video_268_EXP3_FAPS2_40V,burbuja,9.7,0.1063,50% 3 px dos_mismo_lado,medio
+Video_268_EXP3_FAPS2_40V,burbuja,38.665,0.1742,50% 3 px dos_mismo_lado,medio
+Video_268_EXP3_FAPS2_40V,burbuja,67.6117,0.1448,50% 3 px dos_mismo_lado,medio
+Video_268_EXP3_FAPS2_40V,burbuja,9.6667,0.0038,50% 3 px dos_mismo_lado,extremo
+Video_268_EXP3_FAPS2_40V,burbuja,38.7333,0.0132,50% 3 px dos_mismo_lado,extremo
+Video_268_EXP3_FAPS2_40V,burbuja,67.565,0.0212,50% 3 px dos_mismo_lado,extremo

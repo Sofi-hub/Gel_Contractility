@@ -264,6 +264,10 @@ def avisos(d: dict) -> list[str]:
                    f"del final del video: su amplitud es menos segura.")
     if res and (_num(res.get("eventos_junto_a_hueco")) or 0) > 0:
         out.append(f"{int(res['eventos_junto_a_hueco'])} contracción(es) junto a un fotograma sin medida.")
+    if (res and str(res.get("conteo_reportable")) in ("True", "1", "1.0")
+            and (_num(res.get("eventos_movimiento_parcial")) or 0) > 0):
+        out.append(f"{int(res['eventos_movimiento_parcial'])} contracción(es) en que una parte de la "
+                   f"zona casi no se movió: puede ser una burbuja. Mirar el video en ese instante.")
     return out
 
 

@@ -1,0 +1,11 @@
+video,burbuja,lugar,reportable,conteo,burbujas_contadas,burbujas_marcadas,reales_marcadas
+Video_prueba,25% 2 px uno,medio,True,29,0,0,0
+Video_prueba,25% 2 px uno,extremo,True,29,0,0,0
+Video_prueba,25% 3 px uno,medio,True,29,0,0,0
+Video_prueba,25% 3 px uno,extremo,False,29,0,0,0
+Video_prueba,50% 3 px uno,medio,True,32,3,1,0
+Video_prueba,50% 3 px uno,extremo,True,32,3,3,0
+Video_prueba,25% 3 px dos_mismo_lado,medio,True,32,3,3,0
+Video_prueba,25% 3 px dos_mismo_lado,extremo,True,32,3,3,0
+Video_prueba,50% 3 px dos_mismo_lado,medio,True,32,3,3,0
+Video_prueba,50% 3 px dos_mismo_lado,extremo,True,32,3,3,0

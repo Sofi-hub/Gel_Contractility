@@ -1,0 +1,69 @@
+Video_prueba center_px identico al guardado; listo
+Video_268_EXP3_FAPS2_40V center_px identico al guardado; listo
+Video_466_EXP5_FAPS4_40V center_px identico al guardado; listo
+Video_583_EXP6_CTRL4_40V center_px identico al guardado; listo
+Video_491_EXP5_CTRL1_36HZ center_px identico al guardado; listo
+Video_476 center_px identico al guardado; listo
+                     count   mean    std    min    25%    50%    75%    max
+tipo        lugar                                                          
+burbuja     extremo   46.0  0.023  0.101 -0.248 -0.014  0.006  0.039  0.304
+            medio     57.0  0.081  0.098 -0.099  0.020  0.069  0.139  0.337
+contraccion -         60.0  0.740  0.133  0.464  0.615  0.724  0.853  0.944
+                        video         tipo      t_s  reparto burbuja lugar
+23               Video_prueba  contraccion  16.3050   0.4645     NaN   NaN
+0   Video_491_EXP5_CTRL1_36HZ  contraccion  13.0133   0.5142     NaN   NaN
+28               Video_prueba  contraccion  64.9400   0.5719     NaN   NaN
+26               Video_prueba  contraccion  44.9433   0.5725     NaN   NaN
+1                Video_prueba  contraccion   0.9100   0.5748     NaN   NaN
+25               Video_prueba  contraccion  34.9367   0.5763     NaN   NaN
+24               Video_prueba  contraccion  24.9367   0.5798     NaN   NaN
+0                   Video_476  contraccion  11.3233   0.5810     NaN   NaN
+27               Video_prueba  contraccion  54.9367   0.5883     NaN   NaN
+19               Video_prueba  contraccion  14.9383   0.5888     NaN   NaN
+0.1 reales marcadas 0 | burbujas marcadas 71 de 103
+0.15 reales marcadas 0 | burbujas marcadas 86 de 103
+0.2 reales marcadas 0 | burbujas marcadas 92 de 103
+0.25 reales marcadas 0 | burbujas marcadas 96 de 103
+0.3 reales marcadas 0 | burbujas marcadas 101 de 103
+0.4 reales marcadas 0 | burbujas marcadas 103 de 103
+        alguna      todas     
+           sum size   sum size
+lugar                         
+extremo     15   16    12   16
+medio       19   19    15   19
+                       video                  burbuja    lugar  reportable  conteo  burbujas_contadas  burbujas_marcadas  reales_marcadas
+2         Video_063_CTRL1_5V             25% 3 px uno    medio        True       9                  3                  3                0
+4         Video_063_CTRL1_5V             50% 3 px uno    medio        True       9                  3                  3                0
+5         Video_063_CTRL1_5V             50% 3 px uno  extremo        True       9                  3                  3                0
+6         Video_063_CTRL1_5V  25% 3 px dos_mismo_lado    medio        True       9                  3                  3                0
+8         Video_063_CTRL1_5V  50% 3 px dos_mismo_lado    medio        True       9                  3                  3                0
+9         Video_063_CTRL1_5V  50% 3 px dos_mismo_lado  extremo        True       9                  3                  3                0
+0   Video_268_EXP3_FAPS2_40V             25% 2 px uno    medio        True       9                  3                  3                0
+2   Video_268_EXP3_FAPS2_40V             25% 3 px uno    medio        True       9                  3                  3                0
+3   Video_268_EXP3_FAPS2_40V             25% 3 px uno  extremo        True       9                  3                  3                0
+4   Video_268_EXP3_FAPS2_40V             50% 3 px uno    medio        True       9                  3                  1                0
+5   Video_268_EXP3_FAPS2_40V             50% 3 px uno  extremo        True       9                  3                  3                0
+6   Video_268_EXP3_FAPS2_40V  25% 3 px dos_mismo_lado    medio        True       9                  3                  3                0
+7   Video_268_EXP3_FAPS2_40V  25% 3 px dos_mismo_lado  extremo        True       9                  3                  3                0
+8   Video_268_EXP3_FAPS2_40V  50% 3 px dos_mismo_lado    medio        True       9                  3                  3                0
+9   Video_268_EXP3_FAPS2_40V  50% 3 px dos_mismo_lado  extremo        True       9                  3                  3                0
+7   Video_466_EXP5_FAPS4_40V  25% 3 px dos_mismo_lado  extremo        True       6                  1                  0                0
+8   Video_466_EXP5_FAPS4_40V  50% 3 px dos_mismo_lado    medio        True       8                  3                  3                0
+9   Video_466_EXP5_FAPS4_40V  50% 3 px dos_mismo_lado  extremo        True       8                  3                  2                0
+5                  Video_476             50% 3 px uno  extremo        True       9                  3                  2                0
+8                  Video_476  50% 3 px dos_mismo_lado    medio        True       9                  3                  3                0
+9                  Video_476  50% 3 px dos_mismo_lado  extremo        True       9                  3                  3                0
+4  Video_491_EXP5_CTRL1_36HZ             50% 3 px uno    medio        True       5                  3                  1                0
+5  Video_491_EXP5_CTRL1_36HZ             50% 3 px uno  extremo        True       5                  3                  2                0
+8  Video_491_EXP5_CTRL1_36HZ  50% 3 px dos_mismo_lado    medio        True       5                  3                  3                0
+9  Video_491_EXP5_CTRL1_36HZ  50% 3 px dos_mismo_lado  extremo        True       5                  3                  3                0
+4   Video_583_EXP6_CTRL4_40V             50% 3 px uno    medio        True       9                  3                  2                0
+6   Video_583_EXP6_CTRL4_40V  25% 3 px dos_mismo_lado    medio        True       9                  3                  3                0
+8   Video_583_EXP6_CTRL4_40V  50% 3 px dos_mismo_lado    medio        True       9                  3                  3                0
+9   Video_583_EXP6_CTRL4_40V  50% 3 px dos_mismo_lado  extremo        True       9                  3                  3                0
+4               Video_prueba             50% 3 px uno    medio        True      32                  3                  1                0
+5               Video_prueba             50% 3 px uno  extremo        True      32                  3                  3                0
+6               Video_prueba  25% 3 px dos_mismo_lado    medio        True      32                  3                  3                0
+7               Video_prueba  25% 3 px dos_mismo_lado  extremo        True      32                  3                  3                0
+8               Video_prueba  50% 3 px dos_mismo_lado    medio        True      32                  3                  3                0
+9               Video_prueba  50% 3 px dos_mismo_lado  extremo        True      32                  3                  3                0

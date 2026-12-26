@@ -1,0 +1,25 @@
+video,tipo,t_s,reparto,burbuja,lugar
+Video_063_CTRL1_5V,contraccion,0.3083,0.6994,,
+Video_063_CTRL1_5V,contraccion,11.9117,0.8108,,
+Video_063_CTRL1_5V,contraccion,21.91,0.8628,,
+Video_063_CTRL1_5V,contraccion,31.91,0.8467,,
+Video_063_CTRL1_5V,contraccion,41.9083,0.8699,,
+Video_063_CTRL1_5V,contraccion,51.9083,0.8736,,
+Video_063_CTRL1_5V,burbuja,8.345,0.07,25% 3 px uno,medio
+Video_063_CTRL1_5V,burbuja,29.1483,-0.0395,25% 3 px uno,medio
+Video_063_CTRL1_5V,burbuja,54.5433,-0.0784,25% 3 px uno,medio
+Video_063_CTRL1_5V,burbuja,8.345,0.1063,50% 3 px uno,medio
+Video_063_CTRL1_5V,burbuja,29.0433,0.0232,50% 3 px uno,medio
+Video_063_CTRL1_5V,burbuja,54.5433,-0.0096,50% 3 px uno,medio
+Video_063_CTRL1_5V,burbuja,8.0417,0.0076,50% 3 px uno,extremo
+Video_063_CTRL1_5V,burbuja,29.0767,-0.0126,50% 3 px uno,extremo
+Video_063_CTRL1_5V,burbuja,54.4817,-0.0398,50% 3 px uno,extremo
+Video_063_CTRL1_5V,burbuja,8.345,0.0316,25% 3 px dos_mismo_lado,medio
+Video_063_CTRL1_5V,burbuja,29.0433,-0.0081,25% 3 px dos_mismo_lado,medio
+Video_063_CTRL1_5V,burbuja,54.2433,-0.0503,25% 3 px dos_mismo_lado,medio
+Video_063_CTRL1_5V,burbuja,8.345,0.069,50% 3 px dos_mismo_lado,medio
+Video_063_CTRL1_5V,burbuja,29.1483,0.0314,50% 3 px dos_mismo_lado,medio
+Video_063_CTRL1_5V,burbuja,54.4417,0.0159,50% 3 px dos_mismo_lado,medio
+Video_063_CTRL1_5V,burbuja,8.0417,0.0039,50% 3 px dos_mismo_lado,extremo
+Video_063_CTRL1_5V,burbuja,29.0767,-0.0065,50% 3 px dos_mismo_lado,extremo
+Video_063_CTRL1_5V,burbuja,54.4817,-0.02,50% 3 px dos_mismo_lado,extremo

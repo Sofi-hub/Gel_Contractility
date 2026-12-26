@@ -796,12 +796,15 @@ Valores de la referencia de regresión vigente (2026-12-14). Cada Excel los trae
   contracciones, el sentido sale al revés y se cuentan las sacudidas (medición 7, 6.5). Muchas sacudidas
   medianas hacia el lado contrario también pueden subir el `k` y hacer perder contracciones reales sin
   aviso: en Video_prueba, con 48 sacudidas de 20 veces el ruido, quedaron 6 de 29 (2 corridas).
-- **Una burbuja que aparece y desaparece puede contarse como contracción, sin aviso** (medición 14, 2026-12-26).
+- **Una burbuja que aparece y desaparece puede contarse como contracción** (medición 14, 2026-12-26).
   Se simularon en los 7 reportables burbujas de 0.33 s, tres iguales y hacia el lado de la contracción (el peor caso),
   que corren el borde 2–3 px en el 25 o 50 % de la zona. En 19 de 35 casos el programa las contó y el conteo salió
   reportable; en otro, 063 perdió una contracción real. Los más expuestos son 063 y 268, los de menos ruido.
-  Las 60 contracciones informadas de esos videos no se parecen a eso: en todas se mueven los tres tercios de la zona. Hay
-  una propuesta de aviso, sin implementar (`data/_mediciones_fases/m14_burbuja/`).
+  Las 60 contracciones informadas de esos videos no se parecen a eso: en todas se mueven los tres tercios de la zona. Desde
+  el 2026-12-26 hay un **aviso**, que no cambia el conteo: marca la contracción en que un tercio de la zona se mueve
+  menos del 20 % que el que más se mueve. En los mismos videos marcó 92 de 103 burbujas simuladas y ninguna de las 60
+  reales. El 20 % se eligió mirando esos videos y no se probó en otros; no ve una burbuja que tape toda la zona, y
+  marcaría una contracción local de verdad (`data/_mediciones_fases/m14_burbuja/`).
 - **El factor 1.25 y el paso 1.1 de la grilla (medido el 2026-12-16, medición 10).** En los 20 videos de
   referencia, con factor 1.15 a 1.5 y paso 1.05 a 1.2:
   - **La regla vigente está en una zona estable.** Factor 1.3, o paso 1.15, dan los 20 idénticos: ningún
@@ -1278,7 +1281,7 @@ La lista completa, con el texto exacto de cada aviso y qué hacer, está en `doc
 
 > **En corto:** El método no resuelve la actividad continua, la vibración que va hacia un solo lado,
 > los trenes rápidos ni la cinética de contracciones rápidas a 30 fps, y lo dice. Una burbuja ancha que
-> aparece y desaparece puede contarse sin aviso. De las 16 mediciones anotadas falta una, que necesita una
+> aparece y desaparece puede contarse; un aviso marca la mayoría, no todas. De las 16 mediciones anotadas falta una, que necesita una
 > grabación nueva; otras tres solo tienen una simulación o una aproximación. Reproducible no es lo mismo que correcto.
 
 Cada sección termina con sus límites. Esta los junta en un solo lugar, separados en tres grupos: lo que
@@ -1290,7 +1293,7 @@ el método **no resuelve**, lo que **no está probado** y los números que tiene
 |---|---|---|---|
 | **actividad continua** (el gel nunca está quieto) | la oscilación cuenta como ruido: NO REPORTABLE | 068, 304 | 7, 11 |
 | **vibración del montaje** | si va hacia los dos lados, el control la delata (NO REPORTABLE); si va hacia uno, no siempre | 613; 583 (ráfaga final, queda afuera por poco) | 7 |
-| **burbuja ancha que aparece y desaparece** (simulada) | **no siempre lo dice**: puede contarla como contracción | ninguno real conocido | 5.4, 7.6 |
+| **burbuja ancha que aparece y desaparece** (simulada) | puede contarla como contracción; un aviso marca la mayoría (92 de 103 simuladas), **no todas** | ninguno real conocido | 5.4, 7.6 |
 | **trenes rápidos** (5, 10, 36 Hz) | a 30 fps no se separan las contracciones del tren; 36 Hz da una sola contracción sostenida | 491, 341 | 8 |
 | **contracciones rápidas** | TTP y RT50 solo como cota (`< 100 ms`) | Video_prueba, 063, 268, 476 | 9 |
 | **gel con borde no nítido** | por bordes no se mide; hay que elegir `--metodo textura` | los 9 de Andrés | 10 |

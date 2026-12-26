@@ -4,6 +4,10 @@ Una línea por paso, la más nueva arriba; el detalle está en `docs/historia/` 
 
 ## Historia (una línea por paso; detalle en `docs/historia/` y en los LEEME de mediciones)
 
+- **2026-12-26:** aviso nuevo "una parte de la zona casi no se movio" (posible burbuja; aprobado por Franco): la serie
+  guarda el corrimiento de cada tercio de la zona y el reporte marca la contracción si el que menos se mueve hace < 0.2
+  del que más. Marca 92 de 103 burbujas simuladas y 0 de 60 reales (`m14_burbuja/`, parte D).
+  `tests/test_movimiento_parcial.py`. Sin cambio de números; los resultados guardados no se regeneraron.
 - **2026-12-26:** medición 14 (burbuja simulada, `m14_burbuja/`): RANSAC no descarta una burbuja de un cuarto de la zona
   o más; si aparece y desaparece puede contarse como contracción sin aviso (19 de 35 secuencias, peor caso). Propuesta de
   un aviso, sin implementar. Documento técnico 5, 7.6, 12.1, 12.2 y 13.6. Sin cambio de números.

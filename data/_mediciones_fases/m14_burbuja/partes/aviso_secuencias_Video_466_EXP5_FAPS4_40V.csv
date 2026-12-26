@@ -1,0 +1,11 @@
+video,burbuja,lugar,reportable,conteo,burbujas_contadas,burbujas_marcadas,reales_marcadas
+Video_466_EXP5_FAPS4_40V,25% 2 px uno,medio,True,5,0,0,0
+Video_466_EXP5_FAPS4_40V,25% 2 px uno,extremo,True,5,0,0,0
+Video_466_EXP5_FAPS4_40V,25% 3 px uno,medio,True,5,0,0,0
+Video_466_EXP5_FAPS4_40V,25% 3 px uno,extremo,True,5,0,0,0
+Video_466_EXP5_FAPS4_40V,50% 3 px uno,medio,True,5,0,0,0
+Video_466_EXP5_FAPS4_40V,50% 3 px uno,extremo,True,5,0,0,0
+Video_466_EXP5_FAPS4_40V,25% 3 px dos_mismo_lado,medio,True,5,0,0,0
+Video_466_EXP5_FAPS4_40V,25% 3 px dos_mismo_lado,extremo,True,6,1,0,0
+Video_466_EXP5_FAPS4_40V,50% 3 px dos_mismo_lado,medio,True,8,3,3,0
+Video_466_EXP5_FAPS4_40V,50% 3 px dos_mismo_lado,extremo,True,8,3,2,0

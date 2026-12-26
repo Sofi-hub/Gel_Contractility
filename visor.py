@@ -116,7 +116,7 @@ def leer_resultado(carpeta: Path, cache: bool = True) -> Resultado:
             r.senal_forzada = sg * detrend_median(c, fps, 2.0)
         ev = _hoja(h, "eventos")
         if r.cin is not None and ev is not None and len(ev) == len(r.cin):
-            for col in ("junto_al_borde", "junto_a_hueco", "en_promedio"):
+            for col in ("junto_al_borde", "junto_a_hueco", "movimiento_parcial", "en_promedio"):
                 if col in ev:
                     r.cin[col] = ev[col].to_numpy()
     else:
@@ -176,6 +176,8 @@ def ficha_evento(r: Resultado, i: int) -> list[tuple[str, str]]:
         notas.append("cerca del inicio o del final del video")
     if bool(e.get("junto_a_hueco", False)):
         notas.append("junto a un fotograma sin medida")
+    if bool(e.get("movimiento_parcial", False)):
+        notas.append("una parte de la zona casi no se movió: puede ser una burbuja, mirar el video")
     if "en_promedio" in e and e["en_promedio"] is False:
         notas.append("no entra en el promedio (media) de la forma")
     if notas:

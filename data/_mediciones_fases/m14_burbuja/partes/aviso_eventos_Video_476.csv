@@ -1,0 +1,16 @@
+video,tipo,t_s,reparto,burbuja,lugar
+Video_476,contraccion,11.3233,0.581,,
+Video_476,contraccion,21.4017,0.9441,,
+Video_476,contraccion,31.3567,0.9355,,
+Video_476,contraccion,41.39,0.8435,,
+Video_476,contraccion,51.3583,0.7229,,
+Video_476,contraccion,61.3567,0.8519,,
+Video_476,burbuja,8.54,-0.0746,50% 3 px uno,extremo
+Video_476,burbuja,36.8683,0.1114,50% 3 px uno,extremo
+Video_476,burbuja,64.3567,0.304,50% 3 px uno,extremo
+Video_476,burbuja,8.54,0.0495,50% 3 px dos_mismo_lado,medio
+Video_476,burbuja,36.59,0.0389,50% 3 px dos_mismo_lado,medio
+Video_476,burbuja,64.3233,-0.025,50% 3 px dos_mismo_lado,medio
+Video_476,burbuja,8.54,-0.0367,50% 3 px dos_mismo_lado,extremo
+Video_476,burbuja,36.8683,0.0669,50% 3 px dos_mismo_lado,extremo
+Video_476,burbuja,64.535,0.1294,50% 3 px dos_mismo_lado,extremo

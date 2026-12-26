@@ -115,6 +115,26 @@ def _fit(x, y, config: PipelineConfig):
     )
 
 
+# Aviso de movimiento local (medicion 14, 2026-12-26; data/_mediciones_fases/m14_burbuja/):
+# cuanto esta corrido cada tercio de la zona respecto de la posicion de la ROI. Se usan los
+# bordes MEDIDOS, no la parabola: la curva reparte una burbuja ancha por toda la zona.
+# Solo lo lee el aviso de contraction_report.py; no entra en center_px ni en el conteo.
+COLUMNAS_TERCIOS = ("tercio_izq_px", "tercio_medio_px", "tercio_der_px")
+MIN_COLUMNAS_TERCIO = 3
+
+
+def corrimiento_por_tercio(y_top, y_bot, top_ref, bot_ref) -> dict:
+    """Mediana, en cada tercio de las columnas, del centro medido menos el de la ROI.
+    NaN si en el tercio hay menos de MIN_COLUMNAS_TERCIO columnas con los dos bordes."""
+    d = 0.5 * ((np.asarray(y_top, float) - top_ref) + (np.asarray(y_bot, float) - bot_ref))
+    out = {}
+    for nombre, parte in zip(COLUMNAS_TERCIOS, np.array_split(d, 3)):
+        parte = parte[np.isfinite(parte)]
+        out[nombre] = (round(float(np.median(parte)), 4)
+                       if len(parte) >= MIN_COLUMNAS_TERCIO else np.nan)
+    return out
+
+
 def process_frame(
     frame: np.ndarray,
     x_positions: np.ndarray,
@@ -144,6 +164,9 @@ def process_frame(
         en_limite = int((np.isfinite(y_top) & ((y_top - (t0 - hw) <= 2) | ((t0 + hw) - y_top <= 2))).sum()
                         + (np.isfinite(y_bot) & ((y_bot - (b0 - hw) <= 2) | ((b0 + hw) - y_bot <= 2))).sum())
 
+    tercios = corrimiento_por_tercio(y_top, y_bot, np.asarray(top_guess, float)[x_positions],
+                                     np.asarray(bottom_guess, float)[x_positions])
+
     top_fit = _fit(x, y_top, config)
     bot_fit = _fit(x, y_bot, config)
 
@@ -163,6 +186,7 @@ def process_frame(
             "residual_bottom_px": np.nan,
             "frame_quality": "REJECTED",
             "n_bordes_en_limite": en_limite,
+            **tercios,
         }
 
     thickness_per_column = bot_fit.y_fitted - top_fit.y_fitted
@@ -191,6 +215,7 @@ def process_frame(
         "residual_bottom_px": round(float(bot_fit.residual_px), 4),
         "frame_quality": "OK" if frac < config.low_quality_frac else "LOW_QUALITY",
         "n_bordes_en_limite": en_limite,
+        **tercios,
         # Residuo de cada columna (borde medido - parabola). No va a la tabla:
         # process_video lo acumula para el "error de modelo" (Fase 4, H24).
         "_rcol_top": y_top - top_fit.y_fitted,

@@ -1,0 +1,11 @@
+video,burbuja,lugar,reportable,conteo,burbujas_contadas,burbujas_marcadas,reales_marcadas
+Video_491_EXP5_CTRL1_36HZ,25% 2 px uno,medio,True,2,0,0,0
+Video_491_EXP5_CTRL1_36HZ,25% 2 px uno,extremo,True,2,0,0,0
+Video_491_EXP5_CTRL1_36HZ,25% 3 px uno,medio,True,2,0,0,0
+Video_491_EXP5_CTRL1_36HZ,25% 3 px uno,extremo,True,2,0,0,0
+Video_491_EXP5_CTRL1_36HZ,50% 3 px uno,medio,True,5,3,1,0
+Video_491_EXP5_CTRL1_36HZ,50% 3 px uno,extremo,True,5,3,2,0
+Video_491_EXP5_CTRL1_36HZ,25% 3 px dos_mismo_lado,medio,False,5,3,3,0
+Video_491_EXP5_CTRL1_36HZ,25% 3 px dos_mismo_lado,extremo,True,2,0,0,0
+Video_491_EXP5_CTRL1_36HZ,50% 3 px dos_mismo_lado,medio,True,5,3,3,0
+Video_491_EXP5_CTRL1_36HZ,50% 3 px dos_mismo_lado,extremo,True,5,3,3,0

@@ -24,9 +24,10 @@
   poco. En Video_613 la vibración va hacia los dos lados y el control con la señal
   invertida la delata (NO REPORTABLE). Detectarla siempre necesita una referencia
   fija con textura: en 068, 304 y 341 los anillos del anclaje sirven.
-- **Una burbuja ancha que aparece y desaparece puede contarse como contracción, sin aviso** (simulada, 2026-12-26,
+- **Una burbuja ancha que aparece y desaparece puede contarse como contracción** (simulada, 2026-12-26,
   `data/_mediciones_fases/m14_burbuja/`): RANSAC no la descarta si ocupa un cuarto de la zona o más. No hay un caso real
-  conocido; en las 60 contracciones informadas por bordes se mueve toda la zona.
+  conocido; en las 60 contracciones informadas por bordes se mueve toda la zona. Un aviso ("una parte de la zona casi
+  no se movio") marca la mayoría de las simuladas (92 de 103), no todas, y no ve una que tape toda la zona.
 - **El método cuenta contracciones separadas por reposo.** Con actividad continua
   del tejido (068, 304) la oscilación cuenta como ruido y el conteo no aplica; hace
   falta otra medida (actividad), anotada en `docs/pendientes.md`.

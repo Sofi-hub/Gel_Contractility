@@ -62,6 +62,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from src import rhythm_split as rs
 from src import cinetica as cin
 from src.forzada import respuesta_forzada
+from src.pipeline import COLUMNAS_TERCIOS
 # MAD, mediana movil y busqueda de picos viven en src/estadistica.py y toleran
 # fotogramas sin medida (NaN). Se re-exportan con el mismo nombre porque el
 # cuaderno y otros scripts llaman a `cr.mad` y `cr.detrend_median`.
@@ -497,6 +498,37 @@ def veredicto_calidad(amplitud_px, ruido_px, reportable: bool) -> dict:
                                                       hi=CALIDAD_SIN_RESERVAS)}
 
 
+# Movimiento parcial (medicion 14, 2026-12-26; solo aviso, no cambia ningun numero): una burbuja
+# ancha que aparece y desaparece corre una parte de la zona, y RANSAC no la descarta. Se marca
+# la contraccion en que el tercio que menos se mueve hace menos de esta fraccion del que mas.
+# Medido en data/_mediciones_fases/m14_burbuja/LEEME.md (elegido mirando esos mismos videos).
+MIN_REPARTO_TERCIOS = 0.2
+
+
+def reparto_por_tercios(df: pd.DataFrame, picos, signo: float) -> np.ndarray | None:
+    """Por evento: corrimiento del tercio que menos se mueve / del que mas (1 = parejo, 0 o
+    negativo = una parte quieta o al reves). Pico (3 fotogramas) contra el reposo previo
+    (de -1 a -0.3 s; si el video recien empieza, el posterior). NaN si no se puede medir;
+    None si la serie no trae las columnas (anterior al 2026-12-26, o --metodo textura)."""
+    if not set(COLUMNAS_TERCIOS) <= set(df.columns):
+        return None
+    t = df["time_s"].to_numpy(float)
+    T = df[list(COLUMNAS_TERCIOS)].to_numpy(float)
+    out = np.full(len(picos), np.nan)
+    for j, p in enumerate(picos):
+        if t[p] - 1.0 >= t[0] - 0.3:
+            reposo = (t >= t[p] - 1.0) & (t <= t[p] - 0.3)
+        else:
+            reposo = (t >= t[p] + 0.3) & (t <= t[p] + 1.0)
+        A, B = T[max(0, p - 1):p + 2], T[reposo]
+        if (np.isfinite(A).sum(axis=0) < 1).any() or (np.isfinite(B).sum(axis=0) < 3).any():
+            continue
+        d = signo * (np.nanmean(A, axis=0) - np.nanmedian(B, axis=0))
+        if d.max() > 0:
+            out[j] = d.min() / d.max()
+    return out
+
+
 def analizar(df: pd.DataFrame, canal: str, k: float | None, win_s: float,
              sep_s: float, half_s: float, separar: bool = True,
              min_captura: float = 0.75,
@@ -708,6 +740,15 @@ def analizar(df: pd.DataFrame, canal: str, k: float | None, win_s: float,
     res["_junto_al_borde"] = borde
     res["eventos_junto_al_borde"] = int(borde.sum())
 
+    # --- movimiento parcial (solo aviso; ver MIN_REPARTO_TERCIOS) ------------
+    rep = reparto_por_tercios(df, picos, signo)
+    res["tercios_evaluados"] = rep is not None
+    res["_reparto_tercios"] = np.full(len(picos), np.nan) if rep is None else rep
+    res["_movimiento_parcial"] = res["_reparto_tercios"] < MIN_REPARTO_TERCIOS
+    res["eventos_movimiento_parcial"] = (None if rep is None
+                                         else int(res["_movimiento_parcial"].sum()))
+    res["eventos_tercios_sin_medir"] = None if rep is None else int(np.isnan(rep).sum())
+
     # --- Fase 2.2: ventana, estabilidad y todas las mesetas ------------------
     res["win_s_usado"] = float(win_s)
     res["win_s_automatico"] = bool(win_auto)
@@ -787,6 +828,12 @@ def imprimir(nombre: str, a: dict, detallado: bool = False) -> None:
         print(f"  nota: {a['eventos_junto_al_borde']} evento(s) muy cerca del principio o del "
               f"final del video: su linea de base es menos precisa "
               f"(columna 'junto_al_borde' de la hoja eventos_*).")
+    if a.get("eventos_movimiento_parcial") and a.get("conteo_reportable"):
+        cuales = ", ".join(f"{x:.2f}" for x in np.asarray(a["tiempos_s"])[a["_movimiento_parcial"]])
+        print(f"  AVISO: {a['eventos_movimiento_parcial']} contraccion(es) en que una parte de la "
+              f"zona casi no se movio ({cuales} s): puede ser una burbuja o algo que paso por "
+              f"delante. Mirar el video en ese instante; el conteo no cambia "
+              f"(columna 'movimiento_parcial' de la hoja eventos_*).")
     if a.get("fotogramas_low_quality"):
         print(f"  nota: {a['fotogramas_low_quality']} fotograma(s) dudosos (LOW_QUALITY) entran "
               f"al analisis como los demas.")
@@ -1507,6 +1554,8 @@ def main():
                               "amplitud_px": r["_r"][r["_picos"]],
                               "junto_a_hueco": r["_junto_a_hueco"],
                               "junto_al_borde": r["_junto_al_borde"],
+                              "reparto_tercios": r["_reparto_tercios"],
+                              "movimiento_parcial": r["_movimiento_parcial"],
                               "en_promedio": r["_en_promedio"],
                               "reportable": bool(r["conteo_reportable"])}
                              ).to_excel(w, sheet_name=f"eventos_{nombre[:18]}", index=False)

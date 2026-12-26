@@ -54,8 +54,8 @@ correspondiente:
       ningún conteo cambia; con 8 % todo igual, con 5 % amplitudes ≤ 2.4 %.
   14. ~~Burbuja simulada~~ **hecha 2026-12-26** (`data/_mediciones_fases/m14_burbuja/`): RANSAC no descarta una burbuja
       de un cuarto de la zona o más, y si aparece y desaparece puede contarse como contracción sin aviso (19 de 35
-      secuencias, peor caso). **Propuesta anotada, sin implementar; espera la decisión de Franco:** un aviso cuando un
-      tercio de la zona casi no se mueve (no cambia ningún número; tabla en su LEEME). Falta un caso real.
+      secuencias, peor caso). Aviso implementado el mismo día (no cambia ningún número): marca 92 de 103
+      burbujas simuladas y 0 de 60 reales. Falta un caso real y probar el límite de 0.2 en videos nuevos.
   15. **TTP/RT50 contra una grabación rápida** (sección 9): nunca se compararon con un video del mismo gel
       a 200–300 fps. Necesita que el equipo grabe uno; también serviría para medir el efecto del motion blur.
   16. ~~Respaldo de cada contracción sin depender de una persona~~ **hecha 2026-12-26**

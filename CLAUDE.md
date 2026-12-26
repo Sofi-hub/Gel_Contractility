@@ -58,6 +58,7 @@ Es para Tecnun, que hoy usa MuscleMotion: `docs/contexto-tecnun-y-musclemotion.m
     tests/test_textura.py           --metodo textura: corrimiento conocido (sintetico), main.py, reporte y comandos
     tests/test_forzada.py           respuesta forzada: pulsos de 3 y 5 x ruido se ven; ruido y sacudidas no
     tests/test_gel_oscuro.py        --gel-oscuro: gel oscuro sintetico, sin la opcion no se mide, con ella si
+    tests/test_movimiento_parcial.py  aviso "una parte de la zona casi no se movió" (posible burbuja)
     tests/test_revision.py          revisión 2026-11: --k a mano fuera de la meseta, video < 8 s, IC negativo, avisos
     docs/                           documentación vigente; docs/historia/ = propuestas y diagnósticos de fases cerradas
     data/_mediciones_fases/         una carpeta por medición, con LEEME.md; índice en su LEEME.md

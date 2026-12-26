@@ -4,6 +4,9 @@ Una línea por paso, la más nueva arriba; el detalle está en `docs/historia/` 
 
 ## Historia (una línea por paso; detalle en `docs/historia/` y en los LEEME de mediciones)
 
+- **2026-12-26:** medición 16 (respaldo por contracción, `m16_respaldo_por_contraccion/`): intensidad, fondo quieto y
+  reloj en 60 contracciones de 7 videos; 58 con al menos dos pruebas a favor, ninguna con cero; con una sola, 0.31 s de
+  063 y 16.30 s de Video_prueba. Documento técnico 2.3, 7.2, 8.6, 12.2 y 13.5. Sin cambio de números.
 - **2026-12-26:** medición 4 (conteo a mano a ciegas, `m04_conteo_ciegas/`): 18 de 18 contracciones vistas coinciden;
   8 del programa no vistas (063 y 491), con movimiento confirmado por intensidad. Documento técnico 2, 7.2, 12.2 y
   13.6. Sin cambio de números.

@@ -199,6 +199,14 @@ En esas 8, una medida por intensidad que no usa los bordes confirma que el gel s
 de 063, solo 0.25 px). Lo más probable es que sean reales y difíciles de ver a ojo, pero el conteo a mano no las
 valida.
 
+**Respaldo contracción por contracción (medición 16, 2026-12-26).** Para no depender del ojo, a cada una de las 60
+contracciones de los 7 videos reportables por bordes se le hicieron tres pruebas, con criterios fijados antes: se
+confirma por intensidad; el fondo de la imagen no se mueve en ese instante (descarta una sacudida de todo); y cae en el
+reloj del estimulador, ajustado **sin** esa contracción. **33 tienen las tres a favor, 25 tienen dos, 2 tienen una y
+ninguna tiene cero.** Las espontáneas y las de 491 no tienen reloj con que compararse: su máximo es dos. Las dos con un
+solo respaldo son la de 0.31 s de 063 y la de 16.30 s de Video_prueba: son chicas y el fondo no se puede medir a ese
+tamaño. La prueba por intensidad usa los mismos píxeles que los bordes, y ninguna de las tres prueba el origen biológico.
+
 **Lo que la comparación con MuscleMotion no prueba.** Que este método dé menos picos y avise cuando no puede no demuestra
 que sus números sean los verdaderos. Demuestra que son **verificables** y que los de MuscleMotion, en
 estos videos, no lo son.
@@ -715,7 +723,8 @@ dos mesetas están desde 2026-10). La más larga daría 5. La sexta es una contr
 todo el gel, no existe en el tercio izquierdo y crece hacia la derecha hasta 0.52 px. Es una contracción
 **local**. Pero está a 0.31 s del inicio del video, así que su reposo se estima con muy pocos fotogramas.
 Que el conteo correcto de 063 sea 6 y no 5 depende de aceptar ese evento. La persona que contó a
-ciegas no vio ninguna contracción en 063 (medición 4, sección 2.3).
+ciegas no vio ninguna contracción en 063 (medición 4, sección 2.3). En la medición 16 esta contracción tiene un solo
+respaldo, la intensidad; las otras 5 tienen los tres.
 
 **Evidencia de la regla en conjunto:** en 300 señales sintéticas de conteo conocido (2026-10, con
 contracciones rápidas, lentas, en ráfaga, largas y de dos tamaños mezclados), "la meseta de `k` más bajo"
@@ -922,6 +931,9 @@ Valores de la referencia vigente (2026-12-14).
   estimuladas con fatiga; con ±5 % de búsqueda los trenes falsos entre solo espontáneas pasan de 1 a 2 de
   12 (y el tren se pierde si el estimulador está corrido más de 5 %). En los videos, ninguna regla se
   acerca a actuar: todos los trenes tienen respuesta a cada pulso.
+- **El reloj se ajusta con las mismas contracciones que clasifica.** Se comprobó prediciendo cada estimulada con el
+  reloj ajustado sin ella (medición 16): las 34 caen a ≤ 39 ms de lo predicho. En una (14.94 s de Video_prueba) hay
+  tantas espontáneas cerca que un reloj al azar también acertaría el 10 % de las veces.
 - **Los 10 s de basal vienen del protocolo**, no de una medición. Una contracción de la basal a menos
   de media ventana del inicio queda marcada (`junto_al_borde`), porque su reposo se estima con pocos
   fotogramas.
@@ -1295,6 +1307,8 @@ conocida, la mediana está a ≤ 2 % desde 1 px; 491, 063 y 268 (1.0–1.6 px) n
 informadas tiene un hueco en el pico o la subida; no se marcan porque hoy no pasa.
 **Conteo a mano a ciegas** (medición 4, 2026-12-26, sección 2.3): las 18 contracciones que vio la persona son las
 que informa el programa; no vio 8 que el programa sí informa (063 y 491), donde otro método confirma movimiento.
+**Respaldo de cada contracción** (medición 16, 2026-12-26, sección 2.3): 58 de 60 tienen al menos dos pruebas a favor
+(intensidad, fondo quieto, reloj) y ninguna tiene cero; 0.31 s de 063 y 16.30 s de Video_prueba tienen una sola.
 **Iluminación simulada** (medición 6, 2026-12-15, sección 2.4): un cambio de luz sin movimiento corre la
 franja como mucho un tercio del umbral en los 11 videos; no genera contracciones.
 **Sentido con sacudidas** (medición 7, 2026-12-16, secciones 6.5 y 7.6): con sacudidas hacia el lado
@@ -1402,7 +1416,8 @@ del método:
 - **`scripts/motion_check.py`: ¿qué se mueve?** Mide el movimiento por intensidad (sin bordes) dentro del
   gel y en el fondo. Si el fondo se mueve tanto como el gel, es ruido, parpadeo o compresión del video, no
   tejido. Y compara el desplazamiento por intensidad con el de los bordes: en los videos reportables
-  coinciden de 0.86 a 0.99 por contracción (1.2).
+  coinciden de 0.86 a 0.99 por contracción (1.2). El fondo de `motion_check` es solo una diferencia de brillo; si se
+  **corrió** en cada contracción se midió aparte en la medición 16 (2.3).
 - **`scripts/signal_check.py`: ¿hay una población de contracciones?** Sin ningún umbral, mira si la señal
   tiene una cola larga hacia un lado (las contracciones van hacia un lado; el ruido es simétrico). Ojo:
   nunca se probó con un gel real sin contracciones (pendiente D5). La detección sí se probó sobre tramos

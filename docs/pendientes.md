@@ -54,6 +54,10 @@ correspondiente:
       unas columnas? Hoy solo hay una prueba sintética de septiembre con la versión vieja.
   15. **TTP/RT50 contra una grabación rápida** (sección 9): nunca se compararon con un video del mismo gel
       a 200–300 fps. Necesita que el equipo grabe uno; también serviría para medir el efecto del motion blur.
+  16. ~~Respaldo de cada contracción sin depender de una persona~~ **hecha 2026-12-26**
+      (`data/_mediciones_fases/m16_respaldo_por_contraccion/`; surgió de la 4): 58 de 60 contracciones con al menos dos
+      pruebas a favor (intensidad, fondo quieto, reloj) y ninguna con cero; con una sola, la de 0.31 s de 063 y la de
+      16.30 s de Video_prueba.
 - **Visor en vivo mientras se graba** (no es el análisis completo): que el equipo vea si la franja se
   mueve, si hubo un golpe/sacudida o si se olvidaron de conectar el estimulador. Hay una versión de una
   compañera (interfaz avanzada) que mide GROSOR, que es ciego a la traslación (hallazgo 1 de CLAUDE.md):

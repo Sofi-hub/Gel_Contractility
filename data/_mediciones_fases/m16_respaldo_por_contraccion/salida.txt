@@ -1,0 +1,145 @@
+                       video  contracciones  n_controles  alineadas_reloj  p_video_reloj col_inicio
+0               Video_prueba             29           57                7       0.001999    onset_s
+1         Video_063_CTRL1_5V              6           76                5       0.000500    onset_s
+2   Video_268_EXP3_FAPS2_40V              6          101                6       0.000500    onset_s
+3   Video_466_EXP5_FAPS4_40V              5           98                5       0.000500    onset_s
+4   Video_583_EXP6_CTRL4_40V              6           97                6       0.000500    onset_s
+5                  Video_476              6           93                6       0.000500    onset_s
+6  Video_491_EXP5_CTRL1_36HZ              2          103                0            NaN    onset_s
+                        video           zona  recupera_0.5  recupera_1.0  recupera_2.0  control_p95_px
+0                Video_prueba     arriba_izq         0.945         0.971         0.974           0.642
+1                Video_prueba  arriba_centro         0.946         0.871         1.008           0.569
+2                Video_prueba     arriba_der         1.044         1.009         0.970           0.380
+3                Video_prueba      abajo_izq         0.982         0.992         0.999           0.575
+4                Video_prueba   abajo_centro         0.858         0.899         0.766           0.787
+5                Video_prueba      abajo_der         1.006         1.056         1.026           0.966
+6                Video_prueba            gel         1.025         1.018         0.998           0.190
+7          Video_063_CTRL1_5V     arriba_izq         0.955         0.932         0.978           0.771
+8          Video_063_CTRL1_5V  arriba_centro         0.759         0.664         1.010           1.853
+9          Video_063_CTRL1_5V     arriba_der         1.023         1.023         1.002           0.208
+10         Video_063_CTRL1_5V      abajo_izq         0.990         1.011         0.988           0.384
+11         Video_063_CTRL1_5V   abajo_centro         0.969         1.124         0.935           1.356
+12         Video_063_CTRL1_5V      abajo_der         1.046         1.038         1.005           0.150
+13         Video_063_CTRL1_5V            gel         1.032         1.023         1.000           0.036
+14   Video_268_EXP3_FAPS2_40V     arriba_izq         0.949         0.965         0.987           0.406
+15   Video_268_EXP3_FAPS2_40V  arriba_centro         0.716         0.801         0.919           0.481
+16   Video_268_EXP3_FAPS2_40V     arriba_der         1.005         1.002         0.999           0.078
+17   Video_268_EXP3_FAPS2_40V      abajo_izq         0.958         0.976         0.962           1.633
+18   Video_268_EXP3_FAPS2_40V   abajo_centro         1.181         1.327         0.956           2.129
+19   Video_268_EXP3_FAPS2_40V      abajo_der         1.016         1.013         1.000           0.087
+20   Video_268_EXP3_FAPS2_40V            gel         1.033         1.022         1.001           0.048
+21   Video_466_EXP5_FAPS4_40V     arriba_izq         0.970         1.000         0.988           0.338
+22   Video_466_EXP5_FAPS4_40V  arriba_centro         0.983         0.994         0.999           0.258
+23   Video_466_EXP5_FAPS4_40V     arriba_der         1.024         1.024         0.988           0.505
+24   Video_466_EXP5_FAPS4_40V      abajo_izq         0.967         0.988         0.983           0.354
+25   Video_466_EXP5_FAPS4_40V   abajo_centro         0.985         0.990         0.988           0.269
+26   Video_466_EXP5_FAPS4_40V      abajo_der         1.006         1.006         0.993           0.289
+27   Video_466_EXP5_FAPS4_40V            gel         1.020         1.016         1.003           0.276
+28   Video_583_EXP6_CTRL4_40V     arriba_izq         0.983         1.001         0.982           1.249
+29   Video_583_EXP6_CTRL4_40V  arriba_centro         1.102         1.074         1.022           1.556
+30   Video_583_EXP6_CTRL4_40V     arriba_der         1.002         0.994         0.995           0.178
+31   Video_583_EXP6_CTRL4_40V      abajo_izq         1.020         1.036         1.060           0.276
+32   Video_583_EXP6_CTRL4_40V   abajo_centro         1.128         1.125         0.982           0.372
+33   Video_583_EXP6_CTRL4_40V      abajo_der         1.009         1.026         1.014           0.193
+34   Video_583_EXP6_CTRL4_40V            gel         1.025         1.016         1.000           0.053
+35                  Video_476     arriba_izq         1.017         1.009         0.994           0.223
+36                  Video_476  arriba_centro         0.993         1.007         0.990           0.236
+37                  Video_476     arriba_der         0.999         0.975         0.968           0.252
+38                  Video_476      abajo_izq         1.107         1.155         1.009           0.594
+39                  Video_476   abajo_centro         1.097         1.058         0.974           0.524
+40                  Video_476      abajo_der         1.013         1.027         0.998           0.269
+41                  Video_476            gel         1.022         1.017         0.999           0.243
+42  Video_491_EXP5_CTRL1_36HZ     arriba_izq         0.962         0.962         0.985           0.391
+43  Video_491_EXP5_CTRL1_36HZ  arriba_centro         0.920         0.942         0.987           0.340
+44  Video_491_EXP5_CTRL1_36HZ     arriba_der         1.004         1.007         1.013           0.124
+45  Video_491_EXP5_CTRL1_36HZ      abajo_izq         1.125         1.128         0.973           0.685
+46  Video_491_EXP5_CTRL1_36HZ   abajo_centro         1.358         1.276         0.993           0.680
+47  Video_491_EXP5_CTRL1_36HZ      abajo_der         1.014         1.016         1.005           0.138
+48  Video_491_EXP5_CTRL1_36HZ            gel         1.024         1.016         0.996           0.124
+                        video   n  pico_s        grupo  bordes_px  intensidad_px  control_max_px  n_controles  cociente   reposo a_intensidad  zonas_medibles  fondo_mediana_px  fondo_max_px  bordes_media3_px  gel_mismo_metodo_px     b_fondo  error_reloj_ms  p_reloj_azar    c_reloj  a_favor  floja
+0                Video_prueba   1   0.338  espontaneos      2.173          2.113           0.447           57     0.972  despues      a favor               4             0.231         0.459             1.742                1.605     a favor             NaN           NaN  no aplica        2  False
+1                Video_prueba   2   0.910  espontaneos      1.910          1.848           0.440           57     0.968    antes      a favor               3             0.043         0.307             1.396                1.275     a favor             NaN           NaN  no aplica        2  False
+2                Video_prueba   3   1.472  espontaneos      1.976          1.889           0.440           57     0.956    antes      a favor               4             0.163         0.182             1.422                1.289     a favor             NaN           NaN  no aplica        2  False
+3                Video_prueba   4   2.038  espontaneos      2.499          2.321           0.440           57     0.929    antes      a favor               4             0.287         0.944             1.825                1.642     a favor             NaN           NaN  no aplica        2  False
+4                Video_prueba   5   2.605  espontaneos      2.361          2.267           0.440           57     0.960    antes      a favor               4             0.219         0.560             1.795                1.690     a favor             NaN           NaN  no aplica        2  False
+5                Video_prueba   6   3.172  espontaneos      1.969          1.931           0.440           57     0.981    antes      a favor               4             0.193         0.738             1.391                1.361     a favor             NaN           NaN  no aplica        2  False
+6                Video_prueba   7   3.737  espontaneos      2.043          1.964           0.440           57     0.961    antes      a favor               4             0.294         0.366             1.491                1.388     a favor             NaN           NaN  no aplica        2  False
+7                Video_prueba   8   4.305  espontaneos      2.041          1.929           0.440           57     0.945    antes      a favor               4             0.261         0.452             1.561                1.369     a favor             NaN           NaN  no aplica        2  False
+8                Video_prueba   9   4.872  espontaneos      2.157          1.982           0.440           57     0.919    antes      a favor               4             0.131         0.278             1.563                1.390     a favor             NaN           NaN  no aplica        2  False
+9                Video_prueba  10   5.447  espontaneos      2.064          1.954           0.440           57     0.947    antes      a favor               4             0.103         0.168             1.632                1.520     a favor             NaN           NaN  no aplica        2  False
+10               Video_prueba  11   5.972  espontaneos      2.034          1.948           0.440           57     0.958    antes      a favor               4             0.187         0.466             1.448                1.384     a favor             NaN           NaN  no aplica        2  False
+11               Video_prueba  12   6.572  espontaneos      2.380          2.249           0.440           57     0.945    antes      a favor               4             0.289         0.379             1.961                1.798     a favor             NaN           NaN  no aplica        2  False
+12               Video_prueba  13   7.280  espontaneos      2.155          2.071           0.440           57     0.961    antes      a favor               4             0.184         0.225             0.680                0.668     a favor             NaN           NaN  no aplica        2  False
+13               Video_prueba  14   7.672  espontaneos      2.130          2.047           0.440           57     0.961    antes      a favor               4             0.295         0.466             1.650                1.494     a favor             NaN           NaN  no aplica        2  False
+14               Video_prueba  15   8.283  espontaneos      2.123          2.022           0.440           57     0.952    antes      a favor               4             0.151         0.159             1.728                1.644     a favor             NaN           NaN  no aplica        2  False
+15               Video_prueba  16   9.338  espontaneos      2.117          2.038           0.440           57     0.963    antes      a favor               4             0.309         0.621             1.625                1.532     a favor             NaN           NaN  no aplica        2  False
+16               Video_prueba  17   9.938  espontaneos      2.136          1.967           0.440           57     0.921    antes      a favor               4             0.456         0.673             1.504                1.426     a favor             NaN           NaN  no aplica        2  False
+17               Video_prueba  18  10.538  espontaneos      2.316          2.250           0.440           57     0.972    antes      a favor               4             0.270         0.366             1.918                1.863     a favor             NaN           NaN  no aplica        2  False
+18               Video_prueba  19  11.672  espontaneos      2.041          1.952           0.440           57     0.957    antes      a favor               4             0.135         0.265             1.711                1.631     a favor             NaN           NaN  no aplica        2  False
+19               Video_prueba  20  14.938  estimulados      7.026          7.055           0.440           57     1.004    antes      a favor               5             0.309         0.562             6.042                4.416     a favor          -0.703         0.098  en contra        2   True
+20               Video_prueba  21  15.278  espontaneos      1.739          1.589           0.440           57     0.913    antes      a favor               3             0.169         0.252             1.425                1.286     a favor             NaN           NaN  no aplica        2  False
+21               Video_prueba  22  15.550  espontaneos      1.907          1.806           0.440           57     0.947    antes      a favor               3             0.017         0.728             1.462                1.344     a favor             NaN           NaN  no aplica        2  False
+22               Video_prueba  23  15.838  espontaneos      1.387          1.341           0.440           57     0.967    antes      a favor               1             0.017         0.017             1.180                1.165     a favor             NaN           NaN  no aplica        2  False
+23               Video_prueba  24  16.305  espontaneos      1.051          0.969           0.440           57     0.923    antes      a favor               0               NaN           NaN             0.811                0.739  no medible             NaN           NaN  no aplica        1   True
+24               Video_prueba  25  24.937  estimulados      7.035          6.968           0.440           57     0.990    antes      a favor               5             0.150         0.344             6.044                4.454     a favor           0.391         0.013    a favor        3  False
+25               Video_prueba  26  34.937  estimulados      6.878          6.892           0.440           57     1.002    antes      a favor               5             0.450         0.566             5.908                4.462     a favor          -0.429         0.013    a favor        3  False
+26               Video_prueba  27  44.943  estimulados      6.654          6.761           0.440           57     1.016    antes      a favor               5             0.195         1.434             5.703                4.421     a favor          -0.808         0.014    a favor        3  False
+27               Video_prueba  28  54.937  estimulados      6.672          6.613           0.440           57     0.991    antes      a favor               5             0.180         1.214             5.636                4.400     a favor           4.185         0.012    a favor        3  False
+28               Video_prueba  29  64.940  estimulados      6.761          6.688           0.440           57     0.989    antes      a favor               5             0.084         1.136             5.615                4.483     a favor          -3.942         0.015    a favor        3  False
+29         Video_063_CTRL1_5V   1   0.308  espontaneos      0.373          0.278           0.137           76     0.748  despues      a favor               0               NaN           NaN             0.270                0.226  no medible             NaN           NaN  no aplica        1   True
+30         Video_063_CTRL1_5V   2  11.912  estimulados      1.616          1.640           0.136           76     1.016    antes      a favor               3             0.176         0.313             0.958                1.023     a favor           0.124         0.015    a favor        3  False
+31         Video_063_CTRL1_5V   3  21.910  estimulados      1.558          1.622           0.136           76     1.041    antes      a favor               3             0.093         0.128             0.910                1.002     a favor           5.014         0.012    a favor        3  False
+32         Video_063_CTRL1_5V   4  31.910  estimulados      1.667          1.594           0.136           76     0.956    antes      a favor               3             0.028         0.157             1.053                0.995     a favor         -10.002         0.012    a favor        3  False
+33         Video_063_CTRL1_5V   5  41.908  estimulados      1.457          1.424           0.136           76     0.978    antes      a favor               3             0.073         0.316             0.902                0.884     a favor           7.534         0.014    a favor        3  False
+34         Video_063_CTRL1_5V   6  51.908  estimulados      1.632          1.581           0.136           76     0.969    antes      a favor               3             0.050         0.068             1.014                0.965     a favor          -2.081         0.014    a favor        3  False
+35   Video_268_EXP3_FAPS2_40V   1  12.667  estimulados      1.488          1.358           0.104          101     0.913    antes      a favor               3             0.020         0.095             1.068                0.934     a favor          -8.225         0.013    a favor        3  False
+36   Video_268_EXP3_FAPS2_40V   2  22.665  estimulados      1.654          1.501           0.104          101     0.907    antes      a favor               3             0.021         0.039             1.233                1.113     a favor          -0.312         0.014    a favor        3  False
+37   Video_268_EXP3_FAPS2_40V   3  32.665  estimulados      1.570          1.399           0.104          101     0.891    antes      a favor               3             0.050         0.356             1.057                0.926     a favor           8.718         0.014    a favor        3  False
+38   Video_268_EXP3_FAPS2_40V   4  42.665  estimulados      1.629          1.386           0.104          101     0.851    antes      a favor               3             0.017         0.350             1.168                0.972     a favor          -4.094         0.013    a favor        3  False
+39   Video_268_EXP3_FAPS2_40V   5  52.667  estimulados      1.555          1.360           0.104          101     0.874    antes      a favor               3             0.024         0.035             1.100                0.917     a favor           8.160         0.014    a favor        3  False
+40   Video_268_EXP3_FAPS2_40V   6  62.665  estimulados      1.520          1.334           0.104          101     0.878    antes      a favor               3             0.034         0.112             1.129                0.933     a favor         -11.341         0.015    a favor        3  False
+41   Video_466_EXP5_FAPS4_40V   1  14.243  estimulados      3.880          3.503           0.483           98     0.903    antes      a favor               6             0.145         0.328             3.764                3.069     a favor          -2.679         0.012    a favor        3  False
+42   Video_466_EXP5_FAPS4_40V   2  24.320  estimulados      4.489          3.779           0.483           98     0.842    antes      a favor               6             0.126         0.261             4.344                3.345     a favor          -5.084         0.015    a favor        3  False
+43   Video_466_EXP5_FAPS4_40V   3  34.310  estimulados      4.278          3.754           0.483           98     0.878    antes      a favor               6             0.089         0.289             4.256                3.378     a favor          -6.502         0.013    a favor        3  False
+44   Video_466_EXP5_FAPS4_40V   4  44.243  estimulados      4.884          3.776           0.483           98     0.773    antes      a favor               6             0.168         0.520             4.510                3.304     a favor          36.236         0.015    a favor        3  False
+45   Video_466_EXP5_FAPS4_40V   5  54.322  estimulados      4.889          4.075           0.483           98     0.834    antes      a favor               6             0.159         0.587             4.655                3.632     a favor         -38.834         0.014    a favor        3  False
+46   Video_583_EXP6_CTRL4_40V   1  11.220  estimulados      3.066          3.122           0.522           97     1.018    antes      a favor               4             0.035         0.236             3.005                2.929     a favor          -3.159         0.014    a favor        3  False
+47   Video_583_EXP6_CTRL4_40V   2  21.287  estimulados      3.072          3.066           0.522           97     0.998    antes      a favor               4             0.105         0.177             3.003                2.914     a favor           2.022         0.014    a favor        3  False
+48   Video_583_EXP6_CTRL4_40V   3  31.288  estimulados      3.219          3.113           0.522           97     0.967    antes      a favor               4             0.081         0.185             3.090                2.923     a favor          -0.100         0.012    a favor        3  False
+49   Video_583_EXP6_CTRL4_40V   4  41.253  estimulados      3.211          3.112           0.522           97     0.969    antes      a favor               4             0.046         0.098             3.163                2.973     a favor           2.308         0.012    a favor        3  False
+50   Video_583_EXP6_CTRL4_40V   5  51.222  estimulados      2.980          3.056           0.522           97     1.025    antes      a favor               4             0.082         0.320             2.977                2.911     a favor          -2.434         0.013    a favor        3  False
+51   Video_583_EXP6_CTRL4_40V   6  61.253  estimulados      3.040          3.106           0.522           97     1.022    antes      a favor               4             0.102         0.139             3.012                2.964     a favor          -0.030         0.013    a favor        3  False
+52                  Video_476   1  11.323  estimulados      1.780          1.590           0.457           93     0.894    antes      a favor               5             0.112         0.448             1.232                1.140     a favor           7.177         0.014    a favor        3  False
+53                  Video_476   2  21.402  estimulados      1.719          1.718           0.457           93     1.000    antes      a favor               5             0.086         0.372             1.493                1.466     a favor         -21.818         0.013    a favor        3  False
+54                  Video_476   3  31.357  estimulados      1.538          1.409           0.457           93     0.916    antes      a favor               4             0.054         0.268             1.403                1.278     a favor          16.270         0.014    a favor        3  False
+55                  Video_476   4  41.390  estimulados      1.603          1.583           0.457           93     0.987    antes      a favor               5             0.153         0.288             1.343                1.237     a favor          -1.384         0.012    a favor        3  False
+56                  Video_476   5  51.358  estimulados      1.618          1.640           0.457           93     1.014    antes      a favor               5             0.041         0.206             1.551                1.497     a favor           9.517         0.014    a favor        3  False
+57                  Video_476   6  61.357  estimulados      1.754          1.807           0.457           93     1.030    antes      a favor               5             0.148         0.316             1.728                1.650     a favor         -14.576         0.012    a favor        3  False
+58  Video_491_EXP5_CTRL1_36HZ   1  13.013   tren 36 Hz      0.623          0.577           0.176          103     0.926    antes      a favor               2             0.020         0.027             0.592                0.598     a favor             NaN           NaN  no aplica        2  False
+59  Video_491_EXP5_CTRL1_36HZ   2  33.963   tren 36 Hz      0.593          0.524           0.176          103     0.883    antes      a favor               2             0.056         0.080             0.566                0.547     a favor             NaN           NaN  no aplica        2  False
+a_favor                    1   2  3
+video                              
+Video_063_CTRL1_5V         1   0  5
+Video_268_EXP3_FAPS2_40V   0   0  6
+Video_466_EXP5_FAPS4_40V   0   0  5
+Video_476                  0   0  6
+Video_491_EXP5_CTRL1_36HZ  0   2  0
+Video_583_EXP6_CTRL4_40V   0   0  6
+Video_prueba               1  23  5
+                       video tramo_s           zona  recupera_1px  desvio_px  desvio_quieto_px  max_px  corr_con_bordes
+0                  Video_613   65-72         bordes           NaN      0.223             0.041   1.044            1.000
+1                  Video_613   65-72     arriba_izq         1.005      0.073             0.054   0.239            0.018
+2                  Video_613   65-72  arriba_centro         0.968      0.475             0.276   1.353            0.064
+3                  Video_613   65-72     arriba_der         0.999      0.180             0.029   0.546            0.271
+4                  Video_613   65-72      abajo_izq         0.977      0.105             0.104   0.318            0.195
+5                  Video_613   65-72   abajo_centro         1.075      0.411             0.112   1.263           -0.083
+6                  Video_613   65-72      abajo_der         1.010      0.232             0.027   0.921           -0.049
+7                  Video_613   65-72            gel         1.022      0.213             0.034   0.962            0.989
+8   Video_583_EXP6_CTRL4_40V   70-74         bordes           NaN      0.225             0.064   0.827            1.000
+9   Video_583_EXP6_CTRL4_40V   70-74     arriba_izq         1.001      1.006             0.077   2.580           -0.021
+10  Video_583_EXP6_CTRL4_40V   70-74  arriba_centro         1.074      0.989             0.077   2.156            0.001
+11  Video_583_EXP6_CTRL4_40V   70-74     arriba_der         0.994      0.210             0.061   0.744           -0.007
+12  Video_583_EXP6_CTRL4_40V   70-74      abajo_izq         1.036      0.351             0.154   1.442            0.002
+13  Video_583_EXP6_CTRL4_40V   70-74   abajo_centro         1.125      0.159             0.188   0.384            0.036
+14  Video_583_EXP6_CTRL4_40V   70-74      abajo_der         1.026      0.143             0.062   0.474           -0.094
+15  Video_583_EXP6_CTRL4_40V   70-74            gel         1.016      0.209             0.021   0.812            0.952

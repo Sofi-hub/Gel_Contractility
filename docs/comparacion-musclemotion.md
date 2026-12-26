@@ -6,6 +6,11 @@
 > (`raritos.md`): en Video_476 el brillo da un salto cada 5 fotogramas exactos, también en el fondo vacío
 > (probablemente por la compresión del video), y MuscleMotion lo cuenta como ~90 picos; la medida por bordes no lo ve.
 
+> **Nota (2026-12-26): comparación pico a pico rehecha** en `data/_mediciones_fases/m08_musclemotion/`. Hoy coinciden las
+> 6 de 063 y las 6 de 268 (acá dice 5 de 6), y las 2 de 491 son los dos picos más grandes de MuscleMotion. Los "avisos"
+> de la tabla son líneas: los picos con aviso son 17 en 063 y 17 en 491. Contra las marcas de tiempo reales, el desfase de
+> 466 va de 0.7 a 4.4 s.
+
 Fecha 2026-09-29. La carpeta `OK` contiene los videos donde, en teoría,
 MuscleMotion detecta bien, junto con sus salidas. Eso la convierte en el
 mejor banco de comparación disponible.

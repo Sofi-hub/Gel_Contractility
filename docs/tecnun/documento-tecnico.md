@@ -161,22 +161,24 @@ prueba también donde la respuesta correcta se sabe de antemano, no solo contra 
 
 ### 2.3 Comparación con MuscleMotion
 Se comparó con las salidas de MuscleMotion en los 5 videos de la carpeta `OK`, que son los que, según el
-equipo, MuscleMotion maneja bien. La comparación detallada se hizo en septiembre de 2026, con una versión
-anterior de este método. Los conteos de la tabla son los vigentes, pero las coincidencias pico a pico que
-se citan abajo son de esa medición y no se rehicieron.
+equipo, MuscleMotion maneja bien, y en Video_476. La comparación pico a pico se rehizo con la versión vigente
+(medición 8, 2026-12-26), corrigiendo el tiempo de MuscleMotion.
 
-| video | picos de MuscleMotion | con aviso de sus propios chequeos | este método |
-|---|---|---|---|
-| Video_063 | 35 | 19 | 6 |
-| Video_268 | 19 | 6 | 6 |
-| Video_466 | 6 | 1 | 5 |
-| Video_491 | 47 | 20 | 2 |
-| Video_583 | 7 | 1 | 6 |
+| video | picos de MuscleMotion | con aviso de sus propios chequeos | este método | coinciden |
+|---|---|---|---|---|
+| Video_063 | 35 | 17 | 6 | 6 |
+| Video_268 | 19 | 6 | 6 | 6 |
+| Video_466 | 6 | 1 | 5 | 5 |
+| Video_491 | 47 | 17 | 2 | 2 |
+| Video_583 | 7 | 1 | 6 | 6 |
+| Video_476 | 90 | 41 | 6 | 6 |
 
 Lo que muestra la comparación:
 
-- **Las contracciones de este método están entre los picos de MuscleMotion.** En 063 y 268, 5 de 6
-  aparecen en los dos. La diferencia son los picos de más.
+- **Las 31 contracciones de este método están entre los picos de MuscleMotion, y son los más grandes.** Ninguna
+  es solo nuestra; MuscleMotion marca otros 173 picos, más chicos. En 491 y 476 marca tantos que coincidir en el
+  tiempo no prueba nada; ahí lo que cuenta es el tamaño (en 491, las 2 nuestras son sus 2 mayores de 47; en 476 la
+  diferencia es chica). La comparación por tamaño se pensó después de ver los datos.
 - **En 063, la mayoría de los picos de más de MuscleMotion no pueden ser contracciones.** Bajando el
   umbral al mínimo se llega a 10 eventos, y 3 de ellos los reproduce el control con la señal invertida.
   No hay forma de llegar a 35 eventos reales. Esto se midió en 063; en los otros videos no se hizo la
@@ -189,8 +191,8 @@ Lo que muestra la comparación:
   MuscleMotion lo cuenta como ~90 picos. La medida por bordes no lo ve.
 - **El eje de tiempo de MuscleMotion está comprimido.** ImageJ importa entre 0.65 % y 4.05 % menos
   fotogramas que los que tiene el archivo, y MuscleMotion calcula el tiempo como `fotograma / 30`. En
-  Video_466 el desfase con los instantes reales crece de 0.57 s en la primera contracción a 2.20 s en la
-  quinta. Este método toma el tiempo de las marcas que guarda el propio video (sección 3).
+  Video_466 el desfase con los instantes reales crece de 0.7 s en la primera contracción a 4.4 s en la
+  quinta. Corregido, coincide con el nuestro a ≤ 0.17 s (0.33 s en las contracciones largas de 491). Este método toma el tiempo de las marcas que guarda el propio video (sección 3).
 
 **Conteo a mano a ciegas (medición 4, 2026-12-26).** Una persona contó 6 videos con nombres neutros, sin ver los
 resultados. En 268, 476 y 583 anotó 18 contracciones, y son las mismas 18 que informa el programa. En 613
@@ -1307,6 +1309,8 @@ conocida, la mediana está a ≤ 2 % desde 1 px; 491, 063 y 268 (1.0–1.6 px) n
 informadas tiene un hueco en el pico o la subida; no se marcan porque hoy no pasa.
 **Conteo a mano a ciegas** (medición 4, 2026-12-26, sección 2.3): las 18 contracciones que vio la persona son las
 que informa el programa; no vio 8 que el programa sí informa (063 y 491), donde otro método confirma movimiento.
+**MuscleMotion pico a pico** (medición 8, 2026-12-26, sección 2.3): las 31 contracciones de 6 videos están entre sus
+picos y son los más grandes; MuscleMotion marca 173 más.
 **Respaldo de cada contracción** (medición 16, 2026-12-26, sección 2.3): 58 de 60 tienen al menos dos pruebas a favor
 (intensidad, fondo quieto, reloj) y ninguna tiene cero; 0.31 s de 063 y 16.30 s de Video_prueba tienen una sola.
 **Iluminación simulada** (medición 6, 2026-12-15, sección 2.4): un cambio de luz sin movimiento corre la
@@ -1331,7 +1335,6 @@ creemos?"), con su número:
 - **Un video sin contracciones real** (2) y **cambios de iluminación** (6): medidas solo las
   aproximaciones (tramos quietos y luz simulada); no hay un video de control real.
 - **Un segundo conteo a mano a ciegas** (4): hay uno, de una sola persona.
-- **Comparación pico a pico con MuscleMotion con la versión vigente** (8): la que hay es de septiembre.
 - **Burbujas reales** (14) y **TTP/RT50 contra una grabación rápida** (15).
 
 La lista está ordenada por importancia y costo: primero lo que dice si el método pierde o inventa

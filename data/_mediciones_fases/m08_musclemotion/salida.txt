@@ -1,0 +1,74 @@
+                                             0                         1                         2                         3                          4                 5          6               7          8
+video                       Video_063_CTRL1_5V  Video_268_EXP3_FAPS2_40V  Video_466_EXP5_FAPS4_40V  Video_583_EXP6_CTRL4_40V  Video_491_EXP5_CTRL1_36HZ         Video_476  Video_613  Video_068_hw30  Video_304
+reportable                                True                      True                      True                      True                       True              True      False           False      False
+fotogramas_video                          1848                      2283                      2076                      2236                       1846              2165       2179            1843       2233
+fotogramas_MM                             1836                      2250                      1992                      2204                       1822              2130       2173            1804        581
+faltan                                      12                        33                        84                        32                         24                35          6              39       1652
+picos_MM                                    35                        19                         6                         7                         47                90         44             106         25
+avisos_MM                                   19                         6                         1                         1                         20                46         22              74          9
+picos_MM_con_aviso                          17                         6                         1                         1                         17                41         20              64          7
+coinciden_tol4                             6.0                       6.0                       5.0                       6.0                        2.0               6.0        NaN             NaN        NaN
+coinciden_tol8                             6.0                       6.0                       5.0                       6.0                        2.0               6.0        NaN             NaN        NaN
+coinciden_tol15                            6.0                       6.0                       5.0                       6.0                        2.0               6.0        NaN             NaN        NaN
+a_menos_0.27s_sin_corregir                 5.0                       0.0                       0.0                       0.0                        1.0               4.0        NaN             NaN        NaN
+error_max_sin_corregir_s                0.6417                    1.9317                    4.4217                    1.6867                     0.4633            1.7233        NaN             NaN        NaN
+error_mediano_corregido_s               0.0325                    0.0333                    0.0333                    0.0992                    -0.2833           -0.0158        NaN             NaN        NaN
+error_max_corregido_s                   0.0333                    0.0667                    0.0783                    0.1667                     0.3333            0.0667        NaN             NaN        NaN
+azar_media                              2.4033                    1.5167                      1.04                      0.73                     1.3333              5.46        NaN             NaN        NaN
+p_azar                                  0.0033                    0.0033                    0.0033                    0.0033                      0.402            0.5316        NaN             NaN        NaN
+este_metodo                                6.0                       6.0                       5.0                       6.0                        2.0               6.0        NaN             NaN        NaN
+coinciden                                  6.0                       6.0                       5.0                       6.0                        2.0               6.0        NaN             NaN        NaN
+solo_MM                                   29.0                      13.0                       1.0                       1.0                       45.0              84.0        NaN             NaN        NaN
+solo_este                                  0.0                       0.0                       0.0                       0.0                        0.0               0.0        NaN             NaN        NaN
+rangos_MM                          1 2 3 4 5 6               1 2 3 4 5 6                 1 2 3 4 5               1 2 3 4 5 6                        1 2       1 2 3 4 5 6        NaN             NaN        NaN
+amp_MM_coinciden_min                     50.42                   104.348                   510.814                   328.254                     38.341            46.157        NaN             NaN        NaN
+amp_MM_solo_max                         17.472                    12.842                    87.292                    92.292                     20.902            41.784        NaN             NaN        NaN
+amp_MM_solo_mediana                      3.054                     2.346                    87.292                    92.292                      7.293            8.2275        NaN             NaN        NaN
+desfases                          1 3 5 6 7 11          7 11 15 19 23 28            15 30 40 53 65          9 14 17 19 21 26                       -2 3  4 10 14 21 24 29        NaN             NaN        NaN
+                         video origen  fotograma_MM  t_MM_s  t_corregido_s  t_real_min_s  t_real_max_s   amp_MM  rango_MM  t_este_s  amp_este_px  desfase_fotogramas
+0           Video_063_CTRL1_5V  ambos            10   0.333          0.277         0.277         0.675   50.420         6     0.308        0.374                 1.0
+1           Video_063_CTRL1_5V  ambos           356  11.867         11.878        11.813        12.212  437.823         1    11.912        1.633                 3.0
+2           Video_063_CTRL1_5V  ambos           654  21.800         21.877        21.743        22.147  338.199         2    21.910        1.568                 5.0
+3           Video_063_CTRL1_5V  ambos           953  31.767         31.910        31.710        32.110  321.952         3    31.910        1.649                 6.0
+13          Video_063_CTRL1_5V  ambos          1252  41.733         41.942        41.675        42.077  261.283         5    41.908        1.482                 7.0
+23          Video_063_CTRL1_5V  ambos          1538  51.267         51.875        51.542        51.942  273.622         4    51.908        1.611                11.0
+37    Video_268_EXP3_FAPS2_40V  ambos           353  11.767         12.600        12.433        13.550  104.348         6    12.667        1.443                 7.0
+39    Video_268_EXP3_FAPS2_40V  ambos           649  21.633         22.632        22.298        23.400  118.701         2    22.665        1.624                11.0
+40    Video_268_EXP3_FAPS2_40V  ambos           945  31.500         32.632        32.177        33.265  120.581         1    32.665        1.563                15.0
+41    Video_268_EXP3_FAPS2_40V  ambos          1241  41.367         42.632        42.033        43.137  116.064         3    42.665        1.621                19.0
+43    Video_268_EXP3_FAPS2_40V  ambos          1537  51.233         52.667        51.898        52.998  110.218         5    52.667        1.531                23.0
+45    Video_268_EXP3_FAPS2_40V  ambos          1822  60.733         62.632        61.400        62.832  110.562         4    62.665        1.512                28.0
+54    Video_466_EXP5_FAPS4_40V  ambos           405  13.500         14.312        13.743        16.543  553.733         1    14.243        3.865                15.0
+56    Video_466_EXP5_FAPS4_40V  ambos           676  22.533         24.277        23.310        26.115  510.814         5    24.320        4.444                30.0
+57    Video_466_EXP5_FAPS4_40V  ambos           960  32.000         34.310        32.977        35.790  522.902         4    34.310        4.278                40.0
+58    Video_466_EXP5_FAPS4_40V  ambos          1222  40.733         44.210        42.210        45.277  535.457         3    44.243        4.845                53.0
+59    Video_466_EXP5_FAPS4_40V  ambos          1497  49.900         54.243        52.143        54.943  543.700         2    54.322        4.820                65.0
+60    Video_583_EXP6_CTRL4_40V  ambos           311  10.367         11.087        10.922        12.000  394.072         1    11.220        3.063                 9.0
+61    Video_583_EXP6_CTRL4_40V  ambos           608  20.267         21.120        20.820        21.887  344.519         3    21.287        3.053                14.0
+62    Video_583_EXP6_CTRL4_40V  ambos           905  30.167         31.153        30.722        31.788  337.023         4    31.288        3.140                17.0
+63    Video_583_EXP6_CTRL4_40V  ambos          1202  40.067         41.188        40.620        41.698  348.273         2    41.253        3.141                19.0
+64    Video_583_EXP6_CTRL4_40V  ambos          1499  49.967         51.257        50.530        51.588  328.254         6    51.222        2.948                21.0
+65    Video_583_EXP6_CTRL4_40V  ambos          1787  59.567         61.253        60.390        61.457  329.901         5    61.253        3.026                26.0
+68   Video_491_EXP5_CTRL1_36HZ  ambos           386  12.867         13.247        13.080        13.880   82.483         1    13.013        0.973                -2.0
+89   Video_491_EXP5_CTRL1_36HZ  ambos          1005  33.500         34.297        33.865        34.665   38.341         2    33.963        1.046                 3.0
+126                  Video_476  ambos           336  11.200         11.390        11.190        12.357   86.936         1    11.323        1.748                 4.0
+139                  Video_476  ambos           632  21.067         21.402        21.057        22.225   76.350         3    21.402        1.741                10.0
+153                  Video_476  ambos           919  30.633         31.390        30.892        32.057   80.388         2    31.357        1.551                14.0
+164                  Video_476  ambos          1208  40.267         41.357        40.690        41.857   69.555         5    41.390        1.674                21.0
+176                  Video_476  ambos          1504  50.133         51.390        50.558        51.723   71.095         4    51.358        1.662                24.0
+188                  Video_476  ambos          1789  59.633         61.357        60.057        61.558   46.157         6    61.357        1.733                29.0
+                         video             origen  fotograma_MM  t_MM_s  t_corregido_s  t_real_min_s  t_real_max_s  amp_MM  rango_MM  t_este_s  amp_este_px  desfase_fotogramas
+12          Video_063_CTRL1_5V  solo MuscleMotion          1236  41.200         41.408        41.160        41.543  13.750         9       NaN          NaN                 NaN
+15          Video_063_CTRL1_5V  solo MuscleMotion          1311  43.700         43.942        43.642        44.042  14.281         8       NaN          NaN                 NaN
+16          Video_063_CTRL1_5V  solo MuscleMotion          1349  44.967         45.210        44.908        45.308  17.472         7       NaN          NaN                 NaN
+36    Video_268_EXP3_FAPS2_40V  solo MuscleMotion           341  11.367         12.208        12.033        13.133  10.982         9       NaN          NaN                 NaN
+35    Video_268_EXP3_FAPS2_40V  solo MuscleMotion           175   5.833          6.600         6.500         7.605  12.408         8       NaN          NaN                 NaN
+47    Video_268_EXP3_FAPS2_40V  solo MuscleMotion          1925  64.167         66.098        65.165        66.275  12.842         7       NaN          NaN                 NaN
+55    Video_466_EXP5_FAPS4_40V  solo MuscleMotion           438  14.600         15.445        14.843        17.910  87.292         6       NaN          NaN                 NaN
+154                  Video_476  solo MuscleMotion           949  31.633         32.423        31.890        33.057  36.210         9       NaN          NaN                 NaN
+179                  Video_476  solo MuscleMotion          1560  52.000         53.290        52.433        53.590  40.187         8       NaN          NaN                 NaN
+122                  Video_476  solo MuscleMotion           228   7.600          7.723         7.590         8.757  41.784         7       NaN          NaN                 NaN
+88   Video_491_EXP5_CTRL1_36HZ  solo MuscleMotion           957  31.900         32.708        32.265        33.065  16.409         5       NaN          NaN                 NaN
+92   Video_491_EXP5_CTRL1_36HZ  solo MuscleMotion          1203  40.100         41.007        40.465        41.267  17.467         4       NaN          NaN                 NaN
+83   Video_491_EXP5_CTRL1_36HZ  solo MuscleMotion           847  28.233         28.965        28.612        29.397  20.902         3       NaN          NaN                 NaN
+66    Video_583_EXP6_CTRL4_40V  solo MuscleMotion          2114  70.467         72.320        71.288        72.353  92.292         7       NaN          NaN                 NaN

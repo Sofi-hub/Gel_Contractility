@@ -4,6 +4,9 @@ Una línea por paso, la más nueva arriba; el detalle está en `docs/historia/` 
 
 ## Historia (una línea por paso; detalle en `docs/historia/` y en los LEEME de mediciones)
 
+- **2026-12-26:** medición 8 (MuscleMotion pico a pico, `m08_musclemotion/`): las 31 contracciones de 6 videos están
+  entre los picos de MuscleMotion y son los más grandes; 173 picos solo suyos. Corregidos "5 de 6", el desfase de 466 y
+  la cantidad de picos con aviso. Documento técnico 2.3 y 12.2. Sin cambio de números.
 - **2026-12-26:** medición 16 (respaldo por contracción, `m16_respaldo_por_contraccion/`): intensidad, fondo quieto y
   reloj en 60 contracciones de 7 videos; 58 con al menos dos pruebas a favor, ninguna con cero; con una sola, 0.31 s de
   063 y 16.30 s de Video_prueba. Documento técnico 2.3, 7.2, 8.6, 12.2 y 13.5. Sin cambio de números.

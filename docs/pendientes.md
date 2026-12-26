@@ -36,7 +36,9 @@ correspondiente:
   7. ~~Sentido de la contracción~~ **hecha 2026-12-16** (`data/_mediciones_fases/m07_sentido_sacudidas/`):
      falla del lado seguro salvo con sacudidas más grandes que las contracciones (las cuenta sin aviso);
      no hay un aviso simple que lo atrape.
-  8. **MuscleMotion pico a pico con la versión vigente** (la comparación es de septiembre).
+  8. ~~MuscleMotion pico a pico con la versión vigente~~ **hecha 2026-12-26**
+     (`data/_mediciones_fases/m08_musclemotion/`): las 31 contracciones de 6 videos coinciden con sus picos más grandes;
+     MuscleMotion marca 173 más, más chicos.
   9. ~~Contracciones largas (> 2 s)~~ **hecha 2026-12-16** (`data/_mediciones_fases/m09_contracciones_largas/`):
      nunca un conteo equivocado; las débiles de 3–6 s salen NO REPORTABLE. **Propuesta anotada, sin
      implementar** (Franco, 2026-12-16; hoy no cambia ningún número): alargar la escalera de ventanas hasta

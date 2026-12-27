@@ -97,12 +97,6 @@ def leer(carpeta: Path) -> dict:
             d["veredicto"] = leer_excel(mov[0], sheet_name="veredicto").iloc[0].to_dict()
         except Exception:
             pass
-    # la consola guardada (procesar_carpeta) solo si es de esta corrida: no mas vieja
-    # que el reporte; si no, los avisos se arman con los Excel
-    cons = sorted(carpeta.glob("consola_*.txt"))
-    ref_t = max((p.stat().st_mtime for p in contr), default=0) if contr else 0
-    d["avisos_consola"] = (pc.avisos_de(cons[0].read_text(encoding="utf-8"))
-                           if cons and cons[0].stat().st_mtime >= ref_t - 1 else None)
     return d
 
 
@@ -232,12 +226,49 @@ def texto_calidad(res: dict) -> str:
     return f"{str(v).upper()}: {t}" if isinstance(t, str) else str(v).upper()
 
 
+LIMITE_BORDES_PCT = 20.0     # el mismo de main.py (UMBRAL_LIMITE)
+
+
+def _mayuscula(t: str) -> str:
+    t = t.strip()
+    return t[:1].upper() + t[1:]
+
+
+def _si(x) -> bool:
+    """Un si/no guardado en Excel (True, 1, "True", "si"); vacio o viejo = no."""
+    return str(x).strip().lower() in ("true", "1", "1.0", "si")
+
+
 def avisos(d: dict) -> list[str]:
-    if d.get("avisos_consola") is not None:
-        out = [a for a in d["avisos_consola"] if "NO REPORTABLE" not in a.upper()]
-        if out:
-            return out
+    """Todos los avisos del video, armados SIEMPRE con lo que guardaron los Excel (2026-12-27).
+    Antes, si habia consola guardada (carpeta entera) se usaba solo esa, y si no (un video)
+    faltaban varios: el mismo video mostraba avisos distintos segun como se analizo."""
     s, res, out = d["serie"], d["res"], []
+    if s.get("base de tiempo") == "frames":
+        out.append("El video no trae marcas de tiempo usables: los tiempos se armaron con "
+                   "fotograma / fps y pueden estar corridos si la cámara perdió fotogramas.")
+    if _si(s.get("orientacion dudosa")) and s.get("rotacion eleccion") == "automatica":
+        out.append("Orientación dudosa: no está claro si el gel está horizontal o vertical, y el video "
+                   "no se giró. Mirar la figura de la zona del gel.")
+    if _si(s.get("gel oscuro (imagen invertida)")) and str(s.get("metodo", "bordes")) != "textura":
+        out.append("Gel oscuro con el método de bordes: los números no son confiables. Usar textura.")
+    if isinstance(s.get("aviso gel oscuro"), str) and s["aviso gel oscuro"]:
+        out.append(_mayuscula(s["aviso gel oscuro"]))
+    if s.get("ROI metodo") == "manual":
+        out.append("La zona analizada se eligió a mano, no por el método automático.")
+    elif s.get("ROI metodo") in ("solo_nitidez", "franja_completa", "fallback_margin"):
+        out.append("No se encontró una zona plana del gel con el criterio normal; se usó uno más "
+                   "flojo. Mirar la figura de la zona antes de confiar en los números.")
+    if str(s.get("ROI contiene cintura")).strip().lower() in ("false", "0", "0.0"):
+        out.append("La zona analizada no incluye la parte más angosta del gel (la cintura).")
+    n_mal = (_num(s.get("frames rechazados")) or 0) + (_num(s.get("frames baja calidad")) or 0)
+    n_tot = _num(s.get("frames totales")) or 0
+    if n_tot and n_mal / n_tot > 0.01:
+        out.append(f"{100 * n_mal / n_tot:.0f} % de los fotogramas sin borde o dudosos.")
+    lim = _num(s.get("fotogramas con bordes en el limite (%)")) or 0
+    if lim > LIMITE_BORDES_PCT:
+        out.append(f"En el {lim:.0f} % de los fotogramas hay bordes pegados al límite de la ventana "
+                   f"de búsqueda: el borde verdadero puede estar afuera.")
     if _num(s.get("ROI cumple criterio")) == 0:
         out.append("La zona analizada no cumple el criterio de planitud (el grosor varía más del 6 %).")
     if (_num(s.get("frames faltantes (%)")) or 0) >= 1:
@@ -268,6 +299,18 @@ def avisos(d: dict) -> list[str]:
             and (_num(res.get("eventos_movimiento_parcial")) or 0) > 0):
         out.append(f"{int(res['eventos_movimiento_parcial'])} contracción(es) en que una parte de la "
                    f"zona casi no se movió: puede ser una burbuja. Mirar el video en ese instante.")
+    if res and (_num(res.get("fotogramas_sin_medida")) or 0) > 0:
+        out.append(f"{int(res['fotogramas_sin_medida'])} fotograma(s) sin medida: no se rellenan.")
+    if res and _si(res.get("ventana_corta")):
+        out.append("La ventana para quitar la deriva se fijó a mano y es corta: puede recortar "
+                   "las contracciones.")
+    if res and res.get("ventana_origen") == "minimo":
+        out.append("No se pudo medir cuánto dura cada contracción; la ventana usada para quitar la "
+                   "deriva (2 s) puede recortar las contracciones lentas.")
+    # los que el reporte ya guarda escritos (sin acentos, como en la consola)
+    guardados = [res.get("aviso_textura_chica")] + str(res.get("avisos") or "").split(" | ") if res else []
+    out += [_mayuscula(a) for a in guardados
+            if isinstance(a, str) and a.strip() and a.strip().lower() not in ("nan", "none")]
     return out
 
 

@@ -30,7 +30,7 @@ contracciones hay, cuáles siguen al estimulador y de qué tamaño son. Cuando n
 2. Elegir el video.
 3. Escribir la frecuencia del estimulador, si se conoce (por ejemplo `0.1`).
 4. Apretar **Analizar** y esperar a que diga "Terminado".
-5. **Leer los renglones en rojo de la Salida.**
+5. **Leer los avisos** (los renglones en rojo de la Salida).
 6. Apretar **Ver resultados**.
 
 | lo que sale | qué se puede informar |
@@ -111,8 +111,8 @@ que se usaron para validar los resultados.
 6. **Gel oscuro (invertir imagen):** solo si el gel se ve oscuro sobre fondo claro, y junto con **textura**.
 7. **Analizar.** No cerrar la ventana hasta que diga "Terminado". **Detener** corta el análisis.
 
-**Leer siempre la Salida antes de seguir.** Los avisos salen en rojo. Con un solo video, algunos (por ejemplo "muy pocos
-eventos" o "video muy corto") aparecen **solo ahí y en el Excel**, no en el informe ni en la pestaña Resultados.
+**Leer los avisos antes de seguir.** Salen en rojo en la Salida, y quedan también en el informe y en Resultados, en
+**Números y ficha**, con palabras un poco distintas.
 
 **Para cambiar la frecuencia no hace falta repetir todo:** desmarcar el paso 1, dejar 2 y 4, corregir la frecuencia y
 analizar de nuevo. Tarda menos de un minuto en la mayoría de los videos.

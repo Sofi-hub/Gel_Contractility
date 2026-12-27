@@ -81,9 +81,6 @@ correspondiente:
   mediciones 1, 2 y 3 sumadas.
   **(a) escrito el 2026-12-26** (`docs/tecnun/manual-de-uso.md`): falta que Franco lo lea y que lo pruebe alguien que
   no conozca el programa; la instalación no se probó en otra computadora.
-- **Avisos que no llegan al informe (visto al escribir el manual, 2026-12-26):** con un solo video, los de la columna
-  `avisos` del Excel ("muy pocos eventos", "video corto"...) salen en la consola pero no en el informe ni en la pestaña
-  Resultados (`informe.avisos` no lee esa columna; con una carpeta entera sí salen). No cambia ningún número.
 - **Videos de Andrés:** pasos 2 y 4 rehechos el 2026-10-27, ya con la cinética de la respuesta forzada.
   Falta solo mirar en Windows cómo se ve en la ventana (Números y Comparar).
 

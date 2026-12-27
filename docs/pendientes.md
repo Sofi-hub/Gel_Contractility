@@ -79,8 +79,9 @@ correspondiente:
   Peso en "por qué confiar": verificación (regresión, controles, MuscleMotion) y límites conocidos.
   **Estado (2026-12-15): (b) escrito completo, 13 secciones con recuadros** (`docs/tecnun/documento-tecnico.md`);
   mediciones 1, 2 y 3 sumadas.
-  **(a) escrito el 2026-12-26** (`docs/tecnun/manual-de-uso.md`): falta que Franco lo lea y que lo pruebe alguien que
-  no conozca el programa; la instalación no se probó en otra computadora.
+  **(a) escrito el 2026-12-26** (`docs/tecnun/manual-de-uso.md`): aprobado por Franco el 2026-12-27; falta que lo pruebe alguien que
+  no conozca el programa. La instalación se probó desde cero en esta notebook (2026-12-27); **en otra computadora la
+  prueba el equipo** (decisión de Franco) y avisa qué falla.
 - **Videos de Andrés:** pasos 2 y 4 rehechos el 2026-10-27, ya con la cinética de la respuesta forzada.
   Falta solo mirar en Windows cómo se ve en la ventana (Números y Comparar).
 

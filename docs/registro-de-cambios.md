@@ -4,6 +4,9 @@ Una línea por paso, la más nueva arriba; el detalle está en `docs/historia/` 
 
 ## Historia (una línea por paso; detalle en `docs/historia/` y en los LEEME de mediciones)
 
+- **2026-12-27:** instalación probada desde cero en esta notebook (copia limpia del repositorio, `.venv` nuevo): los 25
+  tests pasan, la ventana abre y Video_268 da 6 contracciones y 0.57 %. Corregida la sección 3 del manual: versión exacta
+  de Python, no copiar `.venv`, ruta corta. Sin cambio de números.
 - **2026-12-27:** el informe y la pestaña Resultados muestran todos los avisos, armados siempre con los Excel. Antes, con
   un solo video faltaban varios ("muy pocos eventos", "video corto"...) y con una carpeta entera se usaba solo la consola
   guardada y se perdían los demás. `tests/test_informe_avisos.py`. Sin cambio de números.

@@ -68,21 +68,30 @@ El porqué de cada punto, con números, está en [requisitos de uso](../requisit
 
 ## 3. Instalación (una sola vez)
 
-> Estos pasos se usaron en una sola computadora, con Windows 11 y Python 3.12. En otra puede aparecer algo distinto: la
-> primera vez conviene hacerlo con alguien que conozca el proyecto.
+> Estos pasos se probaron desde cero, con una copia limpia del programa, pero en una sola computadora (Windows 11 y
+> Python 3.12). En otra puede aparecer algo distinto: si algo falla, copiar el texto del error y mandarlo.
 
-1. Instalar **Python 3.12** (python.org). En el instalador, marcar "Add python.exe to PATH".
-2. Copiar la carpeta completa del programa a la computadora.
-3. Abrir esa carpeta, hacer clic en la barra de direcciones del explorador, escribir `powershell` y Enter.
+1. Instalar **Python 3.12**, no uno más nuevo: es la versión con la que se validó el programa. El botón grande de
+   python.org ofrece la última, que no es esa. Hay que buscar **3.12.10** en la lista de versiones y bajar
+   "Windows installer (64-bit)". En el instalador, marcar "Add python.exe to PATH".
+2. Copiar la carpeta del programa a un lugar de ruta corta, por ejemplo `C:\Gel_Contractility`. Si viene en un `.zip`,
+   descomprimirlo antes de seguir. **No copiar la subcarpeta `.venv`** de otra computadora: solo sirve en la que se creó.
+3. Abrir esa carpeta (la que tiene adentro `Analizar.bat`), hacer clic en la barra de direcciones del explorador, escribir
+   `powershell` y Enter.
 4. Copiar estos dos comandos, de a uno. El segundo necesita internet y tarda unos minutos:
 
 ```powershell
-python -m venv .venv
+py -3.12 -m venv .venv
 ```
 
 ```powershell
 .venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
+
+El segundo termina bien si aparece "Successfully installed…". El aviso "A new release of pip is available" se puede ignorar.
+
+5. Doble clic en `Analizar.bat`: se tiene que abrir la ventana. Si Windows muestra un cartel de protección, es porque el
+   archivo vino de internet: abrirlo solo si la carpeta la mandó alguien del proyecto.
 
 Desde ahí alcanza con el doble clic en `Analizar.bat`. No hay que cambiar las versiones de `requirements.txt`: son las
 que se usaron para validar los resultados.

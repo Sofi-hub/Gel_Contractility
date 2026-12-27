@@ -61,6 +61,7 @@ Es para Tecnun, que hoy usa MuscleMotion: `docs/contexto-tecnun-y-musclemotion.m
     tests/test_movimiento_parcial.py  aviso "una parte de la zona casi no se movió" (posible burbuja)
     tests/test_informe_avisos.py    el informe muestra todos los avisos que guardaron los Excel
     tests/test_revision.py          revisión 2026-11: --k a mano fuera de la meseta, video < 8 s, IC negativo, avisos
+    tests/test_riesgos_menores.py   E7 (textura recortada), E9 (hojas con --compare), E12 (segunda frecuencia sin evaluar)
     docs/                           documentación vigente; docs/historia/ = propuestas y diagnósticos de fases cerradas
     data/_mediciones_fases/         una carpeta por medición, con LEEME.md; índice en su LEEME.md
 

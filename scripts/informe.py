@@ -269,6 +269,10 @@ def avisos(d: dict) -> list[str]:
     if lim > LIMITE_BORDES_PCT:
         out.append(f"En el {lim:.0f} % de los fotogramas hay bordes pegados al límite de la ventana "
                    f"de búsqueda: el borde verdadero puede estar afuera.")
+    if (_num(s.get("textura fotogramas recortados")) or 0) > 0:
+        out.append(f"En {int(s['textura fotogramas recortados'])} fotogramas el gel se corrió más de lo que "
+                   f"el método por textura puede medir ({s.get('textura limite del corrimiento (px)')} px): "
+                   f"la amplitud puede estar recortada. No informarla.")
     if _num(s.get("ROI cumple criterio")) == 0:
         out.append("La zona analizada no cumple el criterio de planitud (el grosor varía más del 6 %).")
     if (_num(s.get("frames faltantes (%)")) or 0) >= 1:

@@ -97,6 +97,7 @@ def medir(video_path, rotacion: int, n_max: int | None = None,
     y0, y1, x0, x1 (zona usada), grosor_px, centro_ref (centro de la franja en
     la referencia), ref (imagen de referencia) y perfil.
     Todo en píxeles del video ORIGINAL (si se achicó, se multiplica por 1/escala);
+    n_recortados: fotogramas en que el corrimiento pasaba limite_px y se recortó (E7).
     y0..x1 y la figura quedan en píxeles de la imagen achicada (escala)."""
     escala = 1.0 if resolucion_completa else escala_de(video_path)
     ref_crudo = referencia(video_path, rotacion, escala=escala)
@@ -118,11 +119,13 @@ def medir(video_path, rotacion: int, n_max: int | None = None,
     mx = np.arange(x1 - x0, dtype=np.float32)[None, :].repeat(b - a, 0)
     filas = np.arange(b - a, dtype=np.float32)[:, None].repeat(x1 - x0, 1)
     dy, resp = [], []
+    n_recortados = 0   # E7 (2026-12-27): fotogramas cuyo corrimiento no entra en kmin..kmax
     for _, f in io_utils.frame_generator(video_path, end_frame=n_max, rotacion=rotacion):
         f = _achicar(f, escala)
         fb = cv2.GaussianBlur(f[B0:B1].astype(np.float32), (0, 0), SIGMA)[:, x0:x1]
         (_, sy), r = cv2.phaseCorrelate(Rpc, fb[y0 - B0:y1 - B0], win)
         k = int(np.clip(round(sy), kmin, kmax))
+        n_recortados += k != round(sy)
         F0 = fb[a + k - 2 - B0:b + k + 2 - B0]          # 2 filas extra para interpolar
         d_fr = 0.0
         for _ in range(5):
@@ -138,7 +141,8 @@ def medir(video_path, rotacion: int, n_max: int | None = None,
         resp.append(float(r))
     return dict(dy=np.asarray(dy), respuesta=np.asarray(resp), y0=y0, y1=y1, x0=x0, x1=x1,
                 zona_y=(a, b), grosor_px=grosor / escala, centro_ref=(y0 + y1) / 2.0 / escala,
-                escala=escala,
+                escala=escala, n_recortados=n_recortados,
+                limite_px=(kmin / escala, kmax / escala),
                 ref=ref_crudo, perfil=perfil)
 
 

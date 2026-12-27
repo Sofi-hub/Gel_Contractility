@@ -117,6 +117,8 @@ class PestanaComparar(visor.PestanaBase):
         caja = ttk.Frame(t_tab)
         caja.pack(fill="both", expand=True)
         self.tabla = ttk.Treeview(caja, show="headings", height=8)
+        self.tabla.bind("<<TreeviewSelect>>", self._ver_fila)
+        self.sub.bind("<<NotebookTabChanged>>", self._cerrar_fila, add="+")
         sx = ttk.Scrollbar(caja, orient="horizontal", command=self.tabla.xview)
         sy = ttk.Scrollbar(caja, orient="vertical", command=self.tabla.yview)
         self.tabla.configure(xscrollcommand=sx.set, yscrollcommand=sy.set)
@@ -233,6 +235,22 @@ class PestanaComparar(visor.PestanaBase):
         if any(visor.ic_amplitud(r) is None and r.fila.get("reportable") for r in rs):
             txt += "  Punto hueco = resultado anterior al IC 95 % (se agrega al rehacer el paso 2)."
         self.estado.config(text=txt)
+
+    def _ver_fila(self, _e=None):
+        """Clic en una fila: su texto completo abajo (en la columna los largos se cortan)."""
+        sel = self.tabla.selection()
+        if not sel:
+            return
+        v = self.tabla.item(sel[0], "values")
+        self.estado.config(text=f"{v[0]}:\n" + "\n".join(
+            f"  {r.carpeta.name}: {x}" for r, x in zip(self.rs, v[1:])),
+            justify="left", wraplength=max(400, self.tabla.winfo_width()))
+
+    def _cerrar_fila(self, _e=None):
+        """Al cambiar de pestaña se cierra ese texto: si no, aplasta el gráfico."""
+        if self.tabla.selection():
+            self.tabla.selection_remove(*self.tabla.selection())
+            self.estado.config(text="Listo.")
 
     def _llenar_pulsos(self):
         modo, n = self._modo()
@@ -455,7 +473,7 @@ class PestanaComparar(visor.PestanaBase):
         ax2.set_ylim(bottom=0)
         ax2.set_xlabel("resultado (orden de la tabla)")
         ax2.set_ylabel("amplitud, mediana (% del grosor)")
-        ax2.set_title("Amplitud informada (mediana) ± IC 95 %\n(punto hueco: resultado sin IC)"
+        ax2.set_title("Amplitud informada\n(mediana) ± IC 95 %\n(punto hueco: resultado sin IC)"
                       + ("" if modo == "informado" else "\nrombo = media de los pulsos elegidos"), fontsize=9)
         ax2.grid(alpha=0.25, axis="y")
 

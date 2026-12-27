@@ -353,6 +353,8 @@ def main_textura(args):
         "textura margen (fraccion del grosor)": textura.MARGEN,
         "textura escala (1 = tamano original)": round(float(m["escala"]), 4),
         "textura respuesta mediana": round(float(np.median(m["respuesta"])), 3),
+        "textura fotogramas recortados": int(m["n_recortados"]),
+        "textura limite del corrimiento (px)": f"{m['limite_px'][0]:.0f} a {m['limite_px'][1]:.0f}",
         "timestamps identicos (%)": round(100 * dt_ident, 1) if dt_ident == dt_ident else None,
         **_trazabilidad(),
     }
@@ -373,6 +375,10 @@ def main_textura(args):
     print(f"  franja del gel: filas {m['y0']}-{m['y1']}, columnas {m['x0']}-{m['x1']} "
           f"(grosor aprox. {g:.0f} px)")
     print(f"  corrimiento por textura: rango {np.ptp(m['dy']):.2f} px en {n} fotogramas")
+    if m["n_recortados"]:   # E7: antes se recortaba sin decirlo
+        print(f"  AVISO: en {m['n_recortados']} fotogramas el gel se corrio mas de lo que este metodo "
+              f"puede medir ({m['limite_px'][0]:.0f} a {m['limite_px'][1]:.0f} px): la amplitud puede "
+              f"estar recortada. No informarla.")
 
     out_dir = Path(args.output_dir) if args.output_dir else video_output_dir(args.video)
     out_dir.mkdir(parents=True, exist_ok=True)

@@ -48,6 +48,7 @@ Uso:
 
 from __future__ import annotations
 import argparse
+import re
 import os
 import sys
 from pathlib import Path
@@ -1333,10 +1334,28 @@ def avisos_reporte(a: dict, frecuencia=None, separar: bool = True) -> list[str]:
         out.append(f"se dio la frecuencia de estimulo pero hay {n} evento(s), menos de "
                    f"{PULSOS_PARA_TREN}: no se pudo buscar el tren del estimulador. La amplitud "
                    f"es la de TODOS los eventos, sin separar estimuladas de espontaneas.")
+    # E12: la respuesta forzada mira un solo periodo (el del tren o la primera frecuencia)
+    if frecuencia and len(frecuencia) > 1 and str(a.get("forzada_periodo_origen", "")).startswith("1/"):
+        otras = ", ".join(f"{float(x):g}" for x in frecuencia[1:])
+        out.append(f"la respuesta forzada se evaluo solo a {float(frecuencia[0]):g} Hz; a {otras} Hz NO "
+                   f"se evaluo. Para verla, repetir el reporte con esa frecuencia sola.")
     if "forzada_p" in a and not forzada_validada(a):
         out.append(f"respuesta forzada NO VALIDADA a esta frecuencia (periodo "
                    f"{a['forzada_periodo_s']:.2f} s): solo se valido a {FORZADA_VALIDADA_HZ:g} Hz. "
                    f"A 1 Hz da \"no hay respuesta\" con latidos claros; no usar su veredicto.")
+    return out
+
+
+def nombres_de_hoja(nombres: list[str]) -> list[str]:
+    """Nombre de cada entrada para las hojas del Excel (E9, 2026-12-27). Sin los caracteres
+    que Excel no acepta, y distinto aunque dos carpetas empiecen igual (--compare): antes una
+    hoja pisaba a la otra. Con un solo video y un nombre normal queda igual que siempre."""
+    out: list[str] = []
+    for n in nombres:
+        h = re.sub(r"[\[\]:*?/\\']", "_", n)
+        if any(h[:16].lower() == o[:16].lower() for o in out):   # 16 = el recorte mas corto
+            h = f"{h[:14]}~{len(out) + 1}"
+        out.append(h)
     return out
 
 
@@ -1522,11 +1541,11 @@ def main():
 
     xlsx_contr = out / f"contracciones_{nombre_video}.xlsx"
     with pd.ExcelWriter(xlsx_contr, engine="openpyxl") as w:
-        for nombre, r in resultados:
-            r["estabilidad"].to_excel(w, sheet_name=f"estab_{nombre[:20]}", index=False)
+        for hoja, (_, r) in zip(nombres_de_hoja([n for n, _ in resultados]), resultados):
+            r["estabilidad"].to_excel(w, sheet_name=f"estab_{hoja[:20]}", index=False)
             fila = {kk: vv for kk, vv in r.items()
                     if not kk.startswith("_") and kk not in ("estabilidad", "tiempos_s")}
-            pd.DataFrame([fila]).to_excel(w, sheet_name=f"resumen_{nombre[:18]}", index=False)
+            pd.DataFrame([fila]).to_excel(w, sheet_name=f"resumen_{hoja[:18]}", index=False)
             if r.get("_forzada_pulsos"):
                 pul = pd.DataFrame(r["_forzada_pulsos"],
                                    columns=["instante_s", "amplitud_px", "responde"])
@@ -1534,20 +1553,20 @@ def main():
                 if len(cin):   # cinetica de la respuesta al estimulo (2026-10-27)
                     pul = pul.merge(cin.drop(columns=["pulso", "amplitud_px"]),
                                     on="instante_s", how="left")
-                pul.to_excel(w, sheet_name=f"forzada_{nombre[:18]}", index=False)
+                pul.to_excel(w, sheet_name=f"forzada_{hoja[:18]}", index=False)
             rit = r.get("ritmo")
             if rit is not None:
-                rit["resumen_grupos"].to_excel(w, sheet_name=f"ritmo_{nombre[:19]}", index=False)
-                rit["trenes"].to_excel(w, sheet_name=f"trenes_{nombre[:18]}", index=False)
+                rit["resumen_grupos"].to_excel(w, sheet_name=f"ritmo_{hoja[:19]}", index=False)
+                rit["trenes"].to_excel(w, sheet_name=f"trenes_{hoja[:18]}", index=False)
                 if len(rit.get("sacados_tiempo_amplitud", [])):
-                    rit["sacados_tiempo_amplitud"].to_excel(w, sheet_name=f"sacados_{nombre[:18]}", index=False)
+                    rit["sacados_tiempo_amplitud"].to_excel(w, sheet_name=f"sacados_{hoja[:18]}", index=False)
                 if len(rit.get("dudosos", [])):
-                    rit["dudosos"].to_excel(w, sheet_name=f"dudosos_{nombre[:18]}", index=False)
+                    rit["dudosos"].to_excel(w, sheet_name=f"dudosos_{hoja[:18]}", index=False)
                 if len(rit.get("grilla", [])):
-                    rit["grilla"].to_excel(w, sheet_name=f"grilla_{nombre[:18]}", index=False)
+                    rit["grilla"].to_excel(w, sheet_name=f"grilla_{hoja[:18]}", index=False)
                 if len(rit.get("espontaneas_instantanea", [])):
                     rit["espontaneas_instantanea"].to_excel(
-                        w, sheet_name=f"espont_{nombre[:18]}", index=False)
+                        w, sheet_name=f"espont_{hoja[:18]}", index=False)
             if r["n_eventos"]:
                 pd.DataFrame({"evento": np.arange(1, r["n_eventos"] + 1),
                               "tiempo_s": r["tiempos_s"],
@@ -1558,14 +1577,14 @@ def main():
                               "movimiento_parcial": r["_movimiento_parcial"],
                               "en_promedio": r["_en_promedio"],
                               "reportable": bool(r["conteo_reportable"])}
-                             ).to_excel(w, sheet_name=f"eventos_{nombre[:18]}", index=False)
+                             ).to_excel(w, sheet_name=f"eventos_{hoja[:18]}", index=False)
             basal = {kk: vv for kk, vv in r.items() if kk.startswith("basal_")}
             if basal:   # C8: hoja aparte, una fila por dato (tambien estan en resumen_*)
                 pd.DataFrame({"dato": list(basal), "valor": [str(x) for x in basal.values()]}
-                             ).to_excel(w, sheet_name=f"basal_{nombre[:20]}", index=False)
+                             ).to_excel(w, sheet_name=f"basal_{hoja[:20]}", index=False)
             if r.get("_cinetica") is not None and len(r["_cinetica"]):
-                r["_cinetica"].to_excel(w, sheet_name=f"cinetica_{nombre[:18]}", index=False)
-                r["_cinetica_grupos"].to_excel(w, sheet_name=f"cin_grupos_{nombre[:16]}", index=False)
+                r["_cinetica"].to_excel(w, sheet_name=f"cinetica_{hoja[:18]}", index=False)
+                r["_cinetica_grupos"].to_excel(w, sheet_name=f"cin_grupos_{hoja[:16]}", index=False)
 
     print()
     print(f"Archivos en {out}:")

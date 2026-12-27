@@ -4,6 +4,13 @@ Una línea por paso, la más nueva arriba; el detalle está en `docs/historia/` 
 
 ## Historia (una línea por paso; detalle en `docs/historia/` y en los LEEME de mediciones)
 
+- **2026-12-27:** riesgos menores de la revisión. E7: `--metodo textura` avisa si el gel se corrió más de lo medible
+  (consola, informe y ventana). E9: con `--compare`, dos carpetas que empiezan igual ya no pisan sus hojas, y se admiten
+  `[ ]` en el nombre. E12: con dos frecuencias, avisa cuál no se evaluó en la respuesta forzada.
+  `tests/test_riesgos_menores.py`. E10 y E11: medidos, sin efecto en los videos probados
+  (`e10_e11_columnas_y_limite/`), quedan como están. Sin cambio de números.
+- **2026-12-27:** videos de Andrés mirados en la ventana (Números, Gráfico y Comparar). En Comparar, un clic en una fila
+  muestra su texto completo, y el título de la amplitud ya no se corta. Sin cambio de números.
 - **2026-12-27:** instalación probada desde cero en esta notebook (copia limpia del repositorio, `.venv` nuevo): los 25
   tests pasan, la ventana abre y Video_268 da 6 contracciones y 0.57 %. Corregida la sección 3 del manual: versión exacta
   de Python, no copiar `.venv`, ruta corta. Sin cambio de números.

@@ -10,10 +10,9 @@ Hechos los pasos 1–4 (avisos, E1–E3, textos, tests). Quedan, en este orden (
 Los tests del paso 4 que dicen "ACTUAL" documentan lo de hoy y se reescriben si se aprueba el paso
 correspondiente:
 - **9 y 10 (Zelie y respuesta forzada a 1 Hz):** pasan a "En espera" (sección 3), 2026-12-13.
-- **Sin número en la sección 6, anotados en la revisión:** E7 y E9–E12 (recorte de la textura a ±10 px,
-  nombres de hoja con `--compare`, columnas repetidas en zona manual angosta, bordes pegados al borde de
-  la imagen —E11, confirmado en `test_bordes.py`, sin arreglar—, segunda frecuencia en la respuesta
-  forzada) y los riesgos de uso 2, 4, 9, 10, 12 y 13 de la sección 4. (E4 y E8: hechos, ver registro.)
+- **Riesgos de uso 2, 4, 9, 10, 12 y 13** de la sección 4 de la revisión (avisos o textos). E7, E9 y E12: hechos el
+  2026-12-27. **E10 y E11: medidos, sin efecto en los videos probados**; se propone dejarlos como están
+  (`data/_mediciones_fases/e10_e11_columnas_y_limite/LEEME.md`), falta el visto bueno de Franco.
 
 ## 1. Próximo (no depende del equipo)
 - **¿El método es mejor o peor de lo que creemos? (2026-12-14, surgidas al escribir el documento técnico).**
@@ -82,8 +81,6 @@ correspondiente:
   **(a) escrito el 2026-12-26** (`docs/tecnun/manual-de-uso.md`): aprobado por Franco el 2026-12-27; falta que lo pruebe alguien que
   no conozca el programa. La instalación se probó desde cero en esta notebook (2026-12-27); **en otra computadora la
   prueba el equipo** (decisión de Franco) y avisa qué falla.
-- **Videos de Andrés:** pasos 2 y 4 rehechos el 2026-10-27, ya con la cinética de la respuesta forzada.
-  Falta solo mirar en Windows cómo se ve en la ventana (Números y Comparar).
 
 ## 2. Esperando al equipo (preguntas en `preguntas-reunion-equipo.md`)
 - **Video sin contracciones** (gel sin células o que no laten): el equipo confirmó que lo graba; sirve

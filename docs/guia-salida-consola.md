@@ -279,6 +279,8 @@ Cuánto "tiembla" la medición cuando el gel está quieto: es la vara para decid
 | `AVISO: muy pocos eventos (N)` | conteo confiable de 1 o 2 (491; Zelie 005, 006, 014 y 015 por textura) | mirar la figura 09: puede ser un salto o un pico suelto y no una contracción (006 y 015: el gel late sin parar y lo que cuenta es otra cosa) |
 | `AVISO: se dio la frecuencia de estimulo pero hay N evento(s), menos de 4` | conteo confiable de 1–3 con `--frecuencia-estimulo`: no aparece la sección RITMO (en ninguno de los 37 videos medidos) | la amplitud informada es la de todos los eventos, sin separar estimuladas de espontáneas |
 | `AVISO: respuesta forzada NO VALIDADA a esta frecuencia` | la respuesta forzada corrió con un período fuera de 0.1 Hz ± 10 % | no usar su "hay / no hay respuesta": solo se validó a 0.1 Hz (a 1 Hz dice que no con latidos claros, Zelie 009) |
+| `AVISO: la respuesta forzada se evaluo solo a X Hz` | se dieron dos frecuencias y el conteo es NO REPORTABLE: solo se mira la primera | para ver la otra, repetir el paso 2 con esa frecuencia sola |
+| `AVISO: en N fotogramas el gel se corrio mas de lo que este metodo puede medir` | con `--metodo textura`, el corrimiento pasó el límite y se recortó | no informar la amplitud de ese video |
 
 ### `RESULTADO`: el renglón más importante
 

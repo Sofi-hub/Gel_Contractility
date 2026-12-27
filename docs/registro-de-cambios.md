@@ -4,6 +4,8 @@ Una línea por paso, la más nueva arriba; el detalle está en `docs/historia/` 
 
 ## Historia (una línea por paso; detalle en `docs/historia/` y en los LEEME de mediciones)
 
+- **2026-12-27:** la entrega sale sin nombres de personas (serie A = Andrés, serie B = Zelie): los reemplaza
+  `scripts/armar_entrega.py`, que frena si queda alguno. Capturas del manual rehechas. Sin cambio de números.
 - **2026-12-27:** carpeta de entrega para Tecnun (`scripts/armar_entrega.py`, sale en `entrega/`, fuera de git): programa y
   cuatro documentos en PDF. Probada desde el zip: instala, abre la ventana y Video_268 da 6 y 0.57 %. De los documentos se
   sacaron restos internos ("borrador", una ruta personal). Sin cambio de números.

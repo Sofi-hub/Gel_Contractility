@@ -467,10 +467,10 @@ def main():
     ttk.Combobox(fila_m, textvariable=v_metodo, values=("bordes", "textura"), width=9,
                  state="readonly").pack(side="left", padx=8)
     ttk.Label(opc, text="bordes = el validado  ·  textura = sin bordes, para bordes poco "
-                        "nítidos (videos de Andrés)", style="Ayuda.TLabel").pack(anchor="w")
+                        "nítidos", style="Ayuda.TLabel").pack(anchor="w")
     ttk.Checkbutton(opc, variable=v_oscuro,
                     text="Gel oscuro (invertir imagen)").pack(anchor="w", pady=(6, 2))
-    ttk.Label(opc, text="solo si el gel es OSCURO sobre fondo claro (videos de Zelie); "
+    ttk.Label(opc, text="solo si el gel es OSCURO sobre fondo claro; "
                         "usar con método textura", style="Ayuda.TLabel").pack(anchor="w")
 
     botones = ttk.Frame(tab1)

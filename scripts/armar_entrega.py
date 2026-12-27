@@ -9,6 +9,7 @@ No toca nada fuera de entrega/.
 """
 from __future__ import annotations
 
+import ast
 import base64
 import re
 import shutil
@@ -31,6 +32,21 @@ DOCS = {"docs/tecnun/manual-de-uso.md": "1 - Manual de uso",
         "docs/tecnun/documento-tecnico.md": "2 - Documento tecnico",
         "docs/requisitos-de-uso.md": "3 - Requisitos de uso",
         "docs/guia-salida-consola.md": "4 - Guia de la consola"}
+# Los originales conservan los nombres (coinciden con las carpetas de videos); la entrega, no.
+NOMBRES = [
+    (r"\(Cami, ", "("), (r"\bCami\b", "el equipo"),
+    (r",? aprobado por Franco", ", aprobado"), (r"la notebook de Franco", "la notebook de desarrollo"),
+    (r"\bFranco (?=\d{4}-)", ""),
+    (r"\b(de|a|en|En)(\s+)Andr[eé]s\b", r"\1\2la serie A"), (r"\b(de|a|en|En)(\s+)Zelie\b", r"\1\2la serie B"),
+    (r"(?<=\. )Zelie (?=pierde)", "La serie B "),
+    (r"(^|\| |\. )Andr[eé]s\b", r"\1Serie A"), (r"(^|\| |\. )Zelie\b", r"\1Serie B"),
+    (r"Videos_Andres", "Videos_serie_A"), (r"\bAndr[eé]s\b", "serie A"),
+    (r"\bandres\b", "serie_a"), (r"zelie_", "serie_b_"), (r"\bZelie(?=_)", "serie_b"), (r"\bZelie\b", "serie B"),
+]
+PROHIBIDO = re.compile(r"andr[eé]s|zelie|\bcami\b|franco|users[\\\\/]", re.I)
+SERIES = ("**Series de videos.** *Serie A*: 9 videos en 4K con el gel vertical, medidos por textura. "
+          "*Serie B*: 17 videos con el gel oscuro sobre fondo claro, que no cumplen los requisitos de "
+          "grabación.\n\n")
 NAVEGADORES = [r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
                r"C:\Program Files\Microsoft\Edge\Application\msedge.exe",
                r"C:\Program Files\Google\Chrome\Application\chrome.exe"]
@@ -48,8 +64,39 @@ blockquote{margin:6pt 0;padding:4pt 10pt;border-left:4px solid #2e7d4f;backgroun
 hr{border:0;margin:6pt 0}"""
 
 
+def sin_nombres(t: str, origen: str) -> str:
+    for a, b in NOMBRES:
+        t = re.sub(a, b, t, flags=re.M)
+    m = PROHIBIDO.search(t)
+    if m:
+        raise SystemExit(f"Queda un nombre en {origen}: ...{t[max(0, m.start() - 40):m.end() + 20]!r}")
+    return t
+
+
+def copiar(origen: Path, destino: Path) -> None:
+    """Copia un archivo de texto sin los nombres; en los .py comprueba que el codigo no cambio."""
+    b = origen.read_bytes().decode("utf-8")
+    n = sin_nombres(b, origen.name)
+    if origen.suffix == ".py" and n != b:
+        if _esqueleto(b) != _esqueleto(n):
+            raise SystemExit(f"{origen.name}: el reemplazo de nombres tocaria el codigo.")
+    destino.write_bytes(n.encode("utf-8"))
+
+
+def _esqueleto(codigo: str) -> str:
+    """El programa sin comentarios y con los textos vacios."""
+    arbol = ast.parse(codigo)
+    for x in ast.walk(arbol):
+        if isinstance(x, ast.Constant) and isinstance(x.value, str):
+            x.value = ""
+    return ast.dump(arbol)
+
+
 def a_pdf(md: Path, pdf: Path, navegador: str, tmp: Path) -> None:
-    t = md.read_text(encoding="utf-8")
+    t = sin_nombres(md.read_text(encoding="utf-8"), md.name)
+    if "serie A" in t or "serie B" in t:      # se explica una vez, antes de la primera seccion
+        i = re.search(r"^(#{1,2} |---)", t[2:], flags=re.M).start() + 2
+        t = t[:i] + SERIES + t[i:]
     por_nombre = {Path(k).name: v for k, v in DOCS.items()}
 
     def enlace(m):          # un enlace a otro .md no sirve en el PDF: se nombra el PDF
@@ -79,11 +126,11 @@ def main() -> None:
     for d in ("src", "scripts", "documentos", "data/raw_videos", "data/processed_data"):
         (DEST / d).mkdir(parents=True)
     for a in ARCHIVOS:
-        shutil.copy2(RAIZ / a, DEST / a)
+        copiar(RAIZ / a, DEST / a)
     for f in (RAIZ / "src").glob("*.py"):
-        shutil.copy2(f, DEST / "src" / f.name)
+        copiar(f, DEST / "src" / f.name)
     for s in SCRIPTS:
-        shutil.copy2(RAIZ / "scripts" / s, DEST / "scripts" / s)
+        copiar(RAIZ / "scripts" / s, DEST / "scripts" / s)
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
         for md, nombre in DOCS.items():
             a_pdf(RAIZ / md, DEST / "documentos" / f"{nombre}.pdf", navegador, Path(tmp))

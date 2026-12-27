@@ -15,6 +15,8 @@ import visor               # noqa: E402
 import comparar            # noqa: E402
 
 SALIDA = Path(__file__).resolve().parent
+_listar = visor.listar_carpetas      # la lista de la captura, sin nombres de personas
+visor.listar_carpetas = lambda base: [p for p in _listar(base) if not p.name.startswith("Zelie")]
 interfaz.CONFIG["carpeta_resultados"] = Path("data/processed_data")
 vistas = {}
 for mod, cls in ((visor, "PestanaResultados"), (comparar, "PestanaComparar")):

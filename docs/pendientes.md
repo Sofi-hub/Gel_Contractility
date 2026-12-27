@@ -81,6 +81,8 @@ correspondiente:
   **(a) escrito el 2026-12-26** (`docs/tecnun/manual-de-uso.md`): aprobado por Franco el 2026-12-27; falta que lo pruebe alguien que
   no conozca el programa. La instalación se probó desde cero en esta notebook (2026-12-27); **en otra computadora la
   prueba el equipo** (decisión de Franco) y avisa qué falla.
+  **Carpeta de entrega armada el 2026-12-27** (`python scripts/armar_entrega.py`): falta mandarla y decidir si los nombres
+  de Andrés, Zelie y Cami quedan en los documentos.
 
 ## 2. Esperando al equipo (preguntas en `preguntas-reunion-equipo.md`)
 - **Video sin contracciones** (gel sin células o que no laten): el equipo confirmó que lo graba; sirve

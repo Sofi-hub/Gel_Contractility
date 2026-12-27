@@ -40,7 +40,7 @@ La ventana no calcula nada propio: corre los mismos comandos de la sección 1, a
 Abrir PowerShell en la carpeta del proyecto y activar el entorno:
 
 ```
-cd "C:\Users\Franco Rita\Facultad\Espana\Análisis_de_Datos\gel_contractility_git\Gel_Contractility"
+cd "C:\Gel_Contractility"
 .venv\Scripts\Activate.ps1
 ```
 
@@ -392,7 +392,7 @@ Video_613   (2179 fotogramas, 73.8 s, 30.00 fps)
     no se informa: el conteo no es reportable.
 ```
 
-**Qué pasa:** hay 24 picos hacia un lado y casi la misma cantidad hacia el otro (23 falsos de control), todos al principio y al final del video. Una contracción no va para los dos lados, pero una vibración sí: la imagen entera tiembla (Franco lo confirmó mirando el video). Entre los segundos 5 y 63 la señal es plana.
+**Qué pasa:** hay 24 picos hacia un lado y casi la misma cantidad hacia el otro (23 falsos de control), todos al principio y al final del video. Una contracción no va para los dos lados, pero una vibración sí: la imagen entera tiembla (confirmado mirando el video). Entre los segundos 5 y 63 la señal es plana.
 **Qué informar:** "no hay contracciones detectables". La sensibilidad es de unos 0.2 px, alrededor del 0.1 % del grosor.
 **En las figuras:** el título dice en rojo "NO REPORTABLE — candidatos para auditar"; los candidatos van en gris y los falsos de control como triángulos rojos hacia abajo. Si los rojos acompañan a los grises, es vibración o ruido.
 - "no hay meseta" = no existe ninguna zona estable del umbral. Si sale "(un evento solo no alcanza ...)",

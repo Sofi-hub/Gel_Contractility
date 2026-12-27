@@ -13,3 +13,6 @@ data/raw_videos/
 data/processed_data/_cuaderno/
 data/processed_data/_4k_completo/
 tests/ultimo_resultado.txt
+
+# carpeta para Tecnun: la arma scripts/armar_entrega.py
+entrega/

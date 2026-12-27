@@ -26,6 +26,7 @@ Es para Tecnun, que hoy usa MuscleMotion: `docs/contexto-tecnun-y-musclemotion.m
     scripts/procesar_carpeta.py     una CARPETA entera (ventana o consola): mismos pasos por video + tabla resumen
     scripts/informe.py              paso 4: informe_<carpeta>.html de una pagina; solo LEE los Excel y figuras
     scripts/regenerar_todo.py       regenera los 11 y compara viejo contra nuevo antes de borrar
+    scripts/armar_entrega.py        arma entrega/Gel_Contractility y su .zip para Tecnun (programa + PDF; fuera de git)
     interfaz.py + Analizar.bat      ventana para correr los pasos sin consola (no calcula nada propio)
     visor.py                        pestaña Resultados de la ventana: lista, numeros y grafico interactivo (solo LEE);
                                     marcar "dudosa" (marcas_<carpeta>.json, aparte), fotograma del pico, exportar ficha;

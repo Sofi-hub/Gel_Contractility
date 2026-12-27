@@ -1,6 +1,6 @@
 # Requisitos de uso
 
-Decidido por Franco el 2026-11-26 (antes era un borrador del 2026-11-15 con 5 puntos abiertos). Dos partes:
+Vigente desde el 2026-11-26. Dos partes:
 
 - **Parte 1, guía para quien graba:** una página, para tener al lado del microscopio.
 - **Parte 2, requisitos técnicos:** cada requisito con su número, por qué, de dónde sale y cuán firme es.
@@ -114,7 +114,7 @@ de menos de ~1.5 px medidas por textura, la amplitud tiene un margen de 15–20 
 
 ## Ejemplo real de lo que no cumple: los videos de Zelie (2026-12-13)
 
-Los 17 videos de Zelie se usan como ejemplo de lo que hay que evitar (decisión de Franco; detalle en
+Los 17 videos de Zelie se usan como ejemplo de lo que hay que evitar (detalle en
 `data/_mediciones_fases/zelie_17/LEEME.md`, §9). Figuras lado a lado en `data/_mediciones_fases/zelie_17/ejemplos/`
 (`ok_063_referencia_gel_claro*` contra `zelie_009_*` y `zelie_001_*`).
 

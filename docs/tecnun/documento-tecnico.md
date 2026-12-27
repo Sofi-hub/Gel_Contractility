@@ -1,6 +1,6 @@
 # Medición automática de la contractilidad de geles 3D — documento técnico
 
-Para el PA de Tecnun. Borrador completo (2026-12-15); mediciones 1 (sensibilidad), 2 (gel quieto) y 3 (exactitud bajo 1 px) sumadas.
+Para el PA de Tecnun. Versión del 2026-12-27.
 
 **Cómo leer este documento.** Cada sección empieza con un recuadro **En corto**, que dice qué hace ese
 paso en pocas líneas. Leyendo solo los recuadros se recorre el método completo. El texto que sigue a cada
@@ -10,6 +10,9 @@ está el repositorio, y cada sección dice dónde mirar.
 **Honestidad.** Cada afirmación de este documento se apoya en una medición guardada en el repositorio.
 Donde algo no está probado, o se sabe que falla, se dice en el mismo lugar, no solo en la sección de
 límites.
+
+**Rutas citadas.** Las rutas `data/_mediciones_fases/`, `tests/` y `docs/` son del repositorio del proyecto, que no viene
+en la carpeta de entrega. Las mediciones citadas se pueden pedir a quien mantiene el programa.
 
 **Unidades.** Todo se mide en **píxeles (px)** o en valores **relativos** (por ejemplo, % del grosor del
 gel). No se convierte a milímetros a propósito: los videos no se graban todos con el mismo aumento.
@@ -1359,7 +1362,7 @@ Además, desde antes: **el ruido medido solo en tramos quietos** (B2, en espera)
 vibraciones con una referencia fija** (C2) y **reglas que salieron de pocos videos** (D4: piso de 40
 columnas, meseta de `k` más bajo, piso de 2 contracciones, cambio a ±30).
 
-**La 1, la 2 y la 3 se midieron antes de enviar este documento** (decisión de Franco, 2026-12-14; hechas el 2026-12-15). El resto
+**La 1, la 2 y la 3 se midieron antes de enviar este documento** (2026-12-15). El resto
 queda como próximas validaciones.
 
 ### 12.3 Números con un error conocido

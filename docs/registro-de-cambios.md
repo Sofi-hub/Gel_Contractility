@@ -4,6 +4,9 @@ Una línea por paso, la más nueva arriba; el detalle está en `docs/historia/` 
 
 ## Historia (una línea por paso; detalle en `docs/historia/` y en los LEEME de mediciones)
 
+- **2026-12-27:** carpeta de entrega para Tecnun (`scripts/armar_entrega.py`, sale en `entrega/`, fuera de git): programa y
+  cuatro documentos en PDF. Probada desde el zip: instala, abre la ventana y Video_268 da 6 y 0.57 %. De los documentos se
+  sacaron restos internos ("borrador", una ruta personal). Sin cambio de números.
 - **2026-12-27:** riesgos menores de la revisión. E7: `--metodo textura` avisa si el gel se corrió más de lo medible
   (consola, informe y ventana). E9: con `--compare`, dos carpetas que empiezan igual ya no pisan sus hojas, y se admiten
   `[ ]` en el nombre. E12: con dos frecuencias, avisa cuál no se evaluó en la respuesta forzada.

@@ -4,6 +4,8 @@ Una línea por paso, la más nueva arriba; el detalle está en `docs/historia/` 
 
 ## Historia (una línea por paso; detalle en `docs/historia/` y en los LEEME de mediciones)
 
+- **2026-12-26:** manual de uso para Tecnun (`docs/tecnun/manual-de-uso.md`), con capturas de la ventana real
+  (`docs/tecnun/figuras_manual/capturar.py` las rehace). Botones y avisos comprobados contra el código. Sin cambio de números.
 - **2026-12-26:** aviso nuevo "una parte de la zona casi no se movio" (posible burbuja; aprobado por Franco): la serie
   guarda el corrimiento de cada tercio de la zona y el reporte marca la contracción si el que menos se mueve hace < 0.2
   del que más. Marca 92 de 103 burbujas simuladas y 0 de 60 reales (`m14_burbuja/`, parte D).

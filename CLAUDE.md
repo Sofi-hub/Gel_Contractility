@@ -159,5 +159,6 @@ nueva se escribe en su doc de `docs/` y acá se agrega, como mucho, una línea c
   carpetas `OK` y `RARITOS`.
 - `docs/separacion-estimuladas-espontaneas.md`, `docs/base-de-tiempo-y-frames-perdidos.md`,
   `docs/metricas-cinetica-TTP-RT50.md`: detalle de los hallazgos 2, 3 y 5.
+- `docs/tecnun/manual-de-uso.md` y `docs/tecnun/documento-tecnico.md`: lo que se entrega a Tecnun.
 - `docs/guia-salida-consola.md`: qué significa cada línea de la consola.
 - `data/_mediciones_fases/LEEME.md`: índice de todas las mediciones.

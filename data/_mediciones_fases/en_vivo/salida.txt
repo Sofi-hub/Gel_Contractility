@@ -1,0 +1,11 @@
+Video_063_CTRL1_5V: zona (874, 1036) corr 0.959 amplitud vivo/oficial 1.01 | descarte p95 0.07 residuo p95 0.57 | busca +-15 | fondo explicado max con >=1 px 0.06, con >=0.5 px 0.06 | avisos {}
+Video_268_EXP3_FAPS2_40V: zona (918, 1342) corr 0.901 amplitud vivo/oficial 0.93 | descarte p95 0.05 residuo p95 0.93 | busca +-15 | fondo explicado max con >=1 px 0.03, con >=0.5 px 0.03 | avisos {}
+Video_prueba: zona (454, 1444) corr 0.995 amplitud vivo/oficial 1.02 | descarte p95 0.07 residuo p95 1.09 | busca +-15 | fondo explicado max con >=1 px 0.07, con >=0.5 px 0.08 | avisos {}
+Video_466_EXP5_FAPS4_40V: zona (694, 844) corr 0.946 amplitud vivo/oficial 1.05 | descarte p95 0.16 residuo p95 2.03 | busca +-15 | fondo explicado max con >=1 px 0.08, con >=0.5 px 0.08 | avisos {}
+Video_583_EXP6_CTRL4_40V: zona (723, 1176) corr 0.989 amplitud vivo/oficial 1.03 | descarte p95 0.10 residuo p95 1.66 | busca +-15 | fondo explicado max con >=1 px 0.97, con >=0.5 px 0.97 | avisos {'Posible sacudida: también se movió el fondo, ': 333}
+Video_491_EXP5_CTRL1_36HZ: zona (498, 1205) corr 0.967 amplitud vivo/oficial 1.03 | descarte p95 0.06 residuo p95 1.25 | busca +-15 | fondo explicado max con >=1 px 0.00, con >=0.5 px 0.00 | avisos {}
+Video_476: zona (980, 1252) corr 0.953 amplitud vivo/oficial 1.00 | descarte p95 0.09 residuo p95 1.68 | busca +-15 | fondo explicado max con >=1 px 0.00, con >=0.5 px 0.02 | avisos {}
+Video_613: zona (892, 1202) corr 0.890 amplitud vivo/oficial 1.05 | descarte p95 0.06 residuo p95 0.72 | busca +-15 | fondo explicado max con >=1 px 0.94, con >=0.5 px 0.94 | avisos {'Posible sacudida: también se movió el fondo, ': 435}
+Video_068_hw30: zona (405, 554) corr 1.000 amplitud vivo/oficial 1.01 | descarte p95 0.12 residuo p95 1.04 | busca +-30 | fondo explicado max con >=1 px 0.25, con >=0.5 px 0.25 | avisos {}
+Video_304: zona (577, 1162) corr 0.994 amplitud vivo/oficial 0.98 | descarte p95 0.05 residuo p95 1.44 | busca +-15 | fondo explicado max con >=1 px 0.85, con >=0.5 px 0.85 | avisos {'Posible sacudida: también se movió el fondo, ': 488}
+Video_341: zona (427, 784) corr 0.966 amplitud vivo/oficial 1.03 | descarte p95 0.11 residuo p95 1.30 | busca +-15 | fondo explicado max con >=1 px 0.15, con >=0.5 px 0.15 | avisos {}

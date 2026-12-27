@@ -4,6 +4,10 @@ Una línea por paso, la más nueva arriba; el detalle está en `docs/historia/` 
 
 ## Historia (una línea por paso; detalle en `docs/historia/` y en los LEEME de mediciones)
 
+- **2026-12-27:** visor en vivo, primera versión (`en_vivo.py`, `EnVivo.bat`): captura la ventana de Labscope y grafica
+  `center_px` con `process_frame` sin modificarlo; avisa sacudida, borde perdido, ventana tapada y falta de señal. En los
+  11 videos: correlación 0.89–1.00 con el resultado oficial. Sin probar con Labscope. `tests/test_en_vivo.py`,
+  `data/_mediciones_fases/en_vivo/`. Sin cambio de números.
 - **2026-12-27:** E10 y E11 cerrados sin cambios (decisión de Franco); condición para retomarlos en pendientes, sección 3.
 - **2026-12-27:** la entrega sale sin nombres de personas (serie A = Andrés, serie B = Zelie): los reemplaza
   `scripts/armar_entrega.py`, que frena si queda alguno. Capturas del manual rehechas. Sin cambio de números.

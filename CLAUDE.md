@@ -33,6 +33,7 @@ Es para Tecnun, que hoy usa MuscleMotion: `docs/contexto-tecnun-y-musclemotion.m
                                     sub-pestaña Pulsos: tabla por pulso, elegir pulsos y su MEDIA (seleccion_<carpeta>.json)
     comparar.py                     pestaña Comparar: 2+ resultados lado a lado, promedio superpuesto, amplitud con IC (solo LEE);
                                     o los N primeros estimulados / la selección guardada de cada uno, con su media
+    en_vivo.py + EnVivo.bat         visor EN VIVO orientativo: captura la ventana de Labscope y grafica center_px (no guarda nada)
     configuracion.ini               valores con que arranca la ventana (sin parametros del analisis, a proposito)
     tests/correr_todo.py + verificar.bat   TODOS los tests y la regresión, con tiempos y OK/FALLA final
     tests/test_regresion.py         REGRESIÓN contra tests/referencia_regresion.json: 11 por bordes + 9 de Andrés
@@ -63,6 +64,7 @@ Es para Tecnun, que hoy usa MuscleMotion: `docs/contexto-tecnun-y-musclemotion.m
     tests/test_informe_avisos.py    el informe muestra todos los avisos que guardaron los Excel
     tests/test_revision.py          revisión 2026-11: --k a mano fuera de la meseta, video < 8 s, IC negativo, avisos
     tests/test_riesgos_menores.py   E7 (textura recortada), E9 (hojas con --compare), E12 (segunda frecuencia sin evaluar)
+    tests/test_en_vivo.py           visor en vivo: motor, avisos, hilos y captura de ventana (sin Labscope)
     docs/                           documentación vigente; docs/historia/ = propuestas y diagnósticos de fases cerradas
     data/_mediciones_fases/         una carpeta por medición, con LEEME.md; índice en su LEEME.md
 

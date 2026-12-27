@@ -60,13 +60,10 @@ correspondiente:
       (`data/_mediciones_fases/m16_respaldo_por_contraccion/`; surgió de la 4): 58 de 60 contracciones con al menos dos
       pruebas a favor (intensidad, fondo quieto, reloj) y ninguna con cero; con una sola, la de 0.31 s de 063 y la de
       16.30 s de Video_prueba.
-- **Visor en vivo mientras se graba** (no es el análisis completo): que el equipo vea si la franja se
-  mueve, si hubo un golpe/sacudida o si se olvidaron de conectar el estimulador. Hay una versión de una
-  compañera (interfaz avanzada) que mide GROSOR, que es ciego a la traslación (hallazgo 1 de CLAUDE.md):
-  tiene que seguir `center_px`. Primer paso: revisar su código (conexión microscopio-computadora +
-  interfaz) y proponer cómo conectarle nuestra medida de `center_px` por fotograma (bordes + RANSAC, sin
-  umbral automático, sin cinética: en vivo solo la curva y avisos de movimiento/sacudida). Medir si llega
-  a 30 fps en la notebook. No urgente.
+- **Visor en vivo (`en_vivo.py`, primera versión hecha 2026-12-27): falta probarlo en el laboratorio.** (a) ¿Labscope
+  se deja capturar? (b) ¿grabar con el visor abierto hace perder fotogramas? Comparar los perdidos que informa
+  `main.py` con y sin visor. (c) ¿a cuántas imágenes por segundo mide en esa computadora? En la notebook: 12 a 24, no 30.
+  No está en la entrega a Tecnun. Medición: `data/_mediciones_fases/en_vivo/`.
 - **Documentación para Tecnun (para el PA de Tecnun, en castellano; decidido con Franco 2026-12-14):**
   tres piezas, todo redactado y verificado en Claude Code contra el código y las mediciones.
   (a) **MANUAL DE USO:** cómo usar la ventana (un video, una carpeta), qué devuelve, qué significa cada

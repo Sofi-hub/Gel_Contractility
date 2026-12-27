@@ -28,5 +28,5 @@ resultado guardado usa una zona tan angosta (la menor mide 150 px), y el program
 Igual en los cinco, aun con la guía contra el borde de la imagen. El caso existe (sintético en `tests/test_bordes.py`), pero
 no apareció en estos videos.
 
-**Propuesta:** dejar los dos como están. Volver si llega un gel encuadrado contra el borde de la imagen o hay que medir a mano
+**Decisión (Franco, 2026-12-27):** los dos quedan como están. Volver si llega un gel encuadrado contra el borde de la imagen o hay que medir a mano
 una zona de menos de 40 px. **Límite:** pocos videos y solo el comienzo de cada uno.

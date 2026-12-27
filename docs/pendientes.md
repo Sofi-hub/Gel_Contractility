@@ -11,8 +11,7 @@ Los tests del paso 4 que dicen "ACTUAL" documentan lo de hoy y se reescriben si 
 correspondiente:
 - **9 y 10 (Zelie y respuesta forzada a 1 Hz):** pasan a "En espera" (sección 3), 2026-12-13.
 - **Riesgos de uso 2, 4, 9, 10, 12 y 13** de la sección 4 de la revisión (avisos o textos). E7, E9 y E12: hechos el
-  2026-12-27. **E10 y E11: medidos, sin efecto en los videos probados**; se propone dejarlos como están
-  (`data/_mediciones_fases/e10_e11_columnas_y_limite/LEEME.md`), falta el visto bueno de Franco.
+  2026-12-27; E10 y E11: cerrados sin cambios (sección 3).
 
 ## 1. Próximo (no depende del equipo)
 - **¿El método es mejor o peor de lo que creemos? (2026-12-14, surgidas al escribir el documento técnico).**
@@ -100,6 +99,9 @@ correspondiente:
   (`zelie_17/LEEME.md` §9). En espera hasta que lleguen videos que cumplan: la respuesta forzada para
   frecuencias altas (ex paso 10; hoy avisa "no validada"), la ubicación de la franja en `--metodo textura`
   (§7; 3 de 11 con la franja a mano) y el giro con fondo claro (`--rotar 0`).
+- **E10 y E11** (Franco, 2026-12-27): quedan como están, sin efecto en los videos probados. Retomar si llega un gel
+  pegado al borde de la imagen o hay que medir a mano una zona de menos de 40 px
+  (`data/_mediciones_fases/e10_e11_columnas_y_limite/LEEME.md`).
 - **B2, ruido solo en tramos quietos:** no cambia ningún resultado hoy (`b2_ruido_quieto/`,
   `b2_sensibilidad/`). Retomar con un video reportable donde el ruido inflado haga perder eventos.
 - **C1, medida de actividad** (068, 304, 341): baja prioridad (el equipo pidió solo la basal).

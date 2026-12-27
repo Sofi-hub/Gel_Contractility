@@ -112,7 +112,7 @@ def listar_ventanas() -> list[tuple[int, str]]:
         return True
 
     u.EnumWindows(ver, 0)
-    claves = ("labscope", "zeiss")
+    claves = ("labscope", "zeiss", "stemi")
     return sorted(salida, key=lambda v: not any(c in v[1].lower() for c in claves))
 
 

@@ -18,7 +18,6 @@ import tempfile
 import time
 from pathlib import Path
 
-from markdown_it import MarkdownIt
 
 RAIZ = Path(__file__).resolve().parents[1]
 SALIDA = RAIZ / "entrega"
@@ -93,6 +92,7 @@ def _esqueleto(codigo: str) -> str:
 
 
 def a_pdf(md: Path, pdf: Path, navegador: str, tmp: Path) -> None:
+    from markdown_it import MarkdownIt
     t = sin_nombres(md.read_text(encoding="utf-8"), md.name)
     if "serie A" in t or "serie B" in t:      # se explica una vez, antes de la primera seccion
         i = re.search(r"^(#{1,2} |---)", t[2:], flags=re.M).start() + 2

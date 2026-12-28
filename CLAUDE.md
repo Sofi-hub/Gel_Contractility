@@ -27,6 +27,7 @@ Es para Tecnun, que hoy usa MuscleMotion: `docs/contexto-tecnun-y-musclemotion.m
     scripts/informe.py              paso 4: informe_<carpeta>.html de una pagina; solo LEE los Excel y figuras
     scripts/regenerar_todo.py       regenera los 11 y compara viejo contra nuevo antes de borrar
     scripts/armar_entrega.py        arma entrega/Gel_Contractility y su .zip para Tecnun (programa + PDF; fuera de git)
+    scripts/armar_visor.py          arma entrega/VisorEnVivo_<fecha>.zip: en_vivo.py con su propio Python, sin instalar nada
     interfaz.py + Analizar.bat      ventana para correr los pasos sin consola (no calcula nada propio)
     visor.py                        pestaña Resultados de la ventana: lista, numeros y grafico interactivo (solo LEE);
                                     marcar "dudosa" (marcas_<carpeta>.json, aparte), fotograma del pico, exportar ficha;

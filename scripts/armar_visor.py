@@ -2,7 +2,12 @@
 
     .venv\\Scripts\\python.exe scripts/armar_visor.py
 
-La computadora del laboratorio no necesita instalar nada ni tener internet: se descomprime
+    .venv\\Scripts\\python.exe scripts/armar_visor.py --liviano
+
+Con --liviano arma VisorEnVivo_agregado_<fecha>.zip (pocos KB): solo los archivos que faltan, para
+copiar dentro de la carpeta Gel_Contractility de una entrega YA instalada. No reemplaza ninguno.
+
+Sin --liviano, la computadora del laboratorio no necesita instalar nada ni tener internet: se descomprime
 y se abre EnVivo.bat. Lleva solo el visor (no el analisis) y ningun video ni resultado.
 Los textos salen sin nombres de personas (armar_entrega.copiar). Requiere Windows de 64 bits.
 """
@@ -11,6 +16,7 @@ from __future__ import annotations
 import shutil
 import subprocess
 import sys
+import tempfile
 import time
 import zipfile
 from pathlib import Path
@@ -90,7 +96,35 @@ BORRARLO: cerrar el visor y borrar la carpeta. No deja nada instalado.
 """
 
 
+ABRIR_LIVIANO = """ABRIRLO (con el programa Gel_Contractility ya instalado: seccion 3 de su manual)
+1. Descomprimir este .zip y copiar los tres archivos DENTRO de la carpeta Gel_Contractility,
+   al lado de Analizar.bat. No reemplaza ningun archivo.
+2. Abrir Labscope con la imagen en vivo, al 100 %.
+3. Doble clic en EnVivo.bat. La primera vez puede tardar hasta un minuto.
+   Se abre tambien una ventana negra: dejarla abierta.
+   Si Windows o el antivirus lo bloquean, no saltearlo: consultar con quien administra
+   la computadora.
+
+"""
+
+
+def liviano(fecha: str, git: str) -> None:
+    t = LEEME.format(fecha=fecha, git=git)
+    i, j, k = t.index("ABRIRLO"), t.index("USARLO"), t.index("BORRARLO")
+    t = t[:i] + ABRIR_LIVIANO + t[j:k] + "BORRARLO: borrar en_vivo.py, EnVivo.bat y LEEME_visor.txt.\n"
+    z = SALIDA / f"VisorEnVivo_agregado_{fecha}.zip"
+    with tempfile.TemporaryDirectory() as tmp, zipfile.ZipFile(z, "w", zipfile.ZIP_DEFLATED) as h:
+        for f in ("en_vivo.py", "EnVivo.bat"):
+            copiar(RAIZ / f, Path(tmp) / f)
+            h.write(Path(tmp) / f, f)
+        h.writestr("LEEME_visor.txt", t.replace("\n", "\r\n").encode("ascii"))
+    print(f"Zip: {z}  ({z.stat().st_size / 1e3:.0f} KB)")
+
+
 def main() -> None:
+    if "--liviano" in sys.argv[1:]:
+        git = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=RAIZ, capture_output=True, text=True)
+        return liviano(time.strftime("%Y-%m-%d"), git.stdout.strip())
     base, sp = Path(sys.base_prefix), RAIZ / ".venv" / "Lib" / "site-packages"
     if sys.prefix == sys.base_prefix:
         raise SystemExit("Correrlo con .venv\\Scripts\\python.exe")

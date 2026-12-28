@@ -63,7 +63,7 @@ correspondiente:
 - **Visor en vivo (`en_vivo.py`, primera versión hecha 2026-12-27): falta probarlo en el laboratorio.** (a) ¿Labscope
   se deja capturar? (b) ¿grabar con el visor abierto hace perder fotogramas? Comparar los perdidos que informa
   `main.py` con y sin visor. (c) ¿a cuántas imágenes por segundo mide en esa computadora? En la notebook: 12 a 24, no 30.
-  Paquete para enviar al laboratorio: `scripts/armar_visor.py` (qué probar y qué devolver, en su LEEME.txt).
+  Paquete para enviar al laboratorio: `scripts/armar_visor.py`, o `--liviano` si ya instalaron la entrega (qué probar y qué devolver, en su LEEME.txt).
   No está en la entrega a Tecnun. Medición: `data/_mediciones_fases/en_vivo/`.
 - **Documentación para Tecnun (para el PA de Tecnun, en castellano; decidido con Franco 2026-12-14):**
   tres piezas, todo redactado y verificado en Claude Code contra el código y las mediciones.

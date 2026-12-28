@@ -4,6 +4,8 @@ Una línea por paso, la más nueva arriba; el detalle está en `docs/historia/` 
 
 ## Historia (una línea por paso; detalle en `docs/historia/` y en los LEEME de mediciones)
 
+- **2026-12-28:** `armar_visor.py --liviano`: agregado de 14 KB para una entrega ya instalada; probado sobre el zip
+  enviado el 2026-12-27. Sin cambio de números.
 - **2026-12-28:** paquete del visor en vivo para el laboratorio (`scripts/armar_visor.py`): zip con su propio Python, no
   hay que instalar nada. Antes de comprimir corre el test del visor con ese Python. Probado descomprimido en esta
   notebook; falta en la del laboratorio. Sin cambio de números.
